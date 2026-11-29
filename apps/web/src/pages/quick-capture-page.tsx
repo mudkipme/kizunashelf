@@ -26,11 +26,18 @@ import { useDebouncedCallback } from "@/hooks/use-debounce";
 import { contentWritesDisabled, useCapabilities } from "@/lib/capabilities";
 import { useLanguagePreference } from "@/lib/language";
 import { useQuickCaptureTypeStore } from "@/lib/quick-capture-preferences";
-import { typeSupportsQuickCapture } from "@/lib/type-config";
+import {
+  fieldDisplayLabel,
+  statusFieldConfig,
+  statusFieldOptions,
+  typeSupportsQuickCapture,
+} from "@/lib/type-config";
 import { cn } from "@/lib/utils";
 import type { ExternalMatch } from "@/types/api";
 
 const ALL = "all";
+// The status picker's "no explicit status" choice.
+const NO_STATUS = "";
 const MIN_QUERY_LENGTH = 2;
 
 // A candidate's stable identity across a result set.
@@ -63,6 +70,9 @@ export function QuickCapturePage() {
   const [typeId, setTypeId] = useState(requestedType ?? lastType);
   const [provider, setProvider] = useState(ALL);
   const [addingKey, setAddingKey] = useState<string>();
+  // The status picked per type this visit; unset types fall back to the schema's
+  // planning write target, matching what quick-add writes by default.
+  const [statusByType, setStatusByType] = useState<Record<string, string>>({});
 
   const { schedule: scheduleQuery, cancel: cancelQuery } = useDebouncedCallback(
     (value: string) => setQuery(value),
@@ -90,6 +100,17 @@ export function QuickCapturePage() {
     const providerIds = new Set(catalog.providers.map((item) => item.id.toLowerCase()));
     return types.filter((type) => typeSupportsQuickCapture(type, providerIds));
   }, [config.data, providerCatalog.data]);
+
+  // The selected type's status field (`enumRole: status`), if it declares one.
+  // Meaning comes from the role, never the field's name.
+  const selectedType = useMemo(
+    () => config.data?.types.find((type) => type.id === typeId),
+    [config.data, typeId],
+  );
+  const statusField = statusFieldConfig(selectedType);
+  const statusOptions = statusFieldOptions(statusField);
+  const defaultStatus = statusField?.statusValues?.planning?.[0] ?? NO_STATUS;
+  const status = (typeId ? statusByType[typeId] : undefined) ?? defaultStatus;
 
   // A later `?type=` navigation (the route doesn't remount) re-selects that type.
   useEffect(() => {
@@ -176,6 +197,8 @@ export function QuickCapturePage() {
       const result = await quickAddEntity({
         type: match.entityType,
         candidate: match.candidate,
+        // Only send a pick for the type it was made under.
+        ...(status && match.entityType === typeId ? { status } : {}),
         language,
       });
       const failedCovers = (result.cover ?? []).filter((item) => item.status === "failed").length;
@@ -263,7 +286,14 @@ export function QuickCapturePage() {
               );
             })}
           </div>
-          <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_180px]">
+          <div
+            className={cn(
+              "grid gap-3",
+              statusOptions.length > 0
+                ? "md:grid-cols-[minmax(0,1fr)_180px_180px]"
+                : "md:grid-cols-[minmax(0,1fr)_180px]",
+            )}
+          >
             <label className="flex flex-col gap-1 text-sm font-medium">
               <Trans>Search</Trans>
               <div className="relative">
@@ -297,6 +327,26 @@ export function QuickCapturePage() {
                 ))}
               </Select>
             </label>
+            {statusField && statusOptions.length > 0 ? (
+              <label className="flex flex-col gap-1 text-sm font-medium">
+                {fieldDisplayLabel(statusField)}
+                <Select
+                  value={status}
+                  onChange={(event) => {
+                    const value = event.target.value;
+                    if (typeId) setStatusByType((current) => ({ ...current, [typeId]: value }));
+                  }}
+                >
+                  {/* "No status" is only a choice when the schema seeds none by default. */}
+                  {defaultStatus === NO_STATUS ? <option value={NO_STATUS}>—</option> : null}
+                  {statusOptions.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </Select>
+              </label>
+            ) : null}
           </div>
         </section>
 

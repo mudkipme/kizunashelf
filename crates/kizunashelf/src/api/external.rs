@@ -550,6 +550,8 @@ pub(crate) async fn quick_add_entity(
 ) -> ApiResult<QuickAddResponse> {
     let library = require_content_writes(&state).await?;
     let type_config = type_config_or_err(&library.config, &request.entity_type)?;
+    // Validate an explicit status up front, before any provider traffic.
+    let explicit_status = requested_status(type_config, request.status.as_deref())?;
     let candidate = &request.candidate;
     let vfs = state.vault_vfs(&library.config.vault_root);
 
@@ -575,6 +577,10 @@ pub(crate) async fn quick_add_entity(
 
     // Re-map the candidate against the schema ourselves — never trust client values.
     let (mut frontmatter, body, mapped_fields) = build_mapped_document(&candidate, type_config);
+    // A status the user explicitly picked wins over the provider mapping.
+    if let Some((field, value)) = &explicit_status {
+        frontmatter.insert(field.clone(), Value::String(value.clone()));
+    }
     // Ordinary Quick Capture files things you intend to get to, so it defaults to
     // planning. Status-specific entry points can request another canonical status.
     // Either way, the schema owns the concrete option string that gets written.
@@ -790,6 +796,45 @@ pub(super) fn apply_default_status(
         return;
     };
     frontmatter.insert(field.field.clone(), Value::String(value.to_string()));
+}
+
+/// Validates a client-picked status option against the type's status field
+/// (`enumRole: status`), returning the `(field, value)` to write. A blank value
+/// means "no explicit choice". The value must be one of the field's options (or
+/// one its `statusValues` maps), so a stale client can't write an arbitrary
+/// string; a type with no status field rejects any explicit value.
+pub(super) fn requested_status(
+    type_config: &EntityTypeConfig,
+    requested: Option<&str>,
+) -> Result<Option<(String, String)>, ApiError> {
+    let Some(requested) = requested.map(str::trim).filter(|value| !value.is_empty()) else {
+        return Ok(None);
+    };
+    let Some(field) = status_field(type_config) else {
+        return Err(ApiError::bad_request("This type has no status field"));
+    };
+    let mapped = field.status_values.as_ref().into_iter().flat_map(|values| {
+        [
+            CanonicalStatus::Planning,
+            CanonicalStatus::Ongoing,
+            CanonicalStatus::Paused,
+            CanonicalStatus::Completed,
+            CanonicalStatus::Dropped,
+        ]
+        .into_iter()
+        .flat_map(|canonical| values.options(canonical).iter())
+    });
+    let known = field
+        .enum_options
+        .iter()
+        .chain(mapped)
+        .any(|option| option == requested);
+    if !known {
+        return Err(ApiError::bad_request(
+            "Status is not one of the type's status options",
+        ));
+    }
+    Ok(Some((field.field.clone(), requested.to_string())))
 }
 
 /// Resolves a full candidate for a provider from a `query` (a stored external-ref
@@ -1311,6 +1356,31 @@ mod tests {
         apply_default_status(&mut frontmatter, &type_config, CanonicalStatus::Paused);
 
         assert!(!frontmatter.contains_key("status"));
+    }
+
+    #[test]
+    fn quick_add_requested_status_accepts_a_status_option() {
+        let type_config = status_type();
+
+        assert_eq!(
+            requested_status(&type_config, Some(" In Progress "))
+                .ok()
+                .flatten(),
+            Some(("status".to_string(), "In Progress".to_string()))
+        );
+        assert!(matches!(
+            requested_status(&type_config, Some("  ")),
+            Ok(None)
+        ));
+        assert!(matches!(requested_status(&type_config, None), Ok(None)));
+    }
+
+    #[test]
+    fn quick_add_requested_status_rejects_unknown_values_and_status_less_types() {
+        assert!(requested_status(&status_type(), Some("Nope")).is_err());
+        let plain = entity_type("anime", "bgm", "bangumi");
+        assert!(requested_status(&plain, Some("Watching")).is_err());
+        assert!(matches!(requested_status(&plain, None), Ok(None)));
     }
 
     /// The single registry entry whose `recognizes_url` claims `url`, if any.

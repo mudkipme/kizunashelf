@@ -840,6 +840,12 @@ pub struct QuickAddRequest {
     /// flow; status-specific clients can opt into another mapped write target.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub default_status: Option<CanonicalStatus>,
+    /// An explicit option of the type's status field (`enumRole: status`) that the
+    /// user picked. Written verbatim, it wins over both the provider mapping and
+    /// `defaultStatus`. Must be one of the field's options; a type without a status
+    /// field rejects it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
     /// The viewer's language preference (may carry a script subtag), used for the
     /// fail-safe episode import so episode titles arrive localized.
     #[serde(default, skip_serializing_if = "Option::is_none")]

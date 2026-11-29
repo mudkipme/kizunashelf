@@ -56,6 +56,28 @@ export function typeSupportsQuickCapture(
   return typeExternalRefs(typeConfig).some((ref) => known.has(ref));
 }
 
+/** The type's lifecycle status field — the first `enum` field with `enumRole:
+ *  status` (mirroring the core's `status_field`). Meaning comes from the role,
+ *  never the field's name. */
+export function statusFieldConfig(typeConfig: TypeConfig | undefined): FieldConfig | undefined {
+  return configFields(typeConfig).find((field) => field.enumRole === "status");
+}
+
+/** The options a status picker offers: the field's declared `enumOptions`, plus any
+ *  `statusValues` option missing from them (kept, not dropped), in declared order. */
+export function statusFieldOptions(field: FieldConfig | undefined): string[] {
+  if (!field) return [];
+  const values = field.statusValues;
+  const mapped = [
+    ...(values?.planning ?? []),
+    ...(values?.ongoing ?? []),
+    ...(values?.paused ?? []),
+    ...(values?.completed ?? []),
+    ...(values?.dropped ?? []),
+  ];
+  return [...new Set([...(field.enumOptions ?? []), ...mapped])];
+}
+
 export function fieldDisplayLabel(field: FieldConfig) {
   return field.displayName?.trim() || field.field;
 }

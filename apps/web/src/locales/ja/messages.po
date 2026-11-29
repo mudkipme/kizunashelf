@@ -141,7 +141,7 @@ msgid "{0, plural, one {Daily Notes (# snippet)} other {Daily Notes (# snippets)
 msgstr "{0, plural, other {デイリーノート（# 件のスニペット）}}"
 
 #. placeholder {0}: result.episodes.imported
-#: src/pages/quick-capture-page.tsx:194
+#: src/pages/quick-capture-page.tsx:217
 msgid "{0, plural, one {Imported # episode.} other {Imported # episodes.}}"
 msgstr "{0, plural, other {# 話のエピソードをインポートしました。}}"
 
@@ -181,7 +181,7 @@ msgstr "{0} 件スキップ"
 
 #. placeholder {0}: field.titleLanguage
 #. placeholder {1}: field.field
-#: src/lib/type-config.ts:185
+#: src/lib/type-config.ts:207
 msgid "{0} title: {1}"
 msgstr "{0}のタイトル: {1}"
 
@@ -197,7 +197,7 @@ msgstr ""
 msgid "{configuredProviderCount, plural, one {# provider} other {# providers}}"
 msgstr "{configuredProviderCount, plural, other {# 件のプロバイダー}}"
 
-#: src/pages/quick-capture-page.tsx:184
+#: src/pages/quick-capture-page.tsx:207
 msgid "{failedCovers, plural, one {Added, but # cover couldn't be downloaded (URL kept).} other {Added, but # covers couldn't be downloaded (URL kept).}}"
 msgstr "{failedCovers, plural, other {追加しました。ただし # 件のカバー画像をダウンロードできませんでした（URL は保持）。}}"
 
@@ -282,7 +282,7 @@ msgid "📅 Scheduled"
 msgstr "📅 予定"
 
 #. placeholder {0}: result.entity.basename
-#: src/pages/quick-capture-page.tsx:202
+#: src/pages/quick-capture-page.tsx:225
 msgid "A file named for this title already existed, so it was saved as “{0}”."
 msgstr "このタイトルと同名のファイルがすでに存在したため、「{0}」として保存しました。"
 
@@ -322,8 +322,8 @@ msgstr "アクティビティの操作"
 #: src/pages/library-page.tsx:352
 #: src/pages/library-page.tsx:358
 #: src/pages/library-page.tsx:363
-#: src/pages/quick-capture-page.tsx:226
-#: src/pages/quick-capture-page.tsx:386
+#: src/pages/quick-capture-page.tsx:249
+#: src/pages/quick-capture-page.tsx:436
 msgid "Add"
 msgstr "追加"
 
@@ -332,7 +332,7 @@ msgid "Add \"{item}\""
 msgstr "「{item}」を追加"
 
 #. placeholder {0}: match.candidate.title
-#: src/pages/quick-capture-page.tsx:383
+#: src/pages/quick-capture-page.tsx:433
 msgid "Add {0}"
 msgstr "{0}を追加"
 
@@ -381,7 +381,7 @@ msgstr "アイテムを追加"
 
 #: src/pages/entity-create-page.tsx:198
 #: src/pages/home-page.tsx:155
-#: src/pages/quick-capture-page.tsx:232
+#: src/pages/quick-capture-page.tsx:255
 msgid "Add manually"
 msgstr "手動で追加"
 
@@ -444,14 +444,14 @@ msgid "Added {added} — {renamed}"
 msgstr "追加 {added} — {renamed}"
 
 #. placeholder {0}: result.episodes.error
-#: src/pages/quick-capture-page.tsx:191
+#: src/pages/quick-capture-page.tsx:214
 msgid "Added, but episode import failed: {0}"
 msgstr "追加しましたが、エピソードのインポートに失敗しました: {0}"
 
 #: src/components/settings/preset-picker.tsx:213
 #: src/components/settings/settings-dialogs.tsx:409
 #: src/components/smart-lists/suggested-lists-dialog.tsx:126
-#: src/pages/quick-capture-page.tsx:386
+#: src/pages/quick-capture-page.tsx:436
 msgid "Adding…"
 msgstr "追加中…"
 
@@ -478,7 +478,7 @@ msgid "all of"
 msgstr "すべてが一致"
 
 #: src/components/entities/external-match-dialog.tsx:151
-#: src/pages/quick-capture-page.tsx:292
+#: src/pages/quick-capture-page.tsx:322
 msgid "All providers"
 msgstr "すべてのプロバイダー"
 
@@ -730,7 +730,7 @@ msgstr "この項目と比較中…"
 msgid "Completed"
 msgstr "完了"
 
-#: src/lib/type-config.ts:200
+#: src/lib/type-config.ts:222
 msgid "Completed date"
 msgstr "完了日"
 
@@ -834,7 +834,7 @@ msgstr "更新できませんでした。前回読み込んだ内容を表示し
 msgid "Create"
 msgstr "作成"
 
-#: src/pages/quick-capture-page.tsx:400
+#: src/pages/quick-capture-page.tsx:450
 msgid "Create “{query}” manually →"
 msgstr "「{query}」を手動で作成 →"
 
@@ -909,8 +909,8 @@ msgstr "日付"
 
 #: src/components/assets/quick-log-dialog.tsx:203
 #: src/components/smart-lists/rule-value-input.tsx:71
-#: src/lib/type-config.ts:173
-#: src/lib/type-config.ts:204
+#: src/lib/type-config.ts:195
+#: src/lib/type-config.ts:226
 #: src/pages/activity-page.tsx:260
 #: src/pages/review-page.tsx:197
 msgid "Date"
@@ -1154,11 +1154,11 @@ msgstr "アイテムが見つかりません"
 msgid "Entity type"
 msgstr "アイテムのタイプ"
 
-#: src/lib/type-config.ts:167
+#: src/lib/type-config.ts:189
 msgid "Enum"
 msgstr "選択肢"
 
-#: src/lib/type-config.ts:168
+#: src/lib/type-config.ts:190
 msgid "Enum list"
 msgstr "複数選択"
 
@@ -1184,7 +1184,7 @@ msgstr ""
 msgid "Event"
 msgstr "イベント"
 
-#: src/lib/type-config.ts:202
+#: src/lib/type-config.ts:224
 msgid "Event date"
 msgstr "イベント日"
 
@@ -1213,7 +1213,7 @@ msgstr "外部メタデータ"
 msgid "external ref"
 msgstr "外部参照"
 
-#: src/lib/type-config.ts:174
+#: src/lib/type-config.ts:196
 msgid "External reference"
 msgstr "外部参照"
 
@@ -1387,7 +1387,7 @@ msgstr "アイコン"
 
 #: src/components/settings/settings-dialogs.tsx:434
 #: src/components/settings/settings-entity-type.tsx:61
-#: src/lib/type-config.ts:163
+#: src/lib/type-config.ts:185
 msgid "ID"
 msgstr "ID"
 
@@ -1396,11 +1396,11 @@ msgstr "ID"
 msgid "IDs, sources & custom fields"
 msgstr "ID・参照元・カスタムフィールド"
 
-#: src/lib/type-config.ts:165
+#: src/lib/type-config.ts:187
 msgid "Image"
 msgstr "画像"
 
-#: src/lib/type-config.ts:166
+#: src/lib/type-config.ts:188
 msgid "Image list"
 msgstr "画像リスト"
 
@@ -1465,7 +1465,7 @@ msgstr "{weeks} 週間後"
 
 #: src/components/import/plan-review.tsx:241
 #: src/components/import/plan-review.tsx:245
-#: src/pages/quick-capture-page.tsx:352
+#: src/pages/quick-capture-page.tsx:402
 msgid "In library ✓"
 msgstr "ライブラリに登録済み ✓"
 
@@ -2026,7 +2026,7 @@ msgstr "一致するプロバイダーがありません"
 msgid "No matches"
 msgstr "一致なし"
 
-#: src/pages/quick-capture-page.tsx:327
+#: src/pages/quick-capture-page.tsx:377
 msgid "No matches found."
 msgstr "一致するものが見つかりませんでした。"
 
@@ -2054,7 +2054,7 @@ msgstr "このアイテムにはリストを持つプロバイダーがリンク
 msgid "No queue items match the current filters"
 msgstr "現在のフィルターに一致するキューアイテムがありません"
 
-#: src/pages/quick-capture-page.tsx:305
+#: src/pages/quick-capture-page.tsx:355
 msgid "No search provider is enabled for this type — check its provider credentials in Settings, or add the entity manually."
 msgstr "このタイプで有効な検索プロバイダーがありません — 設定でプロバイダーの認証情報を確認するか、手動で追加してください。"
 
@@ -2144,7 +2144,7 @@ msgstr "アイテムの下に表示されるノート…"
 msgid "Nothing here yet"
 msgstr "まだ何もありません"
 
-#: src/lib/type-config.ts:169
+#: src/lib/type-config.ts:191
 msgid "Number"
 msgstr "数値"
 
@@ -2190,12 +2190,12 @@ msgid "Only public profiles are supported. Nothing is written until you review t
 msgstr "公開プロフィールのみ対応しています。計画を確認するまで何も書き込まれません。"
 
 #: src/components/desktop/vault-manager.tsx:64
-#: src/pages/quick-capture-page.tsx:386
+#: src/pages/quick-capture-page.tsx:436
 msgid "Open"
 msgstr "開く"
 
 #. placeholder {0}: match.candidate.title
-#: src/pages/quick-capture-page.tsx:382
+#: src/pages/quick-capture-page.tsx:432
 msgid "Open {0}"
 msgstr "{0}を開く"
 
@@ -2236,7 +2236,7 @@ msgid "Original (filename is the title)"
 msgstr "オリジナル（ファイル名がタイトル）"
 
 #. placeholder {0}: field.field
-#: src/lib/type-config.ts:183
+#: src/lib/type-config.ts:205
 msgid "Original title: {0}"
 msgstr "原題: {0}"
 
@@ -2289,7 +2289,7 @@ msgstr "予定"
 msgid "Planning"
 msgstr "計画中"
 
-#: src/lib/type-config.ts:196
+#: src/lib/type-config.ts:218
 msgid "Planning date"
 msgstr "予定日"
 
@@ -2318,7 +2318,7 @@ msgstr "前へ"
 #: src/components/entities/external-match-dialog.tsx:145
 #: src/components/settings/settings-external-mappings.tsx:67
 #: src/components/settings/settings-field-form.tsx:253
-#: src/pages/quick-capture-page.tsx:290
+#: src/pages/quick-capture-page.tsx:320
 msgid "Provider"
 msgstr "プロバイダー"
 
@@ -2356,7 +2356,7 @@ msgstr "評価する"
 msgid "Rate {0}"
 msgstr "{0}を評価"
 
-#: src/lib/type-config.ts:170
+#: src/lib/type-config.ts:192
 msgid "Rating"
 msgstr "評価"
 
@@ -2393,7 +2393,7 @@ msgstr "{0} を更新"
 msgid "Regular enum"
 msgstr "通常の列挙"
 
-#: src/lib/type-config.ts:175
+#: src/lib/type-config.ts:197
 msgid "Relation"
 msgstr "関連"
 
@@ -2659,7 +2659,7 @@ msgstr "範囲"
 
 #: src/components/entities/external-match-dialog.tsx:138
 #: src/components/entities/external-match-dialog.tsx:160
-#: src/pages/quick-capture-page.tsx:268
+#: src/pages/quick-capture-page.tsx:298
 msgid "Search"
 msgstr "検索"
 
@@ -2714,11 +2714,11 @@ msgstr "キューを検索"
 #: src/components/entities/external-match-dialog.tsx:160
 #: src/components/entities/use-external-match.ts:103
 #: src/components/ui/multi-value-combobox.tsx:165
-#: src/pages/quick-capture-page.tsx:321
+#: src/pages/quick-capture-page.tsx:371
 msgid "Searching…"
 msgstr "検索中…"
 
-#: src/lib/type-config.ts:172
+#: src/lib/type-config.ts:194
 msgid "Season"
 msgstr "シーズン"
 
@@ -2909,7 +2909,7 @@ msgstr "ライブラリを始めましょう"
 msgid "Started"
 msgstr "開始済み"
 
-#: src/lib/type-config.ts:198
+#: src/lib/type-config.ts:220
 msgid "Started date"
 msgstr "開始日"
 
@@ -3010,11 +3010,11 @@ msgstr "分類のルート"
 msgid "taxonomy: {0}"
 msgstr "分類: {0}"
 
-#: src/lib/type-config.ts:177
+#: src/lib/type-config.ts:199
 msgid "Text"
 msgstr "テキスト"
 
-#: src/lib/type-config.ts:176
+#: src/lib/type-config.ts:198
 msgid "Text list"
 msgstr "テキストリスト"
 
@@ -3108,7 +3108,7 @@ msgid "This week"
 msgstr "今週"
 
 #: src/components/smart-lists/sort-picker.tsx:40
-#: src/lib/type-config.ts:164
+#: src/lib/type-config.ts:186
 #: src/pages/entity-create-page.tsx:251
 msgid "Title"
 msgstr "タイトル"
@@ -3117,7 +3117,7 @@ msgstr "タイトル"
 msgid "Title language"
 msgstr "タイトルの言語"
 
-#: src/pages/quick-capture-page.tsx:283
+#: src/pages/quick-capture-page.tsx:313
 msgid "Title, or paste a provider URL"
 msgstr "タイトル、またはプロバイダーの URL を貼り付け"
 
@@ -3146,12 +3146,12 @@ msgstr "もう一度試す"
 #: src/pages/entity-create-page.tsx:207
 #: src/pages/entity-create-page.tsx:210
 #: src/pages/library-page.tsx:249
-#: src/pages/quick-capture-page.tsx:245
+#: src/pages/quick-capture-page.tsx:268
 #: src/pages/review-page.tsx:185
 msgid "Type"
 msgstr "タイプ"
 
-#: src/pages/quick-capture-page.tsx:317
+#: src/pages/quick-capture-page.tsx:367
 msgid "Type at least {MIN_QUERY_LENGTH} characters to search."
 msgstr "検索するには {MIN_QUERY_LENGTH} 文字以上入力してください。"
 
@@ -3372,7 +3372,7 @@ msgstr "はい"
 msgid "Yes"
 msgstr "はい"
 
-#: src/lib/type-config.ts:171
+#: src/lib/type-config.ts:193
 msgid "Yes/No"
 msgstr "はい／いいえ"
 
@@ -3380,7 +3380,7 @@ msgstr "はい／いいえ"
 msgid "You can add a built-in type more than once. Each copy gets its own ID and folder."
 msgstr "組み込みタイプは何度でも追加できます。それぞれに固有のIDとフォルダが割り当てられます。"
 
-#: src/pages/quick-capture-page.tsx:240
+#: src/pages/quick-capture-page.tsx:263
 msgid "You can still open entities already in your library."
 msgstr "すでにライブラリにあるアイテムは引き続き開けます。"
 

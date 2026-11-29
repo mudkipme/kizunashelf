@@ -247,6 +247,43 @@ async fn quick_add_defaults_status_to_first_option_for_requested_canonical() {
     .await;
     assert_eq!(status, StatusCode::OK, "{ongoing}");
     assert_eq!(ongoing["entity"]["frontmatter"]["status"], "Watching");
+
+    // An explicit status option the user picked wins over `defaultStatus`.
+    let picked_candidate = json!({
+        "provider": "bangumi",
+        "sourceId": "778899",
+        "url": "https://bgm.tv/subject/778899",
+        "title": "Third Show",
+        "titles": { "en": "Third Show" },
+        "metadata": {}
+    });
+    let (status, picked) = request_json(
+        &app,
+        Method::POST,
+        "/api/external/quick-add",
+        Some(json!({
+            "type": "anime",
+            "candidate": picked_candidate.clone(),
+            "defaultStatus": "ongoing",
+            "status": "Completed"
+        })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{picked}");
+    assert_eq!(picked["entity"]["frontmatter"]["status"], "Completed");
+
+    // A value that isn't one of the status field's options is rejected.
+    let mut bogus_candidate = picked_candidate;
+    bogus_candidate["sourceId"] = json!("990011");
+    bogus_candidate["url"] = json!("https://bgm.tv/subject/990011");
+    let (status, body) = request_json(
+        &app,
+        Method::POST,
+        "/api/external/quick-add",
+        Some(json!({ "type": "anime", "candidate": bogus_candidate, "status": "Nope" })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST, "{body}");
 }
 
 #[tokio::test]

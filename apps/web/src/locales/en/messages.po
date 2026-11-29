@@ -141,7 +141,7 @@ msgid "{0, plural, one {Daily Notes (# snippet)} other {Daily Notes (# snippets)
 msgstr "{0, plural, one {Daily Notes (# snippet)} other {Daily Notes (# snippets)}}"
 
 #. placeholder {0}: result.episodes.imported
-#: src/pages/quick-capture-page.tsx:194
+#: src/pages/quick-capture-page.tsx:217
 msgid "{0, plural, one {Imported # episode.} other {Imported # episodes.}}"
 msgstr "{0, plural, one {Imported # episode.} other {Imported # episodes.}}"
 
@@ -181,7 +181,7 @@ msgstr "{0} skipped"
 
 #. placeholder {0}: field.titleLanguage
 #. placeholder {1}: field.field
-#: src/lib/type-config.ts:185
+#: src/lib/type-config.ts:207
 msgid "{0} title: {1}"
 msgstr "{0} title: {1}"
 
@@ -197,7 +197,7 @@ msgstr "{ariaLabel} year"
 msgid "{configuredProviderCount, plural, one {# provider} other {# providers}}"
 msgstr "{configuredProviderCount, plural, one {# provider} other {# providers}}"
 
-#: src/pages/quick-capture-page.tsx:184
+#: src/pages/quick-capture-page.tsx:207
 msgid "{failedCovers, plural, one {Added, but # cover couldn't be downloaded (URL kept).} other {Added, but # covers couldn't be downloaded (URL kept).}}"
 msgstr "{failedCovers, plural, one {Added, but # cover couldn't be downloaded (URL kept).} other {Added, but # covers couldn't be downloaded (URL kept).}}"
 
@@ -282,7 +282,7 @@ msgid "📅 Scheduled"
 msgstr "📅 Scheduled"
 
 #. placeholder {0}: result.entity.basename
-#: src/pages/quick-capture-page.tsx:202
+#: src/pages/quick-capture-page.tsx:225
 msgid "A file named for this title already existed, so it was saved as “{0}”."
 msgstr "A file named for this title already existed, so it was saved as “{0}”."
 
@@ -322,8 +322,8 @@ msgstr "Activity actions"
 #: src/pages/library-page.tsx:352
 #: src/pages/library-page.tsx:358
 #: src/pages/library-page.tsx:363
-#: src/pages/quick-capture-page.tsx:226
-#: src/pages/quick-capture-page.tsx:386
+#: src/pages/quick-capture-page.tsx:249
+#: src/pages/quick-capture-page.tsx:436
 msgid "Add"
 msgstr "Add"
 
@@ -332,7 +332,7 @@ msgid "Add \"{item}\""
 msgstr "Add \"{item}\""
 
 #. placeholder {0}: match.candidate.title
-#: src/pages/quick-capture-page.tsx:383
+#: src/pages/quick-capture-page.tsx:433
 msgid "Add {0}"
 msgstr "Add {0}"
 
@@ -381,7 +381,7 @@ msgstr "Add items"
 
 #: src/pages/entity-create-page.tsx:198
 #: src/pages/home-page.tsx:155
-#: src/pages/quick-capture-page.tsx:232
+#: src/pages/quick-capture-page.tsx:255
 msgid "Add manually"
 msgstr "Add manually"
 
@@ -444,14 +444,14 @@ msgid "Added {added} — {renamed}"
 msgstr "Added {added} — {renamed}"
 
 #. placeholder {0}: result.episodes.error
-#: src/pages/quick-capture-page.tsx:191
+#: src/pages/quick-capture-page.tsx:214
 msgid "Added, but episode import failed: {0}"
 msgstr "Added, but episode import failed: {0}"
 
 #: src/components/settings/preset-picker.tsx:213
 #: src/components/settings/settings-dialogs.tsx:409
 #: src/components/smart-lists/suggested-lists-dialog.tsx:126
-#: src/pages/quick-capture-page.tsx:386
+#: src/pages/quick-capture-page.tsx:436
 msgid "Adding…"
 msgstr "Adding…"
 
@@ -478,7 +478,7 @@ msgid "all of"
 msgstr "all of"
 
 #: src/components/entities/external-match-dialog.tsx:151
-#: src/pages/quick-capture-page.tsx:292
+#: src/pages/quick-capture-page.tsx:322
 msgid "All providers"
 msgstr "All providers"
 
@@ -730,7 +730,7 @@ msgstr "Comparing with this entry…"
 msgid "Completed"
 msgstr "Completed"
 
-#: src/lib/type-config.ts:200
+#: src/lib/type-config.ts:222
 msgid "Completed date"
 msgstr "Completed date"
 
@@ -834,7 +834,7 @@ msgstr "Couldn't refresh. Showing the last loaded version."
 msgid "Create"
 msgstr "Create"
 
-#: src/pages/quick-capture-page.tsx:400
+#: src/pages/quick-capture-page.tsx:450
 msgid "Create “{query}” manually →"
 msgstr "Create “{query}” manually →"
 
@@ -909,8 +909,8 @@ msgstr "date"
 
 #: src/components/assets/quick-log-dialog.tsx:203
 #: src/components/smart-lists/rule-value-input.tsx:71
-#: src/lib/type-config.ts:173
-#: src/lib/type-config.ts:204
+#: src/lib/type-config.ts:195
+#: src/lib/type-config.ts:226
 #: src/pages/activity-page.tsx:260
 #: src/pages/review-page.tsx:197
 msgid "Date"
@@ -1154,11 +1154,11 @@ msgstr "Entity not found"
 msgid "Entity type"
 msgstr "Entity type"
 
-#: src/lib/type-config.ts:167
+#: src/lib/type-config.ts:189
 msgid "Enum"
 msgstr "Enum"
 
-#: src/lib/type-config.ts:168
+#: src/lib/type-config.ts:190
 msgid "Enum list"
 msgstr "Enum list"
 
@@ -1184,7 +1184,7 @@ msgstr "esc to close"
 msgid "Event"
 msgstr "Event"
 
-#: src/lib/type-config.ts:202
+#: src/lib/type-config.ts:224
 msgid "Event date"
 msgstr "Event date"
 
@@ -1213,7 +1213,7 @@ msgstr "External metadata"
 msgid "external ref"
 msgstr "external ref"
 
-#: src/lib/type-config.ts:174
+#: src/lib/type-config.ts:196
 msgid "External reference"
 msgstr "External reference"
 
@@ -1387,7 +1387,7 @@ msgstr "Icon"
 
 #: src/components/settings/settings-dialogs.tsx:434
 #: src/components/settings/settings-entity-type.tsx:61
-#: src/lib/type-config.ts:163
+#: src/lib/type-config.ts:185
 msgid "ID"
 msgstr "ID"
 
@@ -1396,11 +1396,11 @@ msgstr "ID"
 msgid "IDs, sources & custom fields"
 msgstr "IDs, sources & custom fields"
 
-#: src/lib/type-config.ts:165
+#: src/lib/type-config.ts:187
 msgid "Image"
 msgstr "Image"
 
-#: src/lib/type-config.ts:166
+#: src/lib/type-config.ts:188
 msgid "Image list"
 msgstr "Image list"
 
@@ -1465,7 +1465,7 @@ msgstr "in {weeks} wk"
 
 #: src/components/import/plan-review.tsx:241
 #: src/components/import/plan-review.tsx:245
-#: src/pages/quick-capture-page.tsx:352
+#: src/pages/quick-capture-page.tsx:402
 msgid "In library ✓"
 msgstr "In library ✓"
 
@@ -2026,7 +2026,7 @@ msgstr "No matched provider"
 msgid "No matches"
 msgstr "No matches"
 
-#: src/pages/quick-capture-page.tsx:327
+#: src/pages/quick-capture-page.tsx:377
 msgid "No matches found."
 msgstr "No matches found."
 
@@ -2054,7 +2054,7 @@ msgstr "No provider with a list is linked on this entity."
 msgid "No queue items match the current filters"
 msgstr "No queue items match the current filters"
 
-#: src/pages/quick-capture-page.tsx:305
+#: src/pages/quick-capture-page.tsx:355
 msgid "No search provider is enabled for this type — check its provider credentials in Settings, or add the entity manually."
 msgstr "No search provider is enabled for this type — check its provider credentials in Settings, or add the entity manually."
 
@@ -2144,7 +2144,7 @@ msgstr "Notes shown below the items…"
 msgid "Nothing here yet"
 msgstr "Nothing here yet"
 
-#: src/lib/type-config.ts:169
+#: src/lib/type-config.ts:191
 msgid "Number"
 msgstr "Number"
 
@@ -2190,12 +2190,12 @@ msgid "Only public profiles are supported. Nothing is written until you review t
 msgstr "Only public profiles are supported. Nothing is written until you review the plan."
 
 #: src/components/desktop/vault-manager.tsx:64
-#: src/pages/quick-capture-page.tsx:386
+#: src/pages/quick-capture-page.tsx:436
 msgid "Open"
 msgstr "Open"
 
 #. placeholder {0}: match.candidate.title
-#: src/pages/quick-capture-page.tsx:382
+#: src/pages/quick-capture-page.tsx:432
 msgid "Open {0}"
 msgstr "Open {0}"
 
@@ -2236,7 +2236,7 @@ msgid "Original (filename is the title)"
 msgstr "Original (filename is the title)"
 
 #. placeholder {0}: field.field
-#: src/lib/type-config.ts:183
+#: src/lib/type-config.ts:205
 msgid "Original title: {0}"
 msgstr "Original title: {0}"
 
@@ -2289,7 +2289,7 @@ msgstr "Planned"
 msgid "Planning"
 msgstr "Planning"
 
-#: src/lib/type-config.ts:196
+#: src/lib/type-config.ts:218
 msgid "Planning date"
 msgstr "Planning date"
 
@@ -2318,7 +2318,7 @@ msgstr "Previous"
 #: src/components/entities/external-match-dialog.tsx:145
 #: src/components/settings/settings-external-mappings.tsx:67
 #: src/components/settings/settings-field-form.tsx:253
-#: src/pages/quick-capture-page.tsx:290
+#: src/pages/quick-capture-page.tsx:320
 msgid "Provider"
 msgstr "Provider"
 
@@ -2356,7 +2356,7 @@ msgstr "Rate"
 msgid "Rate {0}"
 msgstr "Rate {0}"
 
-#: src/lib/type-config.ts:170
+#: src/lib/type-config.ts:192
 msgid "Rating"
 msgstr "Rating"
 
@@ -2393,7 +2393,7 @@ msgstr "Refresh {0}"
 msgid "Regular enum"
 msgstr "Regular enum"
 
-#: src/lib/type-config.ts:175
+#: src/lib/type-config.ts:197
 msgid "Relation"
 msgstr "Relation"
 
@@ -2659,7 +2659,7 @@ msgstr "Scope"
 
 #: src/components/entities/external-match-dialog.tsx:138
 #: src/components/entities/external-match-dialog.tsx:160
-#: src/pages/quick-capture-page.tsx:268
+#: src/pages/quick-capture-page.tsx:298
 msgid "Search"
 msgstr "Search"
 
@@ -2714,11 +2714,11 @@ msgstr "Search queue"
 #: src/components/entities/external-match-dialog.tsx:160
 #: src/components/entities/use-external-match.ts:103
 #: src/components/ui/multi-value-combobox.tsx:165
-#: src/pages/quick-capture-page.tsx:321
+#: src/pages/quick-capture-page.tsx:371
 msgid "Searching…"
 msgstr "Searching…"
 
-#: src/lib/type-config.ts:172
+#: src/lib/type-config.ts:194
 msgid "Season"
 msgstr "Season"
 
@@ -2909,7 +2909,7 @@ msgstr "Start your library"
 msgid "Started"
 msgstr "Started"
 
-#: src/lib/type-config.ts:198
+#: src/lib/type-config.ts:220
 msgid "Started date"
 msgstr "Started date"
 
@@ -3010,11 +3010,11 @@ msgstr "Taxonomy root"
 msgid "taxonomy: {0}"
 msgstr "taxonomy: {0}"
 
-#: src/lib/type-config.ts:177
+#: src/lib/type-config.ts:199
 msgid "Text"
 msgstr "Text"
 
-#: src/lib/type-config.ts:176
+#: src/lib/type-config.ts:198
 msgid "Text list"
 msgstr "Text list"
 
@@ -3108,7 +3108,7 @@ msgid "This week"
 msgstr "This week"
 
 #: src/components/smart-lists/sort-picker.tsx:40
-#: src/lib/type-config.ts:164
+#: src/lib/type-config.ts:186
 #: src/pages/entity-create-page.tsx:251
 msgid "Title"
 msgstr "Title"
@@ -3117,7 +3117,7 @@ msgstr "Title"
 msgid "Title language"
 msgstr "Title language"
 
-#: src/pages/quick-capture-page.tsx:283
+#: src/pages/quick-capture-page.tsx:313
 msgid "Title, or paste a provider URL"
 msgstr "Title, or paste a provider URL"
 
@@ -3146,12 +3146,12 @@ msgstr "Try again"
 #: src/pages/entity-create-page.tsx:207
 #: src/pages/entity-create-page.tsx:210
 #: src/pages/library-page.tsx:249
-#: src/pages/quick-capture-page.tsx:245
+#: src/pages/quick-capture-page.tsx:268
 #: src/pages/review-page.tsx:185
 msgid "Type"
 msgstr "Type"
 
-#: src/pages/quick-capture-page.tsx:317
+#: src/pages/quick-capture-page.tsx:367
 msgid "Type at least {MIN_QUERY_LENGTH} characters to search."
 msgstr "Type at least {MIN_QUERY_LENGTH} characters to search."
 
@@ -3372,7 +3372,7 @@ msgstr "yes"
 msgid "Yes"
 msgstr "Yes"
 
-#: src/lib/type-config.ts:171
+#: src/lib/type-config.ts:193
 msgid "Yes/No"
 msgstr "Yes/No"
 
@@ -3380,7 +3380,7 @@ msgstr "Yes/No"
 msgid "You can add a built-in type more than once. Each copy gets its own ID and folder."
 msgstr "You can add a built-in type more than once. Each copy gets its own ID and folder."
 
-#: src/pages/quick-capture-page.tsx:240
+#: src/pages/quick-capture-page.tsx:263
 msgid "You can still open entities already in your library."
 msgstr "You can still open entities already in your library."
 

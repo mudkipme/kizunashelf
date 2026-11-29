@@ -25,7 +25,17 @@ vi.mock("@/api/queries", () => {
           {
             id: "anime",
             label: "Anime",
-            fields: [{ field: "source", fieldType: "externalRef", externalRef: "bangumi" }],
+            fields: [
+              { field: "source", fieldType: "externalRef", externalRef: "bangumi" },
+              {
+                field: "状态",
+                fieldType: "enum",
+                displayName: "Progress",
+                enumOptions: ["Backlog", "Watching", "Done"],
+                enumRole: "status",
+                statusValues: { planning: ["Backlog"], ongoing: ["Watching"] },
+              },
+            ],
           },
         ],
       }),
@@ -89,4 +99,14 @@ it("opens existing items in read-only mode while disabling Add", async () => {
     .element(screen.getByRole("status", { name: "Location" }))
     .toHaveTextContent("/entities/anime%2Fsaved");
   expect(state.add).not.toHaveBeenCalled();
+});
+
+it("defaults the status picker to the planning option and sends the picked status", async () => {
+  const screen = await render(<QuickCapturePage />, { route: "/entities/new?type=anime" });
+  const picker = screen.getByRole("combobox", { name: "Progress", exact: true });
+  await expect.element(picker).toHaveValue("Backlog");
+  await picker.selectOptions("Done");
+  await screen.getByRole("textbox", { name: "Search", exact: true }).fill("title");
+  await screen.getByRole("button", { name: "Add New title", exact: true }).click();
+  expect(state.add).toHaveBeenCalledWith(expect.objectContaining({ status: "Done" }));
 });
