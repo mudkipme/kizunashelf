@@ -80,8 +80,8 @@ msgid "{0, plural, one {# needs review} other {# need review}}"
 msgstr "{0, plural, one {# needs review} other {# need review}}"
 
 #. placeholder {0}: (config.dailyNotes.paths ?? []).length
-#: src/components/settings/settings-editor.tsx:115
-#: src/components/settings/settings-editor.tsx:311
+#: src/components/settings/settings-editor.tsx:116
+#: src/components/settings/settings-editor.tsx:317
 msgid "{0, plural, one {# path} other {# paths}}"
 msgstr "{0, plural, one {# path} other {# paths}}"
 
@@ -115,8 +115,8 @@ msgstr "{0, plural, one {# to create} other {# to create}}"
 #. placeholder {0}: config.types.length
 #. placeholder {0}: plan.types.length
 #: src/components/settings/preset-picker.tsx:131
-#: src/components/settings/settings-editor.tsx:126
-#: src/components/settings/settings-editor.tsx:387
+#: src/components/settings/settings-editor.tsx:132
+#: src/components/settings/settings-editor.tsx:433
 msgid "{0, plural, one {# type} other {# types}}"
 msgstr "{0, plural, one {# type} other {# types}}"
 
@@ -193,7 +193,7 @@ msgstr "{ariaLabel} season"
 msgid "{ariaLabel} year"
 msgstr "{ariaLabel} year"
 
-#: src/components/settings/settings-editor.tsx:389
+#: src/components/settings/settings-editor.tsx:435
 msgid "{configuredProviderCount, plural, one {# provider} other {# providers}}"
 msgstr "{configuredProviderCount, plural, one {# provider} other {# providers}}"
 
@@ -227,7 +227,7 @@ msgstr "{total, plural, one {# entry} other {# entries}}"
 msgid "{total, plural, one {# match} other {# matches}}"
 msgstr "{total, plural, one {# match} other {# matches}}"
 
-#: src/components/settings/settings-editor.tsx:388
+#: src/components/settings/settings-editor.tsx:434
 msgid "{totalFields, plural, one {# field} other {# fields}}"
 msgstr "{totalFields, plural, one {# field} other {# fields}}"
 
@@ -366,7 +366,7 @@ msgstr "Add custom type"
 msgid "Add enum options above to map them to statuses."
 msgstr "Add enum options above to map them to statuses."
 
-#: src/components/entities/metadata-editor.tsx:165
+#: src/components/entities/metadata-editor.tsx:171
 msgid "Add Field"
 msgstr "Add Field"
 
@@ -463,6 +463,16 @@ msgstr "adds new section"
 msgid "Advanced: edit full schema"
 msgstr "Advanced: edit full schema"
 
+#: src/components/entities/metadata-editor.tsx:73
+#: src/components/settings/settings-editor.tsx:126
+#: src/components/settings/settings-editor.tsx:389
+msgid "Aliases"
+msgstr "Aliases"
+
+#: src/components/settings/settings-editor.tsx:422
+msgid "Aliases are disabled."
+msgstr "Aliases are disabled."
+
 #: src/components/smart-lists/rule-subgroup.tsx:104
 #: src/pages/activity-page.tsx:35
 msgid "All"
@@ -504,6 +514,11 @@ msgstr "Already in daily note"
 #: src/components/smart-lists/suggested-lists-dialog.tsx:109
 msgid "Already on Home"
 msgstr "Already on Home"
+
+#. Label before an entity's alternate names (aliases) in the detail header
+#: src/components/assets/entity-detail.tsx:203
+msgid "Also known as"
+msgstr "Also known as"
 
 #: src/components/smart-lists/rule-value-input.tsx:45
 msgid "Amount"
@@ -548,19 +563,19 @@ msgstr "Applying…"
 msgid "Ascending"
 msgstr "Ascending"
 
-#: src/components/settings/settings-editor.tsx:295
+#: src/components/settings/settings-editor.tsx:301
 msgid "Asset root"
 msgstr "Asset root"
 
 #. placeholder {0}: config.assetRoot || "Assets"
-#: src/components/settings/settings-editor.tsx:285
+#: src/components/settings/settings-editor.tsx:291
 msgid "assets: {0}"
 msgstr "assets: {0}"
 
 #: src/components/layout/app-frame.tsx:212
 #: src/components/settings/preset-picker.tsx:198
 #: src/components/settings/settings-dialogs.tsx:75
-#: src/components/settings/settings-editor.tsx:219
+#: src/components/settings/settings-editor.tsx:225
 msgid "Back"
 msgstr "Back"
 
@@ -682,7 +697,11 @@ msgstr "Choose icon"
 msgid "Choose lists to add to Home. Existing lists keep their changes."
 msgstr "Choose lists to add to Home. Existing lists keep their changes."
 
-#: src/components/settings/settings-editor.tsx:349
+#: src/components/settings/settings-editor.tsx:390
+msgid "Choose the frontmatter key used for alternate names. Aliases are searchable, and a link to an alias opens the entity when no note has that name."
+msgstr "Choose the frontmatter key used for alternate names. Aliases are searchable, and a link to an alias opens the entity when no note has that name."
+
+#: src/components/settings/settings-editor.tsx:355
 msgid "Choose the frontmatter key used for tags."
 msgstr "Choose the frontmatter key used for tags."
 
@@ -743,7 +762,7 @@ msgstr "config.yaml changed on disk. Your unsaved edits are still here."
 msgid "Configure the new field, then choose Done to add it. Going back discards it."
 msgstr "Configure the new field, then choose Done to add it. Going back discards it."
 
-#: src/components/settings/settings-editor.tsx:213
+#: src/components/settings/settings-editor.tsx:219
 msgid "Configure Vault"
 msgstr "Configure Vault"
 
@@ -755,7 +774,7 @@ msgstr "Connected"
 msgid "Connection Fields"
 msgstr "Connection Fields"
 
-#: src/components/assets/entity-detail.tsx:259
+#: src/components/assets/entity-detail.tsx:273
 #: src/pages/statistics-page.tsx:53
 msgid "Connections"
 msgstr "Connections"
@@ -815,7 +834,7 @@ msgstr "Could not load options."
 msgid "Could not read this CSV file."
 msgstr "Could not read this CSV file."
 
-#: src/components/settings/settings-editor.tsx:182
+#: src/components/settings/settings-editor.tsx:188
 #: src/pages/onboarding-page.tsx:203
 msgid "Couldn't add suggested lists. You can retry from Home."
 msgstr "Couldn't add suggested lists. You can retry from Home."
@@ -847,7 +866,7 @@ msgid "Create new vault"
 msgstr "Create new vault"
 
 #: src/components/desktop/vault-manager.tsx:135
-#: src/components/settings/settings-editor.tsx:228
+#: src/components/settings/settings-editor.tsx:234
 #: src/pages/onboarding-page.tsx:257
 msgid "Create vault"
 msgstr "Create vault"
@@ -873,20 +892,20 @@ msgstr "CSV export"
 msgid "Current: {0}"
 msgstr "Current: {0}"
 
-#: src/components/entities/metadata-editor.tsx:149
+#: src/components/entities/metadata-editor.tsx:155
 msgid "Custom field"
 msgstr "Custom field"
 
-#: src/components/entities/metadata-editor.tsx:224
+#: src/components/entities/metadata-editor.tsx:230
 msgid "Custom field name"
 msgstr "Custom field name"
 
-#: src/components/settings/settings-editor.tsx:341
+#: src/components/settings/settings-editor.tsx:347
 msgid "Daily note indexing is disabled."
 msgstr "Daily note indexing is disabled."
 
-#: src/components/settings/settings-editor.tsx:113
-#: src/components/settings/settings-editor.tsx:305
+#: src/components/settings/settings-editor.tsx:114
+#: src/components/settings/settings-editor.tsx:311
 #: src/pages/statistics-page.tsx:36
 msgid "Daily Notes"
 msgstr "Daily Notes"
@@ -924,7 +943,7 @@ msgstr "Date format"
 msgid "Dated"
 msgstr "Dated"
 
-#: src/components/assets/entity-detail.tsx:333
+#: src/components/assets/entity-detail.tsx:347
 msgid "Dates"
 msgstr "Dates"
 
@@ -969,7 +988,7 @@ msgstr "Description"
 msgid "Deselect group"
 msgstr "Deselect group"
 
-#: src/components/assets/entity-detail.tsx:214
+#: src/components/assets/entity-detail.tsx:228
 msgid "Details"
 msgstr "Details"
 
@@ -1100,19 +1119,19 @@ msgstr "Edit saved entry"
 msgid "Edit structured value"
 msgstr "Edit structured value"
 
-#: src/components/assets/frontmatter-panel.tsx:130
-#: src/components/assets/frontmatter-panel.tsx:232
-#: src/components/assets/frontmatter-panel.tsx:254
+#: src/components/assets/frontmatter-panel.tsx:133
+#: src/components/assets/frontmatter-panel.tsx:235
+#: src/components/assets/frontmatter-panel.tsx:257
 #: src/components/entities/metadata-inputs.tsx:81
 #: src/components/entities/metadata-inputs.tsx:124
 msgid "Empty"
 msgstr "Empty"
 
-#: src/components/assets/frontmatter-panel.tsx:158
+#: src/components/assets/frontmatter-panel.tsx:161
 msgid "Empty list"
 msgstr "Empty list"
 
-#: src/components/assets/frontmatter-panel.tsx:199
+#: src/components/assets/frontmatter-panel.tsx:202
 msgid "Empty object"
 msgstr "Empty object"
 
@@ -1319,7 +1338,8 @@ msgstr "Forward"
 msgid "Frontmatter"
 msgstr "Frontmatter"
 
-#: src/components/settings/settings-editor.tsx:366
+#: src/components/settings/settings-editor.tsx:372
+#: src/components/settings/settings-editor.tsx:412
 msgid "Frontmatter key"
 msgstr "Frontmatter key"
 
@@ -1392,7 +1412,7 @@ msgid "ID"
 msgstr "ID"
 
 #. Disclosure button in entity create/edit forms revealing schema IDs, external provider references, and custom metadata
-#: src/components/entities/metadata-editor.tsx:137
+#: src/components/entities/metadata-editor.tsx:143
 msgid "IDs, sources & custom fields"
 msgstr "IDs, sources & custom fields"
 
@@ -1545,7 +1565,7 @@ msgid "is yes"
 msgstr "is yes"
 
 #. placeholder {0}: index + 1
-#: src/components/assets/frontmatter-panel.tsx:186
+#: src/components/assets/frontmatter-panel.tsx:189
 msgid "Item {0}"
 msgstr "Item {0}"
 
@@ -1659,11 +1679,11 @@ msgstr "Link target"
 msgid "Link your new types"
 msgstr "Link your new types"
 
-#: src/components/assets/entity-detail.tsx:269
+#: src/components/assets/entity-detail.tsx:283
 msgid "Linked from"
 msgstr "Linked from"
 
-#: src/components/assets/entity-detail.tsx:304
+#: src/components/assets/entity-detail.tsx:318
 msgid "Links"
 msgstr "Links"
 
@@ -1674,7 +1694,7 @@ msgstr "Links"
 msgid "links to"
 msgstr "links to"
 
-#: src/components/assets/entity-detail.tsx:262
+#: src/components/assets/entity-detail.tsx:276
 msgid "Links to"
 msgstr "Links to"
 
@@ -1815,7 +1835,7 @@ msgid "Match mode"
 msgstr "Match mode"
 
 #: src/components/assets/entity-dates.tsx:33
-#: src/components/entities/metadata-editor.tsx:131
+#: src/components/entities/metadata-editor.tsx:137
 msgid "Metadata"
 msgstr "Metadata"
 
@@ -1920,8 +1940,8 @@ msgstr "Next"
 msgid "no"
 msgstr "no"
 
-#: src/components/assets/frontmatter-panel.tsx:138
-#: src/components/assets/frontmatter-panel.tsx:255
+#: src/components/assets/frontmatter-panel.tsx:141
+#: src/components/assets/frontmatter-panel.tsx:258
 #: src/components/entities/metadata-inputs.tsx:126
 msgid "No"
 msgstr "No"
@@ -2126,10 +2146,10 @@ msgstr "Note <0>(optional)</0>"
 msgid "notes"
 msgstr "notes"
 
-#: src/components/assets/entity-detail.tsx:280
+#: src/components/assets/entity-detail.tsx:294
 #: src/components/entities/edit-conflict-review.tsx:88
-#: src/components/entities/metadata-editor.tsx:171
-#: src/components/entities/metadata-editor.tsx:178
+#: src/components/entities/metadata-editor.tsx:177
+#: src/components/entities/metadata-editor.tsx:184
 #: src/lib/type-config.ts:10
 #: src/pages/list-detail-page.tsx:504
 #: src/pages/statistics-page.tsx:35
@@ -2153,13 +2173,15 @@ msgstr "Number"
 msgid "of the following match:"
 msgstr "of the following match:"
 
-#: src/components/settings/settings-editor.tsx:316
-#: src/components/settings/settings-editor.tsx:351
+#: src/components/settings/settings-editor.tsx:322
+#: src/components/settings/settings-editor.tsx:357
+#: src/components/settings/settings-editor.tsx:393
 msgid "off"
 msgstr "off"
 
-#: src/components/settings/settings-editor.tsx:116
-#: src/components/settings/settings-editor.tsx:121
+#: src/components/settings/settings-editor.tsx:117
+#: src/components/settings/settings-editor.tsx:122
+#: src/components/settings/settings-editor.tsx:127
 msgid "Off"
 msgstr "Off"
 
@@ -2168,11 +2190,13 @@ msgstr "Off"
 msgid "older than"
 msgstr "older than"
 
-#: src/components/settings/settings-editor.tsx:351
+#: src/components/settings/settings-editor.tsx:357
+#: src/components/settings/settings-editor.tsx:393
 msgid "on"
 msgstr "on"
 
-#: src/components/settings/settings-editor.tsx:121
+#: src/components/settings/settings-editor.tsx:122
+#: src/components/settings/settings-editor.tsx:127
 msgid "On"
 msgstr "On"
 
@@ -2240,7 +2264,7 @@ msgstr "Original (filename is the title)"
 msgid "Original title: {0}"
 msgstr "Original title: {0}"
 
-#: src/components/settings/settings-editor.tsx:417
+#: src/components/settings/settings-editor.tsx:463
 msgid "Overview"
 msgstr "Overview"
 
@@ -2411,7 +2435,7 @@ msgid "Reload"
 msgstr "Reload"
 
 #: src/components/settings/raw-config-editor.tsx:169
-#: src/components/settings/settings-editor.tsx:264
+#: src/components/settings/settings-editor.tsx:270
 #: src/pages/list-detail-page.tsx:429
 #: src/pages/smart-list-page.tsx:346
 msgid "Reload latest version"
@@ -2424,7 +2448,7 @@ msgstr "Remove"
 #. placeholder {0}: field.key
 #. placeholder {0}: vault.name
 #: src/components/desktop/vault-manager.tsx:70
-#: src/components/entities/metadata-editor.tsx:240
+#: src/components/entities/metadata-editor.tsx:246
 msgid "Remove {0}"
 msgstr "Remove {0}"
 
@@ -2591,7 +2615,7 @@ msgstr "Running…"
 
 #: src/components/entities/entity-ratings.tsx:244
 #: src/components/settings/raw-config-editor.tsx:134
-#: src/components/settings/settings-editor.tsx:228
+#: src/components/settings/settings-editor.tsx:234
 #: src/pages/entity-edit-page.tsx:222
 #: src/pages/list-detail-page.tsx:408
 #: src/pages/smart-list-page.tsx:268
@@ -2636,7 +2660,7 @@ msgstr "Saves the current type, criteria, and sort as a smart list. Your search 
 #: src/components/assets/quick-log-dialog.tsx:274
 #: src/components/settings/provider-credentials.tsx:84
 #: src/components/settings/raw-config-editor.tsx:134
-#: src/components/settings/settings-editor.tsx:228
+#: src/components/settings/settings-editor.tsx:234
 #: src/pages/entity-create-page.tsx:164
 #: src/pages/entity-edit-page.tsx:222
 #: src/pages/entity-edit-page.tsx:332
@@ -2647,7 +2671,7 @@ msgid "Saving…"
 msgstr "Saving…"
 
 #: src/components/settings/raw-config-editor.tsx:141
-#: src/components/settings/settings-editor.tsx:235
+#: src/components/settings/settings-editor.tsx:241
 msgid "Schema editing is disabled on this instance (read-only). Set<0>KIZUNASHELF_SETTINGS_WRITABLE=true</0>to enable it."
 msgstr "Schema editing is disabled on this instance (read-only). Set<0>KIZUNASHELF_SETTINGS_WRITABLE=true</0>to enable it."
 
@@ -2799,12 +2823,12 @@ msgid "Set {0} to {1}"
 msgstr "Set {0} to {1}"
 
 #: src/components/layout/nav-destinations.ts:46
-#: src/components/settings/settings-editor.tsx:213
+#: src/components/settings/settings-editor.tsx:219
 msgid "Settings"
 msgstr "Settings"
 
 #: src/components/settings/raw-config-editor.tsx:95
-#: src/components/settings/settings-editor.tsx:186
+#: src/components/settings/settings-editor.tsx:192
 msgid "Settings saved"
 msgstr "Settings saved"
 
@@ -2944,11 +2968,11 @@ msgstr "Status Mismatch"
 msgid "Status, score & dates"
 msgstr "Status, score & dates"
 
-#: src/components/settings/settings-editor.tsx:282
+#: src/components/settings/settings-editor.tsx:288
 msgid "Stored in the vault at {vaultPath}. Taxonomy, assets, daily notes, and types — synced with the vault."
 msgstr "Stored in the vault at {vaultPath}. Taxonomy, assets, daily notes, and types — synced with the vault."
 
-#: src/components/settings/settings-editor.tsx:283
+#: src/components/settings/settings-editor.tsx:289
 msgid "Stored in the vault. Taxonomy, assets, daily notes, and types — synced with the vault."
 msgstr "Stored in the vault. Taxonomy, assets, daily notes, and types — synced with the vault."
 
@@ -2986,14 +3010,14 @@ msgid "System theme. Switch to light theme."
 msgstr "System theme. Switch to light theme."
 
 #. Field name for the built-in tags field in the rule builder
-#: src/components/entities/metadata-editor.tsx:77
-#: src/components/settings/settings-editor.tsx:120
-#: src/components/settings/settings-editor.tsx:348
+#: src/components/entities/metadata-editor.tsx:72
+#: src/components/settings/settings-editor.tsx:121
+#: src/components/settings/settings-editor.tsx:354
 #: src/components/smart-lists/rule-field-meta.ts:64
 msgid "Tags"
 msgstr "Tags"
 
-#: src/components/settings/settings-editor.tsx:376
+#: src/components/settings/settings-editor.tsx:382
 msgid "Tags are disabled."
 msgstr "Tags are disabled."
 
@@ -3001,12 +3025,12 @@ msgstr "Tags are disabled."
 msgid "Task"
 msgstr "Task"
 
-#: src/components/settings/settings-editor.tsx:289
+#: src/components/settings/settings-editor.tsx:295
 msgid "Taxonomy root"
 msgstr "Taxonomy root"
 
 #. placeholder {0}: config.taxonomyRoot || "Taxonomy"
-#: src/components/settings/settings-editor.tsx:109
+#: src/components/settings/settings-editor.tsx:110
 msgid "taxonomy: {0}"
 msgstr "taxonomy: {0}"
 
@@ -3043,7 +3067,7 @@ msgid "The schema draft changed. Close this dialog and duplicate the type again.
 msgstr "The schema draft changed. Close this dialog and duplicate the type again."
 
 #. Warning banner in the structured schema editor after another app changes the vault config; the local draft has been preserved
-#: src/components/settings/settings-editor.tsx:246
+#: src/components/settings/settings-editor.tsx:252
 msgid "The vault schema changed on disk. Your unsaved edits are still here."
 msgstr "The vault schema changed on disk. Your unsaved edits are still here."
 
@@ -3160,8 +3184,8 @@ msgid "Type Distribution"
 msgstr "Type Distribution"
 
 #: src/components/settings/settings-dialogs.tsx:225
-#: src/components/settings/settings-editor.tsx:125
-#: src/components/settings/settings-editor.tsx:383
+#: src/components/settings/settings-editor.tsx:131
+#: src/components/settings/settings-editor.tsx:429
 msgid "Types"
 msgstr "Types"
 
@@ -3286,8 +3310,8 @@ msgstr "Value"
 msgid "Values"
 msgstr "Values"
 
-#: src/components/settings/settings-editor.tsx:108
-#: src/components/settings/settings-editor.tsx:279
+#: src/components/settings/settings-editor.tsx:109
+#: src/components/settings/settings-editor.tsx:285
 msgid "Vault"
 msgstr "Vault"
 
@@ -3366,8 +3390,8 @@ msgstr "years"
 msgid "yes"
 msgstr "yes"
 
-#: src/components/assets/frontmatter-panel.tsx:138
-#: src/components/assets/frontmatter-panel.tsx:255
+#: src/components/assets/frontmatter-panel.tsx:141
+#: src/components/assets/frontmatter-panel.tsx:258
 #: src/components/entities/metadata-inputs.tsx:125
 msgid "Yes"
 msgstr "Yes"

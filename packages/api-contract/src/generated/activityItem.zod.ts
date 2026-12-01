@@ -11,6 +11,7 @@ export const activityItemEntityDatesItemParsedOneMonthMin = 0;
 export const activityItemEntityDatesItemParsedOneDayMin = 0;
 
 export const activityItemEntityTagsDefault = [];
+export const activityItemEntityAliasesDefault = [];
 export const activityItemEntityEpisodeProgressOneWatchedMin = 0;
 
 export const activityItemEntityEpisodeProgressOneTotalMin = 0;
@@ -48,6 +49,7 @@ export const ActivityItem = zod.object({
   "basename": zod.string(),
   "externalRefs": zod.record(zod.string(), zod.string()),
   "tags": zod.array(zod.string()).default(activityItemEntityTagsDefault).describe('The entity\'s built-in tags (the frontmatter `tags` list). Always present\n(empty when none) so clients can render it without a null check.'),
+  "aliases": zod.array(zod.string()).default(activityItemEntityAliasesDefault).describe('The entity\'s built-in aliases (alternate names, from the configured\n`aliases.field`). Always present (empty when none or disabled).'),
   "episodeProgress": zod.union([zod.object({
   "watched": zod.int().min(activityItemEntityEpisodeProgressOneWatchedMin),
   "total": zod.int().min(activityItemEntityEpisodeProgressOneTotalMin)

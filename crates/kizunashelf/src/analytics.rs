@@ -617,6 +617,7 @@ mod tests {
             content_writable: None,
             daily_notes: None,
             tags: None,
+            aliases: None,
             types: vec![
                 entity_type(
                     "anime",
@@ -805,6 +806,7 @@ mod tests {
             content_writable: None,
             daily_notes: None,
             tags: None,
+            aliases: None,
             types: vec![entity_type(
                 "show",
                 "Show",
@@ -883,6 +885,7 @@ mod tests {
             basename: title.to_string(),
             external_refs: std::collections::BTreeMap::new(),
             tags: Vec::new(),
+            aliases: Vec::new(),
             episode_progress: None,
             status: canonical.map(|canonical| ResolvedStatus {
                 field: "status".to_string(),

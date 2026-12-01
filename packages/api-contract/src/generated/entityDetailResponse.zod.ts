@@ -11,6 +11,7 @@ export const entityDetailResponseEntityDatesItemParsedOneMonthMin = 0;
 export const entityDetailResponseEntityDatesItemParsedOneDayMin = 0;
 
 export const entityDetailResponseEntityTagsDefault = [];
+export const entityDetailResponseEntityAliasesDefault = [];
 export const entityDetailResponseEntityEpisodeProgressOneWatchedMin = 0;
 
 export const entityDetailResponseEntityEpisodeProgressOneTotalMin = 0;
@@ -23,6 +24,7 @@ export const entityDetailResponseRelatedEntitiesItemDatesItemParsedOneMonthMin =
 export const entityDetailResponseRelatedEntitiesItemDatesItemParsedOneDayMin = 0;
 
 export const entityDetailResponseRelatedEntitiesItemTagsDefault = [];
+export const entityDetailResponseRelatedEntitiesItemAliasesDefault = [];
 export const entityDetailResponseRelatedEntitiesItemEpisodeProgressOneWatchedMin = 0;
 
 export const entityDetailResponseRelatedEntitiesItemEpisodeProgressOneTotalMin = 0;
@@ -60,6 +62,7 @@ export const EntityDetailResponse = zod.object({
   "basename": zod.string(),
   "externalRefs": zod.record(zod.string(), zod.string()),
   "tags": zod.array(zod.string()).default(entityDetailResponseEntityTagsDefault).describe('The entity\'s built-in tags (the frontmatter `tags` list). Always present\n(empty when none) so clients can render it without a null check.'),
+  "aliases": zod.array(zod.string()).default(entityDetailResponseEntityAliasesDefault).describe('The entity\'s built-in aliases (alternate names, from the configured\n`aliases.field`). Always present (empty when none or disabled).'),
   "episodeProgress": zod.union([zod.object({
   "watched": zod.int().min(entityDetailResponseEntityEpisodeProgressOneWatchedMin),
   "total": zod.int().min(entityDetailResponseEntityEpisodeProgressOneTotalMin)
@@ -117,6 +120,7 @@ export const EntityDetailResponse = zod.object({
   "basename": zod.string(),
   "externalRefs": zod.record(zod.string(), zod.string()),
   "tags": zod.array(zod.string()).default(entityDetailResponseRelatedEntitiesItemTagsDefault).describe('The entity\'s built-in tags (the frontmatter `tags` list). Always present\n(empty when none) so clients can render it without a null check.'),
+  "aliases": zod.array(zod.string()).default(entityDetailResponseRelatedEntitiesItemAliasesDefault).describe('The entity\'s built-in aliases (alternate names, from the configured\n`aliases.field`). Always present (empty when none or disabled).'),
   "episodeProgress": zod.union([zod.object({
   "watched": zod.int().min(entityDetailResponseRelatedEntitiesItemEpisodeProgressOneWatchedMin),
   "total": zod.int().min(entityDetailResponseRelatedEntitiesItemEpisodeProgressOneTotalMin)

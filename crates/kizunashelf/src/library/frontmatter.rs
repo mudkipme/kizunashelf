@@ -160,15 +160,15 @@ pub(super) fn date_values(
     dates
 }
 
-/// The built-in tags: the frontmatter value under `tags_field` read as a list of
-/// strings (a bare scalar is treated as a single-element list). Empty when the
-/// key is absent — or when `tags_field` is `None`, i.e. the tags feature is not
-/// enabled (see [`crate::types::KizunaConfig::tags_field`]).
-pub(super) fn extract_tags(
+/// A built-in list field (tags, aliases): the frontmatter value under `field`
+/// read as a list of strings (a bare scalar is treated as a single-element
+/// list). Empty when the key is absent — or when `field` is `None`, i.e. that
+/// opt-in feature is not enabled (see [`crate::types::KizunaConfig::builtin_fields`]).
+pub(super) fn extract_builtin_list(
     frontmatter: &Map<String, Value>,
-    tags_field: Option<&str>,
+    field: Option<&str>,
 ) -> Vec<String> {
-    tags_field
+    field
         .map(|field| normalize_values(frontmatter.get(field)))
         .unwrap_or_default()
 }

@@ -1,6 +1,6 @@
 ---
-title: "Home, tags & daily notes"
-description: "Home smart-list metadata, the built-in tags field, and daily notes with logging."
+title: "Home, tags, aliases & daily notes"
+description: "Home smart-list metadata, the built-in tags and aliases fields, and daily notes with logging."
 sidebar_position: 6
 ---
 
@@ -39,6 +39,36 @@ Enable it from **Settings → Tags** (toggle it on and name the key — `tags` i
 Tags are the one place the engine treats a field by a fixed *role* across all types rather than deriving meaning purely from per-type schema. To keep that honest, the feature is opt-in and the **name is config**, not hardcoded: behavior reads `tags.field`, so you choose whether the vault has tags at all and, if so, which key holds them. A per-type schema field that happens to share the configured name is ignored in favor of the built-in; with tags disabled, that same schema field behaves like any other (a relation field named `tags` builds relations, for example).
 
 > **Why this is a vault-level field, not a `fieldType`.** A field earns built-in status only when it is (1) genuinely cross-type and universal, (2) declared explicitly in vault config, (3) read from config rather than hardcoded, and (4) doing something the per-type schema can't express (here: a single global vocabulary and facet). Concepts that are per-type and schema-expressible (rating, status, …) stay ordinary schema fields.
+
+## Aliases
+
+`aliases` is the second **built-in, universal field**: alternate names for an entity, like Obsidian's `aliases` property — a romanization, an abbreviation, a former title. It is **opt-in** in exactly the same way as tags: it exists only when the vault config sets `aliases.field`.
+
+```yaml
+aliases:
+  field: aliases   # the frontmatter key holding the alias list; setting it enables the feature
+```
+
+```markdown
+---
+title: Puella Magi Madoka Magica
+aliases: [Madoka, PMMM]
+---
+```
+
+Enable it from **Settings → Aliases** (toggle it on and name the key — `aliases` is the seeded default, matching Obsidian), or add the block to `config.yaml` by hand. A single string is read as a one-item list.
+
+| Key | Required | Type | Description |
+| --- | --- | --- | --- |
+| `field` | yes | string | Frontmatter key that holds an entity's alias list. Setting it turns the aliases feature on; there is no default — omit the `aliases` block to keep aliases disabled. |
+
+When enabled, aliases:
+
+- are edited as a free-form list in the entity editor and shown as **Also known as** under the alternate titles on the detail view (not in "Details");
+- are matched by search with the same weight as titles, so searching `PMMM` finds the entity — including in relation pickers;
+- **resolve links.** A `[[wikilink]]` or relation value that matches no note's filename falls back to an entity with that alias, so `[[Madoka]]` links to *Puella Magi Madoka Magica* in the relation graph, backlinks, daily notes, and lists. The filename always wins: if a note is actually named `Madoka`, the link goes there. This is more permissive than Obsidian, which only uses aliases to suggest links — the files are unchanged, but Obsidian itself shows such a link as unresolved.
+
+Renaming an entity rewrites links that name its old filename; links that reach it through an alias are left as written, since they still resolve. As with tags, a per-type schema field that shares the configured name is ignored in favor of the built-in (it builds no relations), and with aliases disabled it behaves like any other field. Aliases meet the same bar for a built-in as tags: cross-type, declared in config, and doing something a per-type field cannot (a vault-wide name index for links).
 
 ## Daily Notes
 

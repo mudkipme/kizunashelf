@@ -349,6 +349,7 @@ fn test_config(vault_root: &str) -> KizunaConfig {
         content_writable: None,
         daily_notes: None,
         tags: None,
+        aliases: None,
         types: vec![EntityTypeConfig {
             id: "anime".to_string(),
             label: "Anime".to_string(),

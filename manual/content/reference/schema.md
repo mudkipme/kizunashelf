@@ -4,7 +4,7 @@ description: "The vault config document: top-level keys, entity types, filename 
 sidebar_position: 2
 ---
 
-This page documents the vault config document itself — the top-level keys of `KizunaShelf/config.yaml`, the `types` array, and the `fields` that give frontmatter keys their meaning. For the concept behind the model — Markdown first, names are yours, roles carry meaning — see [Types, fields & your schema](../concepts/schema-driven.md). How each role *behaves* is covered by the sibling pages: [Titles, dates & status](./titles-dates-status.md), [External metadata & import](./external.md), and [Home, tags & daily notes](./home-tags-daily-notes.md).
+This page documents the vault config document itself — the top-level keys of `KizunaShelf/config.yaml`, the `types` array, and the `fields` that give frontmatter keys their meaning. For the concept behind the model — Markdown first, names are yours, roles carry meaning — see [Types, fields & your schema](../concepts/schema-driven.md). How each role *behaves* is covered by the sibling pages: [Titles, dates & status](./titles-dates-status.md), [External metadata & import](./external.md), and [Home, tags, aliases & daily notes](./home-tags-daily-notes.md).
 
 ## Top-Level Schema
 
@@ -23,6 +23,7 @@ types: [...]
 | `assetRoot` | no | string | Vault-relative directory where downloaded assets are stored. Defaults to `Assets`. |
 | `dailyNotes` | no | object | Daily note paths and date extraction settings. |
 | `tags` | no | object | Opt-in built-in tags field — tags exist only when `tags.field` is set (see [Tags](./home-tags-daily-notes.md#tags)). |
+| `aliases` | no | object | Opt-in built-in aliases field — alternate names, searchable and usable as link targets, exist only when `aliases.field` is set (see [Aliases](./home-tags-daily-notes.md#aliases)). |
 | `types` | yes | array | Entity type definitions. |
 
 Path fields under the vault must be relative and cannot contain parent directory components (`..`). This is intentional: the app should not index or create files outside `vaultRoot`.

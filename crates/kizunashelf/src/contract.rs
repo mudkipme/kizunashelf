@@ -142,6 +142,12 @@ pub struct ConfigResponse {
     /// and hide the tag UI entirely when it is absent.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub tags_field: Option<String>,
+    /// The resolved frontmatter key for the built-in aliases field (configured
+    /// via `aliases.field`), or absent when the opt-in aliases feature is
+    /// disabled. Clients use it for the alias editor, the detail header, and to
+    /// hide aliases from the generic "Details" view.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub aliases_field: Option<String>,
     pub types: Vec<EntityTypeConfig>,
     /// Reviewed creation seeds derived from each type's status-role mapping.
     /// Clients copy a matching seed into a new draft only, keeping user edits.

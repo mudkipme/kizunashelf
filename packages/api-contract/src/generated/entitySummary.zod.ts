@@ -11,6 +11,7 @@ export const entitySummaryDatesItemParsedOneMonthMin = 0;
 export const entitySummaryDatesItemParsedOneDayMin = 0;
 
 export const entitySummaryTagsDefault = [];
+export const entitySummaryAliasesDefault = [];
 export const entitySummaryEpisodeProgressOneWatchedMin = 0;
 
 export const entitySummaryEpisodeProgressOneTotalMin = 0;
@@ -43,6 +44,7 @@ export const EntitySummary = zod.object({
   "basename": zod.string(),
   "externalRefs": zod.record(zod.string(), zod.string()),
   "tags": zod.array(zod.string()).default(entitySummaryTagsDefault).describe('The entity\'s built-in tags (the frontmatter `tags` list). Always present\n(empty when none) so clients can render it without a null check.'),
+  "aliases": zod.array(zod.string()).default(entitySummaryAliasesDefault).describe('The entity\'s built-in aliases (alternate names, from the configured\n`aliases.field`). Always present (empty when none or disabled).'),
   "episodeProgress": zod.union([zod.object({
   "watched": zod.int().min(entitySummaryEpisodeProgressOneWatchedMin),
   "total": zod.int().min(entitySummaryEpisodeProgressOneTotalMin)

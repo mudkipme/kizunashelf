@@ -63,20 +63,25 @@ export function MetadataEditor({
   const language = useTitleLanguage();
   const allTagsData = useQuery(allTagsQuery()).data?.tags;
   const allTags = useMemo(() => allTagsData ?? [], [allTagsData]);
-  const tagsFieldName = useQuery(configQuery()).data?.tagsField ?? undefined;
+  const config = useQuery(configQuery()).data;
+  const tagsFieldName = config?.tagsField ?? undefined;
+  const aliasesFieldName = config?.aliasesField ?? undefined;
   const fieldSpecs = useMemo(
     () =>
-      editableFieldSpecs(
-        typeConfig,
-        frontmatter,
-        [],
-        onRelationSearch,
-        language,
-        allTags,
-        tagsFieldName,
-        t`Tags`,
-      ),
-    [typeConfig, frontmatter, onRelationSearch, language, allTags, tagsFieldName, t],
+      editableFieldSpecs(typeConfig, frontmatter, [], onRelationSearch, language, {
+        tags: tagsFieldName ? { key: tagsFieldName, label: t`Tags`, options: allTags } : undefined,
+        aliases: aliasesFieldName ? { key: aliasesFieldName, label: t`Aliases` } : undefined,
+      }),
+    [
+      typeConfig,
+      frontmatter,
+      onRelationSearch,
+      language,
+      allTags,
+      tagsFieldName,
+      aliasesFieldName,
+      t,
+    ],
   );
 
   const technicalKeys = new Set(
@@ -85,7 +90,8 @@ export function MetadataEditor({
       .map((field) => field.field.trim()),
   );
   const isTechnical = (field: EditableFieldSpec) =>
-    !field.configured || (field.key !== tagsFieldName && technicalKeys.has(field.key));
+    !field.configured ||
+    (field.key !== tagsFieldName && field.key !== aliasesFieldName && technicalKeys.has(field.key));
   function renderField(field: EditableFieldSpec) {
     return (
       <EditableFieldRow

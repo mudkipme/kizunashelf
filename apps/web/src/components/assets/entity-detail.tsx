@@ -1,4 +1,4 @@
-import { useLingui } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { ExternalLinkIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
@@ -144,6 +144,7 @@ export function EntityDetail({
   const hasDates = Boolean(dates && dates.totals.metadata + dates.totals.dailyNotes > 0);
   const showAside = hasLinks || hasDates;
   const tags = entity.tags ?? [];
+  const aliases = entity.aliases ?? [];
 
   return (
     <LightboxProvider>
@@ -178,7 +179,7 @@ export function EntityDetail({
                       onOpenFieldChange={onRatingFieldChange}
                     />
                   </div>
-                  {subtitleTitles.length > 0 ? (
+                  {subtitleTitles.length > 0 || aliases.length > 0 ? (
                     <dl className="mt-2 flex flex-col gap-0.5 text-xs">
                       {subtitleTitles.map((item) => (
                         <div key={item.key} className="flex min-w-0 gap-2">
@@ -193,6 +194,19 @@ export function EntityDetail({
                           </dd>
                         </div>
                       ))}
+                      {/* Aliases (the opt-in built-in) are alternate names, so they
+                          sit with the alternate titles; they wrap rather than
+                          truncate since there can be several. */}
+                      {aliases.length > 0 ? (
+                        <div className="flex min-w-0 gap-2">
+                          <dt className="shrink-0 text-muted-foreground">
+                            <Trans comment="Label before an entity's alternate names (aliases) in the detail header">
+                              Also known as
+                            </Trans>
+                          </dt>
+                          <dd className="min-w-0 break-words">{aliases.join(" · ")}</dd>
+                        </div>
+                      ) : null}
                     </dl>
                   ) : null}
                   {tags.length > 0 ? (

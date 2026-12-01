@@ -80,8 +80,8 @@ msgid "{0, plural, one {# needs review} other {# need review}}"
 msgstr "{0, plural, other {# 件待檢查}}"
 
 #. placeholder {0}: (config.dailyNotes.paths ?? []).length
-#: src/components/settings/settings-editor.tsx:115
-#: src/components/settings/settings-editor.tsx:311
+#: src/components/settings/settings-editor.tsx:116
+#: src/components/settings/settings-editor.tsx:317
 msgid "{0, plural, one {# path} other {# paths}}"
 msgstr "{0, plural, other {# 條路徑}}"
 
@@ -115,8 +115,8 @@ msgstr "{0, plural, other {將建立 # 件}}"
 #. placeholder {0}: config.types.length
 #. placeholder {0}: plan.types.length
 #: src/components/settings/preset-picker.tsx:131
-#: src/components/settings/settings-editor.tsx:126
-#: src/components/settings/settings-editor.tsx:387
+#: src/components/settings/settings-editor.tsx:132
+#: src/components/settings/settings-editor.tsx:433
 msgid "{0, plural, one {# type} other {# types}}"
 msgstr "{0, plural, other {# 種類型}}"
 
@@ -193,7 +193,7 @@ msgstr ""
 msgid "{ariaLabel} year"
 msgstr ""
 
-#: src/components/settings/settings-editor.tsx:389
+#: src/components/settings/settings-editor.tsx:435
 msgid "{configuredProviderCount, plural, one {# provider} other {# providers}}"
 msgstr "{configuredProviderCount, plural, other {# 個資料來源}}"
 
@@ -227,7 +227,7 @@ msgstr "{total, plural, other {# 件}}"
 msgid "{total, plural, one {# match} other {# matches}}"
 msgstr "{total, plural, other {# 項符合}}"
 
-#: src/components/settings/settings-editor.tsx:388
+#: src/components/settings/settings-editor.tsx:434
 msgid "{totalFields, plural, one {# field} other {# fields}}"
 msgstr "{totalFields, plural, other {# 個欄位}}"
 
@@ -366,7 +366,7 @@ msgstr "新增自訂類型"
 msgid "Add enum options above to map them to statuses."
 msgstr "請在上方新增列舉選項，以便將其對應到狀態。"
 
-#: src/components/entities/metadata-editor.tsx:165
+#: src/components/entities/metadata-editor.tsx:171
 msgid "Add Field"
 msgstr "新增欄位"
 
@@ -463,6 +463,16 @@ msgstr "新增版塊"
 msgid "Advanced: edit full schema"
 msgstr "進階：編輯完整結構描述"
 
+#: src/components/entities/metadata-editor.tsx:73
+#: src/components/settings/settings-editor.tsx:126
+#: src/components/settings/settings-editor.tsx:389
+msgid "Aliases"
+msgstr "別名"
+
+#: src/components/settings/settings-editor.tsx:422
+msgid "Aliases are disabled."
+msgstr "別名已停用。"
+
 #: src/components/smart-lists/rule-subgroup.tsx:104
 #: src/pages/activity-page.tsx:35
 msgid "All"
@@ -504,6 +514,11 @@ msgstr "已記錄在日記中"
 #: src/components/smart-lists/suggested-lists-dialog.tsx:109
 msgid "Already on Home"
 msgstr "已在首頁"
+
+#. Label before an entity's alternate names (aliases) in the detail header
+#: src/components/assets/entity-detail.tsx:203
+msgid "Also known as"
+msgstr "又名"
 
 #: src/components/smart-lists/rule-value-input.tsx:45
 msgid "Amount"
@@ -548,19 +563,19 @@ msgstr "套用中…"
 msgid "Ascending"
 msgstr "遞增"
 
-#: src/components/settings/settings-editor.tsx:295
+#: src/components/settings/settings-editor.tsx:301
 msgid "Asset root"
 msgstr "資產根目錄"
 
 #. placeholder {0}: config.assetRoot || "Assets"
-#: src/components/settings/settings-editor.tsx:285
+#: src/components/settings/settings-editor.tsx:291
 msgid "assets: {0}"
 msgstr "資產：{0}"
 
 #: src/components/layout/app-frame.tsx:212
 #: src/components/settings/preset-picker.tsx:198
 #: src/components/settings/settings-dialogs.tsx:75
-#: src/components/settings/settings-editor.tsx:219
+#: src/components/settings/settings-editor.tsx:225
 msgid "Back"
 msgstr "返回"
 
@@ -682,7 +697,11 @@ msgstr "選擇圖示"
 msgid "Choose lists to add to Home. Existing lists keep their changes."
 msgstr "選擇要加入首頁的清單。現有清單的修改會保留。"
 
-#: src/components/settings/settings-editor.tsx:349
+#: src/components/settings/settings-editor.tsx:390
+msgid "Choose the frontmatter key used for alternate names. Aliases are searchable, and a link to an alias opens the entity when no note has that name."
+msgstr "選擇用於儲存別名的 frontmatter 鍵。別名可被搜尋；當沒有同名筆記時，指向別名的連結會開啟該條目。"
+
+#: src/components/settings/settings-editor.tsx:355
 msgid "Choose the frontmatter key used for tags."
 msgstr "選擇用於儲存標籤的 frontmatter 鍵。"
 
@@ -743,7 +762,7 @@ msgstr "config.yaml 已在磁碟上變更。你未儲存的編輯仍保留在這
 msgid "Configure the new field, then choose Done to add it. Going back discards it."
 msgstr "設定新欄位，然後選擇「完成」以新增。返回將捨棄它。"
 
-#: src/components/settings/settings-editor.tsx:213
+#: src/components/settings/settings-editor.tsx:219
 msgid "Configure Vault"
 msgstr "設定保管庫"
 
@@ -755,7 +774,7 @@ msgstr "已連線"
 msgid "Connection Fields"
 msgstr "連線欄位"
 
-#: src/components/assets/entity-detail.tsx:259
+#: src/components/assets/entity-detail.tsx:273
 #: src/pages/statistics-page.tsx:53
 msgid "Connections"
 msgstr "連線"
@@ -815,7 +834,7 @@ msgstr ""
 msgid "Could not read this CSV file."
 msgstr "無法讀取此 CSV 檔案。"
 
-#: src/components/settings/settings-editor.tsx:182
+#: src/components/settings/settings-editor.tsx:188
 #: src/pages/onboarding-page.tsx:203
 msgid "Couldn't add suggested lists. You can retry from Home."
 msgstr "無法加入建議清單。你可以在首頁重試。"
@@ -847,7 +866,7 @@ msgid "Create new vault"
 msgstr "建立新保管庫"
 
 #: src/components/desktop/vault-manager.tsx:135
-#: src/components/settings/settings-editor.tsx:228
+#: src/components/settings/settings-editor.tsx:234
 #: src/pages/onboarding-page.tsx:257
 msgid "Create vault"
 msgstr "建立保管庫"
@@ -873,20 +892,20 @@ msgstr "CSV 匯出"
 msgid "Current: {0}"
 msgstr "目前：{0}"
 
-#: src/components/entities/metadata-editor.tsx:149
+#: src/components/entities/metadata-editor.tsx:155
 msgid "Custom field"
 msgstr "自訂欄位"
 
-#: src/components/entities/metadata-editor.tsx:224
+#: src/components/entities/metadata-editor.tsx:230
 msgid "Custom field name"
 msgstr "自訂欄位名稱"
 
-#: src/components/settings/settings-editor.tsx:341
+#: src/components/settings/settings-editor.tsx:347
 msgid "Daily note indexing is disabled."
 msgstr "每日筆記索引已停用。"
 
-#: src/components/settings/settings-editor.tsx:113
-#: src/components/settings/settings-editor.tsx:305
+#: src/components/settings/settings-editor.tsx:114
+#: src/components/settings/settings-editor.tsx:311
 #: src/pages/statistics-page.tsx:36
 msgid "Daily Notes"
 msgstr "每日筆記"
@@ -924,7 +943,7 @@ msgstr "日期格式"
 msgid "Dated"
 msgstr "有日期"
 
-#: src/components/assets/entity-detail.tsx:333
+#: src/components/assets/entity-detail.tsx:347
 msgid "Dates"
 msgstr "日期"
 
@@ -969,7 +988,7 @@ msgstr "描述"
 msgid "Deselect group"
 msgstr "取消選取群組"
 
-#: src/components/assets/entity-detail.tsx:214
+#: src/components/assets/entity-detail.tsx:228
 msgid "Details"
 msgstr "詳細資訊"
 
@@ -1100,19 +1119,19 @@ msgstr "編輯已儲存的項目"
 msgid "Edit structured value"
 msgstr "編輯結構化值"
 
-#: src/components/assets/frontmatter-panel.tsx:130
-#: src/components/assets/frontmatter-panel.tsx:232
-#: src/components/assets/frontmatter-panel.tsx:254
+#: src/components/assets/frontmatter-panel.tsx:133
+#: src/components/assets/frontmatter-panel.tsx:235
+#: src/components/assets/frontmatter-panel.tsx:257
 #: src/components/entities/metadata-inputs.tsx:81
 #: src/components/entities/metadata-inputs.tsx:124
 msgid "Empty"
 msgstr "空白"
 
-#: src/components/assets/frontmatter-panel.tsx:158
+#: src/components/assets/frontmatter-panel.tsx:161
 msgid "Empty list"
 msgstr "空清單"
 
-#: src/components/assets/frontmatter-panel.tsx:199
+#: src/components/assets/frontmatter-panel.tsx:202
 msgid "Empty object"
 msgstr "空物件"
 
@@ -1319,7 +1338,8 @@ msgstr ""
 msgid "Frontmatter"
 msgstr "前置中繼資料"
 
-#: src/components/settings/settings-editor.tsx:366
+#: src/components/settings/settings-editor.tsx:372
+#: src/components/settings/settings-editor.tsx:412
 msgid "Frontmatter key"
 msgstr "前置中繼資料鍵"
 
@@ -1392,7 +1412,7 @@ msgid "ID"
 msgstr "ID"
 
 #. Disclosure button in entity create/edit forms revealing schema IDs, external provider references, and custom metadata
-#: src/components/entities/metadata-editor.tsx:137
+#: src/components/entities/metadata-editor.tsx:143
 msgid "IDs, sources & custom fields"
 msgstr "ID、來源與自訂欄位"
 
@@ -1545,7 +1565,7 @@ msgid "is yes"
 msgstr "為是"
 
 #. placeholder {0}: index + 1
-#: src/components/assets/frontmatter-panel.tsx:186
+#: src/components/assets/frontmatter-panel.tsx:189
 msgid "Item {0}"
 msgstr "項目 {0}"
 
@@ -1659,11 +1679,11 @@ msgstr "連結目標"
 msgid "Link your new types"
 msgstr "連結你的新類型"
 
-#: src/components/assets/entity-detail.tsx:269
+#: src/components/assets/entity-detail.tsx:283
 msgid "Linked from"
 msgstr "連結自"
 
-#: src/components/assets/entity-detail.tsx:304
+#: src/components/assets/entity-detail.tsx:318
 msgid "Links"
 msgstr "連結"
 
@@ -1674,7 +1694,7 @@ msgstr "連結"
 msgid "links to"
 msgstr "連結到:"
 
-#: src/components/assets/entity-detail.tsx:262
+#: src/components/assets/entity-detail.tsx:276
 msgid "Links to"
 msgstr "連結至"
 
@@ -1815,7 +1835,7 @@ msgid "Match mode"
 msgstr "符合方式"
 
 #: src/components/assets/entity-dates.tsx:33
-#: src/components/entities/metadata-editor.tsx:131
+#: src/components/entities/metadata-editor.tsx:137
 msgid "Metadata"
 msgstr "中繼資料"
 
@@ -1920,8 +1940,8 @@ msgstr "下個月"
 msgid "no"
 msgstr "否"
 
-#: src/components/assets/frontmatter-panel.tsx:138
-#: src/components/assets/frontmatter-panel.tsx:255
+#: src/components/assets/frontmatter-panel.tsx:141
+#: src/components/assets/frontmatter-panel.tsx:258
 #: src/components/entities/metadata-inputs.tsx:126
 msgid "No"
 msgstr "否"
@@ -2126,10 +2146,10 @@ msgstr "筆記 <0>（選填）</0>"
 msgid "notes"
 msgstr "筆記"
 
-#: src/components/assets/entity-detail.tsx:280
+#: src/components/assets/entity-detail.tsx:294
 #: src/components/entities/edit-conflict-review.tsx:88
-#: src/components/entities/metadata-editor.tsx:171
-#: src/components/entities/metadata-editor.tsx:178
+#: src/components/entities/metadata-editor.tsx:177
+#: src/components/entities/metadata-editor.tsx:184
 #: src/lib/type-config.ts:10
 #: src/pages/list-detail-page.tsx:504
 #: src/pages/statistics-page.tsx:35
@@ -2153,13 +2173,15 @@ msgstr "數字"
 msgid "of the following match:"
 msgstr "符合以下條件:"
 
-#: src/components/settings/settings-editor.tsx:316
-#: src/components/settings/settings-editor.tsx:351
+#: src/components/settings/settings-editor.tsx:322
+#: src/components/settings/settings-editor.tsx:357
+#: src/components/settings/settings-editor.tsx:393
 msgid "off"
 msgstr "關閉"
 
-#: src/components/settings/settings-editor.tsx:116
-#: src/components/settings/settings-editor.tsx:121
+#: src/components/settings/settings-editor.tsx:117
+#: src/components/settings/settings-editor.tsx:122
+#: src/components/settings/settings-editor.tsx:127
 msgid "Off"
 msgstr "關閉"
 
@@ -2168,11 +2190,13 @@ msgstr "關閉"
 msgid "older than"
 msgstr "早於過去"
 
-#: src/components/settings/settings-editor.tsx:351
+#: src/components/settings/settings-editor.tsx:357
+#: src/components/settings/settings-editor.tsx:393
 msgid "on"
 msgstr "開啟"
 
-#: src/components/settings/settings-editor.tsx:121
+#: src/components/settings/settings-editor.tsx:122
+#: src/components/settings/settings-editor.tsx:127
 msgid "On"
 msgstr "開啟"
 
@@ -2240,7 +2264,7 @@ msgstr "原始（檔名即為標題）"
 msgid "Original title: {0}"
 msgstr "原始標題：{0}"
 
-#: src/components/settings/settings-editor.tsx:417
+#: src/components/settings/settings-editor.tsx:463
 msgid "Overview"
 msgstr "總覽"
 
@@ -2411,7 +2435,7 @@ msgid "Reload"
 msgstr "重新載入"
 
 #: src/components/settings/raw-config-editor.tsx:169
-#: src/components/settings/settings-editor.tsx:264
+#: src/components/settings/settings-editor.tsx:270
 #: src/pages/list-detail-page.tsx:429
 #: src/pages/smart-list-page.tsx:346
 msgid "Reload latest version"
@@ -2424,7 +2448,7 @@ msgstr ""
 #. placeholder {0}: field.key
 #. placeholder {0}: vault.name
 #: src/components/desktop/vault-manager.tsx:70
-#: src/components/entities/metadata-editor.tsx:240
+#: src/components/entities/metadata-editor.tsx:246
 msgid "Remove {0}"
 msgstr "移除 {0}"
 
@@ -2591,7 +2615,7 @@ msgstr "執行中…"
 
 #: src/components/entities/entity-ratings.tsx:244
 #: src/components/settings/raw-config-editor.tsx:134
-#: src/components/settings/settings-editor.tsx:228
+#: src/components/settings/settings-editor.tsx:234
 #: src/pages/entity-edit-page.tsx:222
 #: src/pages/list-detail-page.tsx:408
 #: src/pages/smart-list-page.tsx:268
@@ -2636,7 +2660,7 @@ msgstr "將目前類型、條件與排序儲存為智慧清單。搜尋內容不
 #: src/components/assets/quick-log-dialog.tsx:274
 #: src/components/settings/provider-credentials.tsx:84
 #: src/components/settings/raw-config-editor.tsx:134
-#: src/components/settings/settings-editor.tsx:228
+#: src/components/settings/settings-editor.tsx:234
 #: src/pages/entity-create-page.tsx:164
 #: src/pages/entity-edit-page.tsx:222
 #: src/pages/entity-edit-page.tsx:332
@@ -2647,7 +2671,7 @@ msgid "Saving…"
 msgstr "儲存中…"
 
 #: src/components/settings/raw-config-editor.tsx:141
-#: src/components/settings/settings-editor.tsx:235
+#: src/components/settings/settings-editor.tsx:241
 msgid "Schema editing is disabled on this instance (read-only). Set<0>KIZUNASHELF_SETTINGS_WRITABLE=true</0>to enable it."
 msgstr "此執行個體已停用結構描述編輯（唯讀）。請設定 <0>KIZUNASHELF_SETTINGS_WRITABLE=true</0> 以啟用。"
 
@@ -2799,12 +2823,12 @@ msgid "Set {0} to {1}"
 msgstr "將{0}設為{1}"
 
 #: src/components/layout/nav-destinations.ts:46
-#: src/components/settings/settings-editor.tsx:213
+#: src/components/settings/settings-editor.tsx:219
 msgid "Settings"
 msgstr "設定"
 
 #: src/components/settings/raw-config-editor.tsx:95
-#: src/components/settings/settings-editor.tsx:186
+#: src/components/settings/settings-editor.tsx:192
 msgid "Settings saved"
 msgstr "已儲存設定"
 
@@ -2944,11 +2968,11 @@ msgstr "狀態不符"
 msgid "Status, score & dates"
 msgstr "狀態、評分與日期"
 
-#: src/components/settings/settings-editor.tsx:282
+#: src/components/settings/settings-editor.tsx:288
 msgid "Stored in the vault at {vaultPath}. Taxonomy, assets, daily notes, and types — synced with the vault."
 msgstr "儲存在 {vaultPath} 的資料庫中。分類、資源、日記與類型隨資料庫同步。"
 
-#: src/components/settings/settings-editor.tsx:283
+#: src/components/settings/settings-editor.tsx:289
 msgid "Stored in the vault. Taxonomy, assets, daily notes, and types — synced with the vault."
 msgstr "儲存在資料庫中。分類、資源、日記與類型隨資料庫同步。"
 
@@ -2986,14 +3010,14 @@ msgid "System theme. Switch to light theme."
 msgstr "系統主題。切換為淺色主題。"
 
 #. Field name for the built-in tags field in the rule builder
-#: src/components/entities/metadata-editor.tsx:77
-#: src/components/settings/settings-editor.tsx:120
-#: src/components/settings/settings-editor.tsx:348
+#: src/components/entities/metadata-editor.tsx:72
+#: src/components/settings/settings-editor.tsx:121
+#: src/components/settings/settings-editor.tsx:354
 #: src/components/smart-lists/rule-field-meta.ts:64
 msgid "Tags"
 msgstr "標籤"
 
-#: src/components/settings/settings-editor.tsx:376
+#: src/components/settings/settings-editor.tsx:382
 msgid "Tags are disabled."
 msgstr "標籤已停用。"
 
@@ -3001,12 +3025,12 @@ msgstr "標籤已停用。"
 msgid "Task"
 msgstr "任務"
 
-#: src/components/settings/settings-editor.tsx:289
+#: src/components/settings/settings-editor.tsx:295
 msgid "Taxonomy root"
 msgstr "分類根目錄"
 
 #. placeholder {0}: config.taxonomyRoot || "Taxonomy"
-#: src/components/settings/settings-editor.tsx:109
+#: src/components/settings/settings-editor.tsx:110
 msgid "taxonomy: {0}"
 msgstr "分類：{0}"
 
@@ -3043,7 +3067,7 @@ msgid "The schema draft changed. Close this dialog and duplicate the type again.
 msgstr "結構描述草稿已變更。請關閉此對話框，然後重新複製該類型。"
 
 #. Warning banner in the structured schema editor after another app changes the vault config; the local draft has been preserved
-#: src/components/settings/settings-editor.tsx:246
+#: src/components/settings/settings-editor.tsx:252
 msgid "The vault schema changed on disk. Your unsaved edits are still here."
 msgstr "保管庫結構描述已在磁碟上變更。你未儲存的編輯仍保留在這裡。"
 
@@ -3160,8 +3184,8 @@ msgid "Type Distribution"
 msgstr "類型分布"
 
 #: src/components/settings/settings-dialogs.tsx:225
-#: src/components/settings/settings-editor.tsx:125
-#: src/components/settings/settings-editor.tsx:383
+#: src/components/settings/settings-editor.tsx:131
+#: src/components/settings/settings-editor.tsx:429
 msgid "Types"
 msgstr "類型"
 
@@ -3286,8 +3310,8 @@ msgstr "值"
 msgid "Values"
 msgstr "值"
 
-#: src/components/settings/settings-editor.tsx:108
-#: src/components/settings/settings-editor.tsx:279
+#: src/components/settings/settings-editor.tsx:109
+#: src/components/settings/settings-editor.tsx:285
 msgid "Vault"
 msgstr "保管庫"
 
@@ -3366,8 +3390,8 @@ msgstr "年"
 msgid "yes"
 msgstr "是"
 
-#: src/components/assets/frontmatter-panel.tsx:138
-#: src/components/assets/frontmatter-panel.tsx:255
+#: src/components/assets/frontmatter-panel.tsx:141
+#: src/components/assets/frontmatter-panel.tsx:258
 #: src/components/entities/metadata-inputs.tsx:125
 msgid "Yes"
 msgstr "是"

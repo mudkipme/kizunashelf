@@ -13,6 +13,7 @@ export const homeListResponseItemsItemDatesItemParsedOneMonthMin = 0;
 export const homeListResponseItemsItemDatesItemParsedOneDayMin = 0;
 
 export const homeListResponseItemsItemTagsDefault = [];
+export const homeListResponseItemsItemAliasesDefault = [];
 export const homeListResponseItemsItemEpisodeProgressOneWatchedMin = 0;
 
 export const homeListResponseItemsItemEpisodeProgressOneTotalMin = 0;
@@ -50,6 +51,7 @@ export const HomeListResponse = zod.object({
   "basename": zod.string(),
   "externalRefs": zod.record(zod.string(), zod.string()),
   "tags": zod.array(zod.string()).default(homeListResponseItemsItemTagsDefault).describe('The entity\'s built-in tags (the frontmatter `tags` list). Always present\n(empty when none) so clients can render it without a null check.'),
+  "aliases": zod.array(zod.string()).default(homeListResponseItemsItemAliasesDefault).describe('The entity\'s built-in aliases (alternate names, from the configured\n`aliases.field`). Always present (empty when none or disabled).'),
   "episodeProgress": zod.union([zod.object({
   "watched": zod.int().min(homeListResponseItemsItemEpisodeProgressOneWatchedMin),
   "total": zod.int().min(homeListResponseItemsItemEpisodeProgressOneTotalMin)

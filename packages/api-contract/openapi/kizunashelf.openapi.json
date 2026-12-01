@@ -4605,6 +4605,13 @@
               "null"
             ]
           },
+          "aliasesField": {
+            "description": "The resolved frontmatter key for the built-in aliases field (configured\nvia `aliases.field`), or absent when the opt-in aliases feature is\ndisabled. Clients use it for the alias editor, the detail header, and to\nhide aliases from the generic \"Details\" view.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "types": {
             "type": "array",
             "items": {
@@ -5135,6 +5142,16 @@
               }
             ]
           },
+          "aliases": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AliasesConfig"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "types": {
             "type": "array",
             "items": {
@@ -5209,6 +5226,19 @@
         "properties": {
           "field": {
             "description": "The frontmatter key holding the entity's tag list. Setting it enables the\ntags feature; absent (or empty) → tags are disabled vault-wide.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "AliasesConfig": {
+        "description": "Configuration for the built-in **aliases** field — alternate names for an\nentity, as in Obsidian's `aliases` property. Opt-in exactly like\n[`TagsConfig`]: the feature is active only when `aliases.field` names the\nfrontmatter key. When enabled, aliases are matched by search and resolve\nwikilinks/relations whose target matches no note basename. A schema field\nthat happens to share the configured name is ignored in favor of the\nbuilt-in.",
+        "type": "object",
+        "properties": {
+          "field": {
+            "description": "The frontmatter key holding the entity's alias list. Setting it enables\nthe aliases feature; absent (or empty) → aliases are disabled vault-wide.",
             "type": [
               "string",
               "null"
@@ -5789,6 +5819,14 @@
           },
           "tags": {
             "description": "The entity's built-in tags (the frontmatter `tags` list). Always present\n(empty when none) so clients can render it without a null check.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "aliases": {
+            "description": "The entity's built-in aliases (alternate names, from the configured\n`aliases.field`). Always present (empty when none or disabled).",
             "type": "array",
             "items": {
               "type": "string"
@@ -7465,6 +7503,14 @@
           },
           "tags": {
             "description": "The entity's built-in tags (the frontmatter `tags` list). Always present\n(empty when none) so clients can render it without a null check.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "aliases": {
+            "description": "The entity's built-in aliases (alternate names, from the configured\n`aliases.field`). Always present (empty when none or disabled).",
             "type": "array",
             "items": {
               "type": "string"

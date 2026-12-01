@@ -19,6 +19,7 @@ fn ambiguous_daily_note_wikilinks_do_not_prefer_franchise_type() {
             content_writable: None,
             daily_notes: None,
             tags: None,
+            aliases: None,
             types: vec![
                 entity_type("anime", "Anime"),
                 entity_type("franchise", "Franchise"),
@@ -75,6 +76,7 @@ fn summary(entity_type: &str, type_label: &str, basename: &str) -> EntitySummary
         basename: basename.to_string(),
         external_refs: BTreeMap::new(),
         tags: Vec::new(),
+        aliases: Vec::new(),
         episode_progress: None,
         status: None,
         ratings: Vec::new(),
@@ -204,6 +206,7 @@ fn metadata_date_entries_only_includes_schema_date_fields_with_a_role() {
         content_writable: None,
         daily_notes: None,
         tags: None,
+        aliases: None,
         types: vec![EntityTypeConfig {
             id: "anime".to_string(),
             label: "Anime".to_string(),
@@ -277,6 +280,7 @@ fn episode_calendar_entries_place_cached_dates_in_the_month() {
             content_writable: None,
             daily_notes: None,
             tags: None,
+            aliases: None,
             types: vec![anime_type],
         },
         vec![record],
@@ -334,6 +338,7 @@ fn activity_config(daily_paths: Option<Vec<String>>) -> KizunaConfig {
             log: None,
         }),
         tags: None,
+        aliases: None,
         types: vec![anime],
     }
 }
@@ -1432,6 +1437,7 @@ fn event_config() -> KizunaConfig {
         content_writable: None,
         daily_notes: None,
         tags: None,
+        aliases: None,
         types: vec![concert],
     }
 }

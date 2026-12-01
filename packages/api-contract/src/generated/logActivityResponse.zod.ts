@@ -11,6 +11,7 @@ export const logActivityResponseEntityOneEntityDatesItemParsedOneMonthMin = 0;
 export const logActivityResponseEntityOneEntityDatesItemParsedOneDayMin = 0;
 
 export const logActivityResponseEntityOneEntityTagsDefault = [];
+export const logActivityResponseEntityOneEntityAliasesDefault = [];
 export const logActivityResponseEntityOneEntityEpisodeProgressOneWatchedMin = 0;
 
 export const logActivityResponseEntityOneEntityEpisodeProgressOneTotalMin = 0;
@@ -23,6 +24,7 @@ export const logActivityResponseEntityOneRelatedEntitiesItemDatesItemParsedOneMo
 export const logActivityResponseEntityOneRelatedEntitiesItemDatesItemParsedOneDayMin = 0;
 
 export const logActivityResponseEntityOneRelatedEntitiesItemTagsDefault = [];
+export const logActivityResponseEntityOneRelatedEntitiesItemAliasesDefault = [];
 export const logActivityResponseEntityOneRelatedEntitiesItemEpisodeProgressOneWatchedMin = 0;
 
 export const logActivityResponseEntityOneRelatedEntitiesItemEpisodeProgressOneTotalMin = 0;
@@ -77,6 +79,7 @@ export const LogActivityResponse = zod.object({
   "basename": zod.string(),
   "externalRefs": zod.record(zod.string(), zod.string()),
   "tags": zod.array(zod.string()).default(logActivityResponseEntityOneEntityTagsDefault).describe('The entity\'s built-in tags (the frontmatter `tags` list). Always present\n(empty when none) so clients can render it without a null check.'),
+  "aliases": zod.array(zod.string()).default(logActivityResponseEntityOneEntityAliasesDefault).describe('The entity\'s built-in aliases (alternate names, from the configured\n`aliases.field`). Always present (empty when none or disabled).'),
   "episodeProgress": zod.union([zod.object({
   "watched": zod.int().min(logActivityResponseEntityOneEntityEpisodeProgressOneWatchedMin),
   "total": zod.int().min(logActivityResponseEntityOneEntityEpisodeProgressOneTotalMin)
@@ -134,6 +137,7 @@ export const LogActivityResponse = zod.object({
   "basename": zod.string(),
   "externalRefs": zod.record(zod.string(), zod.string()),
   "tags": zod.array(zod.string()).default(logActivityResponseEntityOneRelatedEntitiesItemTagsDefault).describe('The entity\'s built-in tags (the frontmatter `tags` list). Always present\n(empty when none) so clients can render it without a null check.'),
+  "aliases": zod.array(zod.string()).default(logActivityResponseEntityOneRelatedEntitiesItemAliasesDefault).describe('The entity\'s built-in aliases (alternate names, from the configured\n`aliases.field`). Always present (empty when none or disabled).'),
   "episodeProgress": zod.union([zod.object({
   "watched": zod.int().min(logActivityResponseEntityOneRelatedEntitiesItemEpisodeProgressOneWatchedMin),
   "total": zod.int().min(logActivityResponseEntityOneRelatedEntitiesItemEpisodeProgressOneTotalMin)

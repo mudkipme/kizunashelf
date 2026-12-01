@@ -15,6 +15,7 @@ export const cleanupQueuesResponseMissingCoverItemDatesItemParsedOneMonthMin = 0
 export const cleanupQueuesResponseMissingCoverItemDatesItemParsedOneDayMin = 0;
 
 export const cleanupQueuesResponseMissingCoverItemTagsDefault = [];
+export const cleanupQueuesResponseMissingCoverItemAliasesDefault = [];
 export const cleanupQueuesResponseMissingCoverItemEpisodeProgressOneWatchedMin = 0;
 
 export const cleanupQueuesResponseMissingCoverItemEpisodeProgressOneTotalMin = 0;
@@ -27,6 +28,7 @@ export const cleanupQueuesResponseMissingExternalRefsItemDatesItemParsedOneMonth
 export const cleanupQueuesResponseMissingExternalRefsItemDatesItemParsedOneDayMin = 0;
 
 export const cleanupQueuesResponseMissingExternalRefsItemTagsDefault = [];
+export const cleanupQueuesResponseMissingExternalRefsItemAliasesDefault = [];
 export const cleanupQueuesResponseMissingExternalRefsItemEpisodeProgressOneWatchedMin = 0;
 
 export const cleanupQueuesResponseMissingExternalRefsItemEpisodeProgressOneTotalMin = 0;
@@ -39,6 +41,7 @@ export const cleanupQueuesResponseIsolatedItemDatesItemParsedOneMonthMin = 0;
 export const cleanupQueuesResponseIsolatedItemDatesItemParsedOneDayMin = 0;
 
 export const cleanupQueuesResponseIsolatedItemTagsDefault = [];
+export const cleanupQueuesResponseIsolatedItemAliasesDefault = [];
 export const cleanupQueuesResponseIsolatedItemEpisodeProgressOneWatchedMin = 0;
 
 export const cleanupQueuesResponseIsolatedItemEpisodeProgressOneTotalMin = 0;
@@ -51,6 +54,7 @@ export const cleanupQueuesResponseBrokenAssetsItemDatesItemParsedOneMonthMin = 0
 export const cleanupQueuesResponseBrokenAssetsItemDatesItemParsedOneDayMin = 0;
 
 export const cleanupQueuesResponseBrokenAssetsItemTagsDefault = [];
+export const cleanupQueuesResponseBrokenAssetsItemAliasesDefault = [];
 export const cleanupQueuesResponseBrokenAssetsItemEpisodeProgressOneWatchedMin = 0;
 
 export const cleanupQueuesResponseBrokenAssetsItemEpisodeProgressOneTotalMin = 0;
@@ -63,6 +67,7 @@ export const cleanupQueuesResponseUnresolvedRelationsItemSourceDatesItemParsedOn
 export const cleanupQueuesResponseUnresolvedRelationsItemSourceDatesItemParsedOneDayMin = 0;
 
 export const cleanupQueuesResponseUnresolvedRelationsItemSourceTagsDefault = [];
+export const cleanupQueuesResponseUnresolvedRelationsItemSourceAliasesDefault = [];
 export const cleanupQueuesResponseUnresolvedRelationsItemSourceEpisodeProgressOneWatchedMin = 0;
 
 export const cleanupQueuesResponseUnresolvedRelationsItemSourceEpisodeProgressOneTotalMin = 0;
@@ -75,6 +80,7 @@ export const cleanupQueuesResponseStatusMismatchItemDatesItemParsedOneMonthMin =
 export const cleanupQueuesResponseStatusMismatchItemDatesItemParsedOneDayMin = 0;
 
 export const cleanupQueuesResponseStatusMismatchItemTagsDefault = [];
+export const cleanupQueuesResponseStatusMismatchItemAliasesDefault = [];
 export const cleanupQueuesResponseStatusMismatchItemEpisodeProgressOneWatchedMin = 0;
 
 export const cleanupQueuesResponseStatusMismatchItemEpisodeProgressOneTotalMin = 0;
@@ -87,6 +93,7 @@ export const cleanupQueuesResponseDuplicateFilenamesItemDatesItemParsedOneMonthM
 export const cleanupQueuesResponseDuplicateFilenamesItemDatesItemParsedOneDayMin = 0;
 
 export const cleanupQueuesResponseDuplicateFilenamesItemTagsDefault = [];
+export const cleanupQueuesResponseDuplicateFilenamesItemAliasesDefault = [];
 export const cleanupQueuesResponseDuplicateFilenamesItemEpisodeProgressOneWatchedMin = 0;
 
 export const cleanupQueuesResponseDuplicateFilenamesItemEpisodeProgressOneTotalMin = 0;
@@ -126,6 +133,7 @@ export const CleanupQueuesResponse = zod.object({
   "basename": zod.string(),
   "externalRefs": zod.record(zod.string(), zod.string()),
   "tags": zod.array(zod.string()).default(cleanupQueuesResponseMissingCoverItemTagsDefault).describe('The entity\'s built-in tags (the frontmatter `tags` list). Always present\n(empty when none) so clients can render it without a null check.'),
+  "aliases": zod.array(zod.string()).default(cleanupQueuesResponseMissingCoverItemAliasesDefault).describe('The entity\'s built-in aliases (alternate names, from the configured\n`aliases.field`). Always present (empty when none or disabled).'),
   "episodeProgress": zod.union([zod.object({
   "watched": zod.int().min(cleanupQueuesResponseMissingCoverItemEpisodeProgressOneWatchedMin),
   "total": zod.int().min(cleanupQueuesResponseMissingCoverItemEpisodeProgressOneTotalMin)
@@ -167,6 +175,7 @@ export const CleanupQueuesResponse = zod.object({
   "basename": zod.string(),
   "externalRefs": zod.record(zod.string(), zod.string()),
   "tags": zod.array(zod.string()).default(cleanupQueuesResponseMissingExternalRefsItemTagsDefault).describe('The entity\'s built-in tags (the frontmatter `tags` list). Always present\n(empty when none) so clients can render it without a null check.'),
+  "aliases": zod.array(zod.string()).default(cleanupQueuesResponseMissingExternalRefsItemAliasesDefault).describe('The entity\'s built-in aliases (alternate names, from the configured\n`aliases.field`). Always present (empty when none or disabled).'),
   "episodeProgress": zod.union([zod.object({
   "watched": zod.int().min(cleanupQueuesResponseMissingExternalRefsItemEpisodeProgressOneWatchedMin),
   "total": zod.int().min(cleanupQueuesResponseMissingExternalRefsItemEpisodeProgressOneTotalMin)
@@ -208,6 +217,7 @@ export const CleanupQueuesResponse = zod.object({
   "basename": zod.string(),
   "externalRefs": zod.record(zod.string(), zod.string()),
   "tags": zod.array(zod.string()).default(cleanupQueuesResponseIsolatedItemTagsDefault).describe('The entity\'s built-in tags (the frontmatter `tags` list). Always present\n(empty when none) so clients can render it without a null check.'),
+  "aliases": zod.array(zod.string()).default(cleanupQueuesResponseIsolatedItemAliasesDefault).describe('The entity\'s built-in aliases (alternate names, from the configured\n`aliases.field`). Always present (empty when none or disabled).'),
   "episodeProgress": zod.union([zod.object({
   "watched": zod.int().min(cleanupQueuesResponseIsolatedItemEpisodeProgressOneWatchedMin),
   "total": zod.int().min(cleanupQueuesResponseIsolatedItemEpisodeProgressOneTotalMin)
@@ -249,6 +259,7 @@ export const CleanupQueuesResponse = zod.object({
   "basename": zod.string(),
   "externalRefs": zod.record(zod.string(), zod.string()),
   "tags": zod.array(zod.string()).default(cleanupQueuesResponseBrokenAssetsItemTagsDefault).describe('The entity\'s built-in tags (the frontmatter `tags` list). Always present\n(empty when none) so clients can render it without a null check.'),
+  "aliases": zod.array(zod.string()).default(cleanupQueuesResponseBrokenAssetsItemAliasesDefault).describe('The entity\'s built-in aliases (alternate names, from the configured\n`aliases.field`). Always present (empty when none or disabled).'),
   "episodeProgress": zod.union([zod.object({
   "watched": zod.int().min(cleanupQueuesResponseBrokenAssetsItemEpisodeProgressOneWatchedMin),
   "total": zod.int().min(cleanupQueuesResponseBrokenAssetsItemEpisodeProgressOneTotalMin)
@@ -291,6 +302,7 @@ export const CleanupQueuesResponse = zod.object({
   "basename": zod.string(),
   "externalRefs": zod.record(zod.string(), zod.string()),
   "tags": zod.array(zod.string()).default(cleanupQueuesResponseUnresolvedRelationsItemSourceTagsDefault).describe('The entity\'s built-in tags (the frontmatter `tags` list). Always present\n(empty when none) so clients can render it without a null check.'),
+  "aliases": zod.array(zod.string()).default(cleanupQueuesResponseUnresolvedRelationsItemSourceAliasesDefault).describe('The entity\'s built-in aliases (alternate names, from the configured\n`aliases.field`). Always present (empty when none or disabled).'),
   "episodeProgress": zod.union([zod.object({
   "watched": zod.int().min(cleanupQueuesResponseUnresolvedRelationsItemSourceEpisodeProgressOneWatchedMin),
   "total": zod.int().min(cleanupQueuesResponseUnresolvedRelationsItemSourceEpisodeProgressOneTotalMin)
@@ -341,6 +353,7 @@ export const CleanupQueuesResponse = zod.object({
   "basename": zod.string(),
   "externalRefs": zod.record(zod.string(), zod.string()),
   "tags": zod.array(zod.string()).default(cleanupQueuesResponseStatusMismatchItemTagsDefault).describe('The entity\'s built-in tags (the frontmatter `tags` list). Always present\n(empty when none) so clients can render it without a null check.'),
+  "aliases": zod.array(zod.string()).default(cleanupQueuesResponseStatusMismatchItemAliasesDefault).describe('The entity\'s built-in aliases (alternate names, from the configured\n`aliases.field`). Always present (empty when none or disabled).'),
   "episodeProgress": zod.union([zod.object({
   "watched": zod.int().min(cleanupQueuesResponseStatusMismatchItemEpisodeProgressOneWatchedMin),
   "total": zod.int().min(cleanupQueuesResponseStatusMismatchItemEpisodeProgressOneTotalMin)
@@ -382,6 +395,7 @@ export const CleanupQueuesResponse = zod.object({
   "basename": zod.string(),
   "externalRefs": zod.record(zod.string(), zod.string()),
   "tags": zod.array(zod.string()).default(cleanupQueuesResponseDuplicateFilenamesItemTagsDefault).describe('The entity\'s built-in tags (the frontmatter `tags` list). Always present\n(empty when none) so clients can render it without a null check.'),
+  "aliases": zod.array(zod.string()).default(cleanupQueuesResponseDuplicateFilenamesItemAliasesDefault).describe('The entity\'s built-in aliases (alternate names, from the configured\n`aliases.field`). Always present (empty when none or disabled).'),
   "episodeProgress": zod.union([zod.object({
   "watched": zod.int().min(cleanupQueuesResponseDuplicateFilenamesItemEpisodeProgressOneWatchedMin),
   "total": zod.int().min(cleanupQueuesResponseDuplicateFilenamesItemEpisodeProgressOneTotalMin)

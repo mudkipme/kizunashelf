@@ -11,6 +11,7 @@ export const calendarDayItemsItemEntityDatesItemParsedOneMonthMin = 0;
 export const calendarDayItemsItemEntityDatesItemParsedOneDayMin = 0;
 
 export const calendarDayItemsItemEntityTagsDefault = [];
+export const calendarDayItemsItemEntityAliasesDefault = [];
 export const calendarDayItemsItemEntityEpisodeProgressOneWatchedMin = 0;
 
 export const calendarDayItemsItemEntityEpisodeProgressOneTotalMin = 0;
@@ -58,6 +59,7 @@ export const CalendarDay = zod.object({
   "basename": zod.string(),
   "externalRefs": zod.record(zod.string(), zod.string()),
   "tags": zod.array(zod.string()).default(calendarDayItemsItemEntityTagsDefault).describe('The entity\'s built-in tags (the frontmatter `tags` list). Always present\n(empty when none) so clients can render it without a null check.'),
+  "aliases": zod.array(zod.string()).default(calendarDayItemsItemEntityAliasesDefault).describe('The entity\'s built-in aliases (alternate names, from the configured\n`aliases.field`). Always present (empty when none or disabled).'),
   "episodeProgress": zod.union([zod.object({
   "watched": zod.int().min(calendarDayItemsItemEntityEpisodeProgressOneWatchedMin),
   "total": zod.int().min(calendarDayItemsItemEntityEpisodeProgressOneTotalMin)

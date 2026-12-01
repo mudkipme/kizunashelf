@@ -330,6 +330,22 @@ pub struct TagsConfig {
     pub field: Option<String>,
 }
 
+/// Configuration for the built-in **aliases** field — alternate names for an
+/// entity, as in Obsidian's `aliases` property. Opt-in exactly like
+/// [`TagsConfig`]: the feature is active only when `aliases.field` names the
+/// frontmatter key. When enabled, aliases are matched by search and resolve
+/// wikilinks/relations whose target matches no note basename. A schema field
+/// that happens to share the configured name is ignored in favor of the
+/// built-in.
+#[derive(Clone, Debug, Deserialize, Serialize, JsonSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AliasesConfig {
+    /// The frontmatter key holding the entity's alias list. Setting it enables
+    /// the aliases feature; absent (or empty) → aliases are disabled vault-wide.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub field: Option<String>,
+}
+
 #[derive(Clone, Debug, Deserialize, Serialize, JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct DailyNotesConfig {
@@ -411,6 +427,8 @@ pub struct VaultConfig {
     pub daily_notes: Option<DailyNotesConfig>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub tags: Option<TagsConfig>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub aliases: Option<AliasesConfig>,
     pub types: Vec<EntityTypeConfig>,
 }
 
@@ -431,7 +449,18 @@ pub struct KizunaConfig {
     pub daily_notes: Option<DailyNotesConfig>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub tags: Option<TagsConfig>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub aliases: Option<AliasesConfig>,
     pub types: Vec<EntityTypeConfig>,
+}
+
+/// The resolved frontmatter keys of the vault-scope built-in fields, each
+/// `None` when that opt-in feature is disabled. See
+/// [`KizunaConfig::builtin_fields`].
+#[derive(Clone, Copy, Debug, Default)]
+pub struct BuiltinFields<'a> {
+    pub tags: Option<&'a str>,
+    pub aliases: Option<&'a str>,
 }
 
 pub const DEFAULT_ASSET_ROOT: &str = "Assets";
@@ -516,6 +545,31 @@ impl KizunaConfig {
             .filter(|value| !value.is_empty())
     }
 
+    /// The frontmatter key for the built-in aliases field, or `None` when the
+    /// feature is disabled. Opt-in like [`Self::tags_field`]: only a non-empty
+    /// `aliases.field` enables it, and this is the single resolution point.
+    pub fn aliases_field(&self) -> Option<&str> {
+        self.aliases
+            .as_ref()
+            .and_then(|aliases| aliases.field.as_deref())
+            .map(str::trim)
+            .filter(|value| !value.is_empty())
+    }
+
+    /// The configured built-in (vault-scope) field keys, for per-file parsing.
+    pub fn builtin_fields(&self) -> BuiltinFields<'_> {
+        BuiltinFields {
+            tags: self.tags_field(),
+            aliases: self.aliases_field(),
+        }
+    }
+
+    /// Whether `key` is one of the enabled built-in fields (tags/aliases), which
+    /// take precedence over a schema field of the same name.
+    pub fn is_builtin_field(&self, key: &str) -> bool {
+        self.tags_field() == Some(key) || self.aliases_field() == Some(key)
+    }
+
     /// Builds the merged runtime config from its on-disk parts.
     pub fn from_parts(app: AppConfig, vault: VaultConfig) -> Self {
         Self {
@@ -525,6 +579,7 @@ impl KizunaConfig {
             asset_root: vault.asset_root,
             daily_notes: vault.daily_notes,
             tags: vault.tags,
+            aliases: vault.aliases,
             types: vault.types,
         }
     }
@@ -541,6 +596,7 @@ impl KizunaConfig {
                 asset_root: self.asset_root,
                 daily_notes: self.daily_notes,
                 tags: self.tags,
+                aliases: self.aliases,
                 types: self.types,
             },
         )
@@ -579,6 +635,10 @@ pub struct EntitySummary {
     /// (empty when none) so clients can render it without a null check.
     #[serde(default)]
     pub tags: Vec<String>,
+    /// The entity's built-in aliases (alternate names, from the configured
+    /// `aliases.field`). Always present (empty when none or disabled).
+    #[serde(default)]
+    pub aliases: Vec<String>,
     /// Watched/total for the type's episodes section, when it declares one — a
     /// resident derived stat (computed at parse time) so list/grid views can show
     /// progress without reading bodies. `None` for types without episodes.
@@ -926,6 +986,7 @@ mod log_config_tests {
                 log: daily_log,
             }),
             tags: None,
+            aliases: None,
             types: vec![EntityTypeConfig {
                 id: "anime".to_string(),
                 label: "Anime".to_string(),

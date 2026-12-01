@@ -3,6 +3,7 @@
 
 mod support;
 
+mod aliases;
 mod assets;
 mod calendar_log;
 mod edit_review;

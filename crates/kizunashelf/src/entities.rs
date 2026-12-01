@@ -32,7 +32,8 @@ pub struct EntityListParams<'a> {
     /// `entity_type: None` into cross-type shelves ("everything ongoing").
     /// Entities with no status or an unmapped value never match.
     pub canonical_status: Option<CanonicalStatus>,
-    /// Free-text search across titles/summary/basename/path (case-insensitive).
+    /// Free-text search across titles/aliases/summary/basename/path
+    /// (case-insensitive).
     pub query: Option<&'a str>,
     /// Restricts to entities that link to this target (title or id).
     pub relation: Option<&'a str>,
@@ -175,8 +176,8 @@ pub fn build_entity_list(library: &Library, params: &EntityListParams) -> Entity
 
 /// Relevance score of an entity against a lowercased, non-empty query, or `None`
 /// when nothing matches (the entity is filtered out). Higher is more relevant.
-/// *Primary* fields — the canonical title, every localized title, and the
-/// basename — always dominate *secondary* fields (summary, path), so a title
+/// *Primary* fields — the canonical title, every localized title, the
+/// basename, and the built-in aliases (when enabled) — always dominate *secondary* fields (summary, path), so a title
 /// match outranks an entity that merely has the query in its file path.
 ///
 /// Shared with the smart-list pipeline (`smart_lists::results`) so browsing a
@@ -185,6 +186,7 @@ pub(crate) fn entity_match_score(entity: &EntityRecord, query: &str) -> Option<u
     let primary = std::iter::once(entity.summary.title.as_str())
         .chain(entity.summary.titles.values().map(String::as_str))
         .chain(std::iter::once(entity.summary.basename.as_str()))
+        .chain(entity.summary.aliases.iter().map(String::as_str))
         .map(|value| match_tier(value, query))
         .max()
         .unwrap_or(0);
@@ -429,6 +431,7 @@ mod tests {
             content_writable: None,
             daily_notes: None,
             tags: None,
+            aliases: None,
             types: vec![EntityTypeConfig {
                 id: "anime".to_string(),
                 label: "Anime".to_string(),
@@ -463,6 +466,7 @@ mod tests {
             basename: title.to_string(),
             external_refs: BTreeMap::new(),
             tags: Vec::new(),
+            aliases: Vec::new(),
             episode_progress: None,
             status: None,
             ratings: Vec::new(),

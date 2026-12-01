@@ -12,6 +12,7 @@ export const ConfigResponse = zod.object({
   "vaultRoot": zod.string().describe('Absolute vault root, used by the desktop runtime to resolve local assets\ndirectly from disk (the web runtime uses the `\/api\/assets` route instead).'),
   "assetRoot": zod.string().describe('Vault-relative directory where downloaded assets are stored.'),
   "tagsField": zod.string().nullish().describe('The resolved frontmatter key for the built-in tags field (configured via\n`tags.field`), or absent when the tags feature is disabled — it is opt-in,\nenabled only by setting `tags.field`. Clients use this for the tag editor,\nthe Library tag filter, and to hide tags from the generic \"Details\" view —\nand hide the tag UI entirely when it is absent.'),
+  "aliasesField": zod.string().nullish().describe('The resolved frontmatter key for the built-in aliases field (configured\nvia `aliases.field`), or absent when the opt-in aliases feature is\ndisabled. Clients use it for the alias editor, the detail header, and to\nhide aliases from the generic \"Details\" view.'),
   "types": zod.array(zod.object({
   "id": zod.string(),
   "label": zod.string(),

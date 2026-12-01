@@ -11,6 +11,7 @@ export const setEntityRatingResponseEntityDatesItemParsedOneMonthMin = 0;
 export const setEntityRatingResponseEntityDatesItemParsedOneDayMin = 0;
 
 export const setEntityRatingResponseEntityTagsDefault = [];
+export const setEntityRatingResponseEntityAliasesDefault = [];
 export const setEntityRatingResponseEntityEpisodeProgressOneWatchedMin = 0;
 
 export const setEntityRatingResponseEntityEpisodeProgressOneTotalMin = 0;
@@ -44,6 +45,7 @@ export const SetEntityRatingResponse = zod.object({
   "basename": zod.string(),
   "externalRefs": zod.record(zod.string(), zod.string()),
   "tags": zod.array(zod.string()).default(setEntityRatingResponseEntityTagsDefault).describe('The entity\'s built-in tags (the frontmatter `tags` list). Always present\n(empty when none) so clients can render it without a null check.'),
+  "aliases": zod.array(zod.string()).default(setEntityRatingResponseEntityAliasesDefault).describe('The entity\'s built-in aliases (alternate names, from the configured\n`aliases.field`). Always present (empty when none or disabled).'),
   "episodeProgress": zod.union([zod.object({
   "watched": zod.int().min(setEntityRatingResponseEntityEpisodeProgressOneWatchedMin),
   "total": zod.int().min(setEntityRatingResponseEntityEpisodeProgressOneTotalMin)

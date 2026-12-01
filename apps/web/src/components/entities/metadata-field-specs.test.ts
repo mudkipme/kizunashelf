@@ -40,7 +40,9 @@ describe("editableFieldSpecs relation suggestions", () => {
 
 describe("editableFieldSpecs built-in tags (opt-in)", () => {
   it("claims the configured tags key up front when the feature is enabled", () => {
-    const specs = editableFieldSpecs(undefined, {}, [], undefined, "en", ["cozy"], "labels");
+    const specs = editableFieldSpecs(undefined, {}, [], undefined, "en", {
+      tags: { key: "labels", label: "Tags", options: ["cozy"] },
+    });
     expect(specs[0]).toMatchObject({
       key: "labels",
       kind: "list",
@@ -50,16 +52,32 @@ describe("editableFieldSpecs built-in tags (opt-in)", () => {
   });
 
   it("treats a frontmatter key named tags as an ordinary unknown field when disabled", () => {
-    const specs = editableFieldSpecs(
-      undefined,
-      { tags: ["cozy"] },
-      [],
-      undefined,
-      "en",
-      [],
-      undefined,
-    );
+    const specs = editableFieldSpecs(undefined, { tags: ["cozy"] }, [], undefined, "en");
     expect(specs).toHaveLength(1);
     expect(specs[0]).toMatchObject({ key: "tags", kind: "list", configured: false });
+  });
+});
+
+describe("editableFieldSpecs built-in aliases (opt-in)", () => {
+  it("claims the configured aliases key as a free-entry list when enabled", () => {
+    const specs = editableFieldSpecs(undefined, { aka: ["AA"] }, [], undefined, "en", {
+      aliases: { key: "aka", label: "Aliases" },
+    });
+    expect(specs).toHaveLength(1);
+    expect(specs[0]).toMatchObject({
+      key: "aka",
+      label: "Aliases",
+      kind: "list",
+      options: [],
+      configured: true,
+    });
+  });
+
+  it("orders tags before aliases and renders each key once", () => {
+    const specs = editableFieldSpecs(undefined, {}, [], undefined, "en", {
+      tags: { key: "tags", label: "Tags", options: [] },
+      aliases: { key: "aliases", label: "Aliases" },
+    });
+    expect(specs.map((spec) => spec.key)).toEqual(["tags", "aliases"]);
   });
 });

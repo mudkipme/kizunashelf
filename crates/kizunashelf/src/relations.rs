@@ -264,6 +264,7 @@ mod tests {
             basename: title.to_string(),
             external_refs: BTreeMap::new(),
             tags: Vec::new(),
+            aliases: Vec::new(),
             episode_progress: None,
             status: None,
             ratings: Vec::new(),
@@ -316,6 +317,7 @@ mod tests {
             basename: title.to_string(),
             external_refs: BTreeMap::new(),
             tags: Vec::new(),
+            aliases: Vec::new(),
             episode_progress: None,
             status: None,
             ratings: Vec::new(),
@@ -397,6 +399,7 @@ mod tests {
             content_writable: None,
             daily_notes: None,
             tags: None,
+            aliases: None,
             types: vec![
                 entity_type("anime", "Anime", true),
                 entity_type("game", "Game", false),

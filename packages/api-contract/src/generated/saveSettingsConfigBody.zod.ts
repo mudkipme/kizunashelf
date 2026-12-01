@@ -22,6 +22,9 @@ export const SaveSettingsConfigBody = zod.object({
   "tags": zod.union([zod.object({
   "field": zod.string().nullish().describe('The frontmatter key holding the entity\'s tag list. Setting it enables the\ntags feature; absent (or empty) → tags are disabled vault-wide.')
 }).describe('Configuration for the built-in \*\*tags\*\* field — a universal, cross-type label\nlist. Tags are a vault-level \"well-known field\" and \*\*opt-in\*\*: the feature is\nactive only when `tags.field` names the frontmatter key, so the engine reads\nthe field name from config rather than hardcoding it. Without it, no tags are\nderived and clients hide the tag UI. A schema field that happens to share the\nconfigured name is ignored in favor of the built-in. This is a deliberate,\nnarrow extension of the schema-driven model — meaning still flows config →\nbehavior, just at the vault scope rather than the per-type scope.'),zod.null()]).optional(),
+  "aliases": zod.union([zod.object({
+  "field": zod.string().nullish().describe('The frontmatter key holding the entity\'s alias list. Setting it enables\nthe aliases feature; absent (or empty) → aliases are disabled vault-wide.')
+}).describe('Configuration for the built-in \*\*aliases\*\* field — alternate names for an\nentity, as in Obsidian\'s `aliases` property. Opt-in exactly like\n[`TagsConfig`]: the feature is active only when `aliases.field` names the\nfrontmatter key. When enabled, aliases are matched by search and resolve\nwikilinks\/relations whose target matches no note basename. A schema field\nthat happens to share the configured name is ignored in favor of the\nbuilt-in.'),zod.null()]).optional(),
   "types": zod.array(zod.object({
   "id": zod.string(),
   "label": zod.string(),

@@ -26,6 +26,7 @@ import { DailyNotesEditor } from "./settings-daily-notes";
 import { TypesSection } from "./settings-dialogs";
 import {
   cleanVaultConfig,
+  defaultAliases,
   defaultDailyNotes,
   defaultTags,
   joinPath,
@@ -119,6 +120,11 @@ export function SettingsEditor({
       id: "tags",
       title: t`Tags`,
       detail: config.tags ? config.tags.field?.trim() || t`On` : t`Off`,
+    },
+    {
+      id: "aliases",
+      title: t`Aliases`,
+      detail: config.aliases ? config.aliases.field?.trim() || t`On` : t`Off`,
     },
     {
       id: "types",
@@ -374,6 +380,46 @@ export function SettingsEditor({
             ) : (
               <EmptyConfigLine>
                 <Trans>Tags are disabled.</Trans>
+              </EmptyConfigLine>
+            )}
+          </SettingsSection>
+
+          <SettingsSection
+            id="aliases"
+            title={t`Aliases`}
+            description={t`Choose the frontmatter key used for alternate names. Aliases are searchable, and a link to an alias opens the entity when no note has that name.`}
+            summary={
+              <SummaryBadges
+                items={[config.aliases ? config.aliases.field?.trim() || t`on` : t`off`]}
+              />
+            }
+            action={
+              <OptionalToggle
+                enabled={Boolean(config.aliases)}
+                onEnable={() =>
+                  setConfig((current) => ({
+                    ...current,
+                    aliases: current.aliases ?? defaultAliases(),
+                  }))
+                }
+                onDisable={() => setConfig((current) => ({ ...current, aliases: null }))}
+              />
+            }
+          >
+            {config.aliases ? (
+              <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+                <TextField
+                  label={t`Frontmatter key`}
+                  value={config.aliases.field ?? ""}
+                  placeholder="aliases"
+                  onChange={(value) =>
+                    setConfig((current) => ({ ...current, aliases: { field: value } }))
+                  }
+                />
+              </div>
+            ) : (
+              <EmptyConfigLine>
+                <Trans>Aliases are disabled.</Trans>
               </EmptyConfigLine>
             )}
           </SettingsSection>

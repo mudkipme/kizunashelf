@@ -11,6 +11,7 @@ export const entityListResponseItemsItemDatesItemParsedOneMonthMin = 0;
 export const entityListResponseItemsItemDatesItemParsedOneDayMin = 0;
 
 export const entityListResponseItemsItemTagsDefault = [];
+export const entityListResponseItemsItemAliasesDefault = [];
 export const entityListResponseItemsItemEpisodeProgressOneWatchedMin = 0;
 
 export const entityListResponseItemsItemEpisodeProgressOneTotalMin = 0;
@@ -46,6 +47,7 @@ export const EntityListResponse = zod.object({
   "basename": zod.string(),
   "externalRefs": zod.record(zod.string(), zod.string()),
   "tags": zod.array(zod.string()).default(entityListResponseItemsItemTagsDefault).describe('The entity\'s built-in tags (the frontmatter `tags` list). Always present\n(empty when none) so clients can render it without a null check.'),
+  "aliases": zod.array(zod.string()).default(entityListResponseItemsItemAliasesDefault).describe('The entity\'s built-in aliases (alternate names, from the configured\n`aliases.field`). Always present (empty when none or disabled).'),
   "episodeProgress": zod.union([zod.object({
   "watched": zod.int().min(entityListResponseItemsItemEpisodeProgressOneWatchedMin),
   "total": zod.int().min(entityListResponseItemsItemEpisodeProgressOneTotalMin)

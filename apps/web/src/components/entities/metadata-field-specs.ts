@@ -17,34 +17,43 @@ import type {
   SeasonLanguage,
 } from "./metadata-types";
 
+/// The vault-scope built-in fields (opt-in via `tags.field` / `aliases.field`).
+/// Each is present only when its feature is enabled; `label` is a localized
+/// string from the caller (this module is not a component, so it cannot resolve
+/// translations itself).
+export type BuiltinFieldSpecs = {
+  /// Tags: a list with autocomplete over the vault's whole tag vocabulary.
+  tags?: { key: string; label: string; options: string[] };
+  /// Aliases: a free-entry list of alternate names.
+  aliases?: { key: string; label: string };
+};
+
 export function editableFieldSpecs(
   typeConfig: TypeConfig | undefined,
   frontmatter: FrontmatterDraft,
   relationSuggestions: EntitySummary[],
   onRelationSearch: RelationSuggestionSearch | undefined,
   language: string,
-  allTags: string[] = [],
-  // The configured tags key, or `undefined` when the opt-in tags feature is
-  // disabled (no `tags.field` in the vault config) — then no tags editor shows.
-  tagsFieldName: string | undefined = undefined,
-  // Display label for the built-in tags field; callers pass a localized string
-  // (this module is not a component, so it cannot resolve translations itself).
-  tagsLabel: string = "Tags",
+  builtins: BuiltinFieldSpecs = {},
 ) {
   const specs: EditableFieldSpec[] = [];
   const seen = new Set<string>();
 
-  // When enabled, the built-in tags field is always editable (a list with
-  // autocomplete over the whole tag vocabulary, plus free entry). Claim its key
-  // up front so a schema-configured or hand-written field of the same name isn't
+  // Enabled built-in fields are always editable lists. Claim their keys up front
+  // so a schema-configured or hand-written field of the same name isn't
   // rendered twice.
-  if (tagsFieldName) {
-    seen.add(tagsFieldName);
+  const builtinLists = [
+    builtins.tags,
+    builtins.aliases && { ...builtins.aliases, options: [] as string[] },
+  ];
+  for (const builtin of builtinLists) {
+    if (!builtin || seen.has(builtin.key)) continue;
+    seen.add(builtin.key);
     specs.push({
-      key: tagsFieldName,
-      label: tagsLabel,
+      key: builtin.key,
+      label: builtin.label,
       kind: "list",
-      options: allTags,
+      options: builtin.options,
       relationOptions: [],
       loadRelationOptions: undefined,
       seasonLanguage: "zh",

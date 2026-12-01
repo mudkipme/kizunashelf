@@ -177,6 +177,7 @@ pub(crate) async fn config(State(state): State<AppState>) -> ApiResult<ConfigRes
         vault_root: library.config.vault_root.clone(),
         asset_root: library.config.resolved_asset_root().to_string(),
         tags_field: library.config.tags_field().map(str::to_string),
+        aliases_field: library.config.aliases_field().map(str::to_string),
         types: library.config.types.clone(),
         creation_defaults,
     }))

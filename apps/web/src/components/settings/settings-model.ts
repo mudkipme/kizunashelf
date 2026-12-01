@@ -33,6 +33,8 @@ export function normalizeVaultConfig(vault?: VaultConfig): VaultConfig {
     // Tags are opt-in: the block's presence is the switch, mirroring dailyNotes
     // notes. A fresh vault starts with tags off.
     tags: vault?.tags ? { field: vault.tags.field ?? "" } : null,
+    // Aliases are opt-in the same way.
+    aliases: vault?.aliases ? { field: vault.aliases.field ?? "" } : null,
     types: vault ? (vault.types ?? []).map(normalizeEntityType) : base.types,
   };
 }
@@ -110,6 +112,7 @@ export function cleanVaultConfig(
           }
         : undefined,
       tags: config.tags?.field?.trim() ? { field: config.tags.field.trim() } : undefined,
+      aliases: config.aliases?.field?.trim() ? { field: config.aliases.field.trim() } : undefined,
       types: config.types.map((typeConfig) => ({
         id: typeConfig.id,
         label: typeConfig.label,
@@ -294,6 +297,7 @@ export function defaultVaultConfig(): VaultConfig {
     dailyNotes: defaultDailyNotes(),
     // Tags are opt-in — a fresh vault starts without them.
     tags: null,
+    aliases: null,
     types: [defaultEntityType()],
   };
 }
@@ -309,6 +313,11 @@ export function defaultDailyNotes(): DailyNotesConfig {
 /// Purely a starting value for the input — the user can rename it freely.
 export function defaultTags(): NonNullable<VaultConfig["tags"]> {
   return { field: "tags" };
+}
+
+/// Seed for enabling the opt-in aliases feature: Obsidian's `aliases` property.
+export function defaultAliases(): NonNullable<VaultConfig["aliases"]> {
+  return { field: "aliases" };
 }
 
 export function defaultEntityType(): EntityTypeConfig {

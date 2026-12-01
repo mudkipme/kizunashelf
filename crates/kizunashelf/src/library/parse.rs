@@ -2,12 +2,13 @@
 //! load, and the schema-driven field-name lookups the summary derivation needs.
 
 use super::frontmatter::{
-    date_values, external_refs, extract_summary, extract_tags, first_list_value, first_string,
-    parse_markdown, resolve_title, title_languages,
+    date_values, external_refs, extract_builtin_list, extract_summary, first_list_value,
+    first_string, parse_markdown, resolve_title, title_languages,
 };
 use super::relations::extract_body_links;
 use crate::types::{
-    DateRole, Entity, EntitySummary, EntityTypeConfig, FieldType, KizunaConfig, LibraryDiagnostic,
+    BuiltinFields, DateRole, Entity, EntitySummary, EntityTypeConfig, FieldType, KizunaConfig,
+    LibraryDiagnostic,
 };
 use crate::vfs::Vfs;
 use anyhow::{Context, Result};
@@ -35,7 +36,7 @@ pub(crate) async fn load_entity(
         .map_err(|error| anyhow::anyhow!("failed to read entity {}: {error}", summary.path))?;
     let mut entity = parse_entity(
         type_config,
-        config.tags_field(),
+        config.builtin_fields(),
         summary.path.clone(),
         bytes,
     )?
@@ -66,7 +67,7 @@ pub(super) struct EntityReadResult {
 /// don't re-scan.
 pub(super) fn parse_entity(
     type_config: &EntityTypeConfig,
-    tags_field: Option<&str>,
+    builtins: BuiltinFields<'_>,
     relative_path: String,
     bytes: Vec<u8>,
 ) -> Result<EntityReadResult> {
@@ -108,7 +109,8 @@ pub(super) fn parse_entity(
             &parsed.frontmatter,
             &field_names(type_config, FieldType::ExternalRef),
         ),
-        tags: extract_tags(&parsed.frontmatter, tags_field),
+        tags: extract_builtin_list(&parsed.frontmatter, builtins.tags),
+        aliases: extract_builtin_list(&parsed.frontmatter, builtins.aliases),
         episode_progress: crate::episodes::episode_section(type_config)
             .map(|section| crate::episodes::episode_progress(&parsed.body, section)),
         status: crate::status::resolve_status(type_config, &parsed.frontmatter),
@@ -251,7 +253,10 @@ mod tests {
     fn summary_of(type_config: &EntityTypeConfig, path: &str, raw: &str) -> EntitySummary {
         parse_entity(
             type_config,
-            Some("tags"),
+            BuiltinFields {
+                tags: Some("tags"),
+                aliases: Some("aliases"),
+            },
             path.to_string(),
             raw.as_bytes().to_vec(),
         )

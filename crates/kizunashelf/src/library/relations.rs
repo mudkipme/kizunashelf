@@ -162,9 +162,9 @@ fn relation_fields(config: &KizunaConfig, entity_type: &str) -> Vec<RelationFiel
         item.fields
             .iter()
             .filter(|field| field.field_type == FieldType::Relation)
-            // The built-in tags field is never a relation source, even if a schema
-            // field shares its (configurable) name.
-            .filter(|field| config.tags_field() != Some(field.field.as_str()))
+            // The built-in tags/aliases fields are never a relation source, even
+            // if a schema field shares their (configurable) name.
+            .filter(|field| !config.is_builtin_field(&field.field))
     }) {
         if !fields
             .iter()
@@ -283,6 +283,13 @@ fn daily_note_wikilinks(raw: &str) -> Vec<String> {
     body_wikilinks(&crate::markdown::strip_fenced_code(&strip_frontmatter(raw)))
 }
 
+/// The wikilink-target index [`find_target`] resolves against: every entity
+/// keyed by its normalized basename, plus — when the opt-in aliases feature is
+/// enabled — by each normalized alias. Basenames always win: an alias key is
+/// added only when no entity has that basename, so enabling aliases never
+/// re-points a link that already resolves to a note by its filename (the way
+/// Obsidian resolves it). Several entities sharing an alias all land under that
+/// key, and [`find_target`]'s usual path/type disambiguation picks among them.
 pub fn normalized_entity_basename_index(
     records: &[EntityRecord],
 ) -> HashMap<String, Vec<&EntityRecord>> {
@@ -292,6 +299,17 @@ pub fn normalized_entity_basename_index(
             .entry(normalize_wikilink_target(&record.summary.basename))
             .or_default()
             .push(record);
+    }
+    let basename_keys: HashSet<String> = by_basename.keys().cloned().collect();
+    for record in records {
+        let mut own_keys = HashSet::new();
+        for alias in &record.summary.aliases {
+            let key = normalize_wikilink_target(alias);
+            if key.is_empty() || basename_keys.contains(&key) || !own_keys.insert(key.clone()) {
+                continue;
+            }
+            by_basename.entry(key).or_default().push(record);
+        }
     }
     by_basename
 }

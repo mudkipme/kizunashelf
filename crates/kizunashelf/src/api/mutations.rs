@@ -570,9 +570,18 @@ async fn update_rename_backlinks(
     // here is the renamed entity's own outbound edge mirrored. Self-references
     // are handled separately against the freshly written file, so the renamed
     // entity is skipped as a source here.
+    //
+    // Only links that name the old *basename* are rewritten: a link that
+    // resolved through one of the entity's aliases still resolves after the
+    // rename (aliases live in its frontmatter), so it is left as written.
+    let old_key = normalize_wikilink_target(old_basename);
+    let names_old_basename = |target: &str| normalize_wikilink_target(target) == old_key;
     let mut per_file: HashMap<String, HashSet<String>> = HashMap::new();
     for relation in library.relations_to(old_id) {
-        if relation.direction != RelationDirection::Out || relation.source_id == old_id {
+        if relation.direction != RelationDirection::Out
+            || relation.source_id == old_id
+            || !names_old_basename(&relation.target_title)
+        {
             continue;
         }
         let Some(path) = rename_source_path(library, &relation.source_id) else {
@@ -625,8 +634,9 @@ async fn update_rename_backlinks(
         for path in list_paths {
             let changed = rewrite_file_best_effort(guard, vfs, &path, |raw| {
                 rewrite_wikilinks_matching(raw, new_basename, |target| {
-                    find_target(target, None, &by_basename)
-                        .is_some_and(|record| record.summary.id == old_id)
+                    names_old_basename(target)
+                        && find_target(target, None, &by_basename)
+                            .is_some_and(|record| record.summary.id == old_id)
                 })
             })
             .await;

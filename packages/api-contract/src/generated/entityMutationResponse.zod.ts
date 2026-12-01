@@ -11,6 +11,7 @@ export const entityMutationResponseEntityDatesItemParsedOneMonthMin = 0;
 export const entityMutationResponseEntityDatesItemParsedOneDayMin = 0;
 
 export const entityMutationResponseEntityTagsDefault = [];
+export const entityMutationResponseEntityAliasesDefault = [];
 export const entityMutationResponseEntityEpisodeProgressOneWatchedMin = 0;
 
 export const entityMutationResponseEntityEpisodeProgressOneTotalMin = 0;
@@ -48,6 +49,7 @@ export const EntityMutationResponse = zod.object({
   "basename": zod.string(),
   "externalRefs": zod.record(zod.string(), zod.string()),
   "tags": zod.array(zod.string()).default(entityMutationResponseEntityTagsDefault).describe('The entity\'s built-in tags (the frontmatter `tags` list). Always present\n(empty when none) so clients can render it without a null check.'),
+  "aliases": zod.array(zod.string()).default(entityMutationResponseEntityAliasesDefault).describe('The entity\'s built-in aliases (alternate names, from the configured\n`aliases.field`). Always present (empty when none or disabled).'),
   "episodeProgress": zod.union([zod.object({
   "watched": zod.int().min(entityMutationResponseEntityEpisodeProgressOneWatchedMin),
   "total": zod.int().min(entityMutationResponseEntityEpisodeProgressOneTotalMin)

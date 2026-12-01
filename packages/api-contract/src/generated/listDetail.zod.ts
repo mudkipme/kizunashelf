@@ -11,6 +11,7 @@ export const listDetailSectionsItemItemsItemEntityOneDatesItemParsedOneMonthMin 
 export const listDetailSectionsItemItemsItemEntityOneDatesItemParsedOneDayMin = 0;
 
 export const listDetailSectionsItemItemsItemEntityOneTagsDefault = [];
+export const listDetailSectionsItemItemsItemEntityOneAliasesDefault = [];
 export const listDetailSectionsItemItemsItemEntityOneEpisodeProgressOneWatchedMin = 0;
 
 export const listDetailSectionsItemItemsItemEntityOneEpisodeProgressOneTotalMin = 0;
@@ -54,6 +55,7 @@ export const ListDetail = zod.object({
   "basename": zod.string(),
   "externalRefs": zod.record(zod.string(), zod.string()),
   "tags": zod.array(zod.string()).default(listDetailSectionsItemItemsItemEntityOneTagsDefault).describe('The entity\'s built-in tags (the frontmatter `tags` list). Always present\n(empty when none) so clients can render it without a null check.'),
+  "aliases": zod.array(zod.string()).default(listDetailSectionsItemItemsItemEntityOneAliasesDefault).describe('The entity\'s built-in aliases (alternate names, from the configured\n`aliases.field`). Always present (empty when none or disabled).'),
   "episodeProgress": zod.union([zod.object({
   "watched": zod.int().min(listDetailSectionsItemItemsItemEntityOneEpisodeProgressOneWatchedMin),
   "total": zod.int().min(listDetailSectionsItemItemsItemEntityOneEpisodeProgressOneTotalMin)

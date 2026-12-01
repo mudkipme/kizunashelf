@@ -642,6 +642,7 @@ mod log_write_tests {
                 }),
             }),
             tags: None,
+            aliases: None,
             types: Vec::new(),
         }
     }

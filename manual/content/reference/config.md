@@ -16,7 +16,7 @@ There are two kinds of configuration:
 | [Types & fields](./schema.md) | The config.yaml document: top-level keys, entity types, filename config, field definitions, and design guidelines. |
 | [Titles, dates & status](./titles-dates-status.md) | Title resolution, the language preference, date roles, seasons, and the canonical status model. |
 | [External metadata & import](./external.md) | Provider wiring (`externalRef`, `externalFields`, `bodySections`), episode tracking and sync, Quick Capture, and library import. |
-| [Home, tags & daily notes](./home-tags-daily-notes.md) | Home smart-list metadata, the built-in tags field, daily notes and logging. |
+| [Home, tags, aliases & daily notes](./home-tags-daily-notes.md) | Home smart-list metadata, the built-in tags and aliases fields, daily notes and logging. |
 | [Field types & roles](./field-types.md) | Every `fieldType` and role enum (generated from the app). |
 | [External providers](./providers.md) | Every provider, its credentials, types, and mappable fields (generated from the app). |
 | [Web server](./web-server.md) | Environment variables, authentication, logs, and caches. |

@@ -11,6 +11,7 @@ export const assetDownloadResponseEntityDatesItemParsedOneMonthMin = 0;
 export const assetDownloadResponseEntityDatesItemParsedOneDayMin = 0;
 
 export const assetDownloadResponseEntityTagsDefault = [];
+export const assetDownloadResponseEntityAliasesDefault = [];
 export const assetDownloadResponseEntityEpisodeProgressOneWatchedMin = 0;
 
 export const assetDownloadResponseEntityEpisodeProgressOneTotalMin = 0;
@@ -44,6 +45,7 @@ export const AssetDownloadResponse = zod.object({
   "basename": zod.string(),
   "externalRefs": zod.record(zod.string(), zod.string()),
   "tags": zod.array(zod.string()).default(assetDownloadResponseEntityTagsDefault).describe('The entity\'s built-in tags (the frontmatter `tags` list). Always present\n(empty when none) so clients can render it without a null check.'),
+  "aliases": zod.array(zod.string()).default(assetDownloadResponseEntityAliasesDefault).describe('The entity\'s built-in aliases (alternate names, from the configured\n`aliases.field`). Always present (empty when none or disabled).'),
   "episodeProgress": zod.union([zod.object({
   "watched": zod.int().min(assetDownloadResponseEntityEpisodeProgressOneWatchedMin),
   "total": zod.int().min(assetDownloadResponseEntityEpisodeProgressOneTotalMin)

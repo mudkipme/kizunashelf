@@ -448,7 +448,7 @@ async fn read_entities_for_type(
         // file must never take every endpoint down.
         let parsed = match parse_entity(
             type_config,
-            config.tags_field(),
+            config.builtin_fields(),
             relative_path.clone(),
             bytes,
         ) {

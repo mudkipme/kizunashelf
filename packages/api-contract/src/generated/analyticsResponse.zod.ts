@@ -39,6 +39,7 @@ export const analyticsResponseDataQualityMissingCoverItemDatesItemParsedOneMonth
 export const analyticsResponseDataQualityMissingCoverItemDatesItemParsedOneDayMin = 0;
 
 export const analyticsResponseDataQualityMissingCoverItemTagsDefault = [];
+export const analyticsResponseDataQualityMissingCoverItemAliasesDefault = [];
 export const analyticsResponseDataQualityMissingCoverItemEpisodeProgressOneWatchedMin = 0;
 
 export const analyticsResponseDataQualityMissingCoverItemEpisodeProgressOneTotalMin = 0;
@@ -51,6 +52,7 @@ export const analyticsResponseDataQualityMissingExternalRefsItemDatesItemParsedO
 export const analyticsResponseDataQualityMissingExternalRefsItemDatesItemParsedOneDayMin = 0;
 
 export const analyticsResponseDataQualityMissingExternalRefsItemTagsDefault = [];
+export const analyticsResponseDataQualityMissingExternalRefsItemAliasesDefault = [];
 export const analyticsResponseDataQualityMissingExternalRefsItemEpisodeProgressOneWatchedMin = 0;
 
 export const analyticsResponseDataQualityMissingExternalRefsItemEpisodeProgressOneTotalMin = 0;
@@ -63,6 +65,7 @@ export const analyticsResponseDataQualityIsolatedItemDatesItemParsedOneMonthMin 
 export const analyticsResponseDataQualityIsolatedItemDatesItemParsedOneDayMin = 0;
 
 export const analyticsResponseDataQualityIsolatedItemTagsDefault = [];
+export const analyticsResponseDataQualityIsolatedItemAliasesDefault = [];
 export const analyticsResponseDataQualityIsolatedItemEpisodeProgressOneWatchedMin = 0;
 
 export const analyticsResponseDataQualityIsolatedItemEpisodeProgressOneTotalMin = 0;
@@ -139,6 +142,7 @@ export const AnalyticsResponse = zod.object({
   "basename": zod.string(),
   "externalRefs": zod.record(zod.string(), zod.string()),
   "tags": zod.array(zod.string()).default(analyticsResponseDataQualityMissingCoverItemTagsDefault).describe('The entity\'s built-in tags (the frontmatter `tags` list). Always present\n(empty when none) so clients can render it without a null check.'),
+  "aliases": zod.array(zod.string()).default(analyticsResponseDataQualityMissingCoverItemAliasesDefault).describe('The entity\'s built-in aliases (alternate names, from the configured\n`aliases.field`). Always present (empty when none or disabled).'),
   "episodeProgress": zod.union([zod.object({
   "watched": zod.int().min(analyticsResponseDataQualityMissingCoverItemEpisodeProgressOneWatchedMin),
   "total": zod.int().min(analyticsResponseDataQualityMissingCoverItemEpisodeProgressOneTotalMin)
@@ -180,6 +184,7 @@ export const AnalyticsResponse = zod.object({
   "basename": zod.string(),
   "externalRefs": zod.record(zod.string(), zod.string()),
   "tags": zod.array(zod.string()).default(analyticsResponseDataQualityMissingExternalRefsItemTagsDefault).describe('The entity\'s built-in tags (the frontmatter `tags` list). Always present\n(empty when none) so clients can render it without a null check.'),
+  "aliases": zod.array(zod.string()).default(analyticsResponseDataQualityMissingExternalRefsItemAliasesDefault).describe('The entity\'s built-in aliases (alternate names, from the configured\n`aliases.field`). Always present (empty when none or disabled).'),
   "episodeProgress": zod.union([zod.object({
   "watched": zod.int().min(analyticsResponseDataQualityMissingExternalRefsItemEpisodeProgressOneWatchedMin),
   "total": zod.int().min(analyticsResponseDataQualityMissingExternalRefsItemEpisodeProgressOneTotalMin)
@@ -221,6 +226,7 @@ export const AnalyticsResponse = zod.object({
   "basename": zod.string(),
   "externalRefs": zod.record(zod.string(), zod.string()),
   "tags": zod.array(zod.string()).default(analyticsResponseDataQualityIsolatedItemTagsDefault).describe('The entity\'s built-in tags (the frontmatter `tags` list). Always present\n(empty when none) so clients can render it without a null check.'),
+  "aliases": zod.array(zod.string()).default(analyticsResponseDataQualityIsolatedItemAliasesDefault).describe('The entity\'s built-in aliases (alternate names, from the configured\n`aliases.field`). Always present (empty when none or disabled).'),
   "episodeProgress": zod.union([zod.object({
   "watched": zod.int().min(analyticsResponseDataQualityIsolatedItemEpisodeProgressOneWatchedMin),
   "total": zod.int().min(analyticsResponseDataQualityIsolatedItemEpisodeProgressOneTotalMin)

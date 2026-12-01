@@ -53,6 +53,7 @@ fn config() -> KizunaConfig {
         content_writable: None,
         daily_notes: None,
         tags: None,
+        aliases: None,
         types: vec![EntityTypeConfig {
             id: "anime".to_string(),
             label: "Anime".to_string(),
@@ -91,6 +92,7 @@ fn record(id: &str, title: &str, frontmatter: serde_json::Value) -> EntityRecord
             basename: title.to_string(),
             external_refs: BTreeMap::new(),
             tags: Vec::new(),
+            aliases: Vec::new(),
             episode_progress: None,
             status: None,
             ratings: Vec::new(),

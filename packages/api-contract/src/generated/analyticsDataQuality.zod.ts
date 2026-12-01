@@ -11,6 +11,7 @@ export const analyticsDataQualityMissingCoverItemDatesItemParsedOneMonthMin = 0;
 export const analyticsDataQualityMissingCoverItemDatesItemParsedOneDayMin = 0;
 
 export const analyticsDataQualityMissingCoverItemTagsDefault = [];
+export const analyticsDataQualityMissingCoverItemAliasesDefault = [];
 export const analyticsDataQualityMissingCoverItemEpisodeProgressOneWatchedMin = 0;
 
 export const analyticsDataQualityMissingCoverItemEpisodeProgressOneTotalMin = 0;
@@ -23,6 +24,7 @@ export const analyticsDataQualityMissingExternalRefsItemDatesItemParsedOneMonthM
 export const analyticsDataQualityMissingExternalRefsItemDatesItemParsedOneDayMin = 0;
 
 export const analyticsDataQualityMissingExternalRefsItemTagsDefault = [];
+export const analyticsDataQualityMissingExternalRefsItemAliasesDefault = [];
 export const analyticsDataQualityMissingExternalRefsItemEpisodeProgressOneWatchedMin = 0;
 
 export const analyticsDataQualityMissingExternalRefsItemEpisodeProgressOneTotalMin = 0;
@@ -35,6 +37,7 @@ export const analyticsDataQualityIsolatedItemDatesItemParsedOneMonthMin = 0;
 export const analyticsDataQualityIsolatedItemDatesItemParsedOneDayMin = 0;
 
 export const analyticsDataQualityIsolatedItemTagsDefault = [];
+export const analyticsDataQualityIsolatedItemAliasesDefault = [];
 export const analyticsDataQualityIsolatedItemEpisodeProgressOneWatchedMin = 0;
 
 export const analyticsDataQualityIsolatedItemEpisodeProgressOneTotalMin = 0;
@@ -68,6 +71,7 @@ export const AnalyticsDataQuality = zod.object({
   "basename": zod.string(),
   "externalRefs": zod.record(zod.string(), zod.string()),
   "tags": zod.array(zod.string()).default(analyticsDataQualityMissingCoverItemTagsDefault).describe('The entity\'s built-in tags (the frontmatter `tags` list). Always present\n(empty when none) so clients can render it without a null check.'),
+  "aliases": zod.array(zod.string()).default(analyticsDataQualityMissingCoverItemAliasesDefault).describe('The entity\'s built-in aliases (alternate names, from the configured\n`aliases.field`). Always present (empty when none or disabled).'),
   "episodeProgress": zod.union([zod.object({
   "watched": zod.int().min(analyticsDataQualityMissingCoverItemEpisodeProgressOneWatchedMin),
   "total": zod.int().min(analyticsDataQualityMissingCoverItemEpisodeProgressOneTotalMin)
@@ -109,6 +113,7 @@ export const AnalyticsDataQuality = zod.object({
   "basename": zod.string(),
   "externalRefs": zod.record(zod.string(), zod.string()),
   "tags": zod.array(zod.string()).default(analyticsDataQualityMissingExternalRefsItemTagsDefault).describe('The entity\'s built-in tags (the frontmatter `tags` list). Always present\n(empty when none) so clients can render it without a null check.'),
+  "aliases": zod.array(zod.string()).default(analyticsDataQualityMissingExternalRefsItemAliasesDefault).describe('The entity\'s built-in aliases (alternate names, from the configured\n`aliases.field`). Always present (empty when none or disabled).'),
   "episodeProgress": zod.union([zod.object({
   "watched": zod.int().min(analyticsDataQualityMissingExternalRefsItemEpisodeProgressOneWatchedMin),
   "total": zod.int().min(analyticsDataQualityMissingExternalRefsItemEpisodeProgressOneTotalMin)
@@ -150,6 +155,7 @@ export const AnalyticsDataQuality = zod.object({
   "basename": zod.string(),
   "externalRefs": zod.record(zod.string(), zod.string()),
   "tags": zod.array(zod.string()).default(analyticsDataQualityIsolatedItemTagsDefault).describe('The entity\'s built-in tags (the frontmatter `tags` list). Always present\n(empty when none) so clients can render it without a null check.'),
+  "aliases": zod.array(zod.string()).default(analyticsDataQualityIsolatedItemAliasesDefault).describe('The entity\'s built-in aliases (alternate names, from the configured\n`aliases.field`). Always present (empty when none or disabled).'),
   "episodeProgress": zod.union([zod.object({
   "watched": zod.int().min(analyticsDataQualityIsolatedItemEpisodeProgressOneWatchedMin),
   "total": zod.int().min(analyticsDataQualityIsolatedItemEpisodeProgressOneTotalMin)

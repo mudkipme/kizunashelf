@@ -19,8 +19,11 @@ export function useVisibleFrontmatterEntries(
   relationGroups: Array<{ field: string; items: Relation[] }>,
   typeConfig?: TypeConfig,
 ) {
-  const tagsFieldName = useQuery(configQuery()).data?.tagsField ?? undefined;
-  return visibleFrontmatterEntries(entity, relationGroups, typeConfig, tagsFieldName);
+  const config = useQuery(configQuery()).data;
+  const builtinKeys = [config?.tagsField, config?.aliasesField].filter((key): key is string =>
+    Boolean(key),
+  );
+  return visibleFrontmatterEntries(entity, relationGroups, typeConfig, builtinKeys);
 }
 
 export function FrontmatterPanel({
@@ -66,12 +69,12 @@ function visibleFrontmatterEntries(
   entity: Entity,
   relationGroups: Array<{ field: string; items: Relation[] }>,
   typeConfig: TypeConfig | undefined,
-  tagsFieldName: string | undefined,
+  builtinKeys: string[],
 ): Array<[string, FrontmatterValue | undefined]> {
   const hiddenKeys = new Set<string>([
-    // When the opt-in tags feature is enabled, tags have their own display next
-    // to the type chip; never in "Details". Disabled → no key to hide.
-    ...(tagsFieldName ? [tagsFieldName] : []),
+    // The enabled built-in fields (tags, aliases) have their own display in the
+    // detail header; never in "Details". Disabled → no key to hide.
+    ...builtinKeys,
     ...fieldsByType(typeConfig, "title").map((field) => field.field),
     // The status field shows as a badge in the header — not repeated in "Details".
     ...configFields(typeConfig)

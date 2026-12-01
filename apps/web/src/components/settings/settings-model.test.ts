@@ -138,6 +138,13 @@ describe("normalizeVaultConfig", () => {
     });
   });
 
+  it("keeps aliases disabled (null) unless the config carries an aliases block", () => {
+    expect(normalizeVaultConfig(vault({ types: [] })).aliases).toBeNull();
+    expect(normalizeVaultConfig(vault({ aliases: { field: "aka" }, types: [] })).aliases).toEqual({
+      field: "aka",
+    });
+  });
+
   it("fills field-level defaults (seasonLanguage, null roles, empty lists)", () => {
     const result = normalizeVaultConfig(
       vault({ types: [type({ fields: [field({ field: "title", fieldType: "title" })] })] }),
@@ -178,6 +185,14 @@ describe("cleanVaultConfig", () => {
     // A blank key means disabled in the core, so it saves as no block at all.
     expect(cleanedVault(vault({ tags: { field: "  " }, types: [] })).tags).toBeUndefined();
     expect(cleanedVault(vault({ tags: null, types: [] })).tags).toBeUndefined();
+  });
+
+  it("saves an aliases block only with a non-blank key (trimmed)", () => {
+    expect(cleanedVault(vault({ aliases: { field: " aka " }, types: [] })).aliases).toEqual({
+      field: "aka",
+    });
+    expect(cleanedVault(vault({ aliases: { field: "" }, types: [] })).aliases).toBeUndefined();
+    expect(cleanedVault(vault({ aliases: null, types: [] })).aliases).toBeUndefined();
   });
 
   it("drops fields with an empty name", () => {
