@@ -121,8 +121,8 @@ importers:
         specifier: ^6.12.0
         version: 6.12.0(esbuild@0.28.2)(rolldown@1.3.4)(supports-color@10.2.2)
       '@lingui/vite-plugin':
-        specifier: ^6.6.0
-        version: 6.6.0(@babel/core@8.1.3)(@lingui/babel-plugin-lingui-macro@6.10.0(@babel/core@8.1.3))(@rolldown/plugin-babel@0.3.1(@babel/core@8.1.3)(@babel/plugin-transform-runtime@7.29.7(@babel/core@8.1.3)(supports-color@10.2.2))(@babel/runtime@7.29.7)(rolldown@1.3.4)(vite@8.4.0(@types/node@26.4.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.21.0)(yaml@2.9.0)))(esbuild@0.28.2)(rolldown@1.3.4)(supports-color@10.2.2)(vite@8.4.0(@types/node@26.4.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.21.0)(yaml@2.9.0))
+        specifier: ^6.12.0
+        version: 6.12.0(@babel/core@8.1.3)(@lingui/babel-plugin-lingui-macro@6.10.0(@babel/core@8.1.3))(@rolldown/plugin-babel@0.3.1(@babel/core@8.1.3)(@babel/plugin-transform-runtime@7.29.7(@babel/core@8.1.3)(supports-color@10.2.2))(@babel/runtime@7.29.7)(rolldown@1.3.4)(vite@8.4.0(@types/node@26.4.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.21.0)(yaml@2.9.0)))(esbuild@0.28.2)(rolldown@1.3.4)(supports-color@10.2.2)(vite@8.4.0(@types/node@26.4.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.21.0)(yaml@2.9.0))
       '@rolldown/plugin-babel':
         specifier: ^0.3.1
         version: 0.3.1(@babel/core@8.1.3)(@babel/plugin-transform-runtime@7.29.7(@babel/core@8.1.3)(supports-color@10.2.2))(@babel/runtime@7.29.7)(rolldown@1.3.4)(vite@8.4.0(@types/node@26.4.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.21.0)(yaml@2.9.0))
@@ -2031,10 +2031,6 @@ packages:
     resolution: {integrity: sha512-myPdUHwEFY1OUhn3PKSqkmyl55a+Htzae7F1ksiS9dCjsxQQYvjC3LoCeLQadKrhu+PbG0zOUPQ/vF+ZWt1wJw==}
     engines: {node: '>=22.19.0'}
 
-  '@lingui/babel-plugin-extract-messages@6.6.0':
-    resolution: {integrity: sha512-QfCS4SjZYvVZFaiF44e/mLsdzCqQvRSGoVJWkb8nc51FkNpOZkwFLiwLtRnWgvm0ce7GeG51czMsG7RFPPCXqw==}
-    engines: {node: '>=22.19.0'}
-
   '@lingui/babel-plugin-lingui-macro@6.10.0':
     resolution: {integrity: sha512-g9COw73hIICzmu4glu0CpwPWymEmcYCVZAOX6EyvtRLGQRCtNAuP/33ClcqW0c1NsE7wwKL/TYy3g5kCGrYdUg==}
     engines: {node: '>=22.19.0'}
@@ -2062,33 +2058,8 @@ packages:
       '@babel/core':
         optional: true
 
-  '@lingui/babel-plugin-lingui-macro@6.6.0':
-    resolution: {integrity: sha512-FEBrnIx66lAeD9LGueRIen8IEj+aT7bDaMVmPNIITQNBCm2iC4mNcUtEV1/rAaVpfKKnh5uTdQowWmddB2D7iw==}
-    engines: {node: '>=22.19.0'}
-    peerDependencies:
-      '@babel/core': ^7.20.12 || ^8.0.0
-      '@babel/types': ^7.20.7 || ^8.0.0
-    peerDependenciesMeta:
-      '@babel/core':
-        optional: true
-      '@babel/types':
-        optional: true
-
   '@lingui/cli@6.12.0':
     resolution: {integrity: sha512-XXUC7ii3EP9GtG3KxZds4W59Wl2LUxuNxy6bSjCr5o27RTf7UUz66f0wtk+ohuMwtin7lTQNYVZ8tSrXTMACOw==}
-    engines: {node: '>=22.19.0'}
-    hasBin: true
-    peerDependencies:
-      esbuild: ^0.28.1
-      rolldown: ^1.0.0
-    peerDependenciesMeta:
-      esbuild:
-        optional: true
-      rolldown:
-        optional: true
-
-  '@lingui/cli@6.6.0':
-    resolution: {integrity: sha512-XtsWns8/m5Rtj+Gwr9j3SqPTk9bVztAbdJ6cbDG2qDFwSpGiXLxqxhqbam4cywjlxYMudsyNQ7E6DPPSgL4x8Q==}
     engines: {node: '>=22.19.0'}
     hasBin: true
     peerDependencies:
@@ -2112,10 +2083,6 @@ packages:
     resolution: {integrity: sha512-A4Xcip2Mcgd0iN/rs3RpxDc8MPlYiET9elP44knC7IVpJwH5zb7feK8NFsdtFQ3YlJebdLz6Qk6zjrCbq5TZKg==}
     engines: {node: '>=22.19.0'}
 
-  '@lingui/conf@6.6.0':
-    resolution: {integrity: sha512-4NUxQh6VXZSBocAKATuJJ6+dOF/M3OTd5WtbND7eSi5tZtVKF0qFMcKFfx8aiUJFo+KP/wYnBBiDPvPLkJvqcA==}
-    engines: {node: '>=22.19.0'}
-
   '@lingui/core@6.10.1':
     resolution: {integrity: sha512-s2b2yyXBwNFdKz5r3S9zaGLlJpSTH3+k+q0RGQr/TbjoTDsuTCMbHHT6stTWj377/4p/E3UTOrIy7r7J5jTGUA==}
     engines: {node: '>=22.19.0'}
@@ -2134,21 +2101,8 @@ packages:
       babel-plugin-macros:
         optional: true
 
-  '@lingui/core@6.6.0':
-    resolution: {integrity: sha512-vqL7LkU2iDAHcaHYzFGbdYovHLdHamG0Zh7r5F9O7C1J1sEPZSMQfkddk2FFeSZHy5j7Na7hzIGGJTZutgiZRg==}
-    engines: {node: '>=22.19.0'}
-    peerDependencies:
-      babel-plugin-macros: 2 || 3
-    peerDependenciesMeta:
-      babel-plugin-macros:
-        optional: true
-
   '@lingui/format-po@6.12.0':
     resolution: {integrity: sha512-rdMwkwmoVv5gfG4k7nVjbmIdv/4F3WkiCyW2Ur0s1+5oVGVZz7OYbo/i5QiVQnCHy8c/wi+hBFsZwqiZQxL9eg==}
-    engines: {node: '>=22.19.0'}
-
-  '@lingui/format-po@6.6.0':
-    resolution: {integrity: sha512-vOUYBYC+81Gl/tJWqEMM2ah+W06M3zWjb78qNwRtl3UhNhoDbduZpNayDQ7RoEA9NtxNQ75Fx7946+0GPnHy7Q==}
     engines: {node: '>=22.19.0'}
 
   '@lingui/message-utils@6.10.0':
@@ -2161,10 +2115,6 @@ packages:
 
   '@lingui/message-utils@6.12.0':
     resolution: {integrity: sha512-WIRy9tnthJVudnEcNdnNNh2ZMyeSoM1eTrB8BDK5A/+BefWoHSH/Pue7wEAhRlepPgVNp+lv+/ax5O16EEqlBg==}
-    engines: {node: '>=22.19.0'}
-
-  '@lingui/message-utils@6.6.0':
-    resolution: {integrity: sha512-XkEcuMjIUjq7KZfTe83jP6UWQvKskpae/Ve7E8M8HEJ3TujHIPLzKn/quEmot6pKRtGwYxQzktGRfs2sPcZaqg==}
     engines: {node: '>=22.19.0'}
 
   '@lingui/native-tools-android-arm64@0.2.0':
@@ -2241,13 +2191,13 @@ packages:
       babel-plugin-macros:
         optional: true
 
-  '@lingui/vite-plugin@6.6.0':
-    resolution: {integrity: sha512-1kZMeGNk5hYQzrEPA3RcXQKb106VC26GqxpXpjVIhS4r2sT4c4gztk70T65VSwyZ7Uyc1pIpXxys3uY2DTfHKw==}
+  '@lingui/vite-plugin@6.12.0':
+    resolution: {integrity: sha512-Xw/TXWixlOURVdl9nqxYFlHgLyGh33HUJDf0jCvB6axkTrlihdLn0xkXPjuhzLcrJBGT1Lldf9FGevXoXEaJeg==}
     engines: {node: '>=22.19.0'}
     peerDependencies:
       '@babel/core': ^7.29.0 || ^8.0.0
       '@lingui/babel-plugin-lingui-macro': ^5 || ^6
-      '@rolldown/plugin-babel': ^0.1.7 || ^0.2.0
+      '@rolldown/plugin-babel': ^0.1.7 || ^0.2.0 || ^0.3.0
       rolldown: ^1.0.0-rc.5
       vite: ^6.3.0 || ^7 || ^8
     peerDependenciesMeta:
@@ -7489,11 +7439,6 @@ packages:
     resolution: {integrity: sha512-llQsMLSUDUPT44jdrU/O37qlnifitDP+ZwrmmZcoSKyLKvtZxpyV0n2/bD/N4tBAAZ/gJEdZU7KMraoK1+XYAg==}
     engines: {node: '>= 0.10'}
 
-  pseudolocale@2.3.0:
-    resolution: {integrity: sha512-2RfZuwSSZ8sopelTIIZ2JhmO4GLnHflJQBmtMPF2APWEtmfKOsvqCIWsi8KQJ6EQ0D0+zVllPnLLGijUauSlqw==}
-    engines: {node: '>=16.0.0'}
-    hasBin: true
-
   pseudolocale@3.1.0:
     resolution: {integrity: sha512-jBidehQu5WO8zbFUod0ETJYoVPxZ0ixsdI9B8ilkE0eA+YTydxHA7ujNdU4YhTexD5yH5Griv9r5CuXx+nwFUA==}
     engines: {node: '>=24.0.0'}
@@ -11598,10 +11543,6 @@ snapshots:
     dependencies:
       '@lingui/conf': 6.12.0
 
-  '@lingui/babel-plugin-extract-messages@6.6.0':
-    dependencies:
-      '@lingui/conf': 6.6.0
-
   '@lingui/babel-plugin-lingui-macro@6.10.0(@babel/core@8.1.3)':
     dependencies:
       '@lingui/conf': 6.10.0
@@ -11622,14 +11563,6 @@ snapshots:
       '@lingui/message-utils': 6.12.0
     optionalDependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
-
-  '@lingui/babel-plugin-lingui-macro@6.6.0(@babel/core@7.29.7(supports-color@10.2.2))(@babel/types@7.29.8)':
-    dependencies:
-      '@lingui/conf': 6.6.0
-      '@lingui/message-utils': 6.6.0
-    optionalDependencies:
-      '@babel/core': 7.29.7(supports-color@10.2.2)
-      '@babel/types': 7.29.8
 
   '@lingui/cli@6.12.0(esbuild@0.28.2)(rolldown@1.3.4)(supports-color@10.2.2)':
     dependencies:
@@ -11662,36 +11595,6 @@ snapshots:
       - babel-plugin-macros
       - supports-color
 
-  '@lingui/cli@6.6.0(esbuild@0.28.2)(rolldown@1.3.4)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 7.29.7(supports-color@10.2.2)
-      '@babel/generator': 7.29.8
-      '@babel/parser': 7.29.8
-      '@babel/types': 7.29.8
-      '@lingui/babel-plugin-extract-messages': 6.6.0
-      '@lingui/babel-plugin-lingui-macro': 6.6.0(@babel/core@7.29.7(supports-color@10.2.2))(@babel/types@7.29.8)
-      '@lingui/conf': 6.6.0
-      '@lingui/core': 6.6.0(@babel/core@7.29.7(supports-color@10.2.2))(@babel/types@7.29.8)
-      '@lingui/format-po': 6.6.0
-      '@lingui/message-utils': 6.6.0
-      chokidar: 5.0.0
-      cli-table3: 0.6.5
-      commander: 14.0.3
-      jiti: 2.7.0
-      micromatch: 4.0.8
-      ms: 2.1.3
-      normalize-path: 3.0.0
-      ora: 9.4.1
-      pseudolocale: 2.3.0
-      source-map: 0.7.6
-      tinypool: 2.2.0
-    optionalDependencies:
-      esbuild: 0.28.2
-      rolldown: 1.3.4
-    transitivePeerDependencies:
-      - babel-plugin-macros
-      - supports-color
-
   '@lingui/conf@6.10.0':
     dependencies:
       jest-validate: 29.7.0
@@ -11713,13 +11616,6 @@ snapshots:
       lilconfig: 3.1.3
       normalize-path: 3.0.0
 
-  '@lingui/conf@6.6.0':
-    dependencies:
-      jest-validate: 29.7.0
-      jiti: 2.7.0
-      lilconfig: 3.1.3
-      normalize-path: 3.0.0
-
   '@lingui/core@6.10.1(@babel/core@8.1.3)':
     dependencies:
       '@lingui/babel-plugin-lingui-macro': 6.10.1(@babel/core@8.1.3)
@@ -11734,24 +11630,10 @@ snapshots:
     transitivePeerDependencies:
       - '@babel/core'
 
-  '@lingui/core@6.6.0(@babel/core@7.29.7(supports-color@10.2.2))(@babel/types@7.29.8)':
-    dependencies:
-      '@lingui/babel-plugin-lingui-macro': 6.6.0(@babel/core@7.29.7(supports-color@10.2.2))(@babel/types@7.29.8)
-      '@lingui/message-utils': 6.6.0
-    transitivePeerDependencies:
-      - '@babel/core'
-      - '@babel/types'
-
   '@lingui/format-po@6.12.0':
     dependencies:
       '@lingui/conf': 6.12.0
       '@lingui/message-utils': 6.12.0
-      pofile-ts: 4.0.3
-
-  '@lingui/format-po@6.6.0':
-    dependencies:
-      '@lingui/conf': 6.6.0
-      '@lingui/message-utils': 6.6.0
       pofile-ts: 4.0.3
 
   '@lingui/message-utils@6.10.0':
@@ -11771,12 +11653,6 @@ snapshots:
       '@messageformat/date-skeleton': 1.1.0
       '@messageformat/parser': 5.1.1
       '@noble/hashes': 2.4.0
-
-  '@lingui/message-utils@6.6.0':
-    dependencies:
-      '@messageformat/date-skeleton': 1.1.0
-      '@messageformat/parser': 5.1.1
-      js-sha256: 0.10.1
 
   '@lingui/native-tools-android-arm64@0.2.0':
     optional: true
@@ -11829,10 +11705,11 @@ snapshots:
     transitivePeerDependencies:
       - '@babel/core'
 
-  '@lingui/vite-plugin@6.6.0(@babel/core@8.1.3)(@lingui/babel-plugin-lingui-macro@6.10.0(@babel/core@8.1.3))(@rolldown/plugin-babel@0.3.1(@babel/core@8.1.3)(@babel/plugin-transform-runtime@7.29.7(@babel/core@8.1.3)(supports-color@10.2.2))(@babel/runtime@7.29.7)(rolldown@1.3.4)(vite@8.4.0(@types/node@26.4.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.21.0)(yaml@2.9.0)))(esbuild@0.28.2)(rolldown@1.3.4)(supports-color@10.2.2)(vite@8.4.0(@types/node@26.4.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.21.0)(yaml@2.9.0))':
+  '@lingui/vite-plugin@6.12.0(@babel/core@8.1.3)(@lingui/babel-plugin-lingui-macro@6.10.0(@babel/core@8.1.3))(@rolldown/plugin-babel@0.3.1(@babel/core@8.1.3)(@babel/plugin-transform-runtime@7.29.7(@babel/core@8.1.3)(supports-color@10.2.2))(@babel/runtime@7.29.7)(rolldown@1.3.4)(vite@8.4.0(@types/node@26.4.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.21.0)(yaml@2.9.0)))(esbuild@0.28.2)(rolldown@1.3.4)(supports-color@10.2.2)(vite@8.4.0(@types/node@26.4.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.21.0)(yaml@2.9.0))':
     dependencies:
-      '@lingui/cli': 6.6.0(esbuild@0.28.2)(rolldown@1.3.4)(supports-color@10.2.2)
-      '@lingui/conf': 6.6.0
+      '@lingui/cli': 6.12.0(esbuild@0.28.2)(rolldown@1.3.4)(supports-color@10.2.2)
+      '@lingui/conf': 6.12.0
+      '@lingui/native-tools': 0.2.0(@lingui/conf@6.12.0)
       vite: 8.4.0(@types/node@26.4.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.21.0)(yaml@2.9.0)
     optionalDependencies:
       '@babel/core': 8.1.3
@@ -17451,10 +17328,6 @@ snapshots:
     dependencies:
       forwarded: 0.2.0
       ipaddr.js: 1.9.1
-
-  pseudolocale@2.3.0:
-    dependencies:
-      commander: 10.0.1
 
   pseudolocale@3.1.0:
     dependencies:
