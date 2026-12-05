@@ -6,7 +6,7 @@ KizunaShelf is a personal library for everything you watch, play, read, listen t
 
 Underneath, every entry is still a Markdown file in a folder you own. KizunaShelf helps you explore those files as a living shelf without turning them into data only one app can understand.
 
-The iPhone and iPad app is available through [TestFlight](https://testflight.apple.com/join/hE7k3sWd). The desktop alpha is available for macOS, Linux, and Windows, with amd64 and arm64 builds on [GitHub Releases](https://github.com/mudkipme/kizunashelf/releases).
+The iPhone and iPad app is available on the [App Store](https://apps.apple.com/app/kizunashelf/id6780941069). The desktop app is available for macOS, Linux, and Windows, with amd64 and arm64 builds on [GitHub Releases](https://github.com/mudkipme/kizunashelf/releases).
 
 | Web & desktop Home | iOS Home |
 | --- | --- |
@@ -53,7 +53,7 @@ One Rust core interprets the schema and Markdown everywhere. Web and desktop sha
 | App | How it fits |
 | --- | --- |
 | **Self-hosted web** | Available via Docker. Serves one vault per instance through a browser. |
-| **Desktop alpha** | [Download for macOS, Linux, or Windows](https://github.com/mudkipme/kizunashelf/releases). Opens, creates, and switches between local vaults. |
+| **Desktop** | [Download for macOS, Linux, or Windows](https://github.com/mudkipme/kizunashelf/releases). Opens, creates, and switches between local vaults. |
 | **iOS** | Full native mobile app with Liquid Glass design, widgets, notifications, Spotlight and Shortcuts integration. |
 
 Browsing and editing a locally available vault do not depend on a KizunaShelf server. External metadata searches, cover downloads, and cloud or File Provider synchronization use their respective network services when needed.

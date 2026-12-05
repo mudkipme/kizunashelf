@@ -124,8 +124,8 @@ const config: Config = {
         { to: "/introduction/", label: "Manual", position: "left" },
         { to: "/reference/config/", label: "Reference", position: "left" },
         {
-          href: "https://testflight.apple.com/join/hE7k3sWd",
-          label: "iOS beta",
+          href: "https://apps.apple.com/app/kizunashelf/id6780941069",
+          label: "App Store",
           position: "right",
         },
       ],

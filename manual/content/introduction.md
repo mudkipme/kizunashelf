@@ -16,7 +16,7 @@ Your library is a folder of Markdown files. You can open the same files in Obsid
 
 ## Choose an app
 
-The iPhone and iPad app is available through [TestFlight](https://testflight.apple.com/join/hE7k3sWd). The desktop alpha is available for macOS, Linux, and Windows, with amd64 and arm64 builds on [GitHub Releases](https://github.com/mudkipme/kizunashelf/releases). The [self-hosted web app](./start/self-hosting.md) is available as a Docker image, with source code on [GitHub](https://github.com/mudkipme/kizunashelf).
+The iPhone and iPad app is available on the [App Store](https://apps.apple.com/app/kizunashelf/id6780941069). The desktop app is available for macOS, Linux, and Windows, with amd64 and arm64 builds on [GitHub Releases](https://github.com/mudkipme/kizunashelf/releases). The [self-hosted web app](./start/self-hosting.md) is available as a Docker image, with source code on [GitHub](https://github.com/mudkipme/kizunashelf).
 
 Official iOS, desktop, and Docker builds include built-in credentials for most metadata providers. To override them, configure per-user providers, or run a self-built copy, [set up your own provider credentials](./start/quickstart.md#set-up-metadata-sources).
 

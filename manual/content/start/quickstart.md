@@ -8,7 +8,7 @@ A **vault** is the folder where KizunaShelf keeps your library. You can create a
 
 ## iOS
 
-1. Install KizunaShelf from [TestFlight](https://testflight.apple.com/join/hE7k3sWd).
+1. Install KizunaShelf from the [App Store](https://apps.apple.com/app/kizunashelf/id6780941069).
 2. Create a vault under **On My iPhone** or **On My iPad**, or open an existing folder from Files.
 3. For a new vault, choose your preferred language and the types you want to collect. Start with **Anime**, **Games**, or **Music Albums**, for example.
 4. Finish setup. Your library opens with suggested smart lists on Home.
@@ -17,13 +17,13 @@ You can add types and change their fields later in **More → Vault Schema**. An
 
 ## Desktop
 
-1. Download the desktop alpha for macOS, Linux, or Windows from [GitHub Releases](https://github.com/mudkipme/kizunashelf/releases). Choose the amd64 build for Intel/AMD machines or arm64 for Apple Silicon and other ARM machines.
+1. Download the desktop app for macOS, Linux, or Windows from [GitHub Releases](https://github.com/mudkipme/kizunashelf/releases). Choose the amd64 build for Intel/AMD machines or arm64 for Apple Silicon and other ARM machines.
 2. On macOS, open the DMG and drag KizunaShelf to Applications. On Windows, run the installer. On Linux, make the AppImage executable (`chmod +x KizunaShelf_*.AppImage`), then open it.
 3. In the vault manager, open or create a vault folder. Your library window opens after you select a vault. For a new vault, choose your preferred language and the types you want to collect.
 
 The active vault appears at the top of the sidebar. Select its name to switch vaults or choose **Manage vaults…** to open the separate manager. Removing a vault from the manager only forgets its location; its files stay on disk. Subsequent launches reopen your last selected vault.
 
-Schema settings are under **Settings**. The desktop release is an alpha; feedback and bug reports are welcome on [GitHub Issues](https://github.com/mudkipme/kizunashelf/issues).
+Schema settings are under **Settings**. Feedback and bug reports are welcome on [GitHub Issues](https://github.com/mudkipme/kizunashelf/issues).
 
 ## Self-hosted web
 

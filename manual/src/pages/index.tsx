@@ -129,15 +129,18 @@ export default function Home(): ReactNode {
                 Markdown files, ready to open in Obsidian or any text editor.
               </p>
               <div className="hero-ctas">
-                <a className="btn primary" href="https://testflight.apple.com/join/hE7k3sWd">
-                  Join the iOS beta
+                <a
+                  className="btn primary"
+                  href="https://apps.apple.com/app/kizunashelf/id6780941069"
+                >
+                  Download on the App Store
                 </a>
                 <a className="btn ghost" href="https://github.com/mudkipme/kizunashelf/releases">
-                  Download desktop alpha
+                  Download for desktop
                 </a>
               </div>
               <p className="fine" style={{ marginTop: "1.1rem" }}>
-                <Link to="/start/self-hosting/">self-hosted web available</Link> · desktop alpha for
+                <Link to="/start/self-hosting/">self-hosted web available</Link> · desktop app for
                 macOS, Linux &amp; Windows
               </p>
             </div>
@@ -372,7 +375,7 @@ export default function Home(): ReactNode {
             <ul className="app-list">
               <li>
                 <div className="app-name">
-                  iPhone &amp; iPad <span className="status">on TestFlight</span>
+                  iPhone &amp; iPad <span className="status">on the App Store</span>
                 </div>
                 <div>
                   <p>
@@ -380,15 +383,15 @@ export default function Home(): ReactNode {
                     sharing, and Shortcuts to keep your library close.
                   </p>
                   <p>
-                    <a href="https://testflight.apple.com/join/hE7k3sWd">
-                      Join the beta on TestFlight →
+                    <a href="https://apps.apple.com/app/kizunashelf/id6780941069">
+                      Download on the App Store →
                     </a>
                   </p>
                 </div>
               </li>
               <li>
                 <div className="app-name">
-                  Desktop <span className="status">alpha available</span>
+                  Desktop <span className="status">available</span>
                 </div>
                 <div>
                   <p>
@@ -397,7 +400,7 @@ export default function Home(): ReactNode {
                   </p>
                   <p>
                     <a href="https://github.com/mudkipme/kizunashelf/releases">
-                      Download the alpha for amd64 or arm64 →
+                      Download for amd64 or arm64 →
                     </a>
                   </p>
                 </div>
