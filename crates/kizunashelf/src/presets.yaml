@@ -1,0 +1,622 @@
+statuses:
+  watch:
+    ongoing_shelf: ["Watching {label}", "見てる{label}", "在看的{label}", "在看的{label}"]
+    options:
+      - [planning, ["Wishlist", "見たい", "想看", "想看"]]
+      - [ongoing, ["Watching", "見てる", "在看", "在看"]]
+      - [completed, ["Watched", "見た", "看过", "看過"]]
+      - [paused, ["Paused", "一時中断", "搁置", "擱置"]]
+      - [dropped, ["Dropped", "中止", "抛弃", "放棄"]]
+  play:
+    ongoing_shelf: ["Playing {label}", "プレイ中の{label}", "在玩的{label}", "在玩的{label}"]
+    options:
+      - [planning, ["Backlog", "プレイしたい", "想玩", "想玩"]]
+      - [ongoing, ["Playing", "プレイ中", "在玩", "在玩"]]
+      - [completed, ["Completed", "プレイ済み", "玩过", "玩過"]]
+      - [paused, ["Paused", "一時中断", "搁置", "擱置"]]
+      - [dropped, ["Dropped", "中止", "抛弃", "放棄"]]
+  read:
+    ongoing_shelf: ["Reading {label}", "読んでる{label}", "在读的{label}", "在讀的{label}"]
+    options:
+      - [planning, ["Backlog", "読みたい", "想读", "想讀"]]
+      - [ongoing, ["Reading", "読んでる", "在读", "在讀"]]
+      - [completed, ["Finished", "読んだ", "读过", "讀過"]]
+      - [paused, ["Paused", "一時中断", "搁置", "擱置"]]
+      - [dropped, ["Dropped", "中止", "抛弃", "放棄"]]
+  listen:
+    ongoing_shelf: ["Listening to {label}", "聴いてる{label}", "在听的{label}", "在聽的{label}"]
+    options:
+      - [planning, ["Wishlist", "聴きたい", "想听", "想聽"]]
+      - [ongoing, ["Listening", "聴いてる", "在听", "在聽"]]
+      - [completed, ["Listened", "聴いた", "听过", "聽過"]]
+      - [paused, ["Paused", "一時中断", "搁置", "擱置"]]
+      - [dropped, ["Dropped", "中止", "抛弃", "放棄"]]
+  event:
+    options:
+      - [planning, ["Planned", "参加予定", "想去", "想去"]]
+      - [completed, ["Attended", "参加済み", "去过", "去過"]]
+
+lists:
+  episodes: { heading: ["Episodes", "エピソード", "剧集", "劇集"], tracking: checklist }
+  chapters: { heading: ["Chapters", "チャプター", "章节", "章節"], tracking: checklist }
+  podcast_episodes: { heading: ["Episodes", "エピソード", "单集", "單集"], tracking: checklist }
+  tracks: { heading: ["Tracks", "トラック", "曲目", "曲目"], tracking: none }
+
+presets:
+  # --- Watch ---
+  - id: anime
+    category: watch
+    icon: "📺"
+    label: ["Anime", "アニメ", "动画", "動畫"]
+    path: ["Anime", "アニメ", "动画", "動畫"]
+    description:
+      - "Track what you're watching and where you left off."
+      - "見ているアニメと視聴の進み具合を記録。"
+      - "记录在看的动画和观看进度。"
+      - "記錄在看的動畫與觀看進度。"
+    providers:
+      zh: [bangumi, anilist, myanimelist, tmdb, thetvdb]
+      ja: [bangumi, anilist, myanimelist, tmdb, thetvdb]
+      other: [anilist, myanimelist, tmdb, thetvdb, bangumi]
+    external_types:
+      { bangumi: ["2"], anilist: [anime], myanimelist: [anime], tmdb: [tv], thetvdb: [series] }
+    title_sources:
+      zh: ["bangumi:name_cn", "anilist:title", "myanimelist:title", "tmdb:title"]
+      ja: ["bangumi:name", "anilist:title", "myanimelist:title", "tmdb:title"]
+      other: ["anilist:title", "myanimelist:title", "tmdb:title"]
+    original_title: ["bangumi:name", "anilist:native_title", "tmdb:original_title", "thetvdb:name"]
+    summary_sources:
+      zh:
+        [
+          "bangumi:summary",
+          "anilist:synopsis",
+          "myanimelist:synopsis",
+          "tmdb:overview",
+          "thetvdb:overview",
+        ]
+      other: ["anilist:synopsis", "myanimelist:synopsis", "tmdb:overview", "thetvdb:overview"]
+    date_sources:
+      [
+        "bangumi:date",
+        "anilist:season",
+        "myanimelist:season",
+        "tmdb:release_date",
+        "thetvdb:first_air_time",
+      ]
+    statuses: watch
+    primary_date: season
+    started_date: true
+    completed_date: true
+    list: episodes
+    extras:
+      - {
+          kind: number,
+          field: episodes,
+          label: ["Episodes", "話数", "总集数", "總集數"],
+          sources:
+            ["bangumi:eps", "anilist:episodes", "myanimelist:episodes", "tmdb:episode_count"],
+        }
+    relations:
+      - { field: franchise, target: franchise, label: ["Franchise", "シリーズ", "系列", "系列"] }
+    log_hashtag: ["Anime", "アニメ", "动画", "動畫"]
+
+  - id: drama
+    category: watch
+    icon: "🎭"
+    label: ["TV & Drama", "ドラマ", "剧集", "影集"]
+    path: ["Drama", "ドラマ", "剧集", "影集"]
+    description:
+      - "TV series and dramas, episode by episode."
+      - "ドラマやテレビシリーズを1話ずつ。"
+      - "电视剧与剧集，一集一集地记录。"
+      - "電視劇與影集，一集一集地記錄。"
+    providers: [tmdb, thetvdb, neodb]
+    external_types: { tmdb: [tv], thetvdb: [series], neodb: [tv] }
+    title_sources: ["tmdb:title", "neodb:title"]
+    original_title: ["tmdb:original_title", "thetvdb:name", "neodb:original_title"]
+    summary_sources: ["tmdb:overview", "thetvdb:overview", "neodb:description"]
+    date_sources: ["tmdb:release_date", "thetvdb:first_air_time", "neodb:release_date"]
+    statuses: watch
+    primary_date: season
+    started_date: true
+    completed_date: true
+    list: episodes
+    extras:
+      - {
+          kind: number,
+          field: episodes,
+          label: ["Episodes", "話数", "总集数", "總集數"],
+          sources: ["tmdb:episode_count", "neodb:episode_count"],
+        }
+    relations:
+      - { field: franchise, target: franchise, label: ["Franchise", "シリーズ", "系列", "系列"] }
+    log_hashtag: ["Drama", "ドラマ", "剧集", "影集"]
+
+  - id: movie
+    category: watch
+    icon: "🎬"
+    label: ["Movies", "映画", "电影", "電影"]
+    path: ["Movie", "映画", "电影", "電影"]
+    description:
+      - "Films you've seen or want to see."
+      - "見た映画も、見たい映画も。"
+      - "看过的电影，和想看的电影。"
+      - "看過的電影，和想看的電影。"
+    providers: [tmdb, thetvdb, neodb]
+    external_types: { tmdb: [movie], thetvdb: [movie], neodb: [movie] }
+    title_sources: ["tmdb:title", "neodb:title"]
+    original_title: ["tmdb:original_title", "thetvdb:name", "neodb:original_title"]
+    summary_sources: ["tmdb:overview", "thetvdb:overview", "neodb:description"]
+    date_sources: ["tmdb:release_date", "thetvdb:first_air_time", "neodb:release_date"]
+    statuses: watch
+    primary_date: release_date
+    completed_date: true
+    relations:
+      - { field: franchise, target: franchise, label: ["Franchise", "シリーズ", "系列", "系列"] }
+    log_hashtag: ["Movie", "映画", "电影", "電影"]
+
+  # --- Play ---
+  - id: games
+    category: play
+    icon: "🎮"
+    label: ["Games", "ゲーム", "游戏", "遊戲"]
+    path: ["Games", "ゲーム", "游戏", "遊戲"]
+    description:
+      - "Your backlog, what you're playing, and what you've beaten."
+      - "積みゲーも、プレイ中も、クリア済みも。"
+      - "愿望单、在玩和已通关的游戏。"
+      - "願望清單、遊玩中和已全破的遊戲。"
+    providers:
+      zh: [igdb, steam, bangumi, neodb]
+      ja: [igdb, steam, bangumi, neodb]
+      other: [igdb, steam, neodb, bangumi]
+    external_types: { bangumi: ["4"], neodb: [game] }
+    title_sources:
+      zh: ["igdb:name", "steam:name", "bangumi:name_cn", "neodb:title"]
+      ja: ["igdb:name", "steam:name", "bangumi:name", "neodb:title"]
+      other: ["igdb:name", "steam:name", "neodb:title"]
+    summary_sources:
+      zh: ["igdb:summary", "steam:description", "bangumi:summary", "neodb:description"]
+      other: ["igdb:summary", "steam:description", "neodb:description"]
+    date_sources:
+      ["igdb:first_release_date", "steam:release_date", "bangumi:date", "neodb:release_date"]
+    statuses: play
+    primary_date: release_date
+    started_date: true
+    completed_date: true
+    extras:
+      - {
+          kind: text_list,
+          field: platform,
+          label: ["Platform", "プラットフォーム", "平台", "平台"],
+          sources: ["igdb:platforms", "steam:platform", "neodb:platforms"],
+        }
+      - {
+          kind: text_list,
+          field: genre,
+          label: ["Genre", "ジャンル", "类型", "類型"],
+          sources: ["igdb:genres", "steam:genres", "bangumi:genre", "neodb:genres"],
+        }
+    relations:
+      - {
+          field: franchise,
+          target: franchise,
+          label: ["Franchise", "シリーズ", "系列", "系列"],
+          sources: ["igdb:franchise"],
+        }
+    log_hashtag: ["Game", "ゲーム", "游戏", "遊戲"]
+
+  - id: board
+    category: play
+    icon: "🎲"
+    label: ["Board Games", "ボードゲーム", "桌游", "桌遊"]
+    path: ["Board Games", "ボードゲーム", "桌游", "桌遊"]
+    description:
+      - "Board games and tabletop, with player count and playtime."
+      - "ボードゲーム・テーブルゲームを人数やプレイ時間とともに。"
+      - "桌游与桌面游戏，带玩家人数和时长。"
+      - "桌遊與桌上遊戲，帶玩家人數和時長。"
+    providers: [bgg]
+    external_types: { bgg: [boardgame, boardgameexpansion] }
+    title_sources: ["bgg:name"]
+    summary_sources: ["bgg:description"]
+    statuses: play
+    primary_date: release_date
+    extras:
+      - {
+          kind: text,
+          field: players,
+          label: ["Players", "プレイ人数", "玩家人数", "玩家人數"],
+          sources: ["bgg:players"],
+        }
+      - {
+          kind: text,
+          field: playtime,
+          label: ["Playtime", "プレイ時間", "游玩时长", "遊玩時長"],
+          sources: ["bgg:playtime"],
+        }
+    relations:
+      - { field: franchise, target: franchise, label: ["Franchise", "シリーズ", "系列", "系列"] }
+    log_hashtag: ["BoardGame", "ボードゲーム", "桌游", "桌遊"]
+
+  # --- Read ---
+  - id: books
+    category: read
+    icon: "📚"
+    label: ["Books", "本", "书籍", "書籍"]
+    path: ["Books", "本", "书籍", "書籍"]
+    description:
+      - "Books you're reading, with authors and ISBNs."
+      - "読んでいる本を、著者やISBNとともに。"
+      - "在读的书，带作者和 ISBN。"
+      - "在讀的書，帶作者和 ISBN。"
+    providers:
+      zh: [neodb, openlibrary, googlebooks, hardcover]
+      other: [openlibrary, googlebooks, hardcover, neodb]
+    external_types: { neodb: [book] }
+    title_sources: ["neodb:title", "openlibrary:title", "googlebooks:title", "hardcover:title"]
+    original_title: ["neodb:original_title"]
+    summary_sources:
+      [
+        "neodb:description",
+        "openlibrary:description",
+        "googlebooks:description",
+        "hardcover:synopsis",
+      ]
+    date_sources:
+      [
+        "neodb:published_date",
+        "openlibrary:published_date",
+        "googlebooks:published_date",
+        "hardcover:publish_date",
+      ]
+    statuses: read
+    primary_date: release_date
+    started_date: true
+    completed_date: true
+    extras:
+      - {
+          kind: number,
+          field: pages,
+          label: ["Pages", "ページ数", "总页数", "總頁數"],
+          sources: ["neodb:pages", "openlibrary:pages", "googlebooks:pages", "hardcover:pages"],
+        }
+      - {
+          kind: text_list,
+          field: author,
+          label: ["Author", "著者", "作者", "作者"],
+          sources:
+            ["neodb:authors", "openlibrary:authors", "googlebooks:authors", "hardcover:authors"],
+        }
+      - {
+          kind: text,
+          field: isbn,
+          label: ["ISBN", "ISBN", "ISBN", "ISBN"],
+          sources: ["neodb:isbn", "openlibrary:isbn", "googlebooks:isbn", "hardcover:isbn"],
+        }
+    relations:
+      - {
+          field: franchise,
+          target: franchise,
+          label: ["Franchise", "シリーズ", "系列", "系列"],
+          sources: ["neodb:series"],
+        }
+    log_hashtag: ["Book", "読書", "读书", "讀書"]
+
+  - id: manga
+    category: read
+    icon: "📖"
+    label: ["Manga & Comics", "マンガ", "漫画", "漫畫"]
+    path: ["Manga", "マンガ", "漫画", "漫畫"]
+    description:
+      - "Manga and comics, tracked by chapter."
+      - "マンガ・コミックを話数で管理。"
+      - "漫画，按话数记录。"
+      - "漫畫，按話數記錄。"
+    providers:
+      zh: [bangumi, mangaupdates, anilist, myanimelist, comicvine]
+      ja: [bangumi, mangaupdates, anilist, myanimelist, comicvine]
+      other: [mangaupdates, anilist, myanimelist, comicvine, bangumi]
+    external_types: { bangumi: ["1"], anilist: [manga], myanimelist: [manga] }
+    title_sources:
+      zh:
+        [
+          "bangumi:name_cn",
+          "mangaupdates:title",
+          "anilist:title",
+          "myanimelist:title",
+          "comicvine:title",
+        ]
+      ja:
+        [
+          "bangumi:name",
+          "mangaupdates:title",
+          "anilist:title",
+          "myanimelist:title",
+          "comicvine:title",
+        ]
+      other: ["mangaupdates:title", "anilist:title", "myanimelist:title", "comicvine:title"]
+    original_title: ["bangumi:name", "anilist:native_title"]
+    summary_sources:
+      zh:
+        [
+          "bangumi:summary",
+          "mangaupdates:synopsis",
+          "anilist:synopsis",
+          "myanimelist:synopsis",
+          "comicvine:description",
+        ]
+      other:
+        [
+          "mangaupdates:synopsis",
+          "anilist:synopsis",
+          "myanimelist:synopsis",
+          "comicvine:description",
+        ]
+    date_sources: ["bangumi:date", "anilist:start_date", "myanimelist:start_date"]
+    statuses: read
+    primary_date: release_date
+    started_date: true
+    completed_date: true
+    list: chapters
+    extras:
+      - {
+          kind: number,
+          field: chapters,
+          label: ["Chapters", "話数", "话数", "話數"],
+          sources:
+            [
+              "bangumi:eps",
+              "mangaupdates:latest_chapter",
+              "anilist:chapters",
+              "myanimelist:chapters",
+              "comicvine:issues_count",
+            ],
+        }
+      - {
+          kind: text_list,
+          field: author,
+          label: ["Author", "著者", "作者", "作者"],
+          sources: ["bangumi:author", "mangaupdates:authors"],
+        }
+    relations:
+      - { field: franchise, target: franchise, label: ["Franchise", "シリーズ", "系列", "系列"] }
+    log_hashtag: ["Manga", "マンガ", "漫画", "漫畫"]
+
+  # --- Listen ---
+  - id: music
+    category: listen
+    icon: "💿"
+    label: ["Music Albums", "音楽アルバム", "音乐专辑", "音樂專輯"]
+    path: ["Music", "音楽", "音乐", "音樂"]
+    description:
+      - "Albums and CDs — the music you own and love."
+      - "持っているアルバムやCD、大切な音楽のコレクション。"
+      - "专辑与 CD——你拥有和喜爱的音乐。"
+      - "專輯與 CD——你擁有和喜愛的音樂。"
+    providers:
+      zh: [musicbrainz, applemusic, discogs, bangumi, neodb]
+      ja: [musicbrainz, applemusic, discogs, bangumi, neodb]
+      other: [musicbrainz, applemusic, discogs, neodb, bangumi]
+    external_types: { musicbrainz: [release], discogs: [release], bangumi: ["3"], neodb: [music] }
+    title_sources:
+      zh:
+        ["musicbrainz:title", "applemusic:title", "discogs:title", "bangumi:name_cn", "neodb:title"]
+      ja: ["musicbrainz:title", "applemusic:title", "discogs:title", "bangumi:name", "neodb:title"]
+      other: ["musicbrainz:title", "applemusic:title", "discogs:title", "neodb:title"]
+    summary_sources:
+      zh: ["bangumi:summary", "neodb:description"]
+      other: ["neodb:description"]
+    date_sources:
+      ["musicbrainz:release_date", "applemusic:release_date", "bangumi:date", "neodb:release_date"]
+    statuses: listen
+    primary_date: release_date
+    list: tracks
+    extras:
+      - {
+          kind: text_list,
+          field: owned,
+          label: ["Owned", "所持形式", "收藏形式", "收藏形式"],
+          sources: ["discogs:format", "neodb:format"],
+        }
+      - {
+          kind: number,
+          field: track_count,
+          label: ["Track count", "曲数", "曲目数", "曲目數"],
+          sources: ["applemusic:track_count"],
+        }
+      - {
+          kind: text_list,
+          field: genres,
+          label: ["Genres", "ジャンル", "流派", "曲風"],
+          sources:
+            [
+              "musicbrainz:genres",
+              "applemusic:genre",
+              "discogs:genres",
+              "bangumi:genre",
+              "neodb:genres",
+            ],
+        }
+      - {
+          kind: text_list,
+          field: styles,
+          label: ["Styles", "スタイル", "风格", "風格"],
+          sources: ["discogs:styles"],
+        }
+    relations:
+      - {
+          field: artist,
+          target: artist,
+          label: ["Artist", "アーティスト", "艺术家", "藝術家"],
+          sources:
+            ["musicbrainz:artists", "applemusic:artists", "discogs:artists", "neodb:artists"],
+        }
+      - { field: franchise, target: franchise, label: ["Franchise", "シリーズ", "系列", "系列"] }
+    log_hashtag: ["Music", "音楽", "音乐", "音樂"]
+
+  - id: podcast
+    category: listen
+    icon: "🎙️"
+    label: ["Podcasts", "ポッドキャスト", "播客", "Podcast"]
+    path: ["Podcasts", "ポッドキャスト", "播客", "Podcast"]
+    description:
+      - "Podcasts you follow."
+      - "フォロー中のポッドキャスト。"
+      - "关注的播客。"
+      - "追蹤中的 Podcast。"
+    providers: [applepodcast, neodb]
+    external_types: { neodb: [podcast] }
+    title_sources: ["applepodcast:title", "neodb:title"]
+    summary_sources: ["neodb:description"]
+    statuses: listen
+    list: podcast_episodes
+    extras:
+      - {
+          kind: text_list,
+          field: genres,
+          label: ["Genres", "ジャンル", "类型", "類型"],
+          sources: ["applepodcast:genre", "neodb:genres"],
+        }
+      - {
+          kind: text,
+          field: feed_url,
+          label: ["Feed URL", "フィードURL", "订阅源 URL", "訂閱來源 URL"],
+          sources: ["applepodcast:feed_url"],
+        }
+    relations:
+      - {
+          field: host,
+          target: artist,
+          label: ["Host", "ホスト", "主播", "主持人"],
+          sources: ["applepodcast:host", "neodb:hosts"],
+        }
+    log_hashtag: ["Podcast", "ポッドキャスト", "播客", "Podcast"]
+
+  # --- People & connections ---
+  - id: artist
+    category: people
+    icon: "🎤"
+    label: ["Artists & Creators", "アーティスト・クリエイター", "艺术家与创作者", "藝術家與創作者"]
+    path: ["Artist", "アーティスト", "艺术家", "藝術家"]
+    description:
+      - "Artists, authors, studios — the people behind your library."
+      - "アーティスト・作家・スタジオなど、ライブラリの作り手。"
+      - "艺术家、作者、工作室——藏品背后的创作者。"
+      - "藝術家、作者、工作室——收藏背後的創作者。"
+    providers:
+      zh: [bangumi, musicbrainz]
+      ja: [bangumi, musicbrainz]
+      other: [musicbrainz, bangumi]
+    external_types: { bangumi: [person], musicbrainz: [artist] }
+    title_sources:
+      zh: ["bangumi:name_cn", "musicbrainz:title"]
+      ja: ["bangumi:name", "musicbrainz:title"]
+      other: ["musicbrainz:title", "bangumi:name"]
+    summary_sources:
+      zh: ["bangumi:summary"]
+      other: []
+    name_based: true
+    extras:
+      - {
+          kind: date,
+          field: birthday,
+          label: ["Birthday", "誕生日", "生日", "生日"],
+          sources: ["bangumi:birthday"],
+        }
+    relations:
+      - { field: franchise, target: franchise, label: ["Franchise", "シリーズ", "系列", "系列"] }
+      - { field: groups, target: artist, label: ["Groups", "グループ", "团体", "團體"] }
+
+  - id: franchise
+    category: people
+    icon: "🧩"
+    label: ["Franchises", "シリーズ", "系列", "系列"]
+    path: ["Franchise", "シリーズ", "系列", "系列"]
+    description:
+      - "Group related entries — a series, saga, or shared universe."
+      - "シリーズや同じ世界観の作品をひとまとめに。"
+      - "把相关条目归为系列或同一世界观。"
+      - "把相關條目歸為系列或同一世界觀。"
+    name_based: true
+
+  - id: character
+    category: people
+    icon: "👤"
+    label: ["Characters", "キャラクター", "角色", "角色"]
+    path: ["Characters", "キャラクター", "角色", "角色"]
+    description:
+      - "Characters, with who voices or portrays them."
+      - "キャラクターと、演じる声優・キャスト。"
+      - "角色，以及配音或饰演的人。"
+      - "角色，以及配音或飾演的人。"
+    providers: [bangumi]
+    external_types: { bangumi: [character] }
+    title_sources:
+      zh: ["bangumi:name_cn"]
+      other: ["bangumi:name"]
+    summary_sources:
+      zh: ["bangumi:summary"]
+      other: []
+    name_based: true
+    extras:
+      - {
+          kind: date,
+          field: birthday,
+          label: ["Birthday", "誕生日", "生日", "生日"],
+          sources: ["bangumi:birthday"],
+        }
+    relations:
+      - { field: franchise, target: franchise, label: ["Franchise", "シリーズ", "系列", "系列"] }
+      - {
+          field: voice_by,
+          target: artist,
+          label: ["Voice by", "CV", "配音", "配音"],
+          sources: ["bangumi:voice_actors"],
+        }
+
+  # --- Life ---
+  - id: event
+    category: life
+    icon: "🎫"
+    label: ["Events", "イベント", "活动", "活動"]
+    path: ["Event", "イベント", "活动", "活動"]
+    description:
+      - "Concerts, exhibitions, and events you attend."
+      - "ライブ・展示・イベントの参加記録。"
+      - "参加的演出、展览与活动。"
+      - "參加的演出、展覽與活動。"
+    providers:
+      zh: [neodb, eventernote]
+      other: [eventernote]
+    external_types: { neodb: [performance], eventernote: [event] }
+    title_sources:
+      zh: ["neodb:title", "eventernote:title"]
+      other: ["eventernote:title"]
+    original_title:
+      zh: ["neodb:original_title"]
+      other: []
+    summary_sources:
+      zh: ["neodb:description", "eventernote:description"]
+      other: ["eventernote:description"]
+    date_sources:
+      zh: ["neodb:opening_date", "eventernote:date"]
+      other: ["eventernote:date"]
+    statuses: event
+    primary_date: event_date
+    extras:
+      - {
+          kind: text,
+          field: location,
+          label: ["Location", "場所", "地点", "地點"],
+          sources: ["eventernote:place"],
+        }
+    relations:
+      - field: artist
+        target: artist
+        label: ["Artist", "アーティスト", "艺术家", "藝術家"]
+        sources:
+          zh: ["neodb:performers", "eventernote:actors"]
+          other: ["eventernote:actors"]
+      - { field: franchise, target: franchise, label: ["Franchise", "シリーズ", "系列", "系列"] }
+    log_hashtag: ["Event", "イベント", "活动", "活動"]

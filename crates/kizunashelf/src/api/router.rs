@@ -47,9 +47,9 @@ use crate::contract::{
     ErrorResponse, ExternalProviderCatalogResponse, ExternalReviewResponse, ExternalSearchResponse,
     HealthResponse, HomeResponse, ImportJob, ImportJobListResponse, ImportSourceCatalogResponse,
     LanguagesResponse, ListDetail, ListsResponse, LogActivityResponse, PathSuggestionsResponse,
-    QuickAddResponse, RawConfigResponse, ResolveTypePresetsResponse, SettingsConfigResponse,
-    SmartListDetail, SmartListSuggestionsResponse, StatsResponse, TagsResponse,
-    TypePresetsResponse, VaultChangesResponse,
+    QuickAddResponse, RawConfigResponse, ResolveTypePresetsResponse, SetEntityRatingResponse,
+    SettingsConfigResponse, SmartListDetail, SmartListSuggestionsResponse, StatsResponse,
+    TagsResponse, TypePresetsResponse, VaultChangesResponse,
 };
 use crate::secrets::SecretStore;
 use crate::types::AppConfig;
@@ -152,696 +152,146 @@ fn openapi_base() -> OpenApi {
     }
 }
 
+macro_rules! op {
+    ($id:literal => $ok:ty [$($err:literal),*]) => {
+        |op| {
+            op.id($id)
+                .response::<200, Json<$ok>>()
+                $(.response::<$err, Json<ErrorResponse>>())*
+        }
+    };
+}
+
+macro_rules! method_router {
+    (get($h:expr, $($op:tt)+) $($rest:tt)*) => {
+        method_router!(@chain get_with($h, op!($($op)+)), $($rest)*)
+    };
+    (post($h:expr, $($op:tt)+) $($rest:tt)*) => {
+        method_router!(@chain post_with($h, op!($($op)+)), $($rest)*)
+    };
+    (delete($h:expr, $($op:tt)+) $($rest:tt)*) => {
+        method_router!(@chain delete_with($h, op!($($op)+)), $($rest)*)
+    };
+    (@chain $acc:expr, post($h:expr, $($op:tt)+) $($rest:tt)*) => {
+        method_router!(@chain $acc.post_with($h, op!($($op)+)), $($rest)*)
+    };
+    (@chain $acc:expr, put($h:expr, $($op:tt)+) $($rest:tt)*) => {
+        method_router!(@chain $acc.put_with($h, op!($($op)+)), $($rest)*)
+    };
+    (@chain $acc:expr, delete($h:expr, $($op:tt)+) $($rest:tt)*) => {
+        method_router!(@chain $acc.delete_with($h, op!($($op)+)), $($rest)*)
+    };
+    (@chain $acc:expr, limit($limit:expr)) => {
+        $acc.layer(axum::extract::DefaultBodyLimit::max($limit))
+    };
+    (@chain $acc:expr,) => {
+        $acc
+    };
+}
+
+macro_rules! api_routes {
+    ($($path:literal => $($method:ident($($args:tt)*))+;)*) => {{
+        ApiRouter::new()
+            $(.api_route($path, method_router!($($method($($args)*))+)))*
+    }};
+}
+
 fn api_router() -> ApiRouter<AppState> {
     aide::generate::infer_responses(false);
-    ApiRouter::new()
-        .api_route(
-            "/api/health",
-            get_with(health, |op| {
-                op.id("getHealth")
-                    .response::<200, Json<HealthResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/refresh",
-            post_with(refresh, |op| {
-                op.id("refreshLibrary")
-                    .response::<200, Json<HealthResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/capabilities",
-            get_with(capabilities, |op| {
-                op.id("getCapabilities")
-                    .response::<200, Json<CapabilitiesResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/vault/changes",
-            get_with(vault_changes, |op| {
-                op.id("getVaultChanges")
-                    .response::<200, Json<VaultChangesResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/config",
-            get_with(config, |op| {
-                op.id("getConfig")
-                    .response::<200, Json<ConfigResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/settings/config",
-            get_with(settings_config, |op| {
-                op.id("getSettingsConfig")
-                    .response::<200, Json<SettingsConfigResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            })
-            .put_with(save_settings_config, |op| {
-                op.id("saveSettingsConfig")
-                    .response::<200, Json<SettingsConfigResponse>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/settings/config/raw",
-            get_with(raw_settings_config, |op| {
-                op.id("getRawSettingsConfig")
-                    .response::<200, Json<RawConfigResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            })
-            .put_with(save_raw_settings_config, |op| {
-                op.id("saveRawSettingsConfig")
-                    .response::<200, Json<RawConfigResponse>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/settings/path-suggestions",
-            get_with(path_suggestions, |op| {
-                op.id("getPathSuggestions")
-                    .response::<200, Json<PathSuggestionsResponse>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/type-presets",
-            get_with(type_presets, |op| {
-                op.id("getTypePresets")
-                    .response::<200, Json<TypePresetsResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/type-presets/resolve",
-            post_with(resolve_type_presets, |op| {
-                op.id("resolveTypePresets")
-                    .response::<200, Json<ResolveTypePresetsResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/settings/entity-types/duplicate",
-            post_with(duplicate_entity_type, |op| {
-                op.id("duplicateEntityType")
-                    .response::<200, Json<DuplicateEntityTypeResponse>>()
-                    .response::<400, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/languages",
-            get_with(languages, |op| {
-                op.id("getLanguages")
-                    .response::<200, Json<LanguagesResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/home",
-            get_with(home, |op| {
-                op.id("getHome")
-                    .response::<200, Json<HomeResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/stats",
-            get_with(stats, |op| {
-                op.id("getStats")
-                    .response::<200, Json<StatsResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/analytics",
-            get_with(analytics, |op| {
-                op.id("getAnalytics")
-                    .response::<200, Json<AnalyticsResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/cleanup-queues",
-            get_with(cleanup_queues, |op| {
-                op.id("getCleanupQueues")
-                    .response::<200, Json<CleanupQueuesResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/calendar",
-            get_with(calendar, |op| {
-                op.id("getCalendar")
-                    .response::<200, Json<CalendarResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/activity",
-            get_with(activity, |op| {
-                op.id("getActivity")
-                    .response::<200, Json<ActivityResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/upcoming",
-            get_with(upcoming, |op| {
-                op.id("getUpcoming")
-                    .response::<200, Json<UpcomingResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/external/providers",
-            get_with(external_provider_catalog, |op| {
-                op.id("getExternalProviderCatalog")
-                    .response::<200, Json<ExternalProviderCatalogResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/external/search",
-            get_with(external_search, |op| {
-                op.id("searchExternalSources")
-                    .response::<200, Json<ExternalSearchResponse>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/external/quick-add",
-            post_with(quick_add_entity, |op| {
-                op.id("quickAddExternalEntity")
-                    .response::<200, Json<QuickAddResponse>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<409, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/entities",
-            get_with(entities, |op| {
-                op.id("getEntities")
-                    .response::<200, Json<EntityListResponse>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            })
-            .post_with(create_entity, |op| {
-                op.id("createEntity")
-                    .response::<200, Json<EntityMutationResponse>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<409, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/entities/{id}/dates",
-            get_with(entity_dates, |op| {
-                op.id("getEntityDates")
-                    .response::<200, Json<EntityDatesResponse>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/entities/{id}",
-            get_with(entity_detail, |op| {
-                op.id("getEntity")
-                    .response::<200, Json<EntityDetailResponse>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            })
-            .post_with(update_entity, |op| {
-                op.id("updateEntity")
-                    .response::<200, Json<EntityMutationResponse>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<409, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            })
-            .delete_with(delete_entity, |op| {
-                op.id("deleteEntity")
-                    .response::<200, Json<DeleteEntityResponse>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<409, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/entities/{id}/rating",
-            post_with(set_entity_rating, |op| {
-                op.id("setEntityRating")
-                    .response::<200, Json<crate::contract::SetEntityRatingResponse>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<409, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/entities/{id}/edit/review",
-            post_with(review_entity_edit, |op| {
-                op.id("reviewEntityEdit")
-                    .response::<200, Json<EntityEditReviewResponse>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<409, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/entities/{id}/external/review",
-            post_with(review_external_candidate, |op| {
-                op.id("reviewExternalCandidate")
-                    .response::<200, Json<ExternalReviewResponse>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/entities/{id}/external/apply",
-            post_with(apply_external_candidate, |op| {
-                op.id("applyExternalCandidate")
-                    .response::<200, Json<EntityMutationResponse>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<409, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/entities/{id}/episodes/watch",
-            post_with(toggle_episode, |op| {
-                op.id("toggleEpisode")
-                    .response::<200, Json<EntityDetailResponse>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<409, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/entities/{id}/tasks/toggle",
-            post_with(toggle_task, |op| {
-                op.id("toggleTask")
-                    .response::<200, Json<EntityDetailResponse>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<409, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/entities/{id}/episodes/fetch",
-            post_with(fetch_episodes, |op| {
-                op.id("fetchEpisodes")
-                    .response::<200, Json<EpisodeSyncResponse>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/entities/{id}/episodes/import",
-            post_with(import_episodes, |op| {
-                op.id("importEpisodes")
-                    .response::<200, Json<EntityDetailResponse>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<409, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/entities/{id}/log",
-            post_with(log_activity, |op| {
-                op.id("logActivity")
-                    .response::<200, Json<LogActivityResponse>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<409, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/entities/{id}/assets/download",
-            post_with(download_entity_assets, |op| {
-                op.id("downloadEntityAssets")
-                    .response::<200, Json<AssetDownloadResponse>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<409, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .route("/api/assets/{*path}", get(serve_asset))
-        .api_route(
-            "/api/asset-jobs",
-            get_with(list_asset_jobs, |op| {
-                op.id("listAssetJobs")
-                    .response::<200, Json<AssetDownloadJobListResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            })
-            .post_with(create_asset_job, |op| {
-                op.id("createAssetJob")
-                    .response::<200, Json<AssetDownloadJob>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/asset-jobs/{id}",
-            get_with(get_asset_job, |op| {
-                op.id("getAssetJob")
-                    .response::<200, Json<AssetDownloadJob>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/asset-jobs/{id}/cancel",
-            post_with(cancel_asset_job, |op| {
-                op.id("cancelAssetJob")
-                    .response::<200, Json<AssetDownloadJob>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/import/sources",
-            get_with(list_import_sources, |op| {
-                op.id("listImportSources")
-                    .response::<200, Json<ImportSourceCatalogResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/import-jobs",
-            get_with(list_import_jobs, |op| {
-                op.id("listImportJobs")
-                    .response::<200, Json<ImportJobListResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            })
-            .post_with(create_import_job, |op| {
-                op.id("createImportJob")
-                    .response::<200, Json<ImportJob>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<409, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            })
-            // CSV exports can exceed the default 2 MB body limit.
-            .layer(axum::extract::DefaultBodyLimit::max(IMPORT_BODY_LIMIT)),
-        )
-        .api_route(
-            "/api/import-jobs/{id}",
-            get_with(get_import_job, |op| {
-                op.id("getImportJob")
-                    .response::<200, Json<ImportJob>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/import-jobs/{id}/snapshot",
-            get_with(export_import_plan, |op| {
-                op.id("exportImportPlan")
-                    .response::<200, Json<ImportPlanSnapshot>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<409, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/import-jobs/restore-plan",
-            post_with(restore_import_plan, |op| {
-                op.id("restoreImportPlan")
-                    .response::<200, Json<ImportJob>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<409, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            })
-            .layer(axum::extract::DefaultBodyLimit::max(IMPORT_BODY_LIMIT)),
-        )
-        .api_route(
-            "/api/import-jobs/{id}/commit",
-            post_with(commit_import_job, |op| {
-                op.id("commitImportJob")
-                    .response::<200, Json<ImportJob>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<409, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/import-jobs/{id}/pause",
-            post_with(pause_import_job, |op| {
-                op.id("pauseImportJob")
-                    .response::<200, Json<ImportJob>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<409, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/import-jobs/{id}/resume",
-            post_with(resume_import_job, |op| {
-                op.id("resumeImportJob")
-                    .response::<200, Json<ImportJob>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<409, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/import-jobs/{id}/cancel",
-            post_with(cancel_import_job, |op| {
-                op.id("cancelImportJob")
-                    .response::<200, Json<ImportJob>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/asset-downloads/plan",
-            get_with(plan_asset_downloads, |op| {
-                op.id("planAssetDownloads")
-                    .response::<200, Json<AssetDownloadPlan>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/entities/{id}/assets/ingest",
-            post_with(ingest_entity_asset, |op| {
-                op.id("ingestEntityAsset")
-                    .response::<200, Json<AssetIngestResponse>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/entities/{id}/assets/upload",
-            post_with(upload_entity_asset, |op| {
-                op.id("uploadEntityAsset")
-                    .response::<200, Json<AssetUploadResponse>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<409, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            })
-            // Base64 inflates the payload; the default 2 MB limit would cap
-            // uploads far below the engine's own 25 MB asset limit.
-            .layer(axum::extract::DefaultBodyLimit::max(UPLOAD_BODY_LIMIT)),
-        )
-        .api_route(
-            "/api/tags",
-            get_with(tags, |op| {
-                op.id("getTags")
-                    .response::<200, Json<TagsResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/lists",
-            get_with(get_lists, |op| {
-                op.id("getLists")
-                    .response::<200, Json<ListsResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            })
-            .post_with(create_list, |op| {
-                op.id("createList")
-                    .response::<200, Json<ListDetail>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<409, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/lists/{id}",
-            get_with(get_list, |op| {
-                op.id("getList")
-                    .response::<200, Json<ListDetail>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            })
-            .post_with(update_list, |op| {
-                op.id("updateList")
-                    .response::<200, Json<ListDetail>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<409, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            })
-            .delete_with(delete_list, |op| {
-                op.id("deleteList")
-                    .response::<200, Json<DeleteListResponse>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/lists/{id}/items",
-            post_with(add_list_item, |op| {
-                op.id("addListItem")
-                    .response::<200, Json<ListDetail>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/lists/{id}/items/{entityId}",
-            delete_with(remove_list_item, |op| {
-                op.id("removeListItem")
-                    .response::<200, Json<ListDetail>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/smart-lists",
-            post_with(create_smart_list, |op| {
-                op.id("createSmartList")
-                    .response::<200, Json<SmartListDetail>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<409, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/smart-list-suggestions",
-            get_with(smart_list_suggestions, |op| {
-                op.id("getSmartListSuggestions")
-                    .response::<200, Json<SmartListSuggestionsResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            })
-            .post_with(create_suggested_smart_lists, |op| {
-                op.id("createSuggestedSmartLists")
-                    .response::<200, Json<CreateSuggestedSmartListsResponse>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<409, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/smart-lists/{id}/home",
-            post_with(set_smart_list_home, |op| {
-                op.id("setSmartListHome")
-                    .response::<200, Json<SmartListDetail>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<409, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/smart-lists/preview",
-            post_with(preview_smart_list, |op| {
-                op.id("previewSmartList")
-                    .response::<200, Json<EntityListResponse>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/smart-lists/{id}",
-            get_with(get_smart_list, |op| {
-                op.id("getSmartList")
-                    .response::<200, Json<SmartListDetail>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            })
-            .post_with(update_smart_list, |op| {
-                op.id("updateSmartList")
-                    .response::<200, Json<SmartListDetail>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<409, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            })
-            .delete_with(delete_smart_list, |op| {
-                op.id("deleteSmartList")
-                    .response::<200, Json<DeleteListResponse>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<403, Json<ErrorResponse>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
-        .api_route(
-            "/api/smart-lists/{id}/results",
-            get_with(smart_list_results, |op| {
-                op.id("getSmartListResults")
-                    .response::<200, Json<EntityListResponse>>()
-                    .response::<400, Json<ErrorResponse>>()
-                    .response::<404, Json<ErrorResponse>>()
-                    .response::<500, Json<ErrorResponse>>()
-            }),
-        )
+    api_routes! {
+        "/api/health" => get(health, "getHealth" => HealthResponse [500]);
+        "/api/refresh" => post(refresh, "refreshLibrary" => HealthResponse [500]);
+        "/api/capabilities" => get(capabilities, "getCapabilities" => CapabilitiesResponse [500]);
+        "/api/vault/changes" => get(vault_changes, "getVaultChanges" => VaultChangesResponse []);
+        "/api/config" => get(config, "getConfig" => ConfigResponse [500]);
+        "/api/settings/config" =>
+            get(settings_config, "getSettingsConfig" => SettingsConfigResponse [500])
+            put(save_settings_config, "saveSettingsConfig" => SettingsConfigResponse [403, 500]);
+        "/api/settings/config/raw" =>
+            get(raw_settings_config, "getRawSettingsConfig" => RawConfigResponse [500])
+            put(save_raw_settings_config, "saveRawSettingsConfig" => RawConfigResponse [400, 403, 500]);
+        "/api/settings/path-suggestions" => get(path_suggestions, "getPathSuggestions" => PathSuggestionsResponse [403, 500]);
+        "/api/type-presets" => get(type_presets, "getTypePresets" => TypePresetsResponse []);
+        "/api/type-presets/resolve" => post(resolve_type_presets, "resolveTypePresets" => ResolveTypePresetsResponse []);
+        "/api/settings/entity-types/duplicate" => post(duplicate_entity_type, "duplicateEntityType" => DuplicateEntityTypeResponse [400]);
+        "/api/languages" => get(languages, "getLanguages" => LanguagesResponse []);
+        "/api/home" => get(home, "getHome" => HomeResponse [500]);
+        "/api/stats" => get(stats, "getStats" => StatsResponse [500]);
+        "/api/analytics" => get(analytics, "getAnalytics" => AnalyticsResponse [500]);
+        "/api/cleanup-queues" => get(cleanup_queues, "getCleanupQueues" => CleanupQueuesResponse [500]);
+        "/api/calendar" => get(calendar, "getCalendar" => CalendarResponse [500]);
+        "/api/activity" => get(activity, "getActivity" => ActivityResponse [500]);
+        "/api/upcoming" => get(upcoming, "getUpcoming" => UpcomingResponse [500]);
+        "/api/external/providers" => get(external_provider_catalog, "getExternalProviderCatalog" => ExternalProviderCatalogResponse []);
+        "/api/external/search" => get(external_search, "searchExternalSources" => ExternalSearchResponse [400, 500]);
+        "/api/external/quick-add" => post(quick_add_entity, "quickAddExternalEntity" => QuickAddResponse [400, 403, 409, 500]);
+        "/api/entities" =>
+            get(entities, "getEntities" => EntityListResponse [400, 500])
+            post(create_entity, "createEntity" => EntityMutationResponse [400, 403, 409, 500]);
+        "/api/entities/{id}/dates" => get(entity_dates, "getEntityDates" => EntityDatesResponse [404, 500]);
+        "/api/entities/{id}" =>
+            get(entity_detail, "getEntity" => EntityDetailResponse [404, 500])
+            post(update_entity, "updateEntity" => EntityMutationResponse [400, 403, 404, 409, 500])
+            delete(delete_entity, "deleteEntity" => DeleteEntityResponse [403, 404, 409, 500]);
+        "/api/entities/{id}/rating" => post(set_entity_rating, "setEntityRating" => SetEntityRatingResponse [400, 403, 404, 409, 500]);
+        "/api/entities/{id}/edit/review" => post(review_entity_edit, "reviewEntityEdit" => EntityEditReviewResponse [400, 404, 409, 500]);
+        "/api/entities/{id}/external/review" => post(review_external_candidate, "reviewExternalCandidate" => ExternalReviewResponse [400, 404, 500]);
+        "/api/entities/{id}/external/apply" => post(apply_external_candidate, "applyExternalCandidate" => EntityMutationResponse [400, 403, 404, 409, 500]);
+        "/api/entities/{id}/episodes/watch" => post(toggle_episode, "toggleEpisode" => EntityDetailResponse [400, 403, 404, 409, 500]);
+        "/api/entities/{id}/tasks/toggle" => post(toggle_task, "toggleTask" => EntityDetailResponse [400, 403, 404, 409, 500]);
+        "/api/entities/{id}/episodes/fetch" => post(fetch_episodes, "fetchEpisodes" => EpisodeSyncResponse [400, 404, 500]);
+        "/api/entities/{id}/episodes/import" => post(import_episodes, "importEpisodes" => EntityDetailResponse [400, 403, 404, 409, 500]);
+        "/api/entities/{id}/log" => post(log_activity, "logActivity" => LogActivityResponse [400, 403, 404, 409, 500]);
+        "/api/entities/{id}/assets/download" => post(download_entity_assets, "downloadEntityAssets" => AssetDownloadResponse [400, 403, 404, 409, 500]);
+        "/api/asset-jobs" =>
+            get(list_asset_jobs, "listAssetJobs" => AssetDownloadJobListResponse [500])
+            post(create_asset_job, "createAssetJob" => AssetDownloadJob [400, 403, 500]);
+        "/api/asset-jobs/{id}" => get(get_asset_job, "getAssetJob" => AssetDownloadJob [404, 500]);
+        "/api/asset-jobs/{id}/cancel" => post(cancel_asset_job, "cancelAssetJob" => AssetDownloadJob [404, 500]);
+        "/api/import/sources" => get(list_import_sources, "listImportSources" => ImportSourceCatalogResponse [500]);
+        // CSV exports can exceed the default 2 MB body limit.
+        "/api/import-jobs" =>
+            get(list_import_jobs, "listImportJobs" => ImportJobListResponse [500])
+            post(create_import_job, "createImportJob" => ImportJob [400, 403, 409, 500])
+            limit(IMPORT_BODY_LIMIT);
+        "/api/import-jobs/{id}" => get(get_import_job, "getImportJob" => ImportJob [404, 500]);
+        "/api/import-jobs/{id}/snapshot" => get(export_import_plan, "exportImportPlan" => ImportPlanSnapshot [403, 404, 409, 500]);
+        "/api/import-jobs/restore-plan" =>
+            post(restore_import_plan, "restoreImportPlan" => ImportJob [400, 403, 409, 500])
+            limit(IMPORT_BODY_LIMIT);
+        "/api/import-jobs/{id}/commit" => post(commit_import_job, "commitImportJob" => ImportJob [400, 403, 404, 409, 500]);
+        "/api/import-jobs/{id}/pause" => post(pause_import_job, "pauseImportJob" => ImportJob [400, 403, 404, 409, 500]);
+        "/api/import-jobs/{id}/resume" => post(resume_import_job, "resumeImportJob" => ImportJob [400, 403, 404, 409, 500]);
+        "/api/import-jobs/{id}/cancel" => post(cancel_import_job, "cancelImportJob" => ImportJob [404, 500]);
+        "/api/asset-downloads/plan" => get(plan_asset_downloads, "planAssetDownloads" => AssetDownloadPlan [400, 403, 500]);
+        "/api/entities/{id}/assets/ingest" => post(ingest_entity_asset, "ingestEntityAsset" => AssetIngestResponse [400, 403, 404, 500]);
+        // Base64 inflates the payload; the default 2 MB limit would cap uploads far below 25 MB.
+        "/api/entities/{id}/assets/upload" =>
+            post(upload_entity_asset, "uploadEntityAsset" => AssetUploadResponse [400, 403, 404, 409, 500])
+            limit(UPLOAD_BODY_LIMIT);
+        "/api/tags" => get(tags, "getTags" => TagsResponse [500]);
+        "/api/lists" =>
+            get(get_lists, "getLists" => ListsResponse [500])
+            post(create_list, "createList" => ListDetail [400, 403, 409, 500]);
+        "/api/lists/{id}" =>
+            get(get_list, "getList" => ListDetail [400, 404, 500])
+            post(update_list, "updateList" => ListDetail [400, 403, 404, 409, 500])
+            delete(delete_list, "deleteList" => DeleteListResponse [400, 403, 404, 500]);
+        "/api/lists/{id}/items" => post(add_list_item, "addListItem" => ListDetail [400, 403, 404, 500]);
+        "/api/lists/{id}/items/{entityId}" => delete(remove_list_item, "removeListItem" => ListDetail [400, 403, 404, 500]);
+        "/api/smart-lists" => post(create_smart_list, "createSmartList" => SmartListDetail [400, 403, 409, 500]);
+        "/api/smart-list-suggestions" =>
+            get(smart_list_suggestions, "getSmartListSuggestions" => SmartListSuggestionsResponse [500])
+            post(create_suggested_smart_lists, "createSuggestedSmartLists" => CreateSuggestedSmartListsResponse [400, 403, 409, 500]);
+        "/api/smart-lists/{id}/home" => post(set_smart_list_home, "setSmartListHome" => SmartListDetail [400, 403, 404, 409, 500]);
+        "/api/smart-lists/preview" => post(preview_smart_list, "previewSmartList" => EntityListResponse [400, 500]);
+        "/api/smart-lists/{id}" =>
+            get(get_smart_list, "getSmartList" => SmartListDetail [400, 404, 500])
+            post(update_smart_list, "updateSmartList" => SmartListDetail [400, 403, 404, 409, 500])
+            delete(delete_smart_list, "deleteSmartList" => DeleteListResponse [400, 403, 404, 500]);
+        "/api/smart-lists/{id}/results" => get(smart_list_results, "getSmartListResults" => EntityListResponse [400, 404, 500]);
+    }
+    .route("/api/assets/{*path}", get(serve_asset))
 }
 /// The one place a request is traced, for all three runtimes. It opens the span
 /// every other event in the request is nested under (so an `ApiError` failure

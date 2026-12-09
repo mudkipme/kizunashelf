@@ -38,16 +38,7 @@ use std::sync::OnceLock;
 /// (`KizunaShelf/config.yaml`) so lists travel inside the vault on sync.
 pub const LISTS_DIR: &str = "KizunaShelf/Lists";
 
-/// How a section's list renders: plain bullets, a numbered list, or a task list
-/// with checkboxes. Each `## section` (and the ungrouped block) carries its own
-/// marker, since each Markdown list block is independent.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub enum ListMarker {
-    #[default]
-    Unordered,
-    Ordered,
-    Todo,
-}
+pub use crate::contract::ListMarker;
 
 /// One top-level list item: the raw content after the marker (and after any task
 /// checkbox), plus the checkbox state when the item is a task (`- [ ]`/`- [x]`).

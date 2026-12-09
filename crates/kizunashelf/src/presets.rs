@@ -52,7 +52,9 @@ use crate::types::{
     EpisodeTracking, ExternalFieldMapping, FieldConfig, FieldType, SeasonLanguage, SortDirection,
     StatusValues, TitleRole, TypeLogConfig,
 };
-use std::collections::HashSet;
+use serde::Deserialize;
+use std::collections::{BTreeMap, HashSet};
+use std::sync::OnceLock;
 
 // --- Public API ----------------------------------------------------------------
 
@@ -291,17 +293,13 @@ pub fn duplicate_entity_type(
     if let Some(new_path) = &request.new_path {
         copy.path = duplicate_type_path(new_path)?;
     } else {
-        // Library reads are recursive: a copy must not overlap another type's
-        // folder, including nested folders and case/./ variations.
         let mut n = 2;
         loop {
             let candidate = format!("{path} {n}");
-            let lower = candidate.to_lowercase();
-            if paths.iter().all(|taken| {
-                *taken != lower
-                    && !lower.starts_with(&format!("{taken}/"))
-                    && !taken.starts_with(&format!("{lower}/"))
-            }) {
+            if paths
+                .iter()
+                .all(|taken| !paths_overlap(taken, &candidate.to_lowercase()))
+            {
                 copy.path = candidate;
                 break;
             }
@@ -316,11 +314,7 @@ pub fn duplicate_entity_type(
         }
     }
     let lower = copy.path.to_lowercase();
-    if paths.iter().any(|taken| {
-        *taken == lower
-            || lower.starts_with(&format!("{taken}/"))
-            || taken.starts_with(&format!("{lower}/"))
-    }) {
+    if paths.iter().any(|taken| paths_overlap(taken, &lower)) {
         return Err(
             "Choose a separate folder that does not overlap an existing entity type.".to_string(),
         );
@@ -333,6 +327,10 @@ pub fn duplicate_entity_type(
         }
     }
     Ok(copy)
+}
+
+fn paths_overlap(a: &str, b: &str) -> bool {
+    a == b || b.starts_with(&format!("{a}/")) || a.starts_with(&format!("{b}/"))
 }
 
 fn duplicate_type_path(path: &str) -> Result<String, String> {
@@ -377,7 +375,7 @@ pub fn suggested_lists(
             let template = presets
                 .iter()
                 .find(|preset| preset.config.id == config.id)
-                .and_then(|preset| preset.ongoing_shelf)
+                .and_then(|preset| preset.ongoing_shelf.as_deref())
                 .unwrap_or(fallback.get(ctx.locale));
             upcoming_event_list_for(config, ctx.locale)
                 .or_else(|| ongoing_list_for(config, Some(template)))
@@ -474,12 +472,8 @@ impl L {
 
 struct Preset {
     category: TypePresetCategory,
-    /// Picker-card description, already in the build's text language.
     description: String,
-    /// `"{label}"` template for the default in-progress shelf title, already in
-    /// the build's text language. `None` when the status vocabulary maps no
-    /// ongoing value (events, people).
-    ongoing_shelf: Option<&'static str>,
+    ongoing_shelf: Option<String>,
     config: EntityTypeConfig,
 }
 
@@ -549,1025 +543,182 @@ fn category_infos(locale: SeedLocale) -> Vec<TypePresetCategoryInfo> {
     .collect()
 }
 
-/// Build every preset for the given context (title language + text language).
-/// The order here is the picker's within-category order. Each entry carries its
-/// own category and translations — everything about a preset lives at its
-/// declaration, never in an id-keyed side table.
-fn built_presets(ctx: &BuildCtx<'_>) -> Vec<Preset> {
-    vec![
-        // --- Watch ---
-        preset(
-            ctx,
-            TypeSpec {
-                id: "anime",
-                category: TypePresetCategory::Watch,
-                label: l("Anime", "アニメ", "动画", "動畫"),
-                icon: "📺",
-                path: l("Anime", "アニメ", "动画", "動畫"),
-                description: l(
-                    "Track what you're watching and where you left off.",
-                    "見ているアニメと視聴の進み具合を記録。",
-                    "记录在看的动画和观看进度。",
-                    "記錄在看的動畫與觀看進度。",
-                ),
-                providers: ctx.pick(
-                    &["bangumi", "anilist", "myanimelist", "tmdb", "thetvdb"],
-                    &["bangumi", "anilist", "myanimelist", "tmdb", "thetvdb"],
-                    &["anilist", "myanimelist", "tmdb", "thetvdb", "bangumi"],
-                ),
-                external_types: &[
-                    ("bangumi", &["2"]),
-                    ("anilist", &["anime"]),
-                    ("myanimelist", &["anime"]),
-                    ("tmdb", &["tv"]),
-                    ("thetvdb", &["series"]),
-                ],
-                title_sources: ctx.pick(
-                    &[
-                        ("bangumi", "name_cn"),
-                        ("anilist", "title"),
-                        ("myanimelist", "title"),
-                        ("tmdb", "title"),
-                    ],
-                    &[
-                        ("bangumi", "name"),
-                        ("anilist", "title"),
-                        ("myanimelist", "title"),
-                        ("tmdb", "title"),
-                    ],
-                    &[
-                        ("anilist", "title"),
-                        ("myanimelist", "title"),
-                        ("tmdb", "title"),
-                    ],
-                ),
-                original_title: Some(&[
-                    ("bangumi", "name"),
-                    ("anilist", "native_title"),
-                    ("tmdb", "original_title"),
-                    ("thetvdb", "name"),
-                ]),
-                cover_sources: &[
-                    ("bangumi", "cover_url"),
-                    ("anilist", "cover_url"),
-                    ("myanimelist", "cover_url"),
-                    ("tmdb", "cover_url"),
-                    ("thetvdb", "cover_url"),
-                ],
-                summary_sources: ctx.pick(
-                    &[
-                        ("bangumi", "summary"),
-                        ("anilist", "synopsis"),
-                        ("myanimelist", "synopsis"),
-                        ("tmdb", "overview"),
-                        ("thetvdb", "overview"),
-                    ],
-                    // Bangumi summaries are Chinese — zh only.
-                    &[
-                        ("anilist", "synopsis"),
-                        ("myanimelist", "synopsis"),
-                        ("tmdb", "overview"),
-                        ("thetvdb", "overview"),
-                    ],
-                    &[
-                        ("anilist", "synopsis"),
-                        ("myanimelist", "synopsis"),
-                        ("tmdb", "overview"),
-                        ("thetvdb", "overview"),
-                    ],
-                ),
-                // Air dates coerce to a season; AniList/MAL have explicit season labels.
-                date_sources: &[
-                    ("bangumi", "date"),
-                    ("anilist", "season"),
-                    ("myanimelist", "season"),
-                    ("tmdb", "release_date"),
-                    ("thetvdb", "first_air_time"),
-                ],
-                statuses: Some(&WATCH_STATUS),
-                name_based: false,
-                primary_date: PrimaryDate::Season,
-                started_date: true,
-                completed_date: true,
-                list: Some(&EPISODES_LIST),
-                extras: &[ANIME_EPISODES],
-                relations: &[FRANCHISE_REL],
-                log_hashtag: Some(l("Anime", "アニメ", "动画", "動畫")),
-            },
-        ),
-        preset(
-            ctx,
-            TypeSpec {
-                id: "drama",
-                category: TypePresetCategory::Watch,
-                label: l("TV & Drama", "ドラマ", "剧集", "影集"),
-                icon: "🎭",
-                path: l("Drama", "ドラマ", "剧集", "影集"),
-                description: l(
-                    "TV series and dramas, episode by episode.",
-                    "ドラマやテレビシリーズを1話ずつ。",
-                    "电视剧与剧集，一集一集地记录。",
-                    "電視劇與影集，一集一集地記錄。",
-                ),
-                providers: &["tmdb", "thetvdb", "neodb"],
-                external_types: &[
-                    ("tmdb", &["tv"]),
-                    ("thetvdb", &["series"]),
-                    ("neodb", &["tv"]),
-                ],
-                title_sources: &[("tmdb", "title"), ("neodb", "title")],
-                original_title: Some(&[
-                    ("tmdb", "original_title"),
-                    ("thetvdb", "name"),
-                    ("neodb", "original_title"),
-                ]),
-                cover_sources: &[
-                    ("tmdb", "cover_url"),
-                    ("thetvdb", "cover_url"),
-                    ("neodb", "cover_url"),
-                ],
-                summary_sources: &[
-                    ("tmdb", "overview"),
-                    ("thetvdb", "overview"),
-                    ("neodb", "description"),
-                ],
-                date_sources: &[
-                    ("tmdb", "release_date"),
-                    ("thetvdb", "first_air_time"),
-                    ("neodb", "release_date"),
-                ],
-                statuses: Some(&WATCH_STATUS),
-                name_based: false,
-                primary_date: PrimaryDate::Season,
-                started_date: true,
-                completed_date: true,
-                list: Some(&EPISODES_LIST),
-                extras: &[DRAMA_EPISODES],
-                relations: &[FRANCHISE_REL],
-                log_hashtag: Some(l("Drama", "ドラマ", "剧集", "影集")),
-            },
-        ),
-        preset(
-            ctx,
-            TypeSpec {
-                id: "movie",
-                category: TypePresetCategory::Watch,
-                label: l("Movies", "映画", "电影", "電影"),
-                icon: "🎬",
-                path: l("Movie", "映画", "电影", "電影"),
-                description: l(
-                    "Films you've seen or want to see.",
-                    "見た映画も、見たい映画も。",
-                    "看过的电影，和想看的电影。",
-                    "看過的電影，和想看的電影。",
-                ),
-                providers: &["tmdb", "thetvdb", "neodb"],
-                external_types: &[
-                    ("tmdb", &["movie"]),
-                    ("thetvdb", &["movie"]),
-                    ("neodb", &["movie"]),
-                ],
-                title_sources: &[("tmdb", "title"), ("neodb", "title")],
-                original_title: Some(&[
-                    ("tmdb", "original_title"),
-                    ("thetvdb", "name"),
-                    ("neodb", "original_title"),
-                ]),
-                cover_sources: &[
-                    ("tmdb", "cover_url"),
-                    ("thetvdb", "cover_url"),
-                    ("neodb", "cover_url"),
-                ],
-                summary_sources: &[
-                    ("tmdb", "overview"),
-                    ("thetvdb", "overview"),
-                    ("neodb", "description"),
-                ],
-                date_sources: &[
-                    ("tmdb", "release_date"),
-                    ("thetvdb", "first_air_time"),
-                    ("neodb", "release_date"),
-                ],
-                statuses: Some(&WATCH_STATUS),
-                name_based: false,
-                primary_date: PrimaryDate::ReleaseDate,
-                started_date: false,
-                completed_date: true,
-                list: None,
-                extras: &[],
-                relations: &[FRANCHISE_REL],
-                log_hashtag: Some(l("Movie", "映画", "电影", "電影")),
-            },
-        ),
-        // --- Play ---
-        preset(
-            ctx,
-            TypeSpec {
-                id: "games",
-                category: TypePresetCategory::Play,
-                label: l("Games", "ゲーム", "游戏", "遊戲"),
-                icon: "🎮",
-                path: l("Games", "ゲーム", "游戏", "遊戲"),
-                description: l(
-                    "Your backlog, what you're playing, and what you've beaten.",
-                    "積みゲーも、プレイ中も、クリア済みも。",
-                    "愿望单、在玩和已通关的游戏。",
-                    "願望清單、遊玩中和已全破的遊戲。",
-                ),
-                providers: ctx.pick(
-                    &["igdb", "steam", "bangumi", "neodb"],
-                    &["igdb", "steam", "bangumi", "neodb"],
-                    &["igdb", "steam", "neodb", "bangumi"],
-                ),
-                external_types: &[("bangumi", &["4"]), ("neodb", &["game"])],
-                title_sources: ctx.pick(
-                    &[
-                        ("igdb", "name"),
-                        ("steam", "name"),
-                        ("bangumi", "name_cn"),
-                        ("neodb", "title"),
-                    ],
-                    &[
-                        ("igdb", "name"),
-                        ("steam", "name"),
-                        ("bangumi", "name"),
-                        ("neodb", "title"),
-                    ],
-                    &[("igdb", "name"), ("steam", "name"), ("neodb", "title")],
-                ),
-                original_title: None,
-                cover_sources: &[
-                    ("igdb", "cover_url"),
-                    ("steam", "cover_url"),
-                    ("bangumi", "cover_url"),
-                    ("neodb", "cover_url"),
-                ],
-                summary_sources: ctx.pick(
-                    &[
-                        ("igdb", "summary"),
-                        ("steam", "description"),
-                        ("bangumi", "summary"),
-                        ("neodb", "description"),
-                    ],
-                    &[
-                        ("igdb", "summary"),
-                        ("steam", "description"),
-                        ("neodb", "description"),
-                    ],
-                    &[
-                        ("igdb", "summary"),
-                        ("steam", "description"),
-                        ("neodb", "description"),
-                    ],
-                ),
-                date_sources: &[
-                    ("igdb", "first_release_date"),
-                    ("steam", "release_date"),
-                    ("bangumi", "date"),
-                    ("neodb", "release_date"),
-                ],
-                statuses: Some(&PLAY_STATUS),
-                name_based: false,
-                primary_date: PrimaryDate::ReleaseDate,
-                started_date: true,
-                completed_date: true,
-                list: None,
-                extras: GAMES_EXTRAS,
-                relations: &[GAMES_FRANCHISE_REL],
-                log_hashtag: Some(l("Game", "ゲーム", "游戏", "遊戲")),
-            },
-        ),
-        preset(
-            ctx,
-            TypeSpec {
-                id: "board",
-                category: TypePresetCategory::Play,
-                label: l("Board Games", "ボードゲーム", "桌游", "桌遊"),
-                icon: "🎲",
-                path: l("Board Games", "ボードゲーム", "桌游", "桌遊"),
-                description: l(
-                    "Board games and tabletop, with player count and playtime.",
-                    "ボードゲーム・テーブルゲームを人数やプレイ時間とともに。",
-                    "桌游与桌面游戏，带玩家人数和时长。",
-                    "桌遊與桌上遊戲，帶玩家人數和時長。",
-                ),
-                providers: &["bgg"],
-                external_types: &[("bgg", &["boardgame", "boardgameexpansion"])],
-                title_sources: &[("bgg", "name")],
-                original_title: None,
-                cover_sources: &[("bgg", "cover_url")],
-                summary_sources: &[("bgg", "description")],
-                // BGG exposes only a year, which the release-date field can't hold.
-                date_sources: &[],
-                statuses: Some(&PLAY_STATUS),
-                name_based: false,
-                primary_date: PrimaryDate::ReleaseDate,
-                started_date: false,
-                completed_date: false,
-                list: None,
-                extras: BOARD_EXTRAS,
-                relations: &[FRANCHISE_REL],
-                log_hashtag: Some(l("BoardGame", "ボードゲーム", "桌游", "桌遊")),
-            },
-        ),
-        // --- Read ---
-        preset(
-            ctx,
-            TypeSpec {
-                id: "books",
-                category: TypePresetCategory::Read,
-                label: l("Books", "本", "书籍", "書籍"),
-                icon: "📚",
-                path: l("Books", "本", "书籍", "書籍"),
-                description: l(
-                    "Books you're reading, with authors and ISBNs.",
-                    "読んでいる本を、著者やISBNとともに。",
-                    "在读的书，带作者和 ISBN。",
-                    "在讀的書，帶作者和 ISBN。",
-                ),
-                // The two key-less providers bracket the keyed ones: NeoDB's
-                // book catalog skews Chinese, so it leads for zh users and
-                // falls to the bottom for everyone else, where key-less
-                // OpenLibrary leads instead — book search works out of the
-                // box in every language with no credentials configured.
-                providers: ctx.pick(
-                    &["neodb", "openlibrary", "googlebooks", "hardcover"],
-                    &["openlibrary", "googlebooks", "hardcover", "neodb"],
-                    &["openlibrary", "googlebooks", "hardcover", "neodb"],
-                ),
-                external_types: &[("neodb", &["book"])],
-                title_sources: &[
-                    ("neodb", "title"),
-                    ("openlibrary", "title"),
-                    ("googlebooks", "title"),
-                    ("hardcover", "title"),
-                ],
-                original_title: Some(&[("neodb", "original_title")]),
-                cover_sources: &[
-                    ("neodb", "cover_url"),
-                    ("openlibrary", "cover_url"),
-                    ("googlebooks", "cover_url"),
-                    ("hardcover", "cover_url"),
-                ],
-                summary_sources: &[
-                    ("neodb", "description"),
-                    ("openlibrary", "description"),
-                    ("googlebooks", "description"),
-                    ("hardcover", "synopsis"),
-                ],
-                date_sources: &[
-                    ("neodb", "published_date"),
-                    ("openlibrary", "published_date"),
-                    ("googlebooks", "published_date"),
-                    ("hardcover", "publish_date"),
-                ],
-                statuses: Some(&READ_STATUS),
-                name_based: false,
-                primary_date: PrimaryDate::ReleaseDate,
-                started_date: true,
-                completed_date: true,
-                list: None,
-                extras: BOOKS_EXTRAS,
-                relations: &[BOOKS_FRANCHISE_REL],
-                log_hashtag: Some(l("Book", "読書", "读书", "讀書")),
-            },
-        ),
-        preset(
-            ctx,
-            TypeSpec {
-                id: "manga",
-                category: TypePresetCategory::Read,
-                label: l("Manga & Comics", "マンガ", "漫画", "漫畫"),
-                icon: "📖",
-                path: l("Manga", "マンガ", "漫画", "漫畫"),
-                description: l(
-                    "Manga and comics, tracked by chapter.",
-                    "マンガ・コミックを話数で管理。",
-                    "漫画，按话数记录。",
-                    "漫畫，按話數記錄。",
-                ),
-                providers: ctx.pick(
-                    &[
-                        "bangumi",
-                        "mangaupdates",
-                        "anilist",
-                        "myanimelist",
-                        "comicvine",
-                    ],
-                    &[
-                        "bangumi",
-                        "mangaupdates",
-                        "anilist",
-                        "myanimelist",
-                        "comicvine",
-                    ],
-                    &[
-                        "mangaupdates",
-                        "anilist",
-                        "myanimelist",
-                        "comicvine",
-                        "bangumi",
-                    ],
-                ),
-                // Bangumi files manga under its book (1) subject type.
-                external_types: &[
-                    ("bangumi", &["1"]),
-                    ("anilist", &["manga"]),
-                    ("myanimelist", &["manga"]),
-                ],
-                title_sources: ctx.pick(
-                    &[
-                        ("bangumi", "name_cn"),
-                        ("mangaupdates", "title"),
-                        ("anilist", "title"),
-                        ("myanimelist", "title"),
-                        ("comicvine", "title"),
-                    ],
-                    &[
-                        ("bangumi", "name"),
-                        ("mangaupdates", "title"),
-                        ("anilist", "title"),
-                        ("myanimelist", "title"),
-                        ("comicvine", "title"),
-                    ],
-                    &[
-                        ("mangaupdates", "title"),
-                        ("anilist", "title"),
-                        ("myanimelist", "title"),
-                        ("comicvine", "title"),
-                    ],
-                ),
-                original_title: Some(&[("bangumi", "name"), ("anilist", "native_title")]),
-                cover_sources: &[
-                    ("bangumi", "cover_url"),
-                    ("mangaupdates", "cover_url"),
-                    ("anilist", "cover_url"),
-                    ("myanimelist", "cover_url"),
-                    ("comicvine", "cover_url"),
-                ],
-                summary_sources: ctx.pick(
-                    &[
-                        ("bangumi", "summary"),
-                        ("mangaupdates", "synopsis"),
-                        ("anilist", "synopsis"),
-                        ("myanimelist", "synopsis"),
-                        ("comicvine", "description"),
-                    ],
-                    &[
-                        ("mangaupdates", "synopsis"),
-                        ("anilist", "synopsis"),
-                        ("myanimelist", "synopsis"),
-                        ("comicvine", "description"),
-                    ],
-                    &[
-                        ("mangaupdates", "synopsis"),
-                        ("anilist", "synopsis"),
-                        ("myanimelist", "synopsis"),
-                        ("comicvine", "description"),
-                    ],
-                ),
-                date_sources: &[
-                    ("bangumi", "date"),
-                    ("anilist", "start_date"),
-                    ("myanimelist", "start_date"),
-                ],
-                statuses: Some(&READ_STATUS),
-                name_based: false,
-                primary_date: PrimaryDate::ReleaseDate,
-                started_date: true,
-                completed_date: true,
-                list: Some(&CHAPTERS_LIST),
-                extras: MANGA_EXTRAS,
-                relations: &[FRANCHISE_REL],
-                log_hashtag: Some(l("Manga", "マンガ", "漫画", "漫畫")),
-            },
-        ),
-        // --- Listen ---
-        preset(
-            ctx,
-            TypeSpec {
-                id: "music",
-                category: TypePresetCategory::Listen,
-                label: l("Music Albums", "音楽アルバム", "音乐专辑", "音樂專輯"),
-                icon: "💿",
-                path: l("Music", "音楽", "音乐", "音樂"),
-                description: l(
-                    "Albums and CDs — the music you own and love.",
-                    "持っているアルバムやCD、大切な音楽のコレクション。",
-                    "专辑与 CD——你拥有和喜爱的音乐。",
-                    "專輯與 CD——你擁有和喜愛的音樂。",
-                ),
-                providers: ctx.pick(
-                    &["musicbrainz", "applemusic", "discogs", "bangumi", "neodb"],
-                    &["musicbrainz", "applemusic", "discogs", "bangumi", "neodb"],
-                    &["musicbrainz", "applemusic", "discogs", "neodb", "bangumi"],
-                ),
-                external_types: &[
-                    ("musicbrainz", &["release"]),
-                    ("discogs", &["release"]),
-                    ("bangumi", &["3"]),
-                    ("neodb", &["music"]),
-                ],
-                title_sources: ctx.pick(
-                    &[
-                        ("musicbrainz", "title"),
-                        ("applemusic", "title"),
-                        ("discogs", "title"),
-                        ("bangumi", "name_cn"),
-                        ("neodb", "title"),
-                    ],
-                    &[
-                        ("musicbrainz", "title"),
-                        ("applemusic", "title"),
-                        ("discogs", "title"),
-                        ("bangumi", "name"),
-                        ("neodb", "title"),
-                    ],
-                    &[
-                        ("musicbrainz", "title"),
-                        ("applemusic", "title"),
-                        ("discogs", "title"),
-                        ("neodb", "title"),
-                    ],
-                ),
-                original_title: None,
-                cover_sources: &[
-                    ("musicbrainz", "cover_url"),
-                    ("applemusic", "cover_url"),
-                    ("discogs", "cover_url"),
-                    ("bangumi", "cover_url"),
-                    ("neodb", "cover_url"),
-                ],
-                summary_sources: ctx.pick(
-                    &[("bangumi", "summary"), ("neodb", "description")],
-                    &[("neodb", "description")],
-                    &[("neodb", "description")],
-                ),
-                date_sources: &[
-                    ("musicbrainz", "release_date"),
-                    ("applemusic", "release_date"),
-                    ("bangumi", "date"),
-                    ("neodb", "release_date"),
-                ],
-                statuses: Some(&LISTEN_STATUS),
-                name_based: false,
-                primary_date: PrimaryDate::ReleaseDate,
-                started_date: false,
-                completed_date: false,
-                list: Some(&TRACKS_LIST),
-                extras: MUSIC_EXTRAS,
-                relations: &[MUSIC_ARTIST_REL, FRANCHISE_REL],
-                log_hashtag: Some(l("Music", "音楽", "音乐", "音樂")),
-            },
-        ),
-        preset(
-            ctx,
-            TypeSpec {
-                id: "podcast",
-                category: TypePresetCategory::Listen,
-                label: l("Podcasts", "ポッドキャスト", "播客", "Podcast"),
-                icon: "🎙️",
-                path: l("Podcasts", "ポッドキャスト", "播客", "Podcast"),
-                description: l(
-                    "Podcasts you follow.",
-                    "フォロー中のポッドキャスト。",
-                    "关注的播客。",
-                    "追蹤中的 Podcast。",
-                ),
-                providers: &["applepodcast", "neodb"],
-                external_types: &[("neodb", &["podcast"])],
-                title_sources: &[("applepodcast", "title"), ("neodb", "title")],
-                original_title: None,
-                cover_sources: &[("applepodcast", "cover_url"), ("neodb", "cover_url")],
-                summary_sources: &[("neodb", "description")],
-                date_sources: &[],
-                statuses: Some(&LISTEN_STATUS),
-                name_based: false,
-                primary_date: PrimaryDate::None,
-                started_date: false,
-                completed_date: false,
-                list: Some(&PODCAST_EPISODES_LIST),
-                extras: PODCAST_EXTRAS,
-                relations: &[PODCAST_HOST_REL],
-                log_hashtag: Some(l("Podcast", "ポッドキャスト", "播客", "Podcast")),
-            },
-        ),
-        // --- People & connections ---
-        preset(
-            ctx,
-            TypeSpec {
-                id: "artist",
-                category: TypePresetCategory::People,
-                label: l(
-                    "Artists & Creators",
-                    "アーティスト・クリエイター",
-                    "艺术家与创作者",
-                    "藝術家與創作者",
-                ),
-                icon: "🎤",
-                path: l("Artist", "アーティスト", "艺术家", "藝術家"),
-                description: l(
-                    "Artists, authors, studios — the people behind your library.",
-                    "アーティスト・作家・スタジオなど、ライブラリの作り手。",
-                    "艺术家、作者、工作室——藏品背后的创作者。",
-                    "藝術家、作者、工作室——收藏背後的創作者。",
-                ),
-                providers: ctx.pick(
-                    &["bangumi", "musicbrainz"],
-                    &["bangumi", "musicbrainz"],
-                    &["musicbrainz", "bangumi"],
-                ),
-                // Unconstrained MusicBrainz searches releases, not artists, so
-                // this pin is what makes the artist field find people at all.
-                external_types: &[("bangumi", &["person"]), ("musicbrainz", &["artist"])],
-                title_sources: ctx.pick(
-                    &[("bangumi", "name_cn"), ("musicbrainz", "title")],
-                    &[("bangumi", "name"), ("musicbrainz", "title")],
-                    // Bangumi has no Latin names; the Japanese original beats Chinese.
-                    &[("musicbrainz", "title"), ("bangumi", "name")],
-                ),
-                original_title: None,
-                cover_sources: &[("bangumi", "cover_url"), ("musicbrainz", "cover_url")],
-                summary_sources: ctx.pick(&[("bangumi", "summary")], &[], &[]),
-                date_sources: &[],
-                statuses: None,
-                name_based: true,
-                primary_date: PrimaryDate::None,
-                started_date: false,
-                completed_date: false,
-                list: None,
-                extras: PERSON_EXTRAS,
-                relations: &[FRANCHISE_REL, GROUPS_REL],
-                log_hashtag: None,
-            },
-        ),
-        preset(
-            ctx,
-            TypeSpec {
-                id: "franchise",
-                category: TypePresetCategory::People,
-                label: l("Franchises", "シリーズ", "系列", "系列"),
-                icon: "🧩",
-                path: l("Franchise", "シリーズ", "系列", "系列"),
-                description: l(
-                    "Group related entries — a series, saga, or shared universe.",
-                    "シリーズや同じ世界観の作品をひとまとめに。",
-                    "把相关条目归为系列或同一世界观。",
-                    "把相關條目歸為系列或同一世界觀。",
-                ),
-                providers: &[],
-                external_types: &[],
-                title_sources: &[],
-                original_title: None,
-                cover_sources: &[],
-                summary_sources: &[],
-                date_sources: &[],
-                statuses: None,
-                name_based: true,
-                primary_date: PrimaryDate::None,
-                started_date: false,
-                completed_date: false,
-                list: None,
-                extras: &[],
-                relations: &[],
-                log_hashtag: None,
-            },
-        ),
-        preset(
-            ctx,
-            TypeSpec {
-                id: "character",
-                category: TypePresetCategory::People,
-                label: l("Characters", "キャラクター", "角色", "角色"),
-                icon: "👤",
-                path: l("Characters", "キャラクター", "角色", "角色"),
-                description: l(
-                    "Characters, with who voices or portrays them.",
-                    "キャラクターと、演じる声優・キャスト。",
-                    "角色，以及配音或饰演的人。",
-                    "角色，以及配音或飾演的人。",
-                ),
-                providers: &["bangumi"],
-                external_types: &[("bangumi", &["character"])],
-                title_sources: ctx.pick(
-                    &[("bangumi", "name_cn")],
-                    &[("bangumi", "name")],
-                    &[("bangumi", "name")],
-                ),
-                original_title: None,
-                cover_sources: &[("bangumi", "cover_url")],
-                summary_sources: ctx.pick(&[("bangumi", "summary")], &[], &[]),
-                date_sources: &[],
-                statuses: None,
-                name_based: true,
-                primary_date: PrimaryDate::None,
-                started_date: false,
-                completed_date: false,
-                list: None,
-                extras: PERSON_EXTRAS,
-                relations: &[FRANCHISE_REL, VOICE_BY_REL],
-                log_hashtag: None,
-            },
-        ),
-        // --- Life ---
-        preset(
-            ctx,
-            TypeSpec {
-                id: "event",
-                category: TypePresetCategory::Life,
-                label: l("Events", "イベント", "活动", "活動"),
-                icon: "🎫",
-                path: l("Event", "イベント", "活动", "活動"),
-                description: l(
-                    "Concerts, exhibitions, and events you attend.",
-                    "ライブ・展示・イベントの参加記録。",
-                    "参加的演出、展览与活动。",
-                    "參加的演出、展覽與活動。",
-                ),
-                // Eventernote backs live events across every language; zh also
-                // wires NeoDB performances (theatre, musicals, stage plays).
-                providers: ctx.pick(
-                    &["neodb", "eventernote"],
-                    &["eventernote"],
-                    &["eventernote"],
-                ),
-                external_types: ctx.pick(
-                    &[("neodb", &["performance"]), ("eventernote", &["event"])],
-                    &[("eventernote", &["event"])],
-                    &[("eventernote", &["event"])],
-                ),
-                title_sources: ctx.pick(
-                    &[("neodb", "title"), ("eventernote", "title")],
-                    &[("eventernote", "title")],
-                    &[("eventernote", "title")],
-                ),
-                original_title: ctx.pick(Some(&[("neodb", "original_title")]), None, None),
-                cover_sources: ctx.pick(
-                    &[("neodb", "cover_url"), ("eventernote", "cover_url")],
-                    &[("eventernote", "cover_url")],
-                    &[("eventernote", "cover_url")],
-                ),
-                summary_sources: ctx.pick(
-                    &[("neodb", "description"), ("eventernote", "description")],
-                    &[("eventernote", "description")],
-                    &[("eventernote", "description")],
-                ),
-                // The event date is the *attendance* date (role Event); Eventernote
-                // carries exact dates and NeoDB's run start is a reasonable default
-                // the user can adjust on review.
-                date_sources: ctx.pick(
-                    &[("neodb", "opening_date"), ("eventernote", "date")],
-                    &[("eventernote", "date")],
-                    &[("eventernote", "date")],
-                ),
-                statuses: Some(&EVENT_STATUS),
-                name_based: false,
-                primary_date: PrimaryDate::EventDate,
-                started_date: false,
-                completed_date: false,
-                list: None,
-                extras: EVENT_EXTRAS,
-                relations: ctx.pick(
-                    &[EVENT_ARTIST_ZH_REL, FRANCHISE_REL],
-                    &[EVENT_ARTIST_REL, FRANCHISE_REL],
-                    &[EVENT_ARTIST_REL, FRANCHISE_REL],
-                ),
-                log_hashtag: Some(l("Event", "イベント", "活动", "活動")),
-            },
-        ),
-    ]
+// --- Embedded preset catalog ---------------------------------------------------
+
+#[derive(Deserialize)]
+struct PresetCatalog {
+    statuses: BTreeMap<String, StatusVocabSpec>,
+    lists: BTreeMap<String, ListSpec>,
+    presets: Vec<TypeSpec>,
 }
 
-/// A relation field a preset seeds: field name (never localized), display label,
-/// target preset id. When the target type is absent at resolve time, a spec
-/// *with* sources becomes a plain text-list field instead (the provider names
-/// survive as text); one without sources is dropped.
+#[derive(Deserialize)]
+struct LocalizedText([String; 4]);
+
+impl LocalizedText {
+    fn get(&self, locale: SeedLocale) -> &str {
+        match locale {
+            SeedLocale::En => &self.0[0],
+            SeedLocale::Ja => &self.0[1],
+            SeedLocale::ZhHans => &self.0[2],
+            SeedLocale::ZhHant => &self.0[3],
+        }
+    }
+}
+
+#[derive(Deserialize)]
+#[serde(untagged)]
+enum ByLang<T> {
+    Same(T),
+    Split {
+        #[serde(default)]
+        zh: Option<T>,
+        #[serde(default)]
+        ja: Option<T>,
+        other: T,
+    },
+}
+
+impl<T: Default> Default for ByLang<T> {
+    fn default() -> Self {
+        Self::Same(T::default())
+    }
+}
+
+impl<T> ByLang<T> {
+    fn pick(&self, lang: &str) -> &T {
+        match self {
+            Self::Same(v) => v,
+            Self::Split { zh, ja, other } => match lang {
+                "zh" => zh.as_ref().unwrap_or(other),
+                "ja" => ja.as_ref().unwrap_or(other),
+                _ => other,
+            },
+        }
+    }
+
+    fn canonical(&self) -> &T {
+        match self {
+            Self::Same(v) => v,
+            Self::Split { zh, other, .. } => zh.as_ref().unwrap_or(other),
+        }
+    }
+}
+
+#[derive(Deserialize)]
+struct StatusVocabSpec {
+    options: Vec<(CanonicalStatus, LocalizedText)>,
+    #[serde(default)]
+    ongoing_shelf: Option<LocalizedText>,
+}
+
+#[derive(Deserialize)]
+struct ListSpec {
+    heading: LocalizedText,
+    tracking: EpisodeTracking,
+}
+
+#[derive(Clone, Copy, Default, Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum PrimaryDate {
+    #[default]
+    None,
+    Season,
+    ReleaseDate,
+    EventDate,
+}
+
+#[derive(Clone, Copy, Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum ExtraKind {
+    Text,
+    TextList,
+    Date,
+    Number,
+}
+
+impl ExtraKind {
+    fn field_type(self) -> FieldType {
+        match self {
+            Self::Text => FieldType::Text,
+            Self::TextList => FieldType::TextList,
+            Self::Date => FieldType::Date,
+            Self::Number => FieldType::Number,
+        }
+    }
+}
+
+#[derive(Deserialize)]
+struct ExtraSpec {
+    kind: ExtraKind,
+    field: String,
+    label: LocalizedText,
+    #[serde(default)]
+    sources: Vec<String>,
+}
+
+#[derive(Deserialize)]
 struct RelationSpec {
-    field: &'static str,
-    label: L,
-    target: &'static str,
-    sources: Sources,
+    field: String,
+    label: LocalizedText,
+    target: String,
+    #[serde(default)]
+    sources: ByLang<Vec<String>>,
 }
 
-const FRANCHISE_REL: RelationSpec = RelationSpec {
-    field: "franchise",
-    label: l("Franchise", "シリーズ", "系列", "系列"),
-    target: "franchise",
-    sources: &[],
-};
-const GAMES_FRANCHISE_REL: RelationSpec = RelationSpec {
-    field: "franchise",
-    label: l("Franchise", "シリーズ", "系列", "系列"),
-    target: "franchise",
-    sources: &[("igdb", "franchise")],
-};
-const BOOKS_FRANCHISE_REL: RelationSpec = RelationSpec {
-    field: "franchise",
-    label: l("Franchise", "シリーズ", "系列", "系列"),
-    target: "franchise",
-    sources: &[("neodb", "series")],
-};
-const MUSIC_ARTIST_REL: RelationSpec = RelationSpec {
-    field: "artist",
-    label: l("Artist", "アーティスト", "艺术家", "藝術家"),
-    target: "artist",
-    sources: &[
-        ("musicbrainz", "artists"),
-        ("applemusic", "artists"),
-        ("discogs", "artists"),
-        ("neodb", "artists"),
-    ],
-};
-const PODCAST_HOST_REL: RelationSpec = RelationSpec {
-    field: "host",
-    label: l("Host", "ホスト", "主播", "主持人"),
-    target: "artist",
-    sources: &[("applepodcast", "host"), ("neodb", "hosts")],
-};
-const EVENT_ARTIST_ZH_REL: RelationSpec = RelationSpec {
-    field: "artist",
-    label: l("Artist", "アーティスト", "艺术家", "藝術家"),
-    target: "artist",
-    sources: &[("neodb", "performers"), ("eventernote", "actors")],
-};
-const EVENT_ARTIST_REL: RelationSpec = RelationSpec {
-    field: "artist",
-    label: l("Artist", "アーティスト", "艺术家", "藝術家"),
-    target: "artist",
-    sources: &[("eventernote", "actors")],
-};
-const GROUPS_REL: RelationSpec = RelationSpec {
-    field: "groups",
-    label: l("Groups", "グループ", "团体", "團體"),
-    target: "artist",
-    sources: &[],
-};
-const VOICE_BY_REL: RelationSpec = RelationSpec {
-    field: "voice_by",
-    label: l("Voice by", "CV", "配音", "配音"),
-    target: "artist",
-    sources: &[("bangumi", "voice_actors")],
-};
-
-/// A status vocabulary: the enum options (with their canonical-status mapping)
-/// plus the title template for the default in-progress smart list.
-struct StatusVocab {
-    /// `(canonical, label)` — the first label for a canonical is the write
-    /// target for a log flip.
-    options: &'static [(CanonicalStatus, L)],
-    /// `"{label}"` template for the "in progress" shelf title. Defined *with*
-    /// the vocabulary (rather than composed from the ongoing label at runtime)
-    /// because word order and particles differ per language — English prepends a
-    /// verb, Japanese needs a relative clause, Chinese inserts 的. Baking the
-    /// verb here duplicates the ongoing label on purpose: the two are one
-    /// vocabulary, declared side by side so they can't drift. `None` when
-    /// nothing maps ongoing (events) — no such shelf then.
-    ongoing_shelf: Option<L>,
+#[derive(Deserialize)]
+struct TypeSpec {
+    id: String,
+    category: TypePresetCategory,
+    label: LocalizedText,
+    icon: String,
+    path: LocalizedText,
+    description: LocalizedText,
+    #[serde(default)]
+    providers: ByLang<Vec<String>>,
+    #[serde(default)]
+    external_types: BTreeMap<String, Vec<String>>,
+    #[serde(default)]
+    title_sources: ByLang<Vec<String>>,
+    #[serde(default)]
+    original_title: ByLang<Vec<String>>,
+    #[serde(default)]
+    summary_sources: ByLang<Vec<String>>,
+    #[serde(default)]
+    date_sources: ByLang<Vec<String>>,
+    #[serde(default)]
+    statuses: Option<String>,
+    #[serde(default)]
+    name_based: bool,
+    #[serde(default)]
+    primary_date: PrimaryDate,
+    #[serde(default)]
+    started_date: bool,
+    #[serde(default)]
+    completed_date: bool,
+    #[serde(default)]
+    list: Option<String>,
+    #[serde(default)]
+    extras: Vec<ExtraSpec>,
+    #[serde(default)]
+    relations: Vec<RelationSpec>,
+    #[serde(default)]
+    log_hashtag: Option<LocalizedText>,
 }
 
-const WATCH_STATUS: StatusVocab = StatusVocab {
-    options: &[
-        (
-            CanonicalStatus::Planning,
-            l("Wishlist", "見たい", "想看", "想看"),
-        ),
-        (
-            CanonicalStatus::Ongoing,
-            l("Watching", "見てる", "在看", "在看"),
-        ),
-        (
-            CanonicalStatus::Completed,
-            l("Watched", "見た", "看过", "看過"),
-        ),
-        (
-            CanonicalStatus::Paused,
-            l("Paused", "一時中断", "搁置", "擱置"),
-        ),
-        (
-            CanonicalStatus::Dropped,
-            l("Dropped", "中止", "抛弃", "放棄"),
-        ),
-    ],
-    ongoing_shelf: Some(l(
-        "Watching {label}",
-        "見てる{label}",
-        "在看的{label}",
-        "在看的{label}",
-    )),
-};
-const PLAY_STATUS: StatusVocab = StatusVocab {
-    options: &[
-        (
-            CanonicalStatus::Planning,
-            l("Backlog", "プレイしたい", "想玩", "想玩"),
-        ),
-        (
-            CanonicalStatus::Ongoing,
-            l("Playing", "プレイ中", "在玩", "在玩"),
-        ),
-        (
-            CanonicalStatus::Completed,
-            l("Completed", "プレイ済み", "玩过", "玩過"),
-        ),
-        (
-            CanonicalStatus::Paused,
-            l("Paused", "一時中断", "搁置", "擱置"),
-        ),
-        (
-            CanonicalStatus::Dropped,
-            l("Dropped", "中止", "抛弃", "放棄"),
-        ),
-    ],
-    ongoing_shelf: Some(l(
-        "Playing {label}",
-        "プレイ中の{label}",
-        "在玩的{label}",
-        "在玩的{label}",
-    )),
-};
-const READ_STATUS: StatusVocab = StatusVocab {
-    options: &[
-        (
-            CanonicalStatus::Planning,
-            l("Backlog", "読みたい", "想读", "想讀"),
-        ),
-        (
-            CanonicalStatus::Ongoing,
-            l("Reading", "読んでる", "在读", "在讀"),
-        ),
-        (
-            CanonicalStatus::Completed,
-            l("Finished", "読んだ", "读过", "讀過"),
-        ),
-        (
-            CanonicalStatus::Paused,
-            l("Paused", "一時中断", "搁置", "擱置"),
-        ),
-        (
-            CanonicalStatus::Dropped,
-            l("Dropped", "中止", "抛弃", "放棄"),
-        ),
-    ],
-    ongoing_shelf: Some(l(
-        "Reading {label}",
-        "読んでる{label}",
-        "在读的{label}",
-        "在讀的{label}",
-    )),
-};
-const LISTEN_STATUS: StatusVocab = StatusVocab {
-    options: &[
-        (
-            CanonicalStatus::Planning,
-            l("Wishlist", "聴きたい", "想听", "想聽"),
-        ),
-        (
-            CanonicalStatus::Ongoing,
-            l("Listening", "聴いてる", "在听", "在聽"),
-        ),
-        (
-            CanonicalStatus::Completed,
-            l("Listened", "聴いた", "听过", "聽過"),
-        ),
-        (
-            CanonicalStatus::Paused,
-            l("Paused", "一時中断", "搁置", "擱置"),
-        ),
-        (
-            CanonicalStatus::Dropped,
-            l("Dropped", "中止", "抛弃", "放棄"),
-        ),
-    ],
-    ongoing_shelf: Some(l(
-        "Listening to {label}",
-        "聴いてる{label}",
-        "在听的{label}",
-        "在聽的{label}",
-    )),
-};
-const EVENT_STATUS: StatusVocab = StatusVocab {
-    options: &[
-        (
-            CanonicalStatus::Planning,
-            l("Planned", "参加予定", "想去", "想去"),
-        ),
-        (
-            CanonicalStatus::Completed,
-            l("Attended", "参加済み", "去过", "去過"),
-        ),
-    ],
-    ongoing_shelf: None,
-};
+fn preset_catalog() -> &'static PresetCatalog {
+    static CATALOG: OnceLock<PresetCatalog> = OnceLock::new();
+    CATALOG.get_or_init(|| {
+        serde_yaml::from_str(include_str!("presets.yaml")).expect("valid embedded presets.yaml")
+    })
+}
 
-/// The `"Recent {label}"` shelf title, for types with a date but no ongoing
-/// status.
 const RECENT_SHELF: L = l(
     "Recent {label}",
     "最近の{label}",
     "最近的{label}",
     "最近的{label}",
 );
-
 const UPCOMING_SHELF: L = l(
     "Upcoming {label}",
     "今後の{label}",
@@ -1575,79 +726,34 @@ const UPCOMING_SHELF: L = l(
     "即將到來的{label}",
 );
 
-const EPISODES_LIST: ListSpec = ListSpec {
-    heading: l("Episodes", "エピソード", "剧集", "劇集"),
-    tracking: EpisodeTracking::Checklist,
-};
-const CHAPTERS_LIST: ListSpec = ListSpec {
-    heading: l("Chapters", "チャプター", "章节", "章節"),
-    tracking: EpisodeTracking::Checklist,
-};
-const PODCAST_EPISODES_LIST: ListSpec = ListSpec {
-    heading: l("Episodes", "エピソード", "单集", "單集"),
-    tracking: EpisodeTracking::Checklist,
-};
-const TRACKS_LIST: ListSpec = ListSpec {
-    heading: l("Tracks", "トラック", "曲目", "曲目"),
-    tracking: EpisodeTracking::None,
-};
-
-// Provider-supplied counts (episodes, pages, chapters) are plain `number`
-// fields — metadata, not progress. Progress is tracked by the provider-backed
-// episode checklist in the body (Anime, Drama, Manga); a type without one
-// (Books) leaves manual counting to the user, e.g. with their own number field.
-const ANIME_EPISODES: Extra = Extra::Number {
-    field: "episodes",
-    label: l("Episodes", "話数", "总集数", "總集數"),
-    sources: &[
-        ("bangumi", "eps"),
-        ("anilist", "episodes"),
-        ("myanimelist", "episodes"),
-        ("tmdb", "episode_count"),
-    ],
-};
-const DRAMA_EPISODES: Extra = Extra::Number {
-    field: "episodes",
-    label: l("Episodes", "話数", "总集数", "總集數"),
-    sources: &[("tmdb", "episode_count"), ("neodb", "episode_count")],
-};
-const BOOK_PAGES: Extra = Extra::Number {
-    field: "pages",
-    label: l("Pages", "ページ数", "总页数", "總頁數"),
-    sources: &[
-        ("neodb", "pages"),
-        ("openlibrary", "pages"),
-        ("googlebooks", "pages"),
-        ("hardcover", "pages"),
-    ],
-};
-const MANGA_CHAPTERS: Extra = Extra::Number {
-    field: "chapters",
-    label: l("Chapters", "話数", "话数", "話數"),
-    sources: &[
-        ("bangumi", "eps"),
-        ("mangaupdates", "latest_chapter"),
-        ("anilist", "chapters"),
-        ("myanimelist", "chapters"),
-        ("comicvine", "issues_count"),
-    ],
-};
+fn built_presets(ctx: &BuildCtx<'_>) -> Vec<Preset> {
+    let catalog = preset_catalog();
+    catalog
+        .presets
+        .iter()
+        .map(|spec| {
+            let vocab = spec.statuses.as_deref().map(|key| &catalog.statuses[key]);
+            Preset {
+                category: spec.category,
+                description: spec.description.get(ctx.locale).to_string(),
+                ongoing_shelf: vocab
+                    .and_then(|v| v.ongoing_shelf.as_ref())
+                    .map(|t| t.get(ctx.locale).to_string()),
+                config: build_type(ctx, catalog, spec, vocab),
+            }
+        })
+        .collect()
+}
 
 // --- The builder ---------------------------------------------------------------
 
 struct BuildCtx<'a> {
     catalog: &'a [ExternalProviderCatalogItem],
-    /// Normalized ISO 639-1 title language; `en` when unset/unknown.
     lang: String,
-    /// The language the seeded *text* is written in.
     locale: SeedLocale,
 }
 
 impl<'a> BuildCtx<'a> {
-    /// One language choice, two derivations: the *stamped* title language is
-    /// the bare primary subtag (a `zh-Hans`/`zh-Hant` choice stamps `zh` —
-    /// script subtags never enter config), while the *text* locale keeps the
-    /// script, since it picks glyphs.
     fn new(language: Option<&str>, catalog: &'a [ExternalProviderCatalogItem]) -> Self {
         let lang = language
             .map(primary_language)
@@ -1671,276 +777,39 @@ impl<'a> BuildCtx<'a> {
     fn text(&self, value: L) -> &'static str {
         value.get(self.locale)
     }
-
-    /// Per-language wiring pick, keyed on the *stamped* title language's bare
-    /// primary subtag — the wiring analogue of [`L`] for text. Bangumi is
-    /// structurally zh/ja data (`name_cn` Chinese, `name` the Japanese
-    /// original, summaries Chinese), so bangumi-involving presets vary their
-    /// provider priority and bangumi title/summary slots by language; `other`
-    /// is also right for ko/fr/… since TMDB/TheTVDB/MAL localize per request.
-    fn pick<T>(&self, zh: T, ja: T, other: T) -> T {
-        match self.lang.as_str() {
-            "zh" => zh,
-            "ja" => ja,
-            _ => other,
-        }
-    }
 }
 
-#[derive(Clone, Copy)]
-enum PrimaryDate {
-    None,
-    Season,
-    ReleaseDate,
-    EventDate,
-}
-
-/// An additional seeded field. The variants mirror [`FieldType`] — nothing
-/// about the field's *meaning* lives here; the field name, label, and wiring
-/// are spelled out literally at each preset's declaration.
-#[derive(Clone, Copy)]
-enum Extra {
-    Text {
-        field: &'static str,
-        label: L,
-        sources: Sources,
-    },
-    TextList {
-        field: &'static str,
-        label: L,
-        sources: Sources,
-    },
-    Date {
-        field: &'static str,
-        label: L,
-        sources: Sources,
-    },
-    Number {
-        field: &'static str,
-        label: L,
-        sources: Sources,
-    },
-}
-
-const GAMES_EXTRAS: &[Extra] = &[
-    Extra::TextList {
-        field: "platform",
-        label: l("Platform", "プラットフォーム", "平台", "平台"),
-        sources: &[
-            ("igdb", "platforms"),
-            ("steam", "platform"),
-            ("neodb", "platforms"),
-        ],
-    },
-    Extra::TextList {
-        field: "genre",
-        label: l("Genre", "ジャンル", "类型", "類型"),
-        sources: &[
-            ("igdb", "genres"),
-            ("steam", "genres"),
-            ("bangumi", "genre"),
-            ("neodb", "genres"),
-        ],
-    },
-];
-
-const BOARD_EXTRAS: &[Extra] = &[
-    Extra::Text {
-        field: "players",
-        label: l("Players", "プレイ人数", "玩家人数", "玩家人數"),
-        sources: &[("bgg", "players")],
-    },
-    Extra::Text {
-        field: "playtime",
-        label: l("Playtime", "プレイ時間", "游玩时长", "遊玩時長"),
-        sources: &[("bgg", "playtime")],
-    },
-];
-
-const BOOKS_EXTRAS: &[Extra] = &[
-    BOOK_PAGES,
-    Extra::TextList {
-        field: "author",
-        label: l("Author", "著者", "作者", "作者"),
-        sources: &[
-            ("neodb", "authors"),
-            ("openlibrary", "authors"),
-            ("googlebooks", "authors"),
-            ("hardcover", "authors"),
-        ],
-    },
-    Extra::Text {
-        field: "isbn",
-        label: l("ISBN", "ISBN", "ISBN", "ISBN"),
-        sources: &[
-            ("neodb", "isbn"),
-            ("openlibrary", "isbn"),
-            ("googlebooks", "isbn"),
-            ("hardcover", "isbn"),
-        ],
-    },
-];
-
-const MANGA_EXTRAS: &[Extra] = &[
-    MANGA_CHAPTERS,
-    Extra::TextList {
-        field: "author",
-        label: l("Author", "著者", "作者", "作者"),
-        sources: &[("bangumi", "author"), ("mangaupdates", "authors")],
-    },
-];
-
-/// Artists and characters share the one Bangumi-backed birthday field.
-const PERSON_EXTRAS: &[Extra] = &[Extra::Date {
-    field: "birthday",
-    label: l("Birthday", "誕生日", "生日", "生日"),
-    sources: &[("bangumi", "birthday")],
-}];
-
-const EVENT_EXTRAS: &[Extra] = &[Extra::Text {
-    field: "location",
-    label: l("Location", "場所", "地点", "地點"),
-    sources: &[("eventernote", "place")],
-}];
-
-const MUSIC_EXTRAS: &[Extra] = &[
-    Extra::TextList {
-        field: "owned",
-        label: l("Owned", "所持形式", "收藏形式", "收藏形式"),
-        sources: &[("discogs", "format"), ("neodb", "format")],
-    },
-    Extra::Number {
-        field: "track_count",
-        label: l("Track count", "曲数", "曲目数", "曲目數"),
-        sources: &[("applemusic", "track_count")],
-    },
-    Extra::TextList {
-        field: "genres",
-        label: l("Genres", "ジャンル", "流派", "曲風"),
-        sources: &[
-            ("musicbrainz", "genres"),
-            ("applemusic", "genre"),
-            ("discogs", "genres"),
-            ("bangumi", "genre"),
-            ("neodb", "genres"),
-        ],
-    },
-    Extra::TextList {
-        field: "styles",
-        label: l("Styles", "スタイル", "风格", "風格"),
-        sources: &[("discogs", "styles")],
-    },
-];
-
-// Hosts are deliberately *not* an extra here: PODCAST_HOST_REL carries the
-// same wiring, binding to the artist type when present and falling back to a
-// text list when not — one field either way, never both.
-const PODCAST_EXTRAS: &[Extra] = &[
-    Extra::TextList {
-        field: "genres",
-        label: l("Genres", "ジャンル", "类型", "類型"),
-        sources: &[("applepodcast", "genre"), ("neodb", "genres")],
-    },
-    Extra::Text {
-        field: "feed_url",
-        label: l("Feed URL", "フィードURL", "订阅源 URL", "訂閱來源 URL"),
-        sources: &[("applepodcast", "feed_url")],
-    },
-];
-
-struct ListSpec {
-    heading: L,
-    tracking: EpisodeTracking,
-}
-
-struct TypeSpec {
-    id: &'static str,
-    category: TypePresetCategory,
-    label: L,
-    icon: &'static str,
-    /// Vault folder name — localized like the label; the folders are where the
-    /// user lives, so they should be in the user's language too.
-    path: L,
-    description: L,
-    /// Providers in priority order; the primary is the first. Every id must
-    /// exist in the provider catalog (a registry test enforces it — unknown ids
-    /// are NOT silently filtered).
-    providers: &'static [&'static str],
-    /// Per-provider `externalTypes` constraint for the generated external-ref
-    /// fields, `(provider id, type values)`. A preset knows its subject, so it
-    /// pins multi-type providers here and searches do not return unrelated media
-    /// kinds. Providers absent from this list fall back to the catalog default.
-    /// Every value must be one of the provider's type options (registry test
-    /// enforced).
-    external_types: &'static [(&'static str, &'static [&'static str])],
-    /// Sources for the primary title field.
-    title_sources: Sources,
-    /// A separate original-title field with these sources; `None` for types
-    /// without one (and for `name_based` types, whose *primary* title already
-    /// carries the original role).
-    original_title: Option<Sources>,
-    /// Sources for the cover image field.
-    cover_sources: Sources,
-    /// Sources for the Summary body section; empty → no such section.
-    summary_sources: Sources,
-    /// Sources for the primary date field. For [`PrimaryDate::Season`] these
-    /// may be plain air dates — the core coerces a date into a season.
-    date_sources: Sources,
-    /// `None` → no status field (people/hub types).
-    statuses: Option<&'static StatusVocab>,
-    /// People/hub types: the primary title (which also names new files) uses the
-    /// language-neutral *original* name instead of the chosen title language,
-    /// and there is no rating field. Explicit — meaning is never inferred from
-    /// the shape of the other fields.
-    name_based: bool,
-    primary_date: PrimaryDate,
-    /// Whether logging a `started` activity stamps a dedicated date field.
-    started_date: bool,
-    completed_date: bool,
-    /// Optional provider-backed episode/chapter/track section in the Markdown
-    /// body — the one progress mechanism (checked items).
-    list: Option<&'static ListSpec>,
-    extras: &'static [Extra],
-    relations: &'static [RelationSpec],
-    /// Per-type daily-note hashtag, e.g. `Anime` → `- {title} {note} #Anime`.
-    /// Localized text: the entity link is the `[[wikilink]]`, the hashtag is
-    /// human organization. `None` → the type is not loggable.
-    log_hashtag: Option<L>,
-}
-
-fn preset(ctx: &BuildCtx<'_>, spec: TypeSpec) -> Preset {
-    Preset {
-        category: spec.category,
-        description: ctx.text(spec.description).to_string(),
-        ongoing_shelf: spec
-            .statuses
-            .and_then(|vocab| vocab.ongoing_shelf)
-            .map(|template| template.get(ctx.locale)),
-        config: build_type(ctx, &spec),
-    }
-}
-
-fn build_type(ctx: &BuildCtx<'_>, spec: &TypeSpec) -> EntityTypeConfig {
+fn build_type(
+    ctx: &BuildCtx<'_>,
+    catalog: &PresetCatalog,
+    spec: &TypeSpec,
+    vocab: Option<&StatusVocabSpec>,
+) -> EntityTypeConfig {
+    let providers = spec.providers.pick(&ctx.lang);
     let mut fields = vec![field("id", FieldType::Id, "ID")];
 
-    // Primary title, in the chosen language, mapped from every provider's title.
-    let mut title = field("title", FieldType::Title, ctx.text(TITLE_NAME));
+    let mut title = field(
+        "title",
+        FieldType::Title,
+        ctx.text(l("Title", "タイトル", "标题", "標題")),
+    );
     if !spec.name_based {
         title.title_language = Some(ctx.lang.clone());
     } else {
         title.title_role = Some(TitleRole::Original);
     }
-    title.external_fields = source_mappings(spec.title_sources);
+    title.external_fields = source_mappings(spec.title_sources.pick(&ctx.lang));
     fields.push(title);
 
-    if let Some(sources) = spec.original_title {
+    let orig_sources = spec.original_title.pick(&ctx.lang);
+    if !orig_sources.is_empty() {
         let mut original = field(
             "title_original",
             FieldType::Title,
             ctx.text(l("Title (original)", "原題", "原名", "原名")),
         );
         original.title_role = Some(TitleRole::Original);
-        original.external_fields = source_mappings(sources);
+        original.external_fields = source_mappings(orig_sources);
         fields.push(original);
     }
 
@@ -1949,10 +818,19 @@ fn build_type(ctx: &BuildCtx<'_>, spec: &TypeSpec) -> EntityTypeConfig {
         FieldType::Image,
         ctx.text(l("Cover", "カバー", "封面", "封面")),
     );
-    cover.external_fields = source_mappings(spec.cover_sources);
+    cover.external_fields = spec
+        .providers
+        .canonical()
+        .iter()
+        .filter(|p| providers.contains(p))
+        .map(|p| ExternalFieldMapping {
+            source: p.clone(),
+            field: "cover_url".to_string(),
+        })
+        .collect();
     fields.push(cover);
 
-    if let Some(vocab) = spec.statuses {
+    if let Some(vocab) = vocab {
         fields.push(status_field(vocab, ctx.locale));
     }
 
@@ -1964,10 +842,17 @@ fn build_type(ctx: &BuildCtx<'_>, spec: &TypeSpec) -> EntityTypeConfig {
         ));
     }
 
-    for extra in spec.extras {
-        fields.push(extra_field(ctx, *extra));
+    for extra in &spec.extras {
+        let mut f = field(
+            &extra.field,
+            extra.kind.field_type(),
+            extra.label.get(ctx.locale),
+        );
+        f.external_fields = source_mappings(&extra.sources);
+        fields.push(f);
     }
 
+    let date_sources = spec.date_sources.pick(&ctx.lang);
     match spec.primary_date {
         PrimaryDate::None => {}
         PrimaryDate::Season => {
@@ -1978,7 +863,7 @@ fn build_type(ctx: &BuildCtx<'_>, spec: &TypeSpec) -> EntityTypeConfig {
             );
             season.date_role = Some(DateRole::Planning);
             season.season_language = Some(ctx.season_language());
-            season.external_fields = source_mappings(spec.date_sources);
+            season.external_fields = source_mappings(date_sources);
             fields.push(season);
         }
         PrimaryDate::ReleaseDate => {
@@ -1988,7 +873,7 @@ fn build_type(ctx: &BuildCtx<'_>, spec: &TypeSpec) -> EntityTypeConfig {
                 ctx.text(l("Release date", "リリース日", "发行日期", "發行日期")),
             );
             release.date_role = Some(DateRole::Planning);
-            release.external_fields = source_mappings(spec.date_sources);
+            release.external_fields = source_mappings(date_sources);
             fields.push(release);
         }
         PrimaryDate::EventDate => {
@@ -1998,7 +883,7 @@ fn build_type(ctx: &BuildCtx<'_>, spec: &TypeSpec) -> EntityTypeConfig {
                 ctx.text(l("Date", "開催日", "日期", "日期")),
             );
             date.date_role = Some(DateRole::Event);
-            date.external_fields = source_mappings(spec.date_sources);
+            date.external_fields = source_mappings(date_sources);
             fields.push(date);
         }
     }
@@ -2023,112 +908,71 @@ fn build_type(ctx: &BuildCtx<'_>, spec: &TypeSpec) -> EntityTypeConfig {
         fields.push(completed);
     }
 
-    for provider in spec.providers {
+    for provider in providers {
         if let Some(item) = ctx.catalog.iter().find(|item| item.id == *provider) {
             let mut external = field(
                 &format!("{provider}_url"),
                 FieldType::ExternalRef,
                 &item.label,
             );
-            external.external_ref = Some((*provider).to_string());
+            external.external_ref = Some(provider.clone());
             external.external_types = spec
                 .external_types
-                .iter()
-                .find(|(id, _)| id == provider)
-                .map(|(_, types)| types.iter().map(|t| (*t).to_string()).collect())
+                .get(provider)
+                .cloned()
                 .unwrap_or_else(|| item.default_external_types.clone());
             fields.push(external);
         }
     }
 
-    for relation_spec in spec.relations {
+    for relation_spec in &spec.relations {
         let mut relation = field(
-            relation_spec.field,
+            &relation_spec.field,
             FieldType::Relation,
-            ctx.text(relation_spec.label),
+            relation_spec.label.get(ctx.locale),
         );
-        relation.relation_type = Some(relation_spec.target.to_string());
-        relation.external_fields = source_mappings(relation_spec.sources);
+        relation.relation_type = Some(relation_spec.target.clone());
+        relation.external_fields = source_mappings(relation_spec.sources.pick(&ctx.lang));
         fields.push(relation);
     }
 
-    let body_sections = build_body_sections(ctx, spec);
-
-    EntityTypeConfig {
-        id: spec.id.to_string(),
-        label: ctx.text(spec.label).to_string(),
-        icon: Some(spec.icon.to_string()),
-        path: ctx.text(spec.path).to_string(),
-        external_priority: spec.providers.iter().map(|p| (*p).to_string()).collect(),
-        // The `title` field above already claims the vault-language (or, for
-        // name-based types, the original) title. The filename makes no title
-        // claim of its own — two sources for one title would shadow the field —
-        // and new files are named after that `title` field instead.
-        filename: None,
-        body_sections,
-        log: spec.log_hashtag.map(|tag| TypeLogConfig {
-            section: None,
-            line_format: Some(format!("- {{title}} {{note}} #{}", ctx.text(tag))),
-        }),
-        fields,
+    let mut body_sections = Vec::new();
+    let summary_sources = spec.summary_sources.pick(&ctx.lang);
+    if !summary_sources.is_empty() {
+        body_sections.push(BodySection {
+            heading: ctx.text(l("Summary", "概要", "简介", "簡介")).to_string(),
+            kind: BodySectionKind::External,
+            external_fields: source_mappings(summary_sources),
+            tracking: None,
+        });
     }
-}
-
-const TITLE_NAME: L = l("Title", "タイトル", "标题", "標題");
-
-fn build_body_sections(ctx: &BuildCtx<'_>, spec: &TypeSpec) -> Vec<BodySection> {
-    let mut sections = Vec::new();
-    if !spec.summary_sources.is_empty() {
-        let external_fields = source_mappings(spec.summary_sources);
-        {
-            sections.push(BodySection {
-                heading: ctx.text(l("Summary", "概要", "简介", "簡介")).to_string(),
-                kind: BodySectionKind::External,
-                external_fields,
-                tracking: None,
-            });
-        }
-    }
-    if let Some(list) = spec.list {
-        sections.push(BodySection {
-            heading: ctx.text(list.heading).to_string(),
+    if let Some(list_key) = spec.list.as_deref() {
+        let list = &catalog.lists[list_key];
+        body_sections.push(BodySection {
+            heading: list.heading.get(ctx.locale).to_string(),
             kind: BodySectionKind::Episodes,
             external_fields: Vec::new(),
             tracking: Some(list.tracking),
         });
     }
-    sections
+
+    EntityTypeConfig {
+        id: spec.id.clone(),
+        label: spec.label.get(ctx.locale).to_string(),
+        icon: Some(spec.icon.clone()),
+        path: spec.path.get(ctx.locale).to_string(),
+        external_priority: providers.clone(),
+        filename: None,
+        body_sections,
+        log: spec.log_hashtag.as_ref().map(|tag| TypeLogConfig {
+            section: None,
+            line_format: Some(format!("- {{title}} {{note}} #{}", tag.get(ctx.locale))),
+        }),
+        fields,
+    }
 }
 
-fn extra_field(ctx: &BuildCtx<'_>, extra: Extra) -> FieldConfig {
-    let (name, field_type, label, sources) = match extra {
-        Extra::Text {
-            field,
-            label,
-            sources,
-        } => (field, FieldType::Text, label, sources),
-        Extra::TextList {
-            field,
-            label,
-            sources,
-        } => (field, FieldType::TextList, label, sources),
-        Extra::Date {
-            field,
-            label,
-            sources,
-        } => (field, FieldType::Date, label, sources),
-        Extra::Number {
-            field,
-            label,
-            sources,
-        } => (field, FieldType::Number, label, sources),
-    };
-    let mut f = field(name, field_type, ctx.text(label));
-    f.external_fields = source_mappings(sources);
-    f
-}
-
-fn status_field(vocab: &StatusVocab, locale: SeedLocale) -> FieldConfig {
+fn status_field(vocab: &StatusVocabSpec, locale: SeedLocale) -> FieldConfig {
     let mut f = field(
         "status",
         FieldType::Enum,
@@ -2141,7 +985,7 @@ fn status_field(vocab: &StatusVocab, locale: SeedLocale) -> FieldConfig {
         .collect();
     f.enum_role = Some(EnumRole::Status);
     let mut values = StatusValues::default();
-    for (canonical, label) in vocab.options {
+    for (canonical, label) in &vocab.options {
         let bucket = match canonical {
             CanonicalStatus::Planning => &mut values.planning,
             CanonicalStatus::Ongoing => &mut values.ongoing,
@@ -2303,24 +1147,11 @@ fn field(name: &str, field_type: FieldType, display_name: &str) -> FieldConfig {
         field: name.to_string(),
         field_type,
         display_name: Some(display_name.to_string()),
-        title_language: None,
-        title_role: None,
-        external_fields: Vec::new(),
-        enum_options: Vec::new(),
-        enum_role: None,
-        status_values: None,
-        date_role: None,
-        season_language: None,
-        external_ref: None,
-        external_types: Vec::new(),
-        relation_type: None,
         rating_max: (field_type == FieldType::Rating).then_some(10.0),
+        ..Default::default()
     }
 }
 
-/// The first non-colliding key: `base`, then `suffix(base, 2)`, `suffix(base, 3)`,
-/// … Comparison is case-insensitive for ids as well as paths — two type ids
-/// differing only in case would be indistinguishable in most UIs.
 fn unique_key(base: &str, taken: &HashSet<String>, suffix: impl Fn(&str, u32) -> String) -> String {
     let taken_lower: HashSet<String> = taken.iter().map(|k| k.to_lowercase()).collect();
     if !taken_lower.contains(&base.to_lowercase()) {
@@ -2336,22 +1167,17 @@ fn unique_key(base: &str, taken: &HashSet<String>, suffix: impl Fn(&str, u32) ->
     }
 }
 
-// --- Literal external wiring -----------------------------------------------------
-
-/// `(provider id, provider field id)` pairs — the literal external wiring for
-/// one seeded field, written in the preset's provider-priority order. There is
-/// deliberately no shared role table and no cleverness here: every preset
-/// spells its mappings out at its declaration, and the registry test validates
-/// each pair against the provider catalog's field options. The running app is
-/// strictly schema-driven — this literal seeding lives here and nowhere else.
-type Sources = &'static [(&'static str, &'static str)];
-
-fn source_mappings(sources: Sources) -> Vec<ExternalFieldMapping> {
+fn source_mappings(sources: &[String]) -> Vec<ExternalFieldMapping> {
     sources
         .iter()
-        .map(|(source, field)| ExternalFieldMapping {
-            source: (*source).to_string(),
-            field: (*field).to_string(),
+        .map(|pair| {
+            let (source, field) = pair
+                .split_once(':')
+                .expect("preset source mapping must be `provider:field`");
+            ExternalFieldMapping {
+                source: source.to_string(),
+                field: field.to_string(),
+            }
         })
         .collect()
 }

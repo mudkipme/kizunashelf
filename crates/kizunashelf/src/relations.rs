@@ -99,11 +99,7 @@ where
     counts
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub enum SortDirection {
-    Asc,
-    Desc,
-}
+pub use crate::types::SortDirection;
 
 pub fn sort_entities(
     entities: Vec<EntitySummary>,

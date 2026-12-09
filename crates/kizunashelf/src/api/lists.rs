@@ -14,7 +14,7 @@ use crate::library::{check_revision, write_entity_raw};
 use crate::library::{file_revision, find_target, normalized_entity_basename_index};
 use crate::lists::{
     basename_ambiguous, compose_document, entity_wikilink, item_target, parse_list, render_list,
-    split_frontmatter, ListMarker as CoreMarker, ParsedItem, ParsedList, ParsedSection, LISTS_DIR,
+    split_frontmatter, ParsedItem, ParsedList, ParsedSection, LISTS_DIR,
 };
 use crate::types::{EntityRecord, Library};
 use crate::vfs::{Vfs, VfsResult};
@@ -190,7 +190,7 @@ pub(crate) async fn update_list(
         .map(|section| ParsedSection {
             // An empty/whitespace heading means the ungrouped block.
             heading: section.heading.filter(|heading| !heading.trim().is_empty()),
-            marker: to_core_marker(section.marker),
+            marker: section.marker,
             items: section
                 .items
                 .into_iter()
@@ -280,7 +280,7 @@ pub(crate) async fn add_list_item(
                 0,
                 ParsedSection {
                     heading: None,
-                    marker: CoreMarker::Unordered,
+                    marker: ListMarker::Unordered,
                     items: vec![item],
                 },
             ),
@@ -326,24 +326,6 @@ pub(crate) async fn remove_list_item(
         return Ok(Json(detail_from_parts(&path, parsed, &new_raw, &index)));
     }
     Ok(Json(detail_from_parts(&path, parsed, &raw, &index)))
-}
-
-/// Maps a contract marker to the core enum (the two are deliberately separate so
-/// `crate::lists` stays free of contract types).
-fn to_core_marker(marker: ListMarker) -> CoreMarker {
-    match marker {
-        ListMarker::Unordered => CoreMarker::Unordered,
-        ListMarker::Ordered => CoreMarker::Ordered,
-        ListMarker::Todo => CoreMarker::Todo,
-    }
-}
-
-fn to_contract_marker(marker: CoreMarker) -> ListMarker {
-    match marker {
-        CoreMarker::Unordered => ListMarker::Unordered,
-        CoreMarker::Ordered => ListMarker::Ordered,
-        CoreMarker::Todo => ListMarker::Todo,
-    }
 }
 
 /// Whether any item in `items` resolves to `entity_id`.
@@ -410,7 +392,7 @@ fn detail_from_parts(
             .iter()
             .map(|section| ListSection {
                 heading: section.heading.clone(),
-                marker: to_contract_marker(section.marker),
+                marker: section.marker,
                 items: resolve_items(&section.items, index),
             })
             .collect(),

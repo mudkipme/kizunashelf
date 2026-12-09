@@ -14,14 +14,10 @@ use std::cmp::Ordering;
 // Filter model
 // ---------------------------------------------------------------------------
 
-/// How a group combines its children — Bases `and:` / `or:` / `not:`. `not`
-/// follows Obsidian's "none of the subfilters may match".
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Conjunction {
-    All,
-    Any,
-    NoneOf,
-}
+pub use crate::contract::{
+    SmartCompareOp as CompareOp, SmartContainsMode as ContainsMode,
+    SmartFilterConjunction as Conjunction, SmartViewLayout as ViewLayout,
+};
 
 impl Conjunction {
     pub(super) fn yaml_key(self) -> &'static str {
@@ -130,18 +126,8 @@ pub enum FieldRef {
     FileMtime,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum CompareOp {
-    Eq,
-    Ne,
-    Gt,
-    Gte,
-    Lt,
-    Lte,
-}
-
 impl CompareOp {
-    pub(super) fn flipped(self) -> Self {
+    pub(crate) fn flipped(self) -> Self {
         match self {
             CompareOp::Eq => CompareOp::Ne,
             CompareOp::Ne => CompareOp::Eq,
@@ -173,12 +159,6 @@ impl CompareOp {
             CompareOp::Lte => ordering != Ordering::Greater,
         }
     }
-}
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum ContainsMode {
-    Any,
-    All,
 }
 
 /// The right-hand side of a comparison. The literal's own type picks the
@@ -241,15 +221,6 @@ impl DurationSpec {
 // ---------------------------------------------------------------------------
 // Views
 // ---------------------------------------------------------------------------
-
-/// The app view a Bases view type maps to: `table` ⇔ the list rows, `cards` ⇔
-/// the grid. Other Bases view types (`list`, `map`, plugin types) are skipped
-/// with a warning and preserved in the document.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum ViewLayout {
-    List,
-    Grid,
-}
 
 impl ViewLayout {
     pub(super) fn base_type(self) -> &'static str {

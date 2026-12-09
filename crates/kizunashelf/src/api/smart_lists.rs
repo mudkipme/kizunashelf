@@ -15,23 +15,22 @@ use super::mutations::derive_basename;
 use super::state::{get_library, require_content_writes, AppState};
 use crate::contract::{
     CreateSmartListRequest, DeleteListResponse, EntityListResponse, ListKind, ListSummary,
-    SmartCompareOp, SmartContainsMode, SmartDurationUnit, SmartFilterConjunction, SmartFilterGroup,
-    SmartFilterRule, SmartFilterRuleKind, SmartFilterSubgroup, SmartListDetail,
-    SmartListPreviewRequest, SmartListView, SmartSortSpec, SmartViewLayout, UpdateSmartListRequest,
+    SmartDurationUnit, SmartFilterConjunction, SmartFilterGroup, SmartFilterRule,
+    SmartFilterRuleKind, SmartFilterSubgroup, SmartListDetail, SmartListPreviewRequest,
+    SmartListView, SmartSortSpec, UpdateSmartListRequest,
 };
 use crate::dates::clamp_number;
 use crate::library::file_revision;
 use crate::library::{check_revision, write_entity_raw};
 use crate::lists::LISTS_DIR;
-use crate::relations::SortDirection as CoreDirection;
 use crate::smart_lists::{
     self, apply_views, default_smart_list_doc, filter_node_to_yaml, parse_smart_list,
     print_sort_property, render_smart_list, scope_from_filters, set_global_filters,
-    type_scope_folder, AtomKind, CompareOp, CompareValue, Conjunction, ContainsMode, DateBase,
-    DateExpr, DateOffset, DurationSpec, EvalContext, FieldRef, FilterAtom, FilterNode, SmartList,
-    SmartView, ViewLayout, ViewSort, ViewSpec, SMART_LIST_EXTENSION,
+    type_scope_folder, AtomKind, CompareValue, Conjunction, DateBase, DateExpr, DateOffset,
+    DurationSpec, EvalContext, FieldRef, FilterAtom, FilterNode, SmartList, SmartView, ViewLayout,
+    ViewSort, ViewSpec, SMART_LIST_EXTENSION,
 };
-use crate::types::{FieldType, KizunaConfig, Library, SortDirection as ContractDirection};
+use crate::types::{FieldType, KizunaConfig, Library};
 use crate::vfs::{Vfs, VfsResult};
 use axum::extract::{Path as AxumPath, Query, State};
 use axum::Json;
@@ -743,22 +742,6 @@ fn detail_from_list(
 // Core filter tree ⇄ contract criteria model
 // ---------------------------------------------------------------------------
 
-fn conjunction_to_contract(conjunction: Conjunction) -> SmartFilterConjunction {
-    match conjunction {
-        Conjunction::All => SmartFilterConjunction::All,
-        Conjunction::Any => SmartFilterConjunction::Any,
-        Conjunction::NoneOf => SmartFilterConjunction::NoneOf,
-    }
-}
-
-fn conjunction_to_core(conjunction: SmartFilterConjunction) -> Conjunction {
-    match conjunction {
-        SmartFilterConjunction::All => Conjunction::All,
-        SmartFilterConjunction::Any => Conjunction::Any,
-        SmartFilterConjunction::NoneOf => Conjunction::NoneOf,
-    }
-}
-
 /// Maps the root filter node into the contract group, hiding the scope atom
 /// at `skip_index` (it rides as `scope` on the detail instead).
 fn root_group(node: &FilterNode, skip_index: Option<usize>) -> SmartFilterGroup {
@@ -768,7 +751,7 @@ fn root_group(node: &FilterNode, skip_index: Option<usize>) -> SmartFilterGroup 
             children,
         } => {
             let mut group = SmartFilterGroup {
-                conjunction: conjunction_to_contract(*conjunction),
+                conjunction: *conjunction,
                 rules: Vec::new(),
                 groups: Vec::new(),
             };
@@ -781,7 +764,7 @@ fn root_group(node: &FilterNode, skip_index: Option<usize>) -> SmartFilterGroup 
                         conjunction,
                         children,
                     } => group.groups.push(SmartFilterSubgroup {
-                        conjunction: conjunction_to_contract(*conjunction),
+                        conjunction: *conjunction,
                         rules: children.iter().map(node_to_rule).collect(),
                     }),
                     _ => group.rules.push(node_to_rule(child)),
@@ -847,28 +830,6 @@ fn link_scope_to_core(field: Option<&str>) -> Option<String> {
         .map(|field| field.strip_prefix("note.").unwrap_or(field).to_string())
 }
 
-fn op_to_contract(op: CompareOp) -> SmartCompareOp {
-    match op {
-        CompareOp::Eq => SmartCompareOp::Eq,
-        CompareOp::Ne => SmartCompareOp::Ne,
-        CompareOp::Gt => SmartCompareOp::Gt,
-        CompareOp::Gte => SmartCompareOp::Gte,
-        CompareOp::Lt => SmartCompareOp::Lt,
-        CompareOp::Lte => SmartCompareOp::Lte,
-    }
-}
-
-fn op_to_core(op: SmartCompareOp) -> CompareOp {
-    match op {
-        SmartCompareOp::Eq => CompareOp::Eq,
-        SmartCompareOp::Ne => CompareOp::Ne,
-        SmartCompareOp::Gt => CompareOp::Gt,
-        SmartCompareOp::Gte => CompareOp::Gte,
-        SmartCompareOp::Lt => CompareOp::Lt,
-        SmartCompareOp::Lte => CompareOp::Lte,
-    }
-}
-
 fn atom_to_rule(atom: &FilterAtom) -> SmartFilterRule {
     let base = SmartFilterRule {
         negated: atom.negated,
@@ -898,10 +859,7 @@ fn atom_to_rule(atom: &FilterAtom) -> SmartFilterRule {
         } => SmartFilterRule {
             kind: SmartFilterRuleKind::Contains,
             field: Some(field_to_contract(field)),
-            mode: Some(match mode {
-                ContainsMode::Any => SmartContainsMode::Any,
-                ContainsMode::All => SmartContainsMode::All,
-            }),
+            mode: Some(*mode),
             values: values.clone(),
             ..base
         },
@@ -926,7 +884,7 @@ fn atom_to_rule(atom: &FilterAtom) -> SmartFilterRule {
             let rule = SmartFilterRule {
                 kind: SmartFilterRuleKind::Compare,
                 field: Some(field_to_contract(field)),
-                op: Some(op_to_contract(*op)),
+                op: Some(*op),
                 ..base
             };
             match value {
@@ -973,44 +931,14 @@ fn date_to_contract(date: &DateExpr) -> Option<ContractDate> {
             }),
         )),
         (DateBase::Today | DateBase::Now, [offset]) => {
-            let duration = offset.duration;
-            let (amount, unit) = match duration {
-                DurationSpec {
-                    years: amount,
-                    months: 0,
-                    weeks: 0,
-                    days: 0,
-                    hours: 0,
-                    minutes: 0,
-                    seconds: 0,
-                } if amount > 0 => (amount, SmartDurationUnit::Years),
-                DurationSpec {
-                    years: 0,
-                    months: amount,
-                    weeks: 0,
-                    days: 0,
-                    hours: 0,
-                    minutes: 0,
-                    seconds: 0,
-                } if amount > 0 => (amount, SmartDurationUnit::Months),
-                DurationSpec {
-                    years: 0,
-                    months: 0,
-                    weeks: amount,
-                    days: 0,
-                    hours: 0,
-                    minutes: 0,
-                    seconds: 0,
-                } if amount > 0 => (amount, SmartDurationUnit::Weeks),
-                DurationSpec {
-                    years: 0,
-                    months: 0,
-                    weeks: 0,
-                    days: amount,
-                    hours: 0,
-                    minutes: 0,
-                    seconds: 0,
-                } if amount > 0 => (amount, SmartDurationUnit::Days),
+            let d = offset.duration;
+            let (amount, unit) = match (
+                d.years, d.months, d.weeks, d.days, d.hours, d.minutes, d.seconds,
+            ) {
+                (a, 0, 0, 0, 0, 0, 0) if a > 0 => (a, SmartDurationUnit::Years),
+                (0, a, 0, 0, 0, 0, 0) if a > 0 => (a, SmartDurationUnit::Months),
+                (0, 0, a, 0, 0, 0, 0) if a > 0 => (a, SmartDurationUnit::Weeks),
+                (0, 0, 0, a, 0, 0, 0) if a > 0 => (a, SmartDurationUnit::Days),
                 _ => return None,
             };
             Some((
@@ -1068,10 +996,7 @@ fn rule_to_node(rule: &SmartFilterRule) -> Result<FilterNode, ApiError> {
             }
             AtomKind::Contains {
                 field: field_to_core(rule.field.as_deref())?,
-                mode: match rule.mode.unwrap_or_default() {
-                    SmartContainsMode::Any => ContainsMode::Any,
-                    SmartContainsMode::All => ContainsMode::All,
-                },
+                mode: rule.mode.unwrap_or_default(),
                 values: rule.values.clone(),
             }
         }
@@ -1090,20 +1015,12 @@ fn rule_to_node(rule: &SmartFilterRule) -> Result<FilterNode, ApiError> {
         },
         SmartFilterRuleKind::Compare => {
             let field = field_to_core(rule.field.as_deref())?;
-            let mut op = op_to_core(
-                rule.op
-                    .ok_or_else(|| ApiError::bad_request("Compare rule needs an operator"))?,
-            );
+            let mut op = rule
+                .op
+                .ok_or_else(|| ApiError::bad_request("Compare rule needs an operator"))?;
             // Negation on a comparison is expressed by the operator itself.
             if rule.negated {
-                op = match op {
-                    CompareOp::Eq => CompareOp::Ne,
-                    CompareOp::Ne => CompareOp::Eq,
-                    CompareOp::Gt => CompareOp::Lte,
-                    CompareOp::Gte => CompareOp::Lt,
-                    CompareOp::Lt => CompareOp::Gte,
-                    CompareOp::Lte => CompareOp::Gt,
-                };
+                op = op.flipped();
             }
             let value = compare_value_to_core(rule, &field)?;
             return Ok(FilterNode::Expr(FilterAtom::new(
@@ -1196,11 +1113,11 @@ pub(super) fn group_to_node(
             sub_children.push(rule_to_node(rule)?);
         }
         children.push(FilterNode::Group {
-            conjunction: conjunction_to_core(subgroup.conjunction),
+            conjunction: subgroup.conjunction,
             children: sub_children,
         });
     }
-    let conjunction = conjunction_to_core(group.conjunction);
+    let conjunction = group.conjunction;
     let Some(folder) = scope_folder else {
         return Ok(FilterNode::Group {
             conjunction,
@@ -1236,27 +1153,10 @@ pub(super) fn group_to_node(
 // Views ⇄ contract
 // ---------------------------------------------------------------------------
 
-fn direction_to_contract(direction: CoreDirection) -> ContractDirection {
-    match direction {
-        CoreDirection::Asc => ContractDirection::Asc,
-        CoreDirection::Desc => ContractDirection::Desc,
-    }
-}
-
-fn direction_to_core(direction: ContractDirection) -> CoreDirection {
-    match direction {
-        ContractDirection::Asc => CoreDirection::Asc,
-        ContractDirection::Desc => CoreDirection::Desc,
-    }
-}
-
 fn view_to_contract(view: &SmartView) -> SmartListView {
     SmartListView {
         name: view.name.clone(),
-        layout: match view.layout {
-            ViewLayout::List => SmartViewLayout::List,
-            ViewLayout::Grid => SmartViewLayout::Grid,
-        },
+        layout: view.layout,
         filters: view
             .filters
             .as_ref()
@@ -1266,7 +1166,7 @@ fn view_to_contract(view: &SmartView) -> SmartListView {
             .iter()
             .map(|sort| SmartSortSpec {
                 property: print_sort_property(&sort.property),
-                direction: direction_to_contract(sort.direction),
+                direction: sort.direction,
             })
             .collect(),
         limit: view
@@ -1279,7 +1179,7 @@ fn view_to_contract(view: &SmartView) -> SmartListView {
 fn contract_sort_to_core(sort: &SmartSortSpec) -> ViewSort {
     ViewSort {
         property: smart_lists::parse_sort_property(&sort.property),
-        direction: direction_to_core(sort.direction),
+        direction: sort.direction,
     }
 }
 
@@ -1287,10 +1187,7 @@ fn contract_view_to_spec(
     view: &SmartListView,
     default_image: Option<&str>,
 ) -> Result<ViewSpec, ApiError> {
-    let layout = match view.layout {
-        SmartViewLayout::List => ViewLayout::List,
-        SmartViewLayout::Grid => ViewLayout::Grid,
-    };
+    let layout = view.layout;
     let filters = view
         .filters
         .as_ref()
@@ -1321,7 +1218,8 @@ mod mapping_tests {
     //! hand-authored core tree must survive core → contract → core.
 
     use super::*;
-    use crate::contract::SmartRelativeDate;
+    use crate::contract::{SmartCompareOp, SmartContainsMode, SmartRelativeDate};
+    use crate::smart_lists::CompareOp;
 
     /// Contract structs don't derive `PartialEq`; their serialized form is the
     /// wire truth anyway, so compare that.

@@ -6,9 +6,7 @@ use crate::api::state::AppState;
 use crate::api::ApiError;
 use crate::contract::{ExternalCandidate, ExternalProviderFieldOption, ExternalProviderTypeOption};
 use crate::secrets::SECRET_BGG_API_TOKEN;
-use quick_xml::events::Event;
-use quick_xml::reader::Reader;
-use quick_xml::XmlVersion;
+use serde::Deserialize;
 use serde_json::{Map, Value};
 use std::collections::BTreeMap;
 
@@ -212,230 +210,81 @@ fn bgg_id(q: &str) -> Option<String> {
         .then(|| id.to_string())
 }
 
-/// One `<item>` from a BGG `thing`/`search` response, flattened to the bits the
-/// candidate needs.
-#[derive(Default)]
+#[derive(Default, Deserialize)]
+struct BggItems {
+    #[serde(default, rename = "item")]
+    items: Vec<BggItem>,
+}
+
+#[derive(Default, Deserialize)]
+struct BggAttrValue {
+    #[serde(rename = "@value")]
+    value: Option<String>,
+}
+
+#[derive(Default, Deserialize)]
+struct BggTypedValue {
+    #[serde(default, rename = "@type")]
+    kind: String,
+    #[serde(default, rename = "@value")]
+    value: String,
+}
+
+#[derive(Default, Deserialize)]
+struct BggRank {
+    #[serde(default, rename = "@name")]
+    name: String,
+    #[serde(default, rename = "@value")]
+    value: String,
+}
+
+#[derive(Default, Deserialize)]
+struct BggRanks {
+    #[serde(default, rename = "rank")]
+    ranks: Vec<BggRank>,
+}
+
+#[derive(Default, Deserialize)]
+struct BggRatings {
+    average: Option<BggAttrValue>,
+    usersrated: Option<BggAttrValue>,
+    ranks: Option<BggRanks>,
+}
+
+#[derive(Default, Deserialize)]
+struct BggStatistics {
+    ratings: Option<BggRatings>,
+}
+
+#[derive(Default, Deserialize)]
 struct BggItem {
+    #[serde(rename = "@id")]
     id: Option<String>,
+    #[serde(rename = "@type")]
     item_type: Option<String>,
-    /// `(name-type, value)` — `primary` is the display title.
-    names: Vec<(String, String)>,
-    year: Option<String>,
+    #[serde(default, rename = "name")]
+    names: Vec<BggTypedValue>,
+    yearpublished: Option<BggAttrValue>,
     image: Option<String>,
     thumbnail: Option<String>,
     description: Option<String>,
-    /// `(link-type, value)` — designers, publishers, categories, …
-    links: Vec<(String, String)>,
-    min_players: Option<String>,
-    max_players: Option<String>,
-    playing_time: Option<String>,
-    min_age: Option<String>,
-    /// From the `stats=1` block: rating average, users rated, overall rank.
-    rating_average: Option<String>,
-    users_rated: Option<String>,
-    rank: Option<String>,
+    #[serde(default, rename = "link")]
+    links: Vec<BggTypedValue>,
+    minplayers: Option<BggAttrValue>,
+    maxplayers: Option<BggAttrValue>,
+    playingtime: Option<BggAttrValue>,
+    minage: Option<BggAttrValue>,
+    statistics: Option<BggStatistics>,
 }
 
-/// Streams a BGG XML payload into `BggItem`s. BGG uses attribute-valued empty
-/// elements (`<name value="…"/>`, `<link .../>`) plus text-bearing `description`
-/// and `image`, so we track the open element to capture text into the right slot.
 fn parse_bgg_items(xml: &str) -> Vec<BggItem> {
-    let mut reader = Reader::from_str(xml);
-    let mut items: Vec<BggItem> = Vec::new();
-    let mut current: Option<BggItem> = None;
-    // Which text-bearing field the open element feeds, if any.
-    let mut text_target: Option<&'static str> = None;
-    loop {
-        match reader.read_event() {
-            Ok(Event::Start(element)) | Ok(Event::Empty(element)) => {
-                let name = element.local_name();
-                let tag = name.as_ref();
-                match tag {
-                    "item" => {
-                        let mut item = BggItem::default();
-                        for (key, value) in attributes(&element) {
-                            match key.as_str() {
-                                "id" => item.id = Some(value),
-                                "type" => item.item_type = Some(value),
-                                _ => {}
-                            }
-                        }
-                        current = Some(item);
-                    }
-                    "name" => {
-                        if let Some(item) = current.as_mut() {
-                            let attrs = attributes(&element);
-                            let name_type = attrs
-                                .iter()
-                                .find(|(key, _)| key == "type")
-                                .map(|(_, value)| value.clone())
-                                .unwrap_or_default();
-                            if let Some((_, value)) =
-                                attrs.into_iter().find(|(key, _)| key == "value")
-                            {
-                                item.names.push((name_type, value));
-                            }
-                        }
-                    }
-                    "yearpublished" => {
-                        set_value(&mut current, &element, |item, v| item.year = Some(v))
-                    }
-                    "minplayers" => {
-                        set_value(&mut current, &element, |item, v| item.min_players = Some(v))
-                    }
-                    "maxplayers" => {
-                        set_value(&mut current, &element, |item, v| item.max_players = Some(v))
-                    }
-                    "playingtime" => set_value(&mut current, &element, |item, v| {
-                        item.playing_time = Some(v)
-                    }),
-                    "minage" => set_value(&mut current, &element, |item, v| item.min_age = Some(v)),
-                    "average" => set_value(&mut current, &element, |item, v| {
-                        item.rating_average = Some(v)
-                    }),
-                    "usersrated" => {
-                        set_value(&mut current, &element, |item, v| item.users_rated = Some(v))
-                    }
-                    "rank" => {
-                        // Several rank rows; keep the overall "boardgame" rank only.
-                        if let Some(item) = current.as_mut() {
-                            let attrs = attributes(&element);
-                            let is_overall = attrs
-                                .iter()
-                                .any(|(key, value)| key == "name" && value == "boardgame");
-                            if is_overall {
-                                if let Some((_, value)) =
-                                    attrs.into_iter().find(|(key, _)| key == "value")
-                                {
-                                    if value.chars().all(|c| c.is_ascii_digit())
-                                        && !value.is_empty()
-                                    {
-                                        item.rank = Some(value);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    "link" => {
-                        if let Some(item) = current.as_mut() {
-                            let attrs = attributes(&element);
-                            let link_type = attrs
-                                .iter()
-                                .find(|(key, _)| key == "type")
-                                .map(|(_, value)| value.clone());
-                            let value = attrs
-                                .into_iter()
-                                .find(|(key, _)| key == "value")
-                                .map(|(_, value)| value);
-                            if let (Some(link_type), Some(value)) = (link_type, value) {
-                                item.links.push((link_type, value));
-                            }
-                        }
-                    }
-                    "image" => text_target = Some("image"),
-                    "thumbnail" => text_target = Some("thumbnail"),
-                    "description" => text_target = Some("description"),
-                    _ => {}
-                }
-            }
-            Ok(Event::Text(text)) => {
-                if let (Some(target), Some(item)) = (text_target, current.as_mut()) {
-                    // Entity references (`&amp;`) split one logical text node into
-                    // several Text events, so accumulate fragments rather than
-                    // overwriting; trimming happens once the field is consumed.
-                    // BGG's API declares `<?xml version="1.0"?>`, so decode with
-                    // 1.0 end-of-line rules rather than 1.1's wider set.
-                    let decoded = text.xml10_content();
-                    let Some(slot) = text_slot(item, target) else {
-                        continue;
-                    };
-                    slot.get_or_insert_with(String::new).push_str(&decoded);
-                }
-            }
-            // quick-xml emits entity references (`&amp;`, `&#10;`) as their own
-            // events between text fragments; resolve them back into the field.
-            Ok(Event::GeneralRef(entity)) => {
-                if let (Some(target), Some(item)) = (text_target, current.as_mut()) {
-                    let resolved = match entity.resolve_char_ref() {
-                        Ok(Some(character)) => Some(character.to_string()),
-                        _ => match entity.as_ref() {
-                            "amp" => Some("&"),
-                            "lt" => Some("<"),
-                            "gt" => Some(">"),
-                            "quot" => Some("\""),
-                            "apos" => Some("'"),
-                            _ => None,
-                        }
-                        .map(str::to_string),
-                    };
-                    if let Some(resolved) = resolved {
-                        let Some(slot) = text_slot(item, target) else {
-                            continue;
-                        };
-                        slot.get_or_insert_with(String::new).push_str(&resolved);
-                    }
-                }
-            }
-            Ok(Event::End(element)) => {
-                let name = element.local_name();
-                match name.as_ref() {
-                    "item" => {
-                        if let Some(item) = current.take() {
-                            items.push(item);
-                        }
-                    }
-                    "image" | "thumbnail" | "description" => text_target = None,
-                    _ => {}
-                }
-            }
-            Ok(Event::Eof) => break,
-            Err(_) => break,
-            _ => {}
-        }
-    }
-    items
+    quick_xml::de::from_str::<BggItems>(xml)
+        .map(|doc| doc.items)
+        .unwrap_or_default()
 }
 
-/// Returns the mutable text field an open text-bearing element feeds into.
-fn text_slot<'a>(item: &'a mut BggItem, target: &str) -> Option<&'a mut Option<String>> {
-    match target {
-        "image" => Some(&mut item.image),
-        "thumbnail" => Some(&mut item.thumbnail),
-        "description" => Some(&mut item.description),
-        _ => None,
-    }
-}
-
-/// Reads an element's `value` attribute and stores it via `assign` on the current
-/// item. Used for BGG's attribute-valued empty elements (yearpublished, minage…).
-fn set_value(
-    current: &mut Option<BggItem>,
-    element: &quick_xml::events::BytesStart,
-    assign: impl FnOnce(&mut BggItem, String),
-) {
-    if let Some(item) = current.as_mut() {
-        if let Some((_, value)) = attributes(element)
-            .into_iter()
-            .find(|(key, _)| key == "value")
-        {
-            assign(item, value);
-        }
-    }
-}
-
-fn attributes(element: &quick_xml::events::BytesStart) -> Vec<(String, String)> {
-    element
-        .attributes()
-        .filter_map(Result::ok)
-        .filter_map(|attr| {
-            let key = attr.key.local_name().as_ref().to_string();
-            let value = attr
-                .normalized_value(XmlVersion::Implicit1_0)
-                .ok()?
-                .to_string();
-            Some((key, value))
-        })
-        .collect()
+fn attr_val(field: &Option<BggAttrValue>) -> Option<&str> {
+    field.as_ref().and_then(|v| v.value.as_deref())
 }
 
 fn bgg_candidate(item: &BggItem) -> Option<ExternalCandidate> {
@@ -444,9 +293,9 @@ fn bgg_candidate(item: &BggItem) -> Option<ExternalCandidate> {
     let title = item
         .names
         .iter()
-        .find(|(name_type, _)| name_type == "primary")
+        .find(|n| n.kind == "primary")
         .or_else(|| item.names.first())
-        .map(|(_, value)| value.clone())
+        .map(|n| n.value.clone())
         .filter(|value| !value.is_empty())?;
     let path = if item.item_type.as_deref() == Some("boardgameexpansion") {
         "boardgameexpansion"
@@ -461,36 +310,24 @@ fn bgg_candidate(item: &BggItem) -> Option<ExternalCandidate> {
         "platform".to_string(),
         Value::Array(vec![Value::String("Boardgame".to_string())]),
     );
-    if let Some(year) = item
-        .year
-        .as_deref()
-        .filter(|year| !year.is_empty() && *year != "0")
-    {
+    if let Some(year) = attr_val(&item.yearpublished).filter(|y| !y.is_empty() && *y != "0") {
         metadata.insert("year".to_string(), Value::String(year.to_string()));
     }
     if let Some(players) = bgg_players(item) {
         metadata.insert("players".to_string(), Value::String(players));
     }
-    if let Some(playtime) = item
-        .playing_time
-        .as_deref()
-        .filter(|value| !value.is_empty() && *value != "0")
-    {
+    if let Some(playtime) = attr_val(&item.playingtime).filter(|v| !v.is_empty() && *v != "0") {
         metadata.insert(
             "playtime".to_string(),
             Value::String(format!("{playtime} min")),
         );
     }
-    if let Some(min_age) = item
-        .min_age
-        .as_deref()
-        .filter(|value| !value.is_empty() && *value != "0")
-    {
+    if let Some(min_age) = attr_val(&item.minage).filter(|v| !v.is_empty() && *v != "0") {
         metadata.insert("min_age".to_string(), Value::String(format!("{min_age}+")));
     }
-    if let Some(score) = item
-        .rating_average
-        .as_deref()
+    let ratings = item.statistics.as_ref().and_then(|s| s.ratings.as_ref());
+    if let Some(score) = ratings
+        .and_then(|r| attr_val(&r.average))
         .and_then(|value| value.parse::<f64>().ok())
         .filter(|score| *score > 0.0)
     {
@@ -499,15 +336,19 @@ fn bgg_candidate(item: &BggItem) -> Option<ExternalCandidate> {
             serde_json::json!((score * 10.0).round() / 10.0),
         );
     }
-    if let Some(count) = item
-        .users_rated
-        .as_deref()
+    if let Some(count) = ratings
+        .and_then(|r| attr_val(&r.usersrated))
         .and_then(|value| value.parse::<i64>().ok())
         .filter(|count| *count > 0)
     {
         metadata.insert("score_count".to_string(), Value::Number(count.into()));
     }
-    if let Some(rank) = item.rank.as_deref().filter(|value| !value.is_empty()) {
+    if let Some(rank) = ratings
+        .and_then(|r| r.ranks.as_ref())
+        .and_then(|r| r.ranks.iter().find(|rank| rank.name == "boardgame"))
+        .map(|rank| rank.value.as_str())
+        .filter(|value| !value.is_empty() && value.chars().all(|c| c.is_ascii_digit()))
+    {
         metadata.insert("rank".to_string(), Value::String(rank.to_string()));
     }
     let description = item
@@ -538,8 +379,8 @@ fn bgg_candidate(item: &BggItem) -> Option<ExternalCandidate> {
         let values: Vec<Value> = item
             .links
             .iter()
-            .filter(|(item_link_type, _)| item_link_type == link_type)
-            .map(|(_, value)| Value::String(value.clone()))
+            .filter(|l| l.kind == link_type && !l.value.is_empty())
+            .map(|l| Value::String(l.value.clone()))
             .collect();
         if !values.is_empty() {
             metadata.insert(field.to_string(), Value::Array(values));
@@ -567,14 +408,13 @@ fn bgg_candidate(item: &BggItem) -> Option<ExternalCandidate> {
 
 /// Formats the player count: "N players" or "N-M players" (omitting zeros).
 fn bgg_players(item: &BggItem) -> Option<String> {
-    let parse = |value: &Option<String>| {
-        value
-            .as_deref()
+    let parse = |value: &Option<BggAttrValue>| {
+        attr_val(value)
             .and_then(|value| value.parse::<u32>().ok())
             .filter(|count| *count > 0)
     };
-    let min = parse(&item.min_players);
-    let max = parse(&item.max_players);
+    let min = parse(&item.minplayers);
+    let max = parse(&item.maxplayers);
     match (min, max) {
         (Some(min), Some(max)) if min != max => Some(format!("{min}-{max} players")),
         (Some(count), _) | (_, Some(count)) => Some(format!("{count} players")),

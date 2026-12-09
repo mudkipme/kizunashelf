@@ -82,13 +82,12 @@ pub struct ActivityBuildOptions {
     pub today: String,
 }
 
-#[derive(Clone, Debug, Deserialize, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct CalendarSnippet {
-    pub text: String,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub heading: Option<String>,
-    pub line: usize,
+dto! {
+    pub struct CalendarSnippet {
+        pub text: String,
+        opt heading: String,
+        pub line: usize,
+    }
 }
 
 #[derive(Clone, Debug)]
@@ -132,140 +131,109 @@ pub struct CalendarEpisode {
     pub heading: String,
 }
 
-/// One day in the month grid. Its `items` are already collapsed per entity — the
-/// same `(date, entity)` merge the activity feed uses ([`ActivityItem`]) — so a
-/// single entity that has a dated field, an aired episode, and a daily-note
-/// mention on this day is one item with three entries, not three items.
-#[derive(Clone, Debug, Deserialize, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct CalendarDay {
-    pub date: String,
-    pub items: Vec<ActivityItem>,
-    pub counts: CalendarDayCounts,
-}
+dto! {
+    /// One day in the month grid. Its `items` are already collapsed per entity — the
+    /// same `(date, entity)` merge the activity feed uses ([`ActivityItem`]) — so a
+    /// single entity that has a dated field, an aired episode, and a daily-note
+    /// mention on this day is one item with three entries, not three items.
+    pub struct CalendarDay {
+        pub date: String,
+        pub items: Vec<ActivityItem>,
+        pub counts: CalendarDayCounts,
+    }
 
-#[derive(Clone, Debug, Deserialize, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct CalendarDayCounts {
-    pub total: usize,
-    pub taxonomy: usize,
-    pub daily_notes: usize,
-    pub episodes: usize,
-}
+    pub struct CalendarDayCounts {
+        pub total: usize,
+        pub taxonomy: usize,
+        pub daily_notes: usize,
+        pub episodes: usize,
+    }
 
-#[derive(Clone, Debug, Deserialize, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct EntityDateMetadataEntry {
-    pub id: String,
-    pub field: String,
-    pub value: String,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub date: Option<String>,
-}
+    pub struct EntityDateMetadataEntry {
+        pub id: String,
+        pub field: String,
+        pub value: String,
+        opt date: String,
+    }
 
-#[derive(Clone, Debug, Deserialize, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct EntityDateDailyNoteEntry {
-    pub id: String,
-    pub date: String,
-    pub note_path: String,
-    pub snippets: Vec<CalendarSnippet>,
-}
+    pub struct EntityDateDailyNoteEntry {
+        pub id: String,
+        pub date: String,
+        pub note_path: String,
+        pub snippets: Vec<CalendarSnippet>,
+    }
 
-#[derive(Clone, Debug, Deserialize, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct EntityDatesResponse {
-    pub generated_at: String,
-    pub entity_id: String,
-    pub totals: EntityDatesTotals,
-    pub metadata: Vec<EntityDateMetadataEntry>,
-    pub daily_notes: Vec<EntityDateDailyNoteEntry>,
-}
+    pub struct EntityDatesResponse {
+        pub generated_at: String,
+        pub entity_id: String,
+        pub totals: EntityDatesTotals,
+        pub metadata: Vec<EntityDateMetadataEntry>,
+        pub daily_notes: Vec<EntityDateDailyNoteEntry>,
+    }
 
-#[derive(Clone, Debug, Deserialize, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct EntityDatesTotals {
-    pub metadata: usize,
-    pub daily_notes: usize,
-    pub snippets: usize,
-}
+    pub struct EntityDatesTotals {
+        pub metadata: usize,
+        pub daily_notes: usize,
+        pub snippets: usize,
+    }
 
-/// One reverse-chronological activity item: everything that happened to a single
-/// entity on a single date, collapsed together. A daily-note mention, a
-/// started/completed date stamp, and episode air/completion dates that share a
-/// `(date, entity)` all land in one item's `entries`.
-#[derive(Clone, Debug, Deserialize, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct ActivityItem {
-    pub date: String,
-    /// What to show in place of [`Self::date`], when the item sits on that date
-    /// only because something fuzzy had to be ordered against real ones — a
-    /// `season` planning field, which is anchored to a day but names a period
-    /// (`2026 Spring`). Set only when *every* entry reads that same way, so an
-    /// item that also carries a real date still shows its day.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub date_text: Option<String>,
-    pub entity: EntitySummary,
-    pub entries: Vec<ActivityEntry>,
-}
+    /// One reverse-chronological activity item: everything that happened to a single
+    /// entity on a single date, collapsed together. A daily-note mention, a
+    /// started/completed date stamp, and episode air/completion dates that share a
+    /// `(date, entity)` all land in one item's `entries`.
+    pub struct ActivityItem {
+        pub date: String,
+        /// What to show in place of [`Self::date`], when the item sits on that date
+        /// only because something fuzzy had to be ordered against real ones — a
+        /// `season` planning field, which is anchored to a day but names a period
+        /// (`2026 Spring`). Set only when *every* entry reads that same way, so an
+        /// item that also carries a real date still shows its day.
+        opt date_text: String,
+        pub entity: EntitySummary,
+        pub entries: Vec<ActivityEntry>,
+    }
 
-/// A constituent of an [`ActivityItem`], discriminated by `source` — the same
-/// flat-struct-plus-discriminator shape as [`CalendarEntry`] (the contract has no
-/// tagged enums). Only the fields for that source are populated.
-#[derive(Clone, Debug, Deserialize, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct ActivityEntry {
-    pub source: CalendarEntrySource,
-    /// `taxonomy`: the date field's name, its raw value, and its resolved role.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub date_field: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub raw_date: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub role: Option<DateRole>,
-    /// `daily-note`: the note path and the mention snippets for this entity/date.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub note_path: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub snippets: Option<Vec<CalendarSnippet>>,
-    /// `episode`: the air-vs-completion role, the schema section heading, and the
-    /// episodes sharing this date (a binge collapses into one entry).
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub episode_role: Option<EpisodeDateRole>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub heading: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub episodes: Option<Vec<ActivityEpisodeRef>>,
-}
+    /// A constituent of an [`ActivityItem`], discriminated by `source` — the same
+    /// flat-struct-plus-discriminator shape as [`CalendarEntry`] (the contract has no
+    /// tagged enums). Only the fields for that source are populated.
+    pub struct ActivityEntry {
+        pub source: CalendarEntrySource,
+        /// `taxonomy`: the date field's name, its raw value, and its resolved role.
+        opt date_field: String,
+        opt raw_date: String,
+        opt role: DateRole,
+        /// `daily-note`: the note path and the mention snippets for this entity/date.
+        opt note_path: String,
+        opt snippets: Vec<CalendarSnippet>,
+        /// `episode`: the air-vs-completion role, the schema section heading, and the
+        /// episodes sharing this date (a binge collapses into one entry).
+        opt episode_role: EpisodeDateRole,
+        opt heading: String,
+        opt episodes: Vec<ActivityEpisodeRef>,
+    }
 
-#[derive(Clone, Debug, Deserialize, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct ActivityEpisodeRef {
-    pub key: String,
-    pub title: String,
-}
+    pub struct ActivityEpisodeRef {
+        pub key: String,
+        pub title: String,
+    }
 
-#[derive(Clone, Debug, Deserialize, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct ActivityResponse {
-    pub generated_at: String,
-    /// The next cursor (`YYYY-MM`) to load the following page, or `None` at the
-    /// end of the feed.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub cursor: Option<String>,
-    pub items: Vec<ActivityItem>,
-}
+    pub struct ActivityResponse {
+        pub generated_at: String,
+        /// The next cursor (`YYYY-MM`) to load the following page, or `None` at the
+        /// end of the feed.
+        opt cursor: String,
+        pub items: Vec<ActivityItem>,
+    }
 
-/// The upcoming-window feed: future release/planning dates and scheduled episode
-/// air dates within a horizon, ascending and flattened (no cursor). Daily-note
-/// mentions are excluded — this is the "what's coming" source for the Home "Coming
-/// up" section and the iOS reminder scheduler. Reuses [`ActivityItem`], so each
-/// item already carries the entity (its `title` + `titles` map for localization +
-/// cover `image`) and the date's source (a date field with its role, or the
-/// episodes airing that day).
-#[derive(Clone, Debug, Deserialize, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct UpcomingResponse {
-    pub generated_at: String,
-    pub items: Vec<ActivityItem>,
+    /// The upcoming-window feed: future release/planning dates and scheduled episode
+    /// air dates within a horizon, ascending and flattened (no cursor). Daily-note
+    /// mentions are excluded — this is the "what's coming" source for the Home "Coming
+    /// up" section and the iOS reminder scheduler. Reuses [`ActivityItem`], so each
+    /// item already carries the entity (its `title` + `titles` map for localization +
+    /// cover `image`) and the date's source (a date field with its role, or the
+    /// episodes airing that day).
+    pub struct UpcomingResponse {
+        pub generated_at: String,
+        pub items: Vec<ActivityItem>,
+    }
 }

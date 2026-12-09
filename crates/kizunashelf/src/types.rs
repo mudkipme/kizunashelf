@@ -3,169 +3,140 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 use std::collections::{BTreeMap, HashMap};
 
-#[derive(Clone, Debug, Deserialize, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct EntityTypeConfig {
-    pub id: String,
-    pub label: String,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub icon: Option<String>,
-    pub path: String,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub external_priority: Vec<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub filename: Option<FilenameConfig>,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub body_sections: Vec<BodySection>,
-    /// Daily-note logging config. **Its presence opts the type into logging** — the
-    /// quick-log / "check episode" flows write a line to the daily note only for
-    /// types that declare a `log` block. The type's hashtag lives as a literal in
-    /// `lineFormat`; unset fields fall back to `dailyNotes.log`. Resolve via
-    /// [`KizunaConfig::resolve_log_config`].
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub log: Option<TypeLogConfig>,
-    // Required (and so non-optional in generated clients): a type always carries
-    // a `fields` array, even if empty. The editor and templates always write it.
-    pub fields: Vec<FieldConfig>,
-}
+dto! {
+    #[derive(Default)]
+    pub struct EntityTypeConfig {
+        pub id: String,
+        pub label: String,
+        opt icon: String,
+        pub path: String,
+        vec external_priority: String,
+        opt filename: FilenameConfig,
+        vec body_sections: BodySection,
+        /// Daily-note logging config. **Its presence opts the type into logging** — the
+        /// quick-log / "check episode" flows write a line to the daily note only for
+        /// types that declare a `log` block. The type's hashtag lives as a literal in
+        /// `lineFormat`; unset fields fall back to `dailyNotes.log`. Resolve via
+        /// [`KizunaConfig::resolve_log_config`].
+        opt log: TypeLogConfig,
+        // Required (and so non-optional in generated clients): a type always carries
+        // a `fields` array, even if empty. The editor and templates always write it.
+        pub fields: Vec<FieldConfig>,
+    }
 
-#[derive(Clone, Debug, Deserialize, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct FilenameConfig {
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub title_language: Option<String>,
-    /// When `original`, the filename basename is the language-agnostic fallback
-    /// title (mirrors a title field's `titleRole`). The viewer's language picks
-    /// the displayed title; this is the floor when no language matches.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub title_role: Option<TitleRole>,
-}
+    #[derive(Default)]
+    pub struct FilenameConfig {
+        opt title_language: String,
+        /// When `original`, the filename basename is the language-agnostic fallback
+        /// title (mirrors a title field's `titleRole`). The viewer's language picks
+        /// the displayed title; this is the floor when no language matches.
+        opt title_role: TitleRole,
+    }
 
-#[derive(Clone, Debug, Deserialize, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct FieldConfig {
-    pub field: String,
-    pub field_type: FieldType,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub display_name: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub title_language: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub title_role: Option<TitleRole>,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub external_fields: Vec<ExternalFieldMapping>,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub enum_options: Vec<String>,
-    /// Semantic role of an `enum` field. `status` marks the one field the engine
-    /// treats as the entity's lifecycle status; behavior keys off this role, never
-    /// the field name. See [`EnumRole`].
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub enum_role: Option<EnumRole>,
-    /// For an `enumRole: status` field: maps each canonical status to the user
-    /// option strings that mean it. Absent (or a canonical absent from it) leaves
-    /// that canonical unmapped — the field is still the status field, but no
-    /// canonical behavior fires. See [`StatusValues`].
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub status_values: Option<StatusValues>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub date_role: Option<DateRole>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub season_language: Option<SeasonLanguage>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub external_ref: Option<String>,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub external_types: Vec<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub relation_type: Option<String>,
-    /// Upper bound of a 0-based rating scale. Omit for legacy, unscaled scores.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub rating_max: Option<f64>,
-}
+    #[derive(Default)]
+    pub struct FieldConfig {
+        pub field: String,
+        pub field_type: FieldType,
+        opt display_name: String,
+        opt title_language: String,
+        opt title_role: TitleRole,
+        vec external_fields: ExternalFieldMapping,
+        vec enum_options: String,
+        /// Semantic role of an `enum` field. `status` marks the one field the engine
+        /// treats as the entity's lifecycle status; behavior keys off this role, never
+        /// the field name. See [`EnumRole`].
+        opt enum_role: EnumRole,
+        /// For an `enumRole: status` field: maps each canonical status to the user
+        /// option strings that mean it. Absent (or a canonical absent from it) leaves
+        /// that canonical unmapped — the field is still the status field, but no
+        /// canonical behavior fires. See [`StatusValues`].
+        opt status_values: StatusValues,
+        opt date_role: DateRole,
+        opt season_language: SeasonLanguage,
+        opt external_ref: String,
+        vec external_types: String,
+        opt relation_type: String,
+        /// Upper bound of a 0-based rating scale. Omit for legacy, unscaled scores.
+        opt rating_max: f64,
+    }
 
-#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub enum FieldType {
-    Id,
-    Title,
-    Image,
-    ImageList,
-    Enum,
-    EnumList,
-    // A plain number (counts, page numbers, a hand-kept progress tally). Also
-    // reads the retired `progress`/`totalProgress` types, so older vault configs
-    // keep loading; they're written back as `number` on the next save. (A plain
-    // comment, not `///`: a variant doc makes schemars emit `oneOf` instead of a
-    // string enum, which changes both generated clients' FieldType.)
-    #[serde(alias = "progress", alias = "totalProgress")]
-    Number,
-    Rating,
-    Bool,
-    Season,
-    Date,
-    ExternalRef,
-    Relation,
-    Text,
-    TextList,
-}
+    #[derive(Default)]
+    pub enum FieldType {
+        Id,
+        Title,
+        Image,
+        ImageList,
+        Enum,
+        EnumList,
+        // A plain number (counts, page numbers, a hand-kept progress tally). Also
+        // reads the retired `progress`/`totalProgress` types, so older vault configs
+        // keep loading; they're written back as `number` on the next save. (A plain
+        // comment, not `///`: a variant doc makes schemars emit `oneOf` instead of a
+        // string enum, which changes both generated clients' FieldType.)
+        #[serde(alias = "progress", alias = "totalProgress")]
+        Number,
+        Rating,
+        Bool,
+        Season,
+        Date,
+        ExternalRef,
+        Relation,
+        #[default]
+        Text,
+        TextList,
+    }
 
-#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub enum TitleRole {
-    Original,
-}
+    pub enum TitleRole {
+        Original,
+    }
 
-#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct ExternalFieldMapping {
-    pub source: String,
-    pub field: String,
-}
+    #[derive(Eq, PartialEq)]
+    pub struct ExternalFieldMapping {
+        pub source: String,
+        pub field: String,
+    }
 
-/// A declared section of an entity's Markdown body, addressed by its heading.
-/// Generalizes the old `bodyMappings`: a flat struct discriminated by `kind`
-/// (mirroring `FieldConfig`), so the same per-type mechanism covers
-/// external-metadata sections *and* the built-in episodes/tracks list.
-#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct BodySection {
-    /// The Markdown heading (text only, no `#`s) this section lives under.
-    pub heading: String,
-    pub kind: BodySectionKind,
-    /// `kind = external`: the provider field(s) that fill this heading. The matched
-    /// candidate's source is chosen, exactly like [`FieldConfig::external_fields`],
-    /// so one heading can be filled from multiple providers.
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub external_fields: Vec<ExternalFieldMapping>,
-    /// `kind = episodes`: how watched/read state is tracked. Defaults to `checklist`.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub tracking: Option<EpisodeTracking>,
-}
+    /// A declared section of an entity's Markdown body, addressed by its heading.
+    /// Generalizes the old `bodyMappings`: a flat struct discriminated by `kind`
+    /// (mirroring `FieldConfig`), so the same per-type mechanism covers
+    /// external-metadata sections *and* the built-in episodes/tracks list.
+    #[derive(Eq, PartialEq, Default)]
+    pub struct BodySection {
+        /// The Markdown heading (text only, no `#`s) this section lives under.
+        pub heading: String,
+        pub kind: BodySectionKind,
+        /// `kind = external`: the provider field(s) that fill this heading. The matched
+        /// candidate's source is chosen, exactly like [`FieldConfig::external_fields`],
+        /// so one heading can be filled from multiple providers.
+        vec external_fields: ExternalFieldMapping,
+        /// `kind = episodes`: how watched/read state is tracked. Defaults to `checklist`.
+        opt tracking: EpisodeTracking,
+    }
 
-#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub enum BodySectionKind {
-    // Plain `//` (not `///`): doc comments on variants make schemars emit the enum
-    // as `oneOf` of consts, which swift-openapi-generator can't render as a Swift
-    // enum with named cases. Keep it a flat string enum, like `FieldType`/`DateRole`.
-    //
-    // Filled from an external provider field on match (the old `bodyMappings`).
-    External,
-    // The built-in episodes/tracks list (an ordered, optionally-checkable list,
-    // optionally grouped by season/disc sub-headings).
-    Episodes,
-}
+    #[derive(Default)]
+    pub enum BodySectionKind {
+        // Plain `//` (not `///`): doc comments on variants make schemars emit the enum
+        // as `oneOf` of consts, which swift-openapi-generator can't render as a Swift
+        // enum with named cases. Keep it a flat string enum, like `FieldType`/`DateRole`.
+        //
+        // Filled from an external provider field on match (the old `bodyMappings`).
+        #[default]
+        External,
+        // The built-in episodes/tracks list (an ordered, optionally-checkable list,
+        // optionally grouped by season/disc sub-headings).
+        Episodes,
+    }
 
-#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub enum EpisodeTracking {
-    // Plain `//` comments (see `BodySectionKind`): keep this a flat string enum so
-    // swift-openapi-generator renders proper `.checklist`/`.none` cases.
-    //
-    // Per-item checkboxes (`- [ ]` / `- [x]`) — tracks exactly which are watched.
-    Checklist,
-    // No tracking — a plain ordered list. (A count-only mode belongs on a
-    // `progress`/`total` field, not the section, so there's no `progress` variant.)
-    None,
+    pub enum EpisodeTracking {
+        // Plain `//` comments (see `BodySectionKind`): keep this a flat string enum so
+        // swift-openapi-generator renders proper `.checklist`/`.none` cases.
+        //
+        // Per-item checkboxes (`- [ ]` / `- [x]`) — tracks exactly which are watched.
+        Checklist,
+        // No tracking — a plain ordered list. (A count-only mode belongs on a
+        // `progress`/`total` field, not the section, so there's no `progress` variant.)
+        None,
+    }
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize, JsonSchema)]
@@ -228,24 +199,20 @@ impl CanonicalStatus {
     }
 }
 
-/// Maps each canonical status to the user-defined option strings that mean it. The
-/// **first** option listed for a canonical is the *write target* — what a log flip
-/// writes when it sets that status. An empty vec means that canonical is unmapped
-/// (no behavior fires for it). Fixed optional keys (not an open map) for
-/// codegen-friendliness and clean "unmapped" semantics.
-#[derive(Clone, Debug, Default, Deserialize, Eq, PartialEq, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct StatusValues {
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub planning: Vec<String>,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub ongoing: Vec<String>,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub paused: Vec<String>,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub completed: Vec<String>,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub dropped: Vec<String>,
+dto! {
+    /// Maps each canonical status to the user-defined option strings that mean it. The
+    /// **first** option listed for a canonical is the *write target* — what a log flip
+    /// writes when it sets that status. An empty vec means that canonical is unmapped
+    /// (no behavior fires for it). Fixed optional keys (not an open map) for
+    /// codegen-friendliness and clean "unmapped" semantics.
+    #[derive(Default, Eq, PartialEq)]
+    pub struct StatusValues {
+        vec planning: String,
+        vec ongoing: String,
+        vec paused: String,
+        vec completed: String,
+        vec dropped: String,
+    }
 }
 
 impl StatusValues {
@@ -282,17 +249,17 @@ impl StatusValues {
     }
 }
 
-/// An entity's resolved status: the status field's name, the raw user value, and
-/// the canonical it maps to (`None` when the value is unmapped or no mapping is
-/// configured). Present on [`EntitySummary`] only when the type declares a status
-/// field and the entity carries a value for it.
-#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct ResolvedStatus {
-    pub field: String,
-    pub value: String,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub canonical: Option<CanonicalStatus>,
+dto! {
+    /// An entity's resolved status: the status field's name, the raw user value, and
+    /// the canonical it maps to (`None` when the value is unmapped or no mapping is
+    /// configured). Present on [`EntitySummary`] only when the type declares a status
+    /// field and the entity carries a value for it.
+    #[derive(Eq, PartialEq)]
+    pub struct ResolvedStatus {
+        pub field: String,
+        pub value: String,
+        opt canonical: CanonicalStatus,
+    }
 }
 
 #[derive(Clone, Copy, Debug, Default, Deserialize, Eq, PartialEq, Serialize, JsonSchema)]
@@ -313,145 +280,119 @@ pub enum SortDirection {
     Desc,
 }
 
-/// Configuration for the built-in **tags** field — a universal, cross-type label
-/// list. Tags are a vault-level "well-known field" and **opt-in**: the feature is
-/// active only when `tags.field` names the frontmatter key, so the engine reads
-/// the field name from config rather than hardcoding it. Without it, no tags are
-/// derived and clients hide the tag UI. A schema field that happens to share the
-/// configured name is ignored in favor of the built-in. This is a deliberate,
-/// narrow extension of the schema-driven model — meaning still flows config →
-/// behavior, just at the vault scope rather than the per-type scope.
-#[derive(Clone, Debug, Deserialize, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct TagsConfig {
-    /// The frontmatter key holding the entity's tag list. Setting it enables the
-    /// tags feature; absent (or empty) → tags are disabled vault-wide.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub field: Option<String>,
-}
+dto! {
+    /// Configuration for the built-in **tags** field — a universal, cross-type label
+    /// list. Tags are a vault-level "well-known field" and **opt-in**: the feature is
+    /// active only when `tags.field` names the frontmatter key, so the engine reads
+    /// the field name from config rather than hardcoding it. Without it, no tags are
+    /// derived and clients hide the tag UI. A schema field that happens to share the
+    /// configured name is ignored in favor of the built-in. This is a deliberate,
+    /// narrow extension of the schema-driven model — meaning still flows config →
+    /// behavior, just at the vault scope rather than the per-type scope.
+    #[derive(Default)]
+    pub struct TagsConfig {
+        /// The frontmatter key holding the entity's tag list. Setting it enables the
+        /// tags feature; absent (or empty) → tags are disabled vault-wide.
+        opt field: String,
+    }
 
-/// Configuration for the built-in **aliases** field — alternate names for an
-/// entity, as in Obsidian's `aliases` property. Opt-in exactly like
-/// [`TagsConfig`]: the feature is active only when `aliases.field` names the
-/// frontmatter key. When enabled, aliases are matched by search and resolve
-/// wikilinks/relations whose target matches no note basename. A schema field
-/// that happens to share the configured name is ignored in favor of the
-/// built-in.
-#[derive(Clone, Debug, Deserialize, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct AliasesConfig {
-    /// The frontmatter key holding the entity's alias list. Setting it enables
-    /// the aliases feature; absent (or empty) → aliases are disabled vault-wide.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub field: Option<String>,
-}
+    /// Configuration for the built-in **aliases** field — alternate names for an
+    /// entity, as in Obsidian's `aliases` property. Opt-in exactly like
+    /// [`TagsConfig`]: the feature is active only when `aliases.field` names the
+    /// frontmatter key. When enabled, aliases are matched by search and resolve
+    /// wikilinks/relations whose target matches no note basename. A schema field
+    /// that happens to share the configured name is ignored in favor of the
+    /// built-in.
+    #[derive(Default)]
+    pub struct AliasesConfig {
+        /// The frontmatter key holding the entity's alias list. Setting it enables
+        /// the aliases feature; absent (or empty) → aliases are disabled vault-wide.
+        opt field: String,
+    }
 
-#[derive(Clone, Debug, Deserialize, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct DailyNotesConfig {
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub paths: Vec<String>,
-    /// Moment.js-style date format (as used by Obsidian Daily Notes) for the file
-    /// path relative to the daily-notes folder, without the `.md` extension —
-    /// e.g. `YYYY-MM-DD` or `YYYY/MM/YYYY-MM-DD`. Defaults to `YYYY-MM-DD`.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub date_format: Option<String>,
-    /// Vault-relative path to a template used to seed a daily note that does not
-    /// exist yet (date tokens substituted). Absent → a new note starts empty.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub template: Option<String>,
-    /// Global defaults for daily-note logging — the heading written under and the
-    /// line format. Per-type `log` blocks override these; see
-    /// [`KizunaConfig::resolve_log_config`].
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub log: Option<DailyNoteLogDefaults>,
-}
+    #[derive(Default)]
+    pub struct DailyNotesConfig {
+        vec paths: String,
+        /// Moment.js-style date format (as used by Obsidian Daily Notes) for the file
+        /// path relative to the daily-notes folder, without the `.md` extension —
+        /// e.g. `YYYY-MM-DD` or `YYYY/MM/YYYY-MM-DD`. Defaults to `YYYY-MM-DD`.
+        opt date_format: String,
+        /// Vault-relative path to a template used to seed a daily note that does not
+        /// exist yet (date tokens substituted). Absent → a new note starts empty.
+        opt template: String,
+        /// Global defaults for daily-note logging — the heading written under and the
+        /// line format. Per-type `log` blocks override these; see
+        /// [`KizunaConfig::resolve_log_config`].
+        opt log: DailyNoteLogDefaults,
+    }
 
-/// Global defaults for daily-note logging, under `dailyNotes.log`. Both fields are
-/// optional; a per-type [`TypeLogConfig`] overrides them, and the built-ins
-/// ([`DEFAULT_LOG_SECTION`] / [`DEFAULT_LOG_LINE_FORMAT`]) fill any remaining gap.
-#[derive(Clone, Debug, Deserialize, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct DailyNoteLogDefaults {
-    /// Heading to write log lines under, as raw heading text (no `#`, default h2) —
-    /// consistent with `bodySections[].heading`.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub section: Option<String>,
-    /// Line template. Tokens: `{title}` (the entity — **always rendered as a
-    /// `[[wikilink]]`**, since that link is what ties the line back to the entity;
-    /// write `{title}`, not `[[{title}]]`, though the latter isn't doubled),
-    /// `{note}` (freeform), `{date}`. Empty tokens collapse with surrounding
-    /// whitespace. There is no episode token — logging is independent of the
-    /// episode list, so put an episode number in `{note}` if you want one.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub line_format: Option<String>,
-}
+    /// Global defaults for daily-note logging, under `dailyNotes.log`. Both fields are
+    /// optional; a per-type [`TypeLogConfig`] overrides them, and the built-ins
+    /// ([`DEFAULT_LOG_SECTION`] / [`DEFAULT_LOG_LINE_FORMAT`]) fill any remaining gap.
+    #[derive(Default)]
+    pub struct DailyNoteLogDefaults {
+        /// Heading to write log lines under, as raw heading text (no `#`, default h2) —
+        /// consistent with `bodySections[].heading`.
+        opt section: String,
+        /// Line template. Tokens: `{title}` (the entity — **always rendered as a
+        /// `[[wikilink]]`**, since that link is what ties the line back to the entity;
+        /// write `{title}`, not `[[{title}]]`, though the latter isn't doubled),
+        /// `{note}` (freeform), `{date}`. Empty tokens collapse with surrounding
+        /// whitespace. There is no episode token — logging is independent of the
+        /// episode list, so put an episode number in `{note}` if you want one.
+        opt line_format: String,
+    }
 
-/// Per-type daily-note logging config, under `types[].log`. **Presence opts the
-/// type into logging.** The type's hashtag is written as a literal inside
-/// `lineFormat` (e.g. `- {title} {note} #Anime`), not a separate field —
-/// so it's explicit, never inferred from the type name. Unset fields fall back to
-/// `dailyNotes.log`, then the built-ins.
-#[derive(Clone, Debug, Deserialize, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct TypeLogConfig {
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub section: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub line_format: Option<String>,
-}
+    /// Per-type daily-note logging config, under `types[].log`. **Presence opts the
+    /// type into logging.** The type's hashtag is written as a literal inside
+    /// `lineFormat` (e.g. `- {title} {note} #Anime`), not a separate field —
+    /// so it's explicit, never inferred from the type name. Unset fields fall back to
+    /// `dailyNotes.log`, then the built-ins.
+    #[derive(Default)]
+    pub struct TypeLogConfig {
+        opt section: String,
+        opt line_format: String,
+    }
 
-/// App-level configuration. Describes how *this machine* runs KizunaShelf and
-/// where the vault lives on disk. This is owned by the runtime and passed
-/// inline: env vars for web, the native vault switcher for desktop, and the
-/// host app's local state for iOS. It is never stored in the synced vault config.
-#[derive(Clone, Debug, Deserialize, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct AppConfig {
-    pub vault_root: String,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub content_writable: Option<bool>,
-}
+    /// App-level configuration. Describes how *this machine* runs KizunaShelf and
+    /// where the vault lives on disk. This is owned by the runtime and passed
+    /// inline: env vars for web, the native vault switcher for desktop, and the
+    /// host app's local state for iOS. It is never stored in the synced vault config.
+    #[derive(Default)]
+    pub struct AppConfig {
+        pub vault_root: String,
+        opt content_writable: bool,
+    }
 
-/// Vault-level configuration. Describes the vault's content schema (taxonomy,
-/// assets, entity types, daily notes). Stored inside the vault
-/// at `<vaultRoot>/KizunaShelf/config.yaml` so it travels with the vault and is
-/// synced by the vault's own syncing method.
-#[derive(Clone, Debug, Deserialize, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct VaultConfig {
-    pub taxonomy_root: String,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub asset_root: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub daily_notes: Option<DailyNotesConfig>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub tags: Option<TagsConfig>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub aliases: Option<AliasesConfig>,
-    pub types: Vec<EntityTypeConfig>,
-}
+    /// Vault-level configuration. Describes the vault's content schema (taxonomy,
+    /// assets, entity types, daily notes). Stored inside the vault
+    /// at `<vaultRoot>/KizunaShelf/config.yaml` so it travels with the vault and is
+    /// synced by the vault's own syncing method.
+    #[derive(Default)]
+    pub struct VaultConfig {
+        pub taxonomy_root: String,
+        opt asset_root: String,
+        opt daily_notes: DailyNotesConfig,
+        opt tags: TagsConfig,
+        opt aliases: AliasesConfig,
+        pub types: Vec<EntityTypeConfig>,
+    }
 
-/// Merged runtime view of the app and vault config. This is the shape consumed
-/// throughout the library, relations, calendar, and API handlers. It is built
-/// from [`AppConfig`] + [`VaultConfig`] at load time; only the vault part is
-/// persisted by the core settings endpoints.
-#[derive(Clone, Debug, Deserialize, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct KizunaConfig {
-    pub vault_root: String,
-    pub taxonomy_root: String,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub asset_root: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub content_writable: Option<bool>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub daily_notes: Option<DailyNotesConfig>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub tags: Option<TagsConfig>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub aliases: Option<AliasesConfig>,
-    pub types: Vec<EntityTypeConfig>,
+    /// Merged runtime view of the app and vault config. This is the shape consumed
+    /// throughout the library, relations, calendar, and API handlers. It is built
+    /// from [`AppConfig`] + [`VaultConfig`] at load time; only the vault part is
+    /// persisted by the core settings endpoints.
+    #[derive(Default)]
+    pub struct KizunaConfig {
+        pub vault_root: String,
+        pub taxonomy_root: String,
+        opt asset_root: String,
+        opt content_writable: bool,
+        opt daily_notes: DailyNotesConfig,
+        opt tags: TagsConfig,
+        opt aliases: AliasesConfig,
+        pub types: Vec<EntityTypeConfig>,
+    }
 }
 
 /// The resolved frontmatter keys of the vault-scope built-in fields, each
@@ -603,164 +544,146 @@ impl KizunaConfig {
     }
 }
 
-#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct EntityDateValue {
-    pub field: String,
-    pub value: String,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub parsed: Option<crate::dates::ParsedEntityDate>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub sort_key: Option<String>,
-}
+dto! {
+    #[derive(Eq, PartialEq)]
+    pub struct EntityDateValue {
+        pub field: String,
+        pub value: String,
+        opt parsed: crate::dates::ParsedEntityDate,
+        opt sort_key: String,
+    }
 
-#[derive(Clone, Debug, Deserialize, PartialEq, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct EntitySummary {
-    pub id: String,
-    #[serde(rename = "type")]
-    pub entity_type: String,
-    pub type_label: String,
-    pub title: String,
-    pub titles: BTreeMap<String, String>,
-    pub dates: Vec<EntityDateValue>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub image: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub summary: Option<String>,
-    pub path: String,
-    pub basename: String,
-    pub external_refs: BTreeMap<String, String>,
-    /// The entity's built-in tags (the frontmatter `tags` list). Always present
-    /// (empty when none) so clients can render it without a null check.
-    #[serde(default)]
-    pub tags: Vec<String>,
-    /// The entity's built-in aliases (alternate names, from the configured
-    /// `aliases.field`). Always present (empty when none or disabled).
-    #[serde(default)]
-    pub aliases: Vec<String>,
-    /// Watched/total for the type's episodes section, when it declares one — a
-    /// resident derived stat (computed at parse time) so list/grid views can show
-    /// progress without reading bodies. `None` for types without episodes.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub episode_progress: Option<EpisodeProgress>,
-    /// The entity's resolved lifecycle status — present only when the type declares
-    /// an `enumRole: status` field and the entity carries a value for it. Resolved
-    /// at parse time (see [`crate::status::resolve_status`]) so feed/filters/badges
-    /// read it without re-deriving. `None` for types without a status field.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub status: Option<ResolvedStatus>,
-    /// Every configured rating field, including unrated fields, in schema order.
-    #[serde(default)]
-    pub ratings: Vec<EntityRating>,
-    pub relation_count: u32,
-}
+    #[derive(PartialEq, Default)]
+    pub struct EntitySummary {
+        pub id: String,
+        #[serde(rename = "type")]
+        pub entity_type: String,
+        pub type_label: String,
+        pub title: String,
+        pub titles: BTreeMap<String, String>,
+        pub dates: Vec<EntityDateValue>,
+        opt image: String,
+        opt summary: String,
+        pub path: String,
+        pub basename: String,
+        pub external_refs: BTreeMap<String, String>,
+        /// The entity's built-in tags (the frontmatter `tags` list). Always present
+        /// (empty when none) so clients can render it without a null check.
+        #[serde(default)]
+        pub tags: Vec<String>,
+        /// The entity's built-in aliases (alternate names, from the configured
+        /// `aliases.field`). Always present (empty when none or disabled).
+        #[serde(default)]
+        pub aliases: Vec<String>,
+        /// Watched/total for the type's episodes section, when it declares one — a
+        /// resident derived stat (computed at parse time) so list/grid views can show
+        /// progress without reading bodies. `None` for types without episodes.
+        opt episode_progress: EpisodeProgress,
+        /// The entity's resolved lifecycle status — present only when the type declares
+        /// an `enumRole: status` field and the entity carries a value for it. Resolved
+        /// at parse time (see [`crate::status::resolve_status`]) so feed/filters/badges
+        /// read it without re-deriving. `None` for types without a status field.
+        opt status: ResolvedStatus,
+        /// Every configured rating field, including unrated fields, in schema order.
+        #[serde(default)]
+        pub ratings: Vec<EntityRating>,
+        pub relation_count: u32,
+    }
 
-/// A schema-derived rating, without rounding or inferred scale.
-#[derive(Clone, Debug, Deserialize, PartialEq, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct EntityRating {
-    pub field: String,
-    pub label: String,
-    pub value: Option<f64>,
-    pub max: Option<f64>,
-}
+    /// A schema-derived rating, without rounding or inferred scale.
+    #[derive(PartialEq)]
+    pub struct EntityRating {
+        pub field: String,
+        pub label: String,
+        pub value: Option<f64>,
+        pub max: Option<f64>,
+    }
 
-/// A watched/total count for an entity's episodes/tracks section.
-#[derive(Clone, Copy, Debug, Deserialize, PartialEq, Eq, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct EpisodeProgress {
-    pub watched: usize,
-    pub total: usize,
-}
+    /// A watched/total count for an entity's episodes/tracks section.
+    #[derive(Copy, PartialEq, Eq)]
+    pub struct EpisodeProgress {
+        pub watched: usize,
+        pub total: usize,
+    }
 
-#[derive(Clone, Debug, Deserialize, PartialEq, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct Entity {
-    #[serde(flatten)]
-    pub summary: EntitySummary,
-    pub revision: String,
-    pub frontmatter: Map<String, Value>,
-    pub body: String,
-    pub raw: String,
-}
+    #[derive(PartialEq)]
+    pub struct Entity {
+        #[serde(flatten)]
+        pub summary: EntitySummary,
+        pub revision: String,
+        pub frontmatter: Map<String, Value>,
+        pub body: String,
+        pub raw: String,
+    }
 
-/// The slim, resident representation of an entity kept in the cached [`Library`].
-/// It carries the summary, frontmatter (for in-memory list/home/asset filtering),
-/// revision, and the body's wikilink targets (`body_links`), but deliberately
-/// omits the full `body`/`raw` — those are loaded on demand from disk via
-/// [`crate::library::load_entity`] when a full [`Entity`] is needed (detail page,
-/// mutations, asset writes). Keeping `body_links` resident (they are small — just
-/// the link targets, not the body) lets the relation graph be rebuilt wholly in
-/// memory from the resident records, without re-reading every entity body.
-///
-/// This is an internal/resident type: API responses are always built from
-/// [`EntitySummary`], so `body_links` never reaches a client.
-#[derive(Clone, Debug, Deserialize, PartialEq, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct EntityRecord {
-    #[serde(flatten)]
-    pub summary: EntitySummary,
-    pub revision: String,
-    pub frontmatter: Map<String, Value>,
-    /// Wikilink targets extracted from the body at parse time (for relation
-    /// building). Empty for entities with no body links.
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub body_links: Vec<String>,
-    /// The vault file's last-modified time (unix nanos), captured from the
-    /// directory enumeration at index time and cached. Resident core-only data
-    /// used ONLY for the "recently updated" sort — never serialized to clients
-    /// and never fed into the calendar (which derives dates from schema fields).
-    /// `0` when the backend can't report a modification time.
-    #[serde(default)]
-    pub file_modified_unix_nanos: u128,
-    /// Per-episode dates (air `📅` / completion `✅`) parsed from the body's
-    /// episodes section at index time and cached, so the calendar can place
-    /// episodes without re-reading raw files. Resident core-only data — never
-    /// serialized to a client (the calendar builds its own entries from it).
-    /// Empty unless the type has an episodes section with dated items.
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub episode_dates: Vec<EpisodeDate>,
-}
+    /// The slim, resident representation of an entity kept in the cached [`Library`].
+    /// It carries the summary, frontmatter (for in-memory list/home/asset filtering),
+    /// revision, and the body's wikilink targets (`body_links`), but deliberately
+    /// omits the full `body`/`raw` — those are loaded on demand from disk via
+    /// [`crate::library::load_entity`] when a full [`Entity`] is needed (detail page,
+    /// mutations, asset writes). Keeping `body_links` resident (they are small — just
+    /// the link targets, not the body) lets the relation graph be rebuilt wholly in
+    /// memory from the resident records, without re-reading every entity body.
+    ///
+    /// This is an internal/resident type: API responses are always built from
+    /// [`EntitySummary`], so `body_links` never reaches a client.
+    #[derive(PartialEq, Default)]
+    pub struct EntityRecord {
+        #[serde(flatten)]
+        pub summary: EntitySummary,
+        pub revision: String,
+        pub frontmatter: Map<String, Value>,
+        /// Wikilink targets extracted from the body at parse time (for relation
+        /// building). Empty for entities with no body links.
+        vec body_links: String,
+        /// The vault file's last-modified time (unix nanos), captured from the
+        /// directory enumeration at index time and cached. Resident core-only data
+        /// used ONLY for the "recently updated" sort — never serialized to clients
+        /// and never fed into the calendar (which derives dates from schema fields).
+        /// `0` when the backend can't report a modification time.
+        #[serde(default)]
+        pub file_modified_unix_nanos: u128,
+        /// Per-episode dates (air `📅` / completion `✅`) parsed from the body's
+        /// episodes section at index time and cached, so the calendar can place
+        /// episodes without re-reading raw files. Resident core-only data — never
+        /// serialized to a client (the calendar builds its own entries from it).
+        /// Empty unless the type has an episodes section with dated items.
+        vec episode_dates: EpisodeDate,
+    }
 
-/// One dated episode/track from an entity's episodes section, flattened for the
-/// calendar: an item with both an air and a completion date yields two of these.
-#[derive(Clone, Debug, Deserialize, PartialEq, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct EpisodeDate {
-    pub key: String,
-    pub title: String,
-    /// The calendar date (`YYYY-MM-DD`).
-    pub date: String,
-    pub role: EpisodeDateRole,
-    /// The checklist item's checked state (`- [x]`). Usually redundant with a
-    /// `completed` entry existing for the key, but a hand-edited item can be
-    /// checked *without* a `✅` date — still consumed, so "unwatched" derivations
-    /// (the catch-up backlog) must consult this, not just completion entries.
-    #[serde(default)]
-    pub watched: bool,
-}
+    /// One dated episode/track from an entity's episodes section, flattened for the
+    /// calendar: an item with both an air and a completion date yields two of these.
+    #[derive(PartialEq)]
+    pub struct EpisodeDate {
+        pub key: String,
+        pub title: String,
+        /// The calendar date (`YYYY-MM-DD`).
+        pub date: String,
+        pub role: EpisodeDateRole,
+        /// The checklist item's checked state (`- [x]`). Usually redundant with a
+        /// `completed` entry existing for the key, but a hand-edited item can be
+        /// checked *without* a `✅` date — still consumed, so "unwatched" derivations
+        /// (the catch-up backlog) must consult this, not just completion entries.
+        #[serde(default)]
+        pub watched: bool,
+    }
 
-/// Which episode date a calendar placement came from: the air/release date
-/// (`📅`, "scheduled") or the completion date (`✅`, "completed").
-#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub enum EpisodeDateRole {
-    Scheduled,
-    Completed,
-}
+    /// Which episode date a calendar placement came from: the air/release date
+    /// (`📅`, "scheduled") or the completion date (`✅`, "completed").
+    pub enum EpisodeDateRole {
+        Scheduled,
+        Completed,
+    }
 
-#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct Relation {
-    pub source_id: String,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub target_id: Option<String>,
-    pub target_title: String,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub target_type: Option<String>,
-    pub field: String,
-    pub direction: RelationDirection,
+    #[derive(Eq, PartialEq)]
+    pub struct Relation {
+        pub source_id: String,
+        opt target_id: String,
+        pub target_title: String,
+        opt target_type: String,
+        pub field: String,
+        pub direction: RelationDirection,
+    }
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, PartialEq, Serialize, JsonSchema)]
@@ -812,34 +735,33 @@ fn content_revision(
     format!("{:x}", hasher.finish())
 }
 
-#[derive(Clone, Debug, Deserialize, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct Library {
-    pub config: KizunaConfig,
-    pub records: Vec<EntityRecord>,
-    pub relations: Vec<Relation>,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub diagnostics: Vec<LibraryDiagnostic>,
-    pub generated_at: String,
-    // A content-derived fingerprint of everything the memoized derived views
-    // (analytics) depend on: the schema, every record's content `revision`, and
-    // the relation graph. Unlike `generated_at` (a fresh wall-clock stamp on every
-    // load) it is stable across a no-op reload, so a warm reload that re-reads the
-    // same content keeps memoized views valid instead of discarding them. Derived
-    // state, so `#[serde(skip)]` and only ever set by `Library::new`.
-    #[serde(skip)]
-    pub content_revision: String,
-    // Lookup indices over `records`/`relations`, rebuilt by `reindex`. Private and
-    // `#[serde(skip)]`: they are pure derived state (so construction must go
-    // through `Library::new`), and they are not part of the serialized shape.
-    #[serde(skip)]
-    by_id: HashMap<String, usize>,
-    #[serde(skip)]
-    by_path: HashMap<String, usize>,
-    #[serde(skip)]
-    relations_by_source: HashMap<String, Vec<usize>>,
-    #[serde(skip)]
-    relations_by_target: HashMap<String, Vec<usize>>,
+dto! {
+    pub struct Library {
+        pub config: KizunaConfig,
+        pub records: Vec<EntityRecord>,
+        pub relations: Vec<Relation>,
+        vec diagnostics: LibraryDiagnostic,
+        pub generated_at: String,
+        // A content-derived fingerprint of everything the memoized derived views
+        // (analytics) depend on: the schema, every record's content `revision`, and
+        // the relation graph. Unlike `generated_at` (a fresh wall-clock stamp on every
+        // load) it is stable across a no-op reload, so a warm reload that re-reads the
+        // same content keeps memoized views valid instead of discarding them. Derived
+        // state, so `#[serde(skip)]` and only ever set by `Library::new`.
+        #[serde(skip)]
+        pub content_revision: String,
+        // Lookup indices over `records`/`relations`, rebuilt by `reindex`. Private and
+        // `#[serde(skip)]`: they are pure derived state (so construction must go
+        // through `Library::new`), and they are not part of the serialized shape.
+        #[serde(skip)]
+        by_id: HashMap<String, usize>,
+        #[serde(skip)]
+        by_path: HashMap<String, usize>,
+        #[serde(skip)]
+        relations_by_source: HashMap<String, Vec<usize>>,
+        #[serde(skip)]
+        relations_by_target: HashMap<String, Vec<usize>>,
+    }
 }
 
 impl Library {
@@ -958,12 +880,13 @@ impl Library {
     }
 }
 
-#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct LibraryDiagnostic {
-    pub path: String,
-    pub kind: String,
-    pub message: String,
+dto! {
+    #[derive(Eq, PartialEq)]
+    pub struct LibraryDiagnostic {
+        pub path: String,
+        pub kind: String,
+        pub message: String,
+    }
 }
 
 #[cfg(test)]
