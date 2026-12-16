@@ -13,6 +13,7 @@ mod external;
 mod home;
 mod import;
 mod lists;
+mod mcp;
 mod presets;
 mod ratings_activity;
 mod settings;

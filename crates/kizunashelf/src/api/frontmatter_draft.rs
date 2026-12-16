@@ -43,7 +43,7 @@ pub(super) fn draft_update_patch(
     patch
 }
 
-pub(super) fn normalize_existing_draft(
+pub(crate) fn normalize_existing_draft(
     draft: Map<String, Value>,
     type_config: &EntityTypeConfig,
     current: &Map<String, Value>,

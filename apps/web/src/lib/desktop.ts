@@ -82,3 +82,10 @@ export const entityFileAction = (path: string, action: "reveal" | "open" | "copy
 export const getCredentials = () => invoke<Credentials>("get_credentials");
 export const setCredentials = (credentials: Credentials) =>
   invoke<void>("set_credentials", { credentials });
+
+/** How an MCP client launches this copy of the app. A `temporary` path stops
+ * working when the app quits, so it must not end up in a client's config. */
+export type McpLauncher = { path: string; temporary: boolean };
+
+export const getMcpLauncher = () => invoke<McpLauncher>("mcp_launcher");
+export const copyText = (text: string) => invoke<void>("copy_text", { text });

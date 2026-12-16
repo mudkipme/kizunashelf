@@ -9,6 +9,7 @@ import { VaultManagerButton } from "@/components/desktop/vault-picker";
 import { AppFrame } from "@/components/layout/app-frame";
 import { PageContainer } from "@/components/layout/page-container";
 import { SaveFailure } from "@/components/save-failure";
+import { McpConnection } from "@/components/settings/mcp-connection";
 import { ProviderCredentials } from "@/components/settings/provider-credentials";
 import { RawConfigEditor } from "@/components/settings/raw-config-editor";
 import { SettingsEditor } from "@/components/settings/settings-editor";
@@ -98,6 +99,7 @@ export function SettingsPage() {
           <>
             <VaultManagerButton />
             <ProviderCredentials providers={providerCatalog.data?.providers ?? []} />
+            <McpConnection />
           </>
         ) : null}
 

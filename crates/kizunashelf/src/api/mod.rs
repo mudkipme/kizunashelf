@@ -5,7 +5,7 @@ mod entity_edit_review;
 mod episodes;
 mod error;
 pub(crate) mod external;
-mod frontmatter_draft;
+pub(crate) mod frontmatter_draft;
 mod handlers;
 mod import;
 mod list_files;

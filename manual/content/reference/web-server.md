@@ -24,6 +24,8 @@ The self-hosted web server is configured entirely through environment variables 
 | `KIZUNASHELF_WEB_DIST` | Alternate web build path. |
 | `KIZUNASHELF_SERVE_WEB` | Set to `false` to serve only the API. |
 | `KIZUNASHELF_AUTH_PASSWORD_HASH` | Optional Argon2id password hash. When set, all web UI, API, and asset requests require a login. Unset by default. |
+| `KIZUNASHELF_MCP_TOKEN` | Enables the [MCP endpoint](../guides/ai-assistants.md#self-hosted-web-server) at `/mcp` and sets the bearer token it requires. At least 32 characters. Unset by default. |
+| `KIZUNASHELF_MCP_WRITABLE` | Set to `true` to let MCP clients change the library. Also needs `KIZUNASHELF_CONTENT_WRITABLE`. Defaults to `false`. |
 | `KIZUNASHELF_ALLOW_PRIVATE_ASSET_HOSTS` | Set to `true` to let asset downloads reach private/loopback/link-local addresses (e.g. a LAN image host). Off by default; the SSRF guard blocks them (the `198.18.0.0/15` benchmarking range is always allowed). |
 | `KIZUNASHELF_TRAKT_CLIENT_ID` | Trakt client id (its `trakt-api-key`) for [importing](./external.md#quick-capture-and-import) a Trakt profile. |
 | `KIZUNASHELF_STEAM_API_KEY` | Steam Web API key for importing a Steam library (`GetOwnedGames`). Distinct from the keyless store API the Steam search provider uses. |
@@ -105,6 +107,7 @@ Telling clients apart needs the real client address, and behind a reverse proxy 
 - **Continue to use HTTPS.** The session cookie is deliberately marked `Secure`; terminate TLS at a reverse proxy and forward to KizunaShelf over a private or loopback connection.
 - **Do not expose the application port directly to the internet.** Keep it bound to loopback (`HOST=127.0.0.1`, the default) or to a private container network. Authentication limits application access but does not provide TLS or network hardening.
 - **Writes still default off for non-loopback hosts.** Set the write flags explicitly when the authenticated deployment should allow changes.
+- **The MCP endpoint has its own lock.** `/mcp` does not use the password login; it accepts only `KIZUNASHELF_MCP_TOKEN`. If your proxy handles authentication, let `/mcp` through without the login page, because MCP clients cannot complete one.
 - The existing diagnostic-rich `/api/health` endpoint is authenticated too. When built-in authentication is enabled, an unauthenticated `GET /healthz` returns an empty `204 No Content` response for container and proxy health checks without exposing vault diagnostics.
 
 For deployments that already have centralized identity, leave `KIZUNASHELF_AUTH_PASSWORD_HASH` unset and put KizunaShelf behind a reverse proxy that handles authentication. Any existing forward-auth solution works—for example:

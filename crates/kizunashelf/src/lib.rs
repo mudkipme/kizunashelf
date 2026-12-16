@@ -78,6 +78,8 @@ pub mod languages;
 pub mod library;
 pub mod lists;
 pub mod markdown;
+#[cfg(not(target_os = "ios"))]
+pub mod mcp;
 pub mod presets;
 pub mod ratings;
 pub mod relations;

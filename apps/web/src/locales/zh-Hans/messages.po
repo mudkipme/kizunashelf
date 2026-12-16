@@ -507,6 +507,10 @@ msgstr "所有类型"
 msgid "All types ({0})"
 msgstr "所有类型（{0}）"
 
+#: src/components/settings/mcp-connection.tsx:51
+msgid "Allow changes"
+msgstr "允许更改"
+
 #: src/components/assets/quick-log-dialog.tsx:319
 msgid "Already in daily note"
 msgstr "已记录在日记中"
@@ -709,6 +713,10 @@ msgstr "选择用于存储标签的 frontmatter 键。"
 msgid "Choose what to track. You can add more later."
 msgstr "选择想要记录的内容。以后可以继续添加。"
 
+#: src/components/settings/mcp-connection.tsx:61
+msgid "Claude Code command"
+msgstr "Claude Code 命令"
+
 #: src/components/entities/metadata-scalar-inputs.tsx:236
 msgid "Clear {ariaLabel}"
 msgstr ""
@@ -758,6 +766,10 @@ msgstr "完成日期"
 msgid "config.yaml changed on disk. Your unsaved edits are still here."
 msgstr "config.yaml 已在磁盘上更改。你未保存的编辑仍保留在这里。"
 
+#: src/components/settings/mcp-connection.tsx:65
+msgid "Configuration for Claude Desktop and other clients"
+msgstr "用于 Claude Desktop 和其他客户端的配置"
+
 #: src/components/settings/settings-dialogs.tsx:505
 msgid "Configure the new field, then choose Done to add it. Going back discards it."
 msgstr "配置新字段，然后选择「完成」以添加。返回将丢弃它。"
@@ -765,6 +777,10 @@ msgstr "配置新字段，然后选择「完成」以添加。返回将丢弃它
 #: src/components/settings/settings-editor.tsx:219
 msgid "Configure Vault"
 msgstr "配置保管库"
+
+#: src/components/settings/mcp-connection.tsx:29
+msgid "Connect an AI assistant"
+msgstr "连接 AI 助手"
 
 #: src/pages/statistics-page.tsx:55
 msgid "Connected"
@@ -818,6 +834,14 @@ msgstr "继续"
 msgid "Continue ({0})"
 msgstr "继续（{0}）"
 
+#: src/components/settings/mcp-connection.tsx:107
+msgid "Copied"
+msgstr "已复制"
+
+#: src/components/settings/mcp-connection.tsx:107
+msgid "Copy"
+msgstr "复制"
+
 #: src/pages/entity-page.tsx:522
 msgid "Copy file path"
 msgstr "复制文件路径"
@@ -825,6 +849,10 @@ msgstr "复制文件路径"
 #: src/components/settings/settings-dialogs.tsx:392
 msgid "Copy this type's fields and metadata mappings into a new type with its own folder. Existing items stay in this type. Changes save with the rest of the schema."
 msgstr "将此类型的字段和元数据映射复制到一个拥有独立文件夹的新类型。现有项目仍保留在原类型中。更改将与其余架构一起保存。"
+
+#: src/components/settings/mcp-connection.tsx:103
+msgid "Copy: {label}"
+msgstr "复制：{label}"
 
 #: src/components/entities/metadata-list-inputs.tsx:81
 msgid "Could not load options."
@@ -1002,8 +1030,8 @@ msgstr "禁用"
 
 #: src/pages/entity-create-page.tsx:322
 #: src/pages/entity-edit-page.tsx:324
-#: src/pages/settings-page.tsx:183
-#: src/pages/settings-page.tsx:228
+#: src/pages/settings-page.tsx:185
+#: src/pages/settings-page.tsx:230
 msgid "Discard"
 msgstr "丢弃"
 
@@ -1012,7 +1040,7 @@ msgid "Discard and switch"
 msgstr "放弃并切换"
 
 #: src/hooks/use-vault-actions.tsx:52
-#: src/pages/settings-page.tsx:204
+#: src/pages/settings-page.tsx:206
 msgid "Discard unsaved changes?"
 msgstr "丢弃未保存的更改？"
 
@@ -1326,7 +1354,7 @@ msgstr "完成"
 msgid "Finish saving"
 msgstr "完成保存"
 
-#: src/pages/settings-page.tsx:113
+#: src/pages/settings-page.tsx:115
 msgid "Form"
 msgstr "表单"
 
@@ -1503,6 +1531,10 @@ msgstr "过去"
 msgid "Include {0}"
 msgstr "包含 {0}"
 
+#: src/components/settings/mcp-connection.tsx:53
+msgid "Includes creating, editing, and deleting entities. Copy the setup again after changing this."
+msgstr "包括创建、编辑和删除条目。更改此项后，请重新复制配置。"
+
 #: src/components/entities/metadata-scalar-inputs.tsx:169
 msgid "Increase {ariaLabel}"
 msgstr ""
@@ -1597,8 +1629,8 @@ msgstr "JSON 值"
 #: src/hooks/use-vault-actions.tsx:60
 #: src/pages/entity-create-page.tsx:312
 #: src/pages/entity-edit-page.tsx:314
-#: src/pages/settings-page.tsx:174
-#: src/pages/settings-page.tsx:220
+#: src/pages/settings-page.tsx:176
+#: src/pages/settings-page.tsx:222
 msgid "Keep editing"
 msgstr "继续编辑"
 
@@ -1641,6 +1673,10 @@ msgstr "留空则不指定评分上限。更改上限不会换算已有评分。
 #: src/components/analytics/activity-heatmap.tsx:158
 msgid "less"
 msgstr "收起"
+
+#: src/components/settings/mcp-connection.tsx:30
+msgid "Let an assistant on this computer, such as Claude, use your library through MCP. What it reads is sent to the AI service behind it."
+msgstr "让此电脑上的助手（如 Claude）通过 MCP 使用你的库。助手读取的内容会发送到其背后的 AI 服务。"
 
 #: src/components/layout/nav-destinations.ts:39
 msgid "Library"
@@ -1763,7 +1799,7 @@ msgstr "正在加载类型…"
 #: src/pages/lists-page.tsx:54
 #: src/pages/onboarding-page.tsx:87
 #: src/pages/review-page.tsx:157
-#: src/pages/settings-page.tsx:135
+#: src/pages/settings-page.tsx:137
 #: src/pages/smart-list-page.tsx:231
 #: src/pages/statistics-page.tsx:45
 msgid "Loading…"
@@ -1790,6 +1826,10 @@ msgstr "记录到每日笔记"
 #: src/components/settings/settings-daily-notes.tsx:46
 msgid "Logging defaults — the heading log lines are written under, and the fallback line format. Each type can override these and adds its own tag."
 msgstr "记录默认值 — 记录行写入的标题下方，以及后备的行格式。每个类型都可覆盖这些设置并添加自己的标签。"
+
+#: src/components/settings/mcp-connection.tsx:35
+msgid "macOS is running KizunaShelf from a temporary location. Move it to your Applications folder and open it again to connect an assistant."
+msgstr "macOS 正在从临时位置运行 KizunaShelf。请将其移到“应用程序”文件夹并重新打开，然后再连接助手。"
 
 #: src/pages/entity-page.tsx:535
 #: src/pages/entity-page.tsx:660
@@ -2624,7 +2664,7 @@ msgstr "保存"
 
 #. Saves the entity draft and then continues the navigation the user requested
 #: src/pages/entity-edit-page.tsx:334
-#: src/pages/settings-page.tsx:189
+#: src/pages/settings-page.tsx:191
 msgid "Save and leave"
 msgstr "保存并离开"
 
@@ -2641,7 +2681,7 @@ msgstr "保存凭据"
 #. Explains the options for leaving an entity editor with an unsaved draft
 #: src/pages/entity-create-page.tsx:307
 #: src/pages/entity-edit-page.tsx:306
-#: src/pages/settings-page.tsx:168
+#: src/pages/settings-page.tsx:170
 msgid "Save your edits before leaving, or discard them."
 msgstr "离开前保存编辑内容，或放弃这些更改。"
 
@@ -2665,7 +2705,7 @@ msgstr "将当前类型、条件和排序保存为智能列表。搜索内容不
 #: src/pages/entity-edit-page.tsx:222
 #: src/pages/entity-edit-page.tsx:332
 #: src/pages/list-detail-page.tsx:408
-#: src/pages/settings-page.tsx:189
+#: src/pages/settings-page.tsx:191
 #: src/pages/smart-list-page.tsx:268
 msgid "Saving…"
 msgstr "正在保存…"
@@ -3046,6 +3086,10 @@ msgstr "文本列表"
 msgid "The .base file moves to the vault's trash folder. Entities it matches are not touched."
 msgstr ".base 文件将移至保管库的回收站文件夹。匹配的条目不受影响。"
 
+#: src/components/settings/mcp-connection.tsx:69
+msgid "The assistant uses the vault that is open here when it connects. If you move the app or its file name changes, copy the setup again."
+msgstr "助手使用其连接时在此打开的保管库。如果你移动了应用或其文件名发生变化，请重新复制配置。"
+
 #: src/pages/entity-create-page.tsx:179
 msgid "The entry was created. Your selected images and edits are kept here. Retry to finish saving."
 msgstr "条目已创建。所选图片和编辑内容仍保留在此处，请重试以完成保存。"
@@ -3240,7 +3284,7 @@ msgstr "未解析的关联"
 #. Title of the confirmation dialog when navigating away from an entity editor with an unsaved draft
 #: src/pages/entity-create-page.tsx:304
 #: src/pages/entity-edit-page.tsx:301
-#: src/pages/settings-page.tsx:165
+#: src/pages/settings-page.tsx:167
 msgid "Unsaved changes"
 msgstr "未保存的更改"
 
@@ -3371,7 +3415,7 @@ msgstr "将根据标题创建为“{0}.md”。"
 msgid "within the next"
 msgstr "未来"
 
-#: src/pages/settings-page.tsx:122
+#: src/pages/settings-page.tsx:124
 msgid "YAML"
 msgstr "YAML"
 
@@ -3408,11 +3452,11 @@ msgstr "可以多次添加同一个内置类型。每个副本都有独立的 ID
 msgid "You can still open entities already in your library."
 msgstr "你仍可以打开库中已有的条目。"
 
-#: src/pages/settings-page.tsx:208
+#: src/pages/settings-page.tsx:210
 msgid "You have unsaved changes in the form editor. Switching editors will discard them."
 msgstr "表单编辑器中有未保存的更改。切换编辑器将丢弃它们。"
 
-#: src/pages/settings-page.tsx:212
+#: src/pages/settings-page.tsx:214
 msgid "You have unsaved changes in the YAML editor. Switching editors will discard them."
 msgstr "YAML 编辑器中有未保存的更改。切换编辑器将丢弃它们。"
 

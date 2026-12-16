@@ -4,7 +4,9 @@ use kizunashelf::api::{provider_credential_keys, router_native, tunnel, ApiOptio
 use kizunashelf::secrets::SecretStore;
 use kizunashelf::types::AppConfig;
 use std::env;
+use std::io::IsTerminal;
 use std::path::PathBuf;
+use std::process::ExitCode;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 use tauri::{AppHandle, Emitter, Manager, State, WebviewWindowBuilder};
@@ -13,6 +15,7 @@ use tauri_plugin_opener::OpenerExt;
 use tauri_plugin_window_state::StateFlags;
 use tracing_subscriber::EnvFilter;
 
+mod mcp;
 mod secret_store;
 mod vaults;
 
@@ -25,6 +28,11 @@ use vaults::VaultStoreData;
 /// bridge. Must match `DESKTOP_ASSET_SCHEME` in `apps/web/src/lib/asset-src.ts`,
 /// which builds the URLs the webview requests against this scheme.
 const ASSET_SCHEME: &str = "kizasset";
+
+/// The vault list, in the app data directory.
+const VAULTS_FILE: &str = "vaults.json";
+/// The disposable persistent index cache, in the app cache directory.
+const INDEX_CACHE_DIR: &str = "KizunaIndexCache";
 
 /// Desktop runtime state. The API router is rebuilt whenever the active vault
 /// changes (multi-vault switching), so it lives behind a mutex; it is `None`
@@ -229,6 +237,21 @@ fn set_credentials(state: State<DesktopState>, credentials: Credentials) -> Resu
     Ok(())
 }
 
+// MARK: AI assistant (MCP) commands
+
+#[tauri::command]
+fn mcp_launcher() -> Result<mcp::McpLauncher, String> {
+    mcp::launcher().map_err(|error| error.to_string())
+}
+
+/// The webview's own clipboard API is not available on every platform.
+#[tauri::command]
+fn copy_text(app: AppHandle, text: String) -> Result<(), String> {
+    app.clipboard()
+        .write_text(text)
+        .map_err(|error| error.to_string())
+}
+
 // MARK: Helpers
 
 fn apply(
@@ -302,6 +325,7 @@ fn rebuild_active(state: &DesktopState, data: &VaultStoreData) {
             state.cache_ttl,
             Arc::clone(&state.secret_store),
             state.index_cache_dir.clone(),
+            Access::FULL,
         )
     });
     *state.api.lock().unwrap() = router;
@@ -318,11 +342,25 @@ fn vault_infos(data: &VaultStoreData) -> Vec<VaultInfo> {
         .collect()
 }
 
+/// What a router built over a vault may change.
+struct Access {
+    settings: bool,
+    content: bool,
+}
+
+impl Access {
+    const FULL: Self = Self {
+        settings: true,
+        content: true,
+    };
+}
+
 fn build_router(
     vault_root: &str,
     cache_ttl: Duration,
     secret_store: Arc<dyn SecretStore>,
     index_cache_dir: PathBuf,
+    access: Access,
 ) -> Router {
     router_native(
         ApiOptions {
@@ -330,8 +368,8 @@ fn build_router(
             // frontend is served by Tauri (not this in-process router).
             cache_ttl,
             web_dist_path: None,
-            settings_writable: true,
-            content_writable: true,
+            settings_writable: access.settings,
+            content_writable: access.content,
             // Persistent index cache (outside the vault, in the OS cache dir) to
             // speed up cold starts on large vaults. A disposable cache; per-vault
             // entries are keyed by vault identity inside the dir, so one dir is
@@ -345,7 +383,7 @@ fn build_router(
         },
         AppConfig {
             vault_root: vault_root.to_string(),
-            content_writable: Some(true),
+            content_writable: Some(access.content),
         },
         secret_store,
     )
@@ -384,8 +422,20 @@ fn asset_error_response() -> Response<Vec<u8>> {
         .expect("static asset error response is valid")
 }
 
-pub fn run() {
-    init_tracing();
+fn cache_ttl() -> Duration {
+    env::var("KIZUNASHELF_CACHE_TTL_MS")
+        .ok()
+        .and_then(|ttl| ttl.parse::<u64>().ok())
+        .map(Duration::from_millis)
+        .unwrap_or_else(|| Duration::from_millis(10_000))
+}
+
+/// Runs the desktop app, or the stdio MCP server when launched as `… mcp`.
+pub fn run() -> ExitCode {
+    if let Some(code) = mcp::run_if_requested() {
+        return code;
+    }
+    init_tracing("info");
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .plugin(
@@ -418,16 +468,12 @@ pub fn run() {
             });
         })
         .setup(|app| {
-            let vaults_path = app.path().app_data_dir()?.join("vaults.json");
+            let vaults_path = app.path().app_data_dir()?.join(VAULTS_FILE);
             // The OS cache dir (XDG_CACHE_HOME / ~/.cache on Linux, ~/Library/Caches
             // on macOS, %LOCALAPPDATA% on Windows), resolved the same way as the app
             // data dir above. Holds the disposable persistent index cache.
-            let index_cache_dir = app.path().app_cache_dir()?.join("KizunaIndexCache");
-            let cache_ttl = env::var("KIZUNASHELF_CACHE_TTL_MS")
-                .ok()
-                .and_then(|ttl| ttl.parse::<u64>().ok())
-                .map(Duration::from_millis)
-                .unwrap_or_else(|| Duration::from_millis(10_000));
+            let index_cache_dir = app.path().app_cache_dir()?.join(INDEX_CACHE_DIR);
+            let cache_ttl = cache_ttl();
             let secret_store: Arc<dyn SecretStore> = Arc::new(KeyringSecretStore::new());
 
             let data = vaults::load(&vaults_path);
@@ -442,6 +488,7 @@ pub fn run() {
                     cache_ttl,
                     Arc::clone(&secret_store),
                     index_cache_dir.clone(),
+                    Access::FULL,
                 )
             });
             app.manage(DesktopState {
@@ -475,21 +522,26 @@ pub fn run() {
             remove_vault,
             entity_file_action,
             get_credentials,
-            set_credentials
+            set_credentials,
+            mcp_launcher,
+            copy_text
         ])
         .run(tauri::generate_context!())
         .expect("failed to run KizunaShelf desktop app");
+    ExitCode::SUCCESS
 }
 
 /// Sends the core's `tracing` events to stderr, filtered by the standard
-/// `RUST_LOG` (`info` when unset). `try_init` rather than `init` so a second
-/// call — or a host that already installed a subscriber — is a no-op instead of
-/// a panic on startup.
-fn init_tracing() {
+/// `RUST_LOG` (`default_filter` when unset). Colored only in a terminal: an MCP
+/// client collects stderr into a log file. `try_init` rather than `init` so a
+/// second call — or a host that already installed a subscriber — is a no-op
+/// instead of a panic on startup.
+fn init_tracing(default_filter: &str) {
     let _ = tracing_subscriber::fmt()
         .with_env_filter(
-            EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("info")),
+            EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new(default_filter)),
         )
         .with_writer(std::io::stderr)
+        .with_ansi(std::io::stderr().is_terminal())
         .try_init();
 }

@@ -36,6 +36,7 @@ crates/
       library/            vault indexing, Markdown parse, revision (content hash), guarded writes (write.rs)
       calendar/  relations  dates  daily_notes  analytics(api/)  secrets  types
       vfs/                Vfs trait + NativeVfs + InMemoryVfs (the storage seam)
+      mcp/                optional MCP tools over the router (web: `/mcp`; desktop: stdio)
       bin/api.rs          the self-hosted web server binary (kizunashelf-api)
       bin/schema.rs       emits the OpenAPI spec (kizunashelf-schema)
       bin/docs.rs         emits the manual's generated reference pages (kizunashelf-docs)
@@ -70,6 +71,8 @@ A single `build_router` (`src/api/router.rs`) is driven three different ways. Th
 - **Web** — the `kizunashelf-api` binary serves real HTTP via `axum::serve`. Config comes from environment variables only.
 - **Desktop** — a Tauri `api_request` command calls the router via a `tower` oneshot (no HTTP server or network hop). Config comes from the in-app vault switcher; credentials live in the OS keychain.
 - **iOS** — `kizunashelf-ffi` exposes a single `request(method, url, body)` tunnel; the Swift app drives the router in-process (no HTTP server or network hop between SwiftUI and the core). Managed vault paths or security-scoped bookmarks select the vault; credentials live in the Keychain. External metadata, remote covers, and cloud/File Provider synchronization can still use the network.
+
+The library can also be served over **MCP** (`src/mcp/`): by the web binary at `/mcp`, off unless `KIZUNASHELF_MCP_TOKEN` is set, and by the desktop executable over stdin/stdout when launched as `kizunashelf-desktop mcp` (`src-tauri/src/mcp.rs`), which runs instead of Tauri and must never print anything else to stdout. It is an adapter, not a fourth runtime: each tool calls the same router in-process through `api::tunnel` and projects the typed contract response down to what a model needs. Keep domain rules out of it; a tool that needs new behavior needs a new endpoint first. Its HTTP routes are outside the OpenAPI contract and outside the password layer, so the bearer check in `mcp/mod.rs` is the only thing guarding them. New write tools must set `read_only_hint = false`, since that annotation is what keeps them off a read-only server.
 
 The shared core owns portable domain behavior. A native host still owns behavior that only its platform can provide: vault selection, credential storage, lifecycle/background execution, and OS integrations. In particular, the iOS app owns its widgets, reminders, Spotlight index, Share extension, App Intents, and background `URLSession` transfers; those features call into the core instead of duplicating its schema or mutation logic.
 

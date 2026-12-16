@@ -1,6 +1,7 @@
 use anyhow::Result;
 use argon2::{Argon2, PasswordHasher};
 use kizunashelf::api::{protect_web_router, router_native, ApiOptions, WebAuth};
+use kizunashelf::mcp::{mcp_router, McpToken, MCP_PATH};
 use kizunashelf::secrets::NativeSecretStore;
 use kizunashelf::types::AppConfig;
 use std::future::IntoFuture;
@@ -86,7 +87,24 @@ async fn main() -> Result<()> {
         // read/delete surface is unreachable here.
         host_asset_ingest: false,
     };
+    // Opt-in MCP endpoint. Built from the bare API router and merged *after* the
+    // password layer below: MCP clients authenticate with their own bearer token,
+    // not a browser session.
+    let mcp_token = std::env::var("KIZUNASHELF_MCP_TOKEN")
+        .ok()
+        .filter(|token| !token.trim().is_empty())
+        .map(|token| McpToken::new(&token))
+        .transpose()?;
+    // Letting an assistant edit the vault is a separate decision from letting the
+    // web UI do it, so it stays off until asked for.
+    let mcp_writes_requested = std::env::var("KIZUNASHELF_MCP_WRITABLE")
+        .ok()
+        .and_then(|value| parse_bool(&value))
+        .unwrap_or(false);
+    let mcp_writable = mcp_writes_requested && content_writable;
+
     let mut app = router_native(options, app_config, secret_store);
+    let mcp = mcp_token.map(|token| mcp_router(app.clone(), token, mcp_writable));
     match std::env::var("KIZUNASHELF_AUTH_PASSWORD_HASH") {
         Ok(password_hash) => {
             app = protect_web_router(app, WebAuth::new(password_hash)?);
@@ -95,6 +113,19 @@ async fn main() -> Result<()> {
         Err(std::env::VarError::NotPresent) => {}
         Err(std::env::VarError::NotUnicode(_)) => {
             anyhow::bail!("KIZUNASHELF_AUTH_PASSWORD_HASH must be valid UTF-8");
+        }
+    }
+    if let Some(mcp) = mcp {
+        app = app.merge(mcp);
+        tracing::info!(
+            path = MCP_PATH,
+            writable = mcp_writable,
+            "MCP endpoint enabled"
+        );
+        if mcp_writes_requested && !content_writable {
+            tracing::warn!(
+                "KIZUNASHELF_MCP_WRITABLE has no effect while KIZUNASHELF_CONTENT_WRITABLE is off",
+            );
         }
     }
 
@@ -151,6 +182,10 @@ async fn main() -> Result<()> {
     Ok(())
 }
 
+/// `rmcp` reports the lifecycle of every MCP request at `info`, which is access
+/// logging and belongs at `debug` here.
+const DEFAULT_LOG_FILTER: &str = "info,rmcp=warn";
+
 /// Sends the core's `tracing` events to stdout. Filtering is the standard
 /// `RUST_LOG` (`info` when unset), so a container can be turned up to
 /// `RUST_LOG=kizunashelf=debug` without a rebuild. ANSI is decided by whether
@@ -158,7 +193,8 @@ async fn main() -> Result<()> {
 fn init_tracing() {
     tracing_subscriber::fmt()
         .with_env_filter(
-            EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("info")),
+            EnvFilter::try_from_default_env()
+                .unwrap_or_else(|_| EnvFilter::new(DEFAULT_LOG_FILTER)),
         )
         .with_ansi(io::stdout().is_terminal())
         .init();

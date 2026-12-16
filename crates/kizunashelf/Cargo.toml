@@ -73,6 +73,14 @@ argon2 = "0.6.0"
 # password salts too).
 getrandom = "0.4"
 rpassword = "7.5.4"
+# The MCP server (src/mcp/): Streamable HTTP for the web runtime, stdio for desktop.
+rmcp = { version = "3.15.0", default-features = false, features = [
+  "base64",
+  "macros",
+  "server",
+  "transport-io",
+  "transport-streamable-http-server",
+] }
 # The subscriber the `kizunashelf-api` binary installs. iOS builds only need the
 # `tracing` facade above, so keep the whole subscriber stack out of them.
 tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }

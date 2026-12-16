@@ -11,6 +11,9 @@ tauri-build = { version = "2.6.3", features = [] }
 [dependencies]
 anyhow = "1.0.104"
 axum = "0.8.9"
+# Locates the app's data and cache directories in `mcp` mode, where no Tauri app
+# is running to resolve them. The same crate (and version) Tauri uses.
+dirs = "7"
 # `system-proxy` makes reqwest read the OS system proxy on macOS/Windows (env-var
 # proxies work regardless). Desktop-only so the Docker/web build stays lean.
 kizunashelf = { path = "../../../crates/kizunashelf", features = ["system-proxy"] }
