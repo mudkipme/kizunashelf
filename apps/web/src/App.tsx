@@ -71,6 +71,9 @@ const SmartListPage = lazy(() =>
 const StatisticsPage = lazy(() =>
   import("@/pages/statistics-page").then((m) => ({ default: m.StatisticsPage })),
 );
+const YearInReviewPage = lazy(() =>
+  import("@/pages/year-in-review-page").then((m) => ({ default: m.YearInReviewPage })),
+);
 const VaultManagerPage = lazy(() =>
   import("@/pages/vault-manager-page").then((m) => ({ default: m.VaultManagerPage })),
 );
@@ -190,6 +193,8 @@ function AppRoutes() {
         <Route path="/review" element={<ReviewPage />} />
         <Route path="/review/:queueId" element={<ReviewPage />} />
         <Route path="/statistics" element={<StatisticsPage />} />
+        <Route path="/statistics/year-in-review" element={<YearInReviewPage />} />
+        <Route path="/statistics/year-in-review/:year" element={<YearInReviewPage />} />
         <Route path="/lists" element={<ListsPage />} />
         <Route path="/lists/smart/:id" element={<SmartListPage />} />
         <Route path="/lists/:id" element={<ListDetailPage />} />

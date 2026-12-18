@@ -216,3 +216,115 @@ textarea,
 img {
   -webkit-user-drag: none;
 }
+
+/* Year in Review.
+ *
+ * The five activity kinds are categorical series, in the validated order of the
+ * data-viz reference palette (adjacent pairs clear the CVD and normal-vision
+ * floors in both modes), so a stacked month bar never puts two confusable hues
+ * side by side. Dark mode is its own selected steps, not an inversion. Text
+ * never wears these colors; a swatch beside it carries the identity.
+ *
+ * The heat ramp is one hue, light→dark on a light surface and dark→light on a
+ * dark one: "more" always reads as "further from the page". */
+:root {
+  --yir-completed: #257de0;
+  --yir-started: #f47230;
+  --yir-episodes: #00b894;
+  --yir-events: #f2a600;
+  --yir-journal: #ee7fac;
+  --yir-heat-1: #b6d5f8;
+  --yir-heat-2: #6aabf1;
+  --yir-heat-3: #257de0;
+  --yir-heat-4: #0f4a96;
+}
+
+.dark {
+  --yir-completed: #338ced;
+  --yir-started: #e76624;
+  --yir-episodes: #00a888;
+  --yir-events: #d28e05;
+  --yir-journal: #e24d8b;
+  --yir-heat-1: #0e3d7e;
+  --yir-heat-2: #1b64be;
+  --yir-heat-3: #338ced;
+  --yir-heat-4: #84b9f3;
+}
+
+@keyframes yir-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes yir-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+}
+
+@keyframes yir-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes yir-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes yir-drift {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes yir-glow {
+  50% {
+    transform: translate(6%, -4%) scale(1.15);
+  }
+}
+
+@keyframes yir-progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* `--yir-delay` staggers siblings without a class per index. */
+.yir-rise {
+  animation: yir-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--yir-delay, 0ms) both;
+}
+.yir-pop {
+  animation: yir-pop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) var(--yir-delay, 0ms) both;
+}
+.yir-fade {
+  animation: yir-fade 0.9s ease-out var(--yir-delay, 0ms) both;
+}
+.yir-grow {
+  transform-origin: bottom;
+  animation: yir-grow 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--yir-delay, 0ms) both;
+}
+.yir-drift {
+  animation: yir-drift var(--yir-duration, 60s) linear infinite;
+}
+.yir-glow {
+  animation: yir-glow 14s ease-in-out infinite;
+}
+
+/* The hero and the story are a moment, but never at the cost of someone who
+   asked the system for stillness: everything lands in its final state. */
+@media (prefers-reduced-motion: reduce) {
+  .yir-rise,
+  .yir-pop,
+  .yir-fade,
+  .yir-grow,
+  .yir-drift,
+  .yir-glow {
+    animation: none;
+  }
+}

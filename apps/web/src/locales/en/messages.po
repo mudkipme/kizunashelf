@@ -17,6 +17,16 @@ msgstr ""
 msgid "(daily-notes default)"
 msgstr "(daily-notes default)"
 
+#. placeholder {0}: totalsByMonth[peak]
+#: src/components/year-in-review/review-story.tsx:260
+msgid "{0, plural, one {{peakCount} moment on your shelf in a single month.} other {{peakCount} moments on your shelf in a single month.}}"
+msgstr "{0, plural, one {{peakCount} moment on your shelf in a single month.} other {{peakCount} moments on your shelf in a single month.}}"
+
+#. placeholder {0}: totals.activeDays
+#: src/pages/year-in-review-page.tsx:70
+msgid "{0, plural, one {# active day} other {# active days}}"
+msgstr "{0, plural, one {# active day} other {# active days}}"
+
 #. placeholder {0}: counts.exists
 #: src/components/import/plan-review.tsx:95
 msgid "{0, plural, one {# already in library} other {# already in library}}"
@@ -27,10 +37,44 @@ msgstr "{0, plural, one {# already in library} other {# already in library}}"
 msgid "{0, plural, one {# created} other {# created}}"
 msgstr "{0, plural, one {# created} other {# created}}"
 
+#. placeholder {0}: streak.days
+#: src/components/year-in-review/sections.tsx:113
+msgid "{0, plural, one {# day in a row} other {# days in a row}}"
+msgstr "{0, plural, one {# day in a row} other {# days in a row}}"
+
+#. placeholder {0}: journey.days
+#. placeholder {0}: quickest.days
+#: src/components/year-in-review/sections.tsx:150
+#: src/components/year-in-review/sections.tsx:164
+msgid "{0, plural, one {# day} other {# days}}"
+msgstr "{0, plural, one {# day} other {# days}}"
+
 #. placeholder {0}: selectedDay.items.length
 #: src/pages/calendar-page.tsx:159
 msgid "{0, plural, one {# entry} other {# entries}}"
 msgstr "{0, plural, one {# entry} other {# entries}}"
+
+#. placeholder {0}: binge.count
+#: src/components/year-in-review/sections.tsx:127
+msgid "{0, plural, one {# episode in a day} other {# episodes in a day}}"
+msgstr "{0, plural, one {# episode in a day} other {# episodes in a day}}"
+
+#. placeholder {0}: binge.count
+#: src/components/year-in-review/review-story.tsx:300
+msgid "{0, plural, one {# episode on {bingeDate}} other {# episodes on {bingeDate}}}"
+msgstr "{0, plural, one {# episode on {bingeDate}} other {# episodes on {bingeDate}}}"
+
+#. placeholder {0}: mostWatched.count
+#. placeholder {0}: totals.episodes
+#: src/components/year-in-review/sections.tsx:137
+#: src/pages/year-in-review-page.tsx:67
+msgid "{0, plural, one {# episode} other {# episodes}}"
+msgstr "{0, plural, one {# episode} other {# episodes}}"
+
+#. placeholder {0}: totals.events
+#: src/pages/year-in-review-page.tsx:68
+msgid "{0, plural, one {# event} other {# events}}"
+msgstr "{0, plural, one {# event} other {# events}}"
 
 #. placeholder {0}: field.externalTypes.length
 #: src/components/settings/settings-field-descriptors.ts:74
@@ -47,6 +91,11 @@ msgstr "{0, plural, one {# failed} other {# failed}}"
 msgid "{0, plural, one {# field} other {# fields}}"
 msgstr "{0, plural, one {# field} other {# fields}}"
 
+#. placeholder {0}: totals.completed
+#: src/pages/year-in-review-page.tsx:65
+msgid "{0, plural, one {# finished} other {# finished}}"
+msgstr "{0, plural, one {# finished} other {# finished}}"
+
 #. placeholder {0}: items.length
 #: src/components/import/plan-review.tsx:87
 msgid "{0, plural, one {# found} other {# found}}"
@@ -62,6 +111,11 @@ msgstr "{0, plural, one {# issue} other {# issues}}"
 #: src/pages/lists-page.tsx:87
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, one {# item} other {# items}}"
+
+#. placeholder {0}: mentioned.count
+#: src/components/year-in-review/sections.tsx:174
+msgid "{0, plural, one {# journal day} other {# journal days}}"
+msgstr "{0, plural, one {# journal day} other {# journal days}}"
 
 #. placeholder {0}: entity.relationCount
 #: src/components/assets/entity-grid-item.tsx:82
@@ -107,6 +161,21 @@ msgstr "{0, plural, one {# section} other {# sections}}"
 msgid "{0, plural, one {# skipped} other {# skipped}}"
 msgstr "{0, plural, one {# skipped} other {# skipped}}"
 
+#. placeholder {0}: totals.started
+#: src/pages/year-in-review-page.tsx:66
+msgid "{0, plural, one {# started} other {# started}}"
+msgstr "{0, plural, one {# started} other {# started}}"
+
+#. placeholder {0}: busiest.count
+#: src/components/year-in-review/sections.tsx:102
+msgid "{0, plural, one {# thing in one day} other {# things in one day}}"
+msgstr "{0, plural, one {# thing in one day} other {# things in one day}}"
+
+#. placeholder {0}: hovered.count
+#: src/components/year-in-review/day-heatmap.tsx:128
+msgid "{0, plural, one {# thing} other {# things}}"
+msgstr "{0, plural, one {# thing} other {# things}}"
+
 #. placeholder {0}: counts.willCreate
 #: src/components/import/plan-review.tsx:90
 msgid "{0, plural, one {# to create} other {# to create}}"
@@ -130,6 +199,11 @@ msgstr "{0, plural, one {# value} other {# values}}"
 msgid "{0, plural, one {# watched} other {# watched}}"
 msgstr "{0, plural, one {# watched} other {# watched}}"
 
+#. placeholder {0}: totals.activeDays
+#: src/components/year-in-review/review-story.tsx:178
+msgid "{0, plural, one {across {activeDays} different day.} other {across {activeDays} different days.}}"
+msgstr "{0, plural, one {across {activeDays} different day.} other {across {activeDays} different days.}}"
+
 #. placeholder {0}: pending.types.length
 #: src/components/settings/preset-picker.tsx:201
 msgid "{0, plural, one {Add # type} other {Add # types}}"
@@ -144,6 +218,21 @@ msgstr "{0, plural, one {Daily Notes (# snippet)} other {Daily Notes (# snippets
 #: src/pages/quick-capture-page.tsx:217
 msgid "{0, plural, one {Imported # episode.} other {Imported # episodes.}}"
 msgstr "{0, plural, one {Imported # episode.} other {Imported # episodes.}}"
+
+#. placeholder {0}: review.completed.length
+#: src/components/year-in-review/sections.tsx:381
+msgid "{0, plural, one {Show all # entry} other {Show all # entries}}"
+msgstr "{0, plural, one {Show all # entry} other {Show all # entries}}"
+
+#. placeholder {0}: totals.touched
+#: src/components/year-in-review/review-story.tsx:159
+msgid "{0, plural, one {thing} other {things}}"
+msgstr "{0, plural, one {thing} other {things}}"
+
+#. placeholder {0}: totals.journalDays
+#: src/components/year-in-review/review-story.tsx:446
+msgid "{0, plural, one {Your journal mentioned something on {journalDays} day this year.} other {Your journal mentioned something on {journalDays} days this year.}}"
+msgstr "{0, plural, one {Your journal mentioned something on {journalDays} day this year.} other {Your journal mentioned something on {journalDays} days this year.}}"
 
 #. placeholder {0}: job.processed
 #. placeholder {1}: job.total
@@ -185,6 +274,26 @@ msgstr "{0} skipped"
 msgid "{0} title: {1}"
 msgstr "{0} title: {1}"
 
+#: src/components/year-in-review/year-in-review-banner.tsx:47
+msgid "{activeDays, plural, one {# active day, and the streaks and favourites behind it.} other {# active days, and the streaks and favourites behind them.}}"
+msgstr "{activeDays, plural, one {# active day, and the streaks and favourites behind it.} other {# active days, and the streaks and favourites behind them.}}"
+
+#: src/components/year-in-review/review-hero.tsx:203
+msgid "{activeDays, plural, one {active day} other {active days}}"
+msgstr "{activeDays, plural, one {active day} other {active days}}"
+
+#: src/components/year-in-review/parts.tsx:178
+msgid "{amount}% less than {previousYear}"
+msgstr "{amount}% less than {previousYear}"
+
+#: src/components/year-in-review/parts.tsx:178
+msgid "{amount}% more than {previousYear}"
+msgstr "{amount}% more than {previousYear}"
+
+#: src/components/year-in-review/parts.tsx:183
+msgid "{amount}% vs {previousYear}"
+msgstr "{amount}% vs {previousYear}"
+
 #: src/components/entities/metadata-list-inputs.tsx:186
 msgid "{ariaLabel} season"
 msgstr "{ariaLabel} season"
@@ -193,13 +302,46 @@ msgstr "{ariaLabel} season"
 msgid "{ariaLabel} year"
 msgstr "{ariaLabel} year"
 
+#: src/components/year-in-review/year-in-review-banner.tsx:41
+msgid "{completed, plural, one {# finished, plus the days, streaks and favourites behind it.} other {# finished, plus the days, streaks and favourites behind them.}}"
+msgstr "{completed, plural, one {# finished, plus the days, streaks and favourites behind it.} other {# finished, plus the days, streaks and favourites behind them.}}"
+
 #: src/components/settings/settings-editor.tsx:435
 msgid "{configuredProviderCount, plural, one {# provider} other {# providers}}"
 msgstr "{configuredProviderCount, plural, one {# provider} other {# providers}}"
 
+#: src/components/year-in-review/sections.tsx:194
+msgid "{count} new"
+msgstr "{count} new"
+
+#: src/components/year-in-review/review-story.tsx:522
+#: src/components/year-in-review/sections.tsx:528
+msgid "{decade}s"
+msgstr "{decade}s"
+
+#: src/components/year-in-review/sections.tsx:474
+msgid "{episodes} episodes"
+msgstr "{episodes} episodes"
+
+#: src/components/year-in-review/sections.tsx:475
+msgid "{events} events"
+msgstr "{events} events"
+
 #: src/pages/quick-capture-page.tsx:207
 msgid "{failedCovers, plural, one {Added, but # cover couldn't be downloaded (URL kept).} other {Added, but # covers couldn't be downloaded (URL kept).}}"
 msgstr "{failedCovers, plural, one {Added, but # cover couldn't be downloaded (URL kept).} other {Added, but # covers couldn't be downloaded (URL kept).}}"
+
+#: src/components/year-in-review/sections.tsx:472
+msgid "{finished} finished"
+msgstr "{finished} finished"
+
+#: src/components/year-in-review/day-heatmap.tsx:101
+msgid "{label}: {count} — open in calendar"
+msgstr "{label}: {count} — open in calendar"
+
+#: src/components/year-in-review/month-chart.tsx:76
+msgid "{label}: {value}"
+msgstr "{label}: {value}"
 
 #. placeholder {0}: formatNumber(count)
 #: src/components/analytics/activity-heatmap.tsx:133
@@ -211,13 +353,49 @@ msgstr "{monthLabel}: {0}"
 msgid "{monthLabel}: {0} — open in calendar"
 msgstr "{monthLabel}: {0} — open in calendar"
 
+#: src/components/year-in-review/sections.tsx:424
+msgid "{name}: {count}"
+msgstr "{name}: {count}"
+
+#: src/components/year-in-review/sections.tsx:225
+msgid "{ratedCount, plural, one {Averaging {averageValue} / {averageMax} across # rated entry} other {Averaging {averageValue} / {averageMax} across # rated entries}}"
+msgstr "{ratedCount, plural, one {Averaging {averageValue} / {averageMax} across # rated entry} other {Averaging {averageValue} / {averageMax} across # rated entries}}"
+
+#: src/components/year-in-review/sections.tsx:231
+msgid "{ratedCount, plural, one {Averaging {averageValue} across # rated entry} other {Averaging {averageValue} across # rated entries}}"
+msgstr "{ratedCount, plural, one {Averaging {averageValue} across # rated entry} other {Averaging {averageValue} across # rated entries}}"
+
+#: src/components/year-in-review/sections.tsx:115
+msgid "{start} – {end}"
+msgstr "{start} – {end}"
+
+#: src/components/year-in-review/review-story.tsx:490
+msgid "{start} → {end}"
+msgstr "{start} → {end}"
+
 #: src/components/assets/pagination-bar.tsx:30
 msgid "{start}–{end} of {total}"
 msgstr "{start}–{end} of {total}"
 
+#: src/components/year-in-review/sections.tsx:505
+msgid "{started, plural, one {The # entry you started this year, today} other {The # entries you started this year, today}}"
+msgstr "{started, plural, one {The # entry you started this year, today} other {The # entries you started this year, today}}"
+
+#: src/components/year-in-review/sections.tsx:473
+msgid "{started} started"
+msgstr "{started} started"
+
+#: src/components/year-in-review/sections.tsx:363
+msgid "{title} — {date}"
+msgstr "{title} — {date}"
+
 #: src/pages/import-wizard-page.tsx:277
 msgid "{toCreate, plural, one {Import # item} other {Import # items}}"
 msgstr "{toCreate, plural, one {Import # item} other {Import # items}}"
+
+#: src/components/year-in-review/sections.tsx:334
+msgid "{total, plural, one {# entry finished, in order} other {# entries finished, in order}}"
+msgstr "{total, plural, one {# entry finished, in order} other {# entries finished, in order}}"
 
 #: src/pages/library-page.tsx:333
 msgid "{total, plural, one {# entry} other {# entries}}"
@@ -231,11 +409,15 @@ msgstr "{total, plural, one {# match} other {# matches}}"
 msgid "{totalFields, plural, one {# field} other {# fields}}"
 msgstr "{totalFields, plural, one {# field} other {# fields}}"
 
-#: src/components/layout/command-palette.tsx:296
+#: src/components/year-in-review/review-hero.tsx:195
+msgid "{touched, plural, one {thing touched} other {things touched}}"
+msgstr "{touched, plural, one {thing touched} other {things touched}}"
+
+#: src/components/layout/command-palette.tsx:303
 msgid "↑↓ to move"
 msgstr "↑↓ to move"
 
-#: src/components/layout/command-palette.tsx:299
+#: src/components/layout/command-palette.tsx:306
 msgid "↵ to open"
 msgstr "↵ to open"
 
@@ -259,6 +441,10 @@ msgstr "≠"
 msgid ">"
 msgstr ">"
 
+#: src/components/year-in-review/parts.tsx:187
+msgid "−{amount}% vs {previousYear}"
+msgstr "−{amount}% vs {previousYear}"
+
 #. Numeric rule operator
 #: src/components/smart-lists/rule-field-meta.ts:112
 msgid "≤"
@@ -281,6 +467,10 @@ msgstr "✨ Pairs well with your picks"
 msgid "📅 Scheduled"
 msgstr "📅 Scheduled"
 
+#: src/components/year-in-review/persona.tsx:40
+msgid "A considered year, every entry chosen with care."
+msgstr "A considered year, every entry chosen with care."
+
 #. placeholder {0}: result.entity.basename
 #: src/pages/quick-capture-page.tsx:225
 msgid "A file named for this title already existed, so it was saved as “{0}”."
@@ -294,16 +484,28 @@ msgstr "A list with this name already exists, or the file changed on disk."
 msgid "A type with the same name already exists, so {assignedIds} was used instead. You can rename it after adding."
 msgstr "A type with the same name already exists, so {assignedIds} was used instead. You can rename it after adding."
 
-#: src/components/layout/command-palette.tsx:191
+#: src/components/year-in-review/sections.tsx:464
+msgid "Across your shelf"
+msgstr "Across your shelf"
+
+#: src/components/layout/command-palette.tsx:198
 #: src/pages/entity-page.tsx:495
 #: src/pages/entity-page.tsx:498
 msgid "Actions"
 msgstr "Actions"
 
+#: src/components/year-in-review/review-story.tsx:575
+msgid "active days"
+msgstr "active days"
+
+#: src/pages/year-in-review-page.tsx:257
+msgid "Active days"
+msgstr "Active days"
+
 #: src/components/assets/quick-log-dialog.tsx:29
 #: src/components/assets/quick-log-dialog.tsx:178
 #: src/components/layout/nav-destinations.ts:41
-#: src/pages/statistics-page.tsx:81
+#: src/pages/statistics-page.tsx:84
 msgid "Activity"
 msgstr "Activity"
 
@@ -311,7 +513,7 @@ msgstr "Activity"
 msgid "Activity actions"
 msgstr "Activity actions"
 
-#: src/components/layout/command-palette.tsx:145
+#: src/components/layout/command-palette.tsx:146
 #: src/components/lists/add-items-dialog.tsx:115
 #: src/components/settings/settings-controls.tsx:65
 #: src/components/settings/settings-dialogs.tsx:409
@@ -579,6 +781,10 @@ msgstr "assets: {0}"
 msgid "Back"
 msgstr "Back"
 
+#: src/components/year-in-review/sections.tsx:498
+msgid "Back on the list"
+msgstr "Back on the list"
+
 #: src/pages/not-found-page.tsx:24
 msgid "Back to home"
 msgstr "Back to home"
@@ -586,6 +792,11 @@ msgstr "Back to home"
 #: src/components/settings/settings-entity-type.tsx:58
 msgid "Basics"
 msgstr "Basics"
+
+#: src/components/year-in-review/review-story.tsx:291
+#: src/components/year-in-review/sections.tsx:126
+msgid "Biggest binge"
+msgstr "Biggest binge"
 
 #: src/components/entities/external-match-dialog.tsx:405
 msgid "Body Sections"
@@ -610,6 +821,10 @@ msgstr "Browse lists"
 #: src/components/settings/preset-picker.tsx:475
 msgid "Built-in labels will be in English. Titles still use this language."
 msgstr "Built-in labels will be in English. Titles still use this language."
+
+#: src/components/year-in-review/sections.tsx:100
+msgid "Busiest day"
+msgstr "Busiest day"
 
 #: src/components/layout/nav-destinations.ts:40
 msgid "Calendar"
@@ -685,6 +900,10 @@ msgstr "Choose a type"
 msgid "Choose a type to filter by its fields."
 msgstr "Choose a type to filter by its fields."
 
+#: src/components/year-in-review/review-hero.tsx:130
+msgid "Choose a year"
+msgstr "Choose a year"
+
 #: src/components/settings/emoji-field.tsx:59
 msgid "Choose an emoji"
 msgstr "Choose an emoji"
@@ -722,6 +941,7 @@ msgid "Clear rating"
 msgstr "Clear rating"
 
 #: src/components/ui/dialog.tsx:64
+#: src/components/year-in-review/review-story.tsx:826
 msgid "Close"
 msgstr "Close"
 
@@ -730,7 +950,7 @@ msgstr "Close"
 msgid "Close navigation"
 msgstr "Close navigation"
 
-#: src/components/layout/command-palette.tsx:237
+#: src/components/layout/command-palette.tsx:244
 msgid "Command palette"
 msgstr "Command palette"
 
@@ -766,16 +986,16 @@ msgstr "Configure the new field, then choose Done to add it. Going back discards
 msgid "Configure Vault"
 msgstr "Configure Vault"
 
-#: src/pages/statistics-page.tsx:55
+#: src/pages/statistics-page.tsx:58
 msgid "Connected"
 msgstr "Connected"
 
-#: src/pages/statistics-page.tsx:71
+#: src/pages/statistics-page.tsx:74
 msgid "Connection Fields"
 msgstr "Connection Fields"
 
 #: src/components/assets/entity-detail.tsx:273
-#: src/pages/statistics-page.tsx:53
+#: src/pages/statistics-page.tsx:56
 msgid "Connections"
 msgstr "Connections"
 
@@ -822,6 +1042,11 @@ msgstr "Continue ({0})"
 msgid "Copy file path"
 msgstr "Copy file path"
 
+#: src/components/year-in-review/review-hero.tsx:240
+#: src/components/year-in-review/review-story.tsx:618
+msgid "Copy summary"
+msgstr "Copy summary"
+
 #: src/components/settings/settings-dialogs.tsx:392
 msgid "Copy this type's fields and metadata mappings into a new type with its own folder. Existing items stay in this type. Changes save with the rest of the schema."
 msgstr "Copy this type's fields and metadata mappings into a new type with its own folder. Existing items stay in this type. Changes save with the rest of the schema."
@@ -842,6 +1067,10 @@ msgstr "Couldn't add suggested lists. You can retry from Home."
 #: src/components/entities/external-match-dialog.tsx:356
 msgid "Couldn't compare this candidate with the entry."
 msgstr "Couldn't compare this candidate with the entry."
+
+#: src/pages/year-in-review-page.tsx:86
+msgid "Couldn't copy the summary"
+msgstr "Couldn't copy the summary"
 
 #: src/components/vault-change-sync.tsx:39
 msgid "Couldn't refresh. Showing the last loaded version."
@@ -906,7 +1135,7 @@ msgstr "Daily note indexing is disabled."
 
 #: src/components/settings/settings-editor.tsx:114
 #: src/components/settings/settings-editor.tsx:311
-#: src/pages/statistics-page.tsx:36
+#: src/pages/statistics-page.tsx:37
 msgid "Daily Notes"
 msgstr "Daily Notes"
 
@@ -939,7 +1168,7 @@ msgstr "Date"
 msgid "Date format"
 msgstr "Date format"
 
-#: src/pages/statistics-page.tsx:54
+#: src/pages/statistics-page.tsx:57
 msgid "Dated"
 msgstr "Dated"
 
@@ -947,10 +1176,22 @@ msgstr "Dated"
 msgid "Dates"
 msgstr "Dates"
 
+#: src/components/year-in-review/persona.tsx:36
+msgid "Day after day, you showed up."
+msgstr "Day after day, you showed up."
+
 #. Duration unit in a date rule
 #: src/components/smart-lists/rule-field-meta.ts:146
 msgid "days"
 msgstr "days"
+
+#: src/components/year-in-review/review-story.tsx:487
+msgid "days from start to finish"
+msgstr "days from start to finish"
+
+#: src/components/year-in-review/review-story.tsx:334
+msgid "days in a row"
+msgstr "days in a row"
 
 #: src/components/entities/metadata-scalar-inputs.tsx:148
 msgid "Decrease {ariaLabel}"
@@ -1067,6 +1308,7 @@ msgstr "Drop an image or choose from your device"
 
 #: src/components/import/import-labels.ts:35
 #: src/components/settings/settings-field-form.tsx:307
+#: src/components/year-in-review/sections.tsx:497
 msgid "Dropped"
 msgstr "Dropped"
 
@@ -1083,6 +1325,14 @@ msgstr "Duplicate Filenames"
 #: src/components/settings/settings-dialogs.tsx:391
 msgid "Duplicate type"
 msgstr "Duplicate type"
+
+#: src/pages/year-in-review-page.tsx:169
+msgid "Each square is a day, darker when more happened."
+msgstr "Each square is a day, darker when more happened."
+
+#: src/pages/year-in-review-page.tsx:167
+msgid "Each square is a day, darker when more happened. Through {through}."
+msgstr "Each square is a day, darker when more happened. Through {through}."
 
 #: src/pages/entity-page.tsx:394
 #: src/pages/list-detail-page.tsx:595
@@ -1154,8 +1404,8 @@ msgstr "English"
 msgid "Enter a valid JSON object or array."
 msgstr "Enter a valid JSON object or array."
 
-#: src/components/layout/command-palette.tsx:188
-#: src/pages/statistics-page.tsx:52
+#: src/components/layout/command-palette.tsx:195
+#: src/pages/statistics-page.tsx:55
 msgid "Entities"
 msgstr "Entities"
 
@@ -1189,12 +1439,21 @@ msgstr "Enum options"
 msgid "Episode"
 msgstr "Episode"
 
+#: src/components/year-in-review/review-story.tsx:572
+msgid "episodes"
+msgstr "episodes"
+
 #: src/components/import/import-status.tsx:36
+#: src/components/year-in-review/parts.tsx:24
 #: src/pages/activity-page.tsx:289
 msgid "Episodes"
 msgstr "Episodes"
 
-#: src/components/layout/command-palette.tsx:302
+#: src/components/year-in-review/review-story.tsx:281
+msgid "Episodes watched"
+msgstr "Episodes watched"
+
+#: src/components/layout/command-palette.tsx:309
 msgid "esc to close"
 msgstr "esc to close"
 
@@ -1206,6 +1465,18 @@ msgstr "Event"
 #: src/lib/type-config.ts:224
 msgid "Event date"
 msgstr "Event date"
+
+#: src/components/year-in-review/review-story.tsx:573
+msgid "events"
+msgstr "events"
+
+#: src/components/year-in-review/parts.tsx:25
+msgid "Events"
+msgstr "Events"
+
+#: src/pages/year-in-review-page.tsx:164
+msgid "Every day of {year}"
+msgstr "Every day of {year}"
 
 #: src/components/entities/entity-ratings.tsx:224
 #: src/components/entities/entity-ratings.tsx:235
@@ -1326,6 +1597,16 @@ msgstr "Finish"
 msgid "Finish saving"
 msgstr "Finish saving"
 
+#: src/components/year-in-review/review-hero.tsx:199
+#: src/components/year-in-review/review-story.tsx:570
+msgid "finished"
+msgstr "finished"
+
+#: src/components/year-in-review/parts.tsx:22
+#: src/components/year-in-review/sections.tsx:494
+msgid "Finished"
+msgstr "Finished"
+
 #: src/pages/settings-page.tsx:113
 msgid "Form"
 msgstr "Form"
@@ -1333,6 +1614,22 @@ msgstr "Form"
 #: src/components/layout/app-frame.tsx:223
 msgid "Forward"
 msgstr "Forward"
+
+#: src/components/year-in-review/sections.tsx:193
+msgid "Fresh off the press"
+msgstr "Fresh off the press"
+
+#: src/components/year-in-review/review-story.tsx:337
+msgid "From {start} to {end}."
+msgstr "From {start} to {end}."
+
+#: src/components/year-in-review/sections.tsx:184
+msgid "From {year}"
+msgstr "From {year}"
+
+#: src/components/year-in-review/sections.tsx:152
+msgid "from start ({start}) to finish"
+msgstr "from start ({start}) to finish"
 
 #: src/pages/review-page.tsx:286
 msgid "Frontmatter"
@@ -1355,7 +1652,7 @@ msgstr "Go back"
 msgid "Go forward"
 msgstr "Go forward"
 
-#: src/components/layout/command-palette.tsx:190
+#: src/components/layout/command-palette.tsx:197
 msgid "Go to"
 msgstr "Go to"
 
@@ -1396,10 +1693,22 @@ msgstr "Heading"
 msgid "Hide sidebar"
 msgstr "Hide sidebar"
 
+#: src/pages/year-in-review-page.tsx:78
+msgid "Highest rated: {topTitle}"
+msgstr "Highest rated: {topTitle}"
+
+#: src/components/year-in-review/sections.tsx:201
+msgid "Highlights"
+msgstr "Highlights"
+
 #: src/components/layout/nav-destinations.ts:38
 #: src/pages/home-page.tsx:43
 msgid "Home"
 msgstr "Home"
+
+#: src/components/year-in-review/day-heatmap.tsx:134
+msgid "Hover a day to see it; select one to open it in the calendar."
+msgstr "Hover a day to see it; select one to open it in the calendar."
 
 #: src/components/settings/settings-entity-type.tsx:71
 msgid "Icon"
@@ -1493,6 +1802,10 @@ msgstr "In library ✓"
 msgid "in list"
 msgstr "in list"
 
+#: src/pages/year-in-review-page.tsx:79
+msgid "In one word: {personaTitle}"
+msgstr "In one word: {personaTitle}"
+
 #. Date rule operator: within the last N days/weeks/months/years
 #: src/components/smart-lists/rule-field-meta.ts:118
 msgid "in the last"
@@ -1564,6 +1877,10 @@ msgstr "is on or before"
 msgid "is yes"
 msgstr "is yes"
 
+#: src/components/year-in-review/review-story.tsx:213
+msgid "It started with <0/>."
+msgstr "It started with <0/>."
+
 #. placeholder {0}: index + 1
 #: src/components/assets/frontmatter-panel.tsx:189
 msgid "Item {0}"
@@ -1584,6 +1901,18 @@ msgstr "Items <0>({totalItems})</0>"
 #: src/components/settings/settings-field-form.tsx:241
 msgid "Japanese"
 msgstr "Japanese"
+
+#: src/components/year-in-review/review-story.tsx:574
+msgid "journal days"
+msgstr "journal days"
+
+#: src/pages/year-in-review-page.tsx:251
+msgid "Journal days"
+msgstr "Journal days"
+
+#: src/components/year-in-review/parts.tsx:26
+msgid "Journal mentions"
+msgstr "Journal mentions"
 
 #: src/components/assets/quick-log-dialog.tsx:326
 msgid "Journal preview"
@@ -1639,8 +1968,13 @@ msgid "Leave blank for raw scores. Changing the scale does not convert existing 
 msgstr "Leave blank for raw scores. Changing the scale does not convert existing ratings."
 
 #: src/components/analytics/activity-heatmap.tsx:158
+#: src/components/year-in-review/day-heatmap.tsx:138
 msgid "less"
 msgstr "less"
+
+#: src/components/year-in-review/review-story.tsx:137
+msgid "Let's look back at everything you finished, started, watched and wrote about."
+msgstr "Let's look back at everything you finished, started, watched and wrote about."
 
 #: src/components/layout/nav-destinations.ts:39
 msgid "Library"
@@ -1765,7 +2099,7 @@ msgstr "Loading type…"
 #: src/pages/review-page.tsx:157
 #: src/pages/settings-page.tsx:135
 #: src/pages/smart-list-page.tsx:231
-#: src/pages/statistics-page.tsx:45
+#: src/pages/statistics-page.tsx:46
 msgid "Loading…"
 msgstr "Loading…"
 
@@ -1790,6 +2124,10 @@ msgstr "Log to daily note"
 #: src/components/settings/settings-daily-notes.tsx:46
 msgid "Logging defaults — the heading log lines are written under, and the fallback line format. Each type can override these and adds its own tag."
 msgstr "Logging defaults — the heading log lines are written under, and the fallback line format. Each type can override these and adds its own tag."
+
+#: src/components/year-in-review/sections.tsx:112
+msgid "Longest streak"
+msgstr "Longest streak"
 
 #: src/pages/entity-page.tsx:535
 #: src/pages/entity-page.tsx:660
@@ -1847,14 +2185,31 @@ msgstr "Missed?"
 msgid "Missing Cover"
 msgstr "Missing Cover"
 
+#: src/components/year-in-review/month-chart.tsx:129
+msgid "Month"
+msgstr "Month"
+
+#: src/pages/year-in-review-page.tsx:177
+msgid "Month by month"
+msgstr "Month by month"
+
 #. Duration unit in a date rule
 #: src/components/smart-lists/rule-field-meta.ts:148
 msgid "months"
 msgstr "months"
 
 #: src/components/analytics/activity-heatmap.tsx:164
+#: src/components/year-in-review/day-heatmap.tsx:142
 msgid "more"
 msgstr "more"
+
+#: src/components/year-in-review/sections.tsx:413
+msgid "Most active on {favorite}"
+msgstr "Most active on {favorite}"
+
+#: src/components/year-in-review/sections.tsx:136
+msgid "Most episodes"
+msgstr "Most episodes"
 
 #: src/components/settings/settings-entity-type.tsx:245
 msgid "Move {label} down"
@@ -1884,6 +2239,10 @@ msgstr "Moved to trash"
 #: src/components/import/import-labels.ts:21
 msgid "Music"
 msgstr "Music"
+
+#: src/pages/year-in-review-page.tsx:76
+msgid "My {year} on the shelf"
+msgstr "My {year} on the shelf"
 
 #: src/components/entities/edit-conflict-review.tsx:150
 msgid "My edits"
@@ -1934,6 +2293,10 @@ msgstr "New: {newValue}"
 #: src/pages/calendar-page.tsx:102
 msgid "Next"
 msgstr "Next"
+
+#: src/components/year-in-review/review-hero.tsx:159
+msgid "Next year"
+msgstr "Next year"
 
 #. Value of a boolean field in a filter-criteria chip, e.g. 'favorite = no'
 #: src/components/smart-lists/rule-format.ts:35
@@ -2041,7 +2404,7 @@ msgstr "No markdown body sections."
 msgid "No matched provider"
 msgstr "No matched provider"
 
-#: src/components/layout/command-palette.tsx:268
+#: src/components/layout/command-palette.tsx:275
 #: src/components/layout/header-search.tsx:190
 msgid "No matches"
 msgstr "No matches"
@@ -2111,6 +2474,10 @@ msgstr "No values."
 msgid "No vaults yet."
 msgstr "No vaults yet."
 
+#: src/components/year-in-review/sections.tsx:252
+msgid "No. 1"
+msgstr "No. 1"
+
 #: src/components/entities/edit-conflict-review.tsx:68
 msgid "Non-conflicting changes are combined. Choose which value to keep where both versions changed. Nothing is saved until you press Save."
 msgstr "Non-conflicting changes are combined. Choose which value to keep where both versions changed. Nothing is saved until you press Save."
@@ -2152,7 +2519,7 @@ msgstr "notes"
 #: src/components/entities/metadata-editor.tsx:184
 #: src/lib/type-config.ts:10
 #: src/pages/list-detail-page.tsx:504
-#: src/pages/statistics-page.tsx:35
+#: src/pages/statistics-page.tsx:36
 msgid "Notes"
 msgstr "Notes"
 
@@ -2163,6 +2530,14 @@ msgstr "Notes shown below the items…"
 #: src/components/home/home-smart-list.tsx:30
 msgid "Nothing here yet"
 msgstr "Nothing here yet"
+
+#: src/components/year-in-review/day-heatmap.tsx:130
+msgid "nothing recorded"
+msgstr "nothing recorded"
+
+#: src/components/year-in-review/review-hero.tsx:184
+msgid "Nothing was dated in this year yet. Your review fills in as entries get start and finish dates, episodes get checked off, events pass, and your daily notes link to things."
+msgstr "Nothing was dated in this year yet. Your review fills in as entries get start and finish dates, episodes get checked off, events pass, and your daily notes link to things."
 
 #: src/lib/type-config.ts:191
 msgid "Number"
@@ -2190,6 +2565,14 @@ msgstr "Off"
 msgid "older than"
 msgstr "older than"
 
+#: src/components/year-in-review/sections.tsx:183
+msgid "Oldest discovery"
+msgstr "Oldest discovery"
+
+#: src/components/year-in-review/review-story.tsx:534
+msgid "Oldest of all: <0/> ({oldestYear})."
+msgstr "Oldest of all: <0/> ({oldestYear})."
+
 #: src/components/settings/settings-editor.tsx:357
 #: src/components/settings/settings-editor.tsx:393
 msgid "on"
@@ -2199,6 +2582,19 @@ msgstr "on"
 #: src/components/settings/settings-editor.tsx:127
 msgid "On"
 msgstr "On"
+
+#: src/components/year-in-review/sections.tsx:129
+msgid "on {date}"
+msgstr "on {date}"
+
+#: src/components/year-in-review/review-story.tsx:425
+#: src/components/year-in-review/sections.tsx:173
+msgid "On your mind"
+msgstr "On your mind"
+
+#: src/components/year-in-review/persona.tsx:12
+msgid "Once you start something, one episode is never enough."
+msgstr "Once you start something, one episode is never enough."
 
 #: src/components/import/import-labels.ts:32
 #: src/components/settings/settings-field-form.tsx:304
@@ -2294,8 +2690,13 @@ msgstr "Path"
 msgid "Paths"
 msgstr "Paths"
 
+#: src/components/year-in-review/review-story.tsx:814
+msgid "Pause"
+msgstr "Pause"
+
 #: src/components/import/import-labels.ts:33
 #: src/components/settings/settings-field-form.tsx:305
+#: src/components/year-in-review/sections.tsx:496
 msgid "Paused"
 msgstr "Paused"
 
@@ -2317,6 +2718,10 @@ msgstr "Planning"
 msgid "Planning date"
 msgstr "Planning date"
 
+#: src/components/year-in-review/review-hero.tsx:231
+msgid "Play your story"
+msgstr "Play your story"
+
 #: src/components/entities/metadata-image-input.tsx:192
 msgid "Preparing image…"
 msgstr "Preparing image…"
@@ -2337,6 +2742,10 @@ msgstr "Previewing…"
 #: src/components/assets/pagination-bar.tsx:42
 msgid "Previous"
 msgstr "Previous"
+
+#: src/components/year-in-review/review-hero.tsx:137
+msgid "Previous year"
+msgstr "Previous year"
 
 #: src/components/assets/episode-sync-dialog.tsx:245
 #: src/components/entities/external-match-dialog.tsx:145
@@ -2369,6 +2778,10 @@ msgstr "Public profile"
 #: src/components/assets/asset-download-panel.tsx:150
 msgid "Queued"
 msgstr "Queued"
+
+#: src/components/year-in-review/sections.tsx:159
+msgid "Quickest finish"
+msgstr "Quickest finish"
 
 #: src/components/entities/entity-ratings.tsx:73
 #: src/pages/entity-page.tsx:421
@@ -2424,6 +2837,10 @@ msgstr "Relation"
 #: src/components/settings/settings-field-form.tsx:292
 msgid "Relation type"
 msgstr "Relation type"
+
+#: src/components/year-in-review/sections.tsx:195
+msgid "released in {year} itself"
+msgstr "released in {year} itself"
 
 #: src/pages/library-page.tsx:275
 msgid "Relevance"
@@ -2549,6 +2966,10 @@ msgstr "Renaming…"
 msgid "replaces existing section"
 msgstr "replaces existing section"
 
+#: src/components/year-in-review/review-story.tsx:614
+msgid "Replay"
+msgstr "Replay"
+
 #. Hint below the empty file-name field on the entity create page; the Create button stays disabled until a file name or a title is entered
 #: src/pages/entity-create-page.tsx:266
 msgid "Required — enter a file name here or fill in the title below."
@@ -2561,7 +2982,7 @@ msgstr "Required — enter a file name."
 
 #: src/components/layout/app-frame.tsx:352
 #: src/components/layout/app-frame.tsx:353
-#: src/components/layout/command-palette.tsx:151
+#: src/components/layout/command-palette.tsx:158
 msgid "Rescan vault"
 msgstr "Rescan vault"
 
@@ -2569,9 +2990,13 @@ msgstr "Rescan vault"
 msgid "Resize sidebar"
 msgstr "Resize sidebar"
 
-#: src/components/layout/command-palette.tsx:263
+#: src/components/layout/command-palette.tsx:270
 msgid "Results"
 msgstr "Results"
+
+#: src/components/year-in-review/review-story.tsx:814
+msgid "Resume"
+msgstr "Resume"
 
 #: src/components/entities/entity-ratings.tsx:180
 #: src/components/entities/external-match-dialog.tsx:359
@@ -2612,6 +3037,14 @@ msgstr "Running"
 #: src/components/assets/asset-download-panel.tsx:126
 msgid "Running…"
 msgstr "Running…"
+
+#: src/components/year-in-review/parts.tsx:168
+msgid "same as {previousYear}"
+msgstr "same as {previousYear}"
+
+#: src/components/year-in-review/sections.tsx:162
+msgid "Same day"
+msgstr "Same day"
 
 #: src/components/entities/entity-ratings.tsx:244
 #: src/components/settings/raw-config-editor.tsx:134
@@ -2699,11 +3132,11 @@ msgstr "Search a catalog to add your first entry with its cover and details, or 
 msgid "Search and add"
 msgstr "Search and add"
 
-#: src/components/layout/command-palette.tsx:247
+#: src/components/layout/command-palette.tsx:254
 msgid "Search entities, pages and commands"
 msgstr "Search entities, pages and commands"
 
-#: src/components/layout/command-palette.tsx:249
+#: src/components/layout/command-palette.tsx:256
 msgid "Search entities, pages and commands…"
 msgstr "Search entities, pages and commands…"
 
@@ -2783,6 +3216,10 @@ msgstr "See all results"
 #: src/components/layout/header-search.tsx:167
 msgid "See all results for “{query}”"
 msgstr "See all results for “{query}”"
+
+#: src/components/year-in-review/review-story.tsx:621
+msgid "See the full review"
+msgstr "See the full review"
 
 #: src/components/assets/episode-sync-dialog.tsx:272
 msgid "Select all"
@@ -2895,6 +3332,10 @@ msgstr "Some of this file's syntax isn't supported here and is ignored:"
 msgid "Something went wrong"
 msgstr "Something went wrong"
 
+#: src/components/year-in-review/sections.tsx:350
+msgid "Sometime in {year}"
+msgstr "Sometime in {year}"
+
 #: src/components/smart-lists/sort-picker.tsx:89
 msgid "Sort"
 msgstr "Sort"
@@ -2927,8 +3368,13 @@ msgstr "Start over"
 msgid "Start your library"
 msgstr "Start your library"
 
+#: src/components/year-in-review/review-story.tsx:571
+msgid "started"
+msgstr "started"
+
 #: src/components/assets/quick-log-dialog.tsx:30
 #: src/components/settings/settings-field-form.tsx:214
+#: src/components/year-in-review/parts.tsx:23
 #: src/pages/activity-page.tsx:41
 msgid "Started"
 msgstr "Started"
@@ -2949,6 +3395,7 @@ msgid "starts with"
 msgstr "starts with"
 
 #: src/components/layout/nav-destinations.ts:44
+#: src/pages/year-in-review-page.tsx:97
 msgid "Statistics"
 msgstr "Statistics"
 
@@ -2968,6 +3415,10 @@ msgstr "Status Mismatch"
 msgid "Status, score & dates"
 msgstr "Status, score & dates"
 
+#: src/components/year-in-review/sections.tsx:495
+msgid "Still going"
+msgstr "Still going"
+
 #: src/components/settings/settings-editor.tsx:288
 msgid "Stored in the vault at {vaultPath}. Taxonomy, assets, daily notes, and types — synced with the vault."
 msgstr "Stored in the vault at {vaultPath}. Taxonomy, assets, daily notes, and types — synced with the vault."
@@ -2983,6 +3434,10 @@ msgstr "Stored in your system keychain. Leave a field blank to use a built-in ke
 #: src/components/settings/settings-entity-type.tsx:300
 msgid "Summary"
 msgstr "Summary"
+
+#: src/pages/year-in-review-page.tsx:85
+msgid "Summary copied"
+msgstr "Summary copied"
 
 #. placeholder {0}: active.name
 #: src/components/desktop/vault-picker.tsx:48
@@ -3046,9 +3501,33 @@ msgstr "Text list"
 msgid "The .base file moves to the vault's trash folder. Entities it matches are not touched."
 msgstr "The .base file moves to the vault's trash folder. Entities it matches are not touched."
 
+#: src/components/year-in-review/persona.tsx:11
+msgid "The Binger"
+msgstr "The Binger"
+
+#: src/components/year-in-review/persona.tsx:19
+msgid "The Chronicler"
+msgstr "The Chronicler"
+
+#: src/components/year-in-review/persona.tsx:15
+msgid "The Completionist"
+msgstr "The Completionist"
+
+#: src/components/year-in-review/persona.tsx:39
+msgid "The Curator"
+msgstr "The Curator"
+
+#: src/components/year-in-review/persona.tsx:35
+msgid "The Devotee"
+msgstr "The Devotee"
+
 #: src/pages/entity-create-page.tsx:179
 msgid "The entry was created. Your selected images and edits are kept here. Retry to finish saving."
 msgstr "The entry was created. Your selected images and edits are kept here. Retry to finish saving."
+
+#: src/components/year-in-review/persona.tsx:23
+msgid "The Explorer"
+msgstr "The Explorer"
 
 #: src/components/import/configure-step.tsx:93
 msgid "The file is read in your browser. Nothing is written until you review the plan."
@@ -3058,6 +3537,11 @@ msgstr "The file is read in your browser. Nothing is written until you review th
 msgid "The import failed."
 msgstr "The import failed."
 
+#: src/components/year-in-review/review-story.tsx:470
+#: src/components/year-in-review/sections.tsx:149
+msgid "The long way round"
+msgstr "The long way round"
+
 #: src/components/error-boundary.tsx:58
 msgid "The page hit an unexpected error. You can try again, or reload the app."
 msgstr "The page hit an unexpected error. You can try again, or reload the app."
@@ -3065,6 +3549,18 @@ msgstr "The page hit an unexpected error. You can try again, or reload the app."
 #: src/components/settings/settings-dialogs.tsx:299
 msgid "The schema draft changed. Close this dialog and duplicate the type again."
 msgstr "The schema draft changed. Close this dialog and duplicate the type again."
+
+#: src/components/year-in-review/sections.tsx:332
+msgid "The shelf"
+msgstr "The shelf"
+
+#: src/components/year-in-review/persona.tsx:27
+msgid "The Time Traveler"
+msgstr "The Time Traveler"
+
+#: src/components/year-in-review/persona.tsx:31
+msgid "The Trendsetter"
+msgstr "The Trendsetter"
 
 #. Warning banner in the structured schema editor after another app changes the vault config; the local draft has been preserved
 #: src/components/settings/settings-editor.tsx:252
@@ -3131,6 +3627,15 @@ msgstr "This smart list changed on disk. Your unsaved edits are still here."
 msgid "This week"
 msgstr "This week"
 
+#: src/components/year-in-review/review-story.tsx:153
+msgid "This year you spent time with"
+msgstr "This year you spent time with"
+
+#: src/components/year-in-review/review-story.tsx:511
+#: src/components/year-in-review/sections.tsx:522
+msgid "Through the decades"
+msgstr "Through the decades"
+
 #: src/components/smart-lists/sort-picker.tsx:40
 #: src/lib/type-config.ts:186
 #: src/pages/entity-create-page.tsx:251
@@ -3179,7 +3684,7 @@ msgstr "Type"
 msgid "Type at least {MIN_QUERY_LENGTH} characters to search."
 msgstr "Type at least {MIN_QUERY_LENGTH} characters to search."
 
-#: src/pages/statistics-page.tsx:60
+#: src/pages/statistics-page.tsx:63
 msgid "Type Distribution"
 msgstr "Type Distribution"
 
@@ -3225,7 +3730,7 @@ msgstr "Unordered"
 msgid "Unrated"
 msgstr "Unrated"
 
-#: src/pages/statistics-page.tsx:56
+#: src/pages/statistics-page.tsx:59
 msgid "Unresolved"
 msgstr "Unresolved"
 
@@ -3338,6 +3843,10 @@ msgstr "Vault rescanned"
 msgid "Vaults"
 msgstr "Vaults"
 
+#: src/components/year-in-review/month-chart.tsx:122
+msgid "View as table"
+msgstr "View as table"
+
 #: src/components/smart-lists/save-smart-list-dialog.tsx:109
 msgid "Watching now"
 msgstr "Watching now"
@@ -3360,6 +3869,14 @@ msgstr "What do you want to track?"
 msgid "When on, checking an episode or the Log button writes a line to the daily note. The title is auto-linked as a wikilink — just add your tag to the line format."
 msgstr "When on, checking an episode or the Log button writes a line to the daily note. The title is auto-linked as a wikilink — just add your tag to the line format."
 
+#: src/components/year-in-review/sections.tsx:523
+msgid "When the things you spent time with were released"
+msgstr "When the things you spent time with were released"
+
+#: src/components/year-in-review/sections.tsx:503
+msgid "Where things stand"
+msgstr "Where things stand"
+
 #. Hint below the empty file-name field on the entity create page; the placeholder is the file name derived from the entity's title field
 #. placeholder {0}: filename.basename
 #: src/pages/entity-create-page.tsx:259
@@ -3375,6 +3892,18 @@ msgstr "within the next"
 msgid "YAML"
 msgstr "YAML"
 
+#: src/components/year-in-review/review-hero.tsx:144
+msgid "Year"
+msgstr "Year"
+
+#: src/components/layout/command-palette.tsx:152
+#: src/components/year-in-review/review-hero.tsx:128
+#: src/components/year-in-review/review-story.tsx:128
+#: src/components/year-in-review/review-story.tsx:591
+#: src/components/year-in-review/year-in-review-banner.tsx:34
+msgid "Year in Review"
+msgstr "Year in Review"
+
 #. Rule operator: the season falls in one of the chosen years
 #: src/components/smart-lists/rule-field-meta.ts:101
 msgid "year is"
@@ -3384,6 +3913,10 @@ msgstr "year is"
 #: src/components/smart-lists/rule-field-meta.ts:149
 msgid "years"
 msgstr "years"
+
+#: src/pages/year-in-review-page.tsx:121
+msgid "Years with a story to tell"
+msgstr "Years with a story to tell"
 
 #. Value of a boolean field in a filter-criteria chip, e.g. 'favorite = yes'
 #: src/components/smart-lists/rule-format.ts:31
@@ -3408,6 +3941,14 @@ msgstr "You can add a built-in type more than once. Each copy gets its own ID an
 msgid "You can still open entities already in your library."
 msgstr "You can still open entities already in your library."
 
+#: src/components/year-in-review/persona.tsx:16
+msgid "You finish what you start — and you started a lot."
+msgstr "You finish what you start — and you started a lot."
+
+#: src/components/year-in-review/review-story.tsx:199
+msgid "You finished"
+msgstr "You finished"
+
 #: src/pages/settings-page.tsx:208
 msgid "You have unsaved changes in the form editor. Switching editors will discard them."
 msgstr "You have unsaved changes in the form editor. Switching editors will discard them."
@@ -3416,6 +3957,73 @@ msgstr "You have unsaved changes in the form editor. Switching editors will disc
 msgid "You have unsaved changes in the YAML editor. Switching editors will discard them."
 msgstr "You have unsaved changes in the YAML editor. Switching editors will discard them."
 
+#: src/components/year-in-review/persona.tsx:32
+msgid "You kept up with the new, right as it came out."
+msgstr "You kept up with the new, right as it came out."
+
+#: src/components/year-in-review/persona.tsx:24
+msgid "You roamed every corner of your shelf."
+msgstr "You roamed every corner of your shelf."
+
+#: src/components/year-in-review/persona.tsx:28
+msgid "You spent the year in the archives, digging up classics."
+msgstr "You spent the year in the archives, digging up classics."
+
+#. placeholder {0}: mentioned.count
+#: src/components/year-in-review/review-story.tsx:435
+msgid "You wrote about <0/> on {0, plural, one {# day} other {# days}}."
+msgstr "You wrote about <0/> on {0, plural, one {# day} other {# days}}."
+
+#: src/components/year-in-review/review-story.tsx:553
+#: src/pages/year-in-review-page.tsx:190
+msgid "Your {year} in one word"
+msgstr "Your {year} in one word"
+
+#: src/components/year-in-review/review-story.tsx:763
+msgid "Your {year} in review"
+msgstr "Your {year} in review"
+
+#: src/components/year-in-review/year-in-review-banner.tsx:37
+msgid "Your {year}, retold"
+msgstr "Your {year}, retold"
+
+#: src/components/year-in-review/review-story.tsx:238
+msgid "Your busiest month"
+msgstr "Your busiest month"
+
 #: src/components/entities/edit-conflict-review.tsx:106
 msgid "Your edits can be combined with the latest version."
 msgstr "Your edits can be combined with the latest version."
+
+#: src/components/year-in-review/review-story.tsx:343
+msgid "Your favourite day of the week: {weekday}."
+msgstr "Your favourite day of the week: {weekday}."
+
+#: src/components/year-in-review/review-story.tsx:360
+#: src/components/year-in-review/sections.tsx:221
+msgid "Your highest rated"
+msgstr "Your highest rated"
+
+#: src/components/year-in-review/persona.tsx:20
+msgid "Your journal kept pace with everything you watched, read and played."
+msgstr "Your journal kept pace with everything you watched, read and played."
+
+#: src/components/year-in-review/review-story.tsx:328
+msgid "Your longest streak"
+msgstr "Your longest streak"
+
+#: src/components/year-in-review/sections.tsx:412
+msgid "Your weekly rhythm"
+msgstr "Your weekly rhythm"
+
+#: src/components/year-in-review/sections.tsx:540
+msgid "Your year in tags"
+msgstr "Your year in tags"
+
+#: src/components/year-in-review/review-hero.tsx:175
+msgid "Your year on the shelf, so far — through {through}."
+msgstr "Your year on the shelf, so far — through {through}."
+
+#: src/components/year-in-review/review-hero.tsx:177
+msgid "Your year on the shelf."
+msgstr "Your year on the shelf."

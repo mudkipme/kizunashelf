@@ -1,7 +1,7 @@
 //! Memoized whole-library views, keyed on library content.
 
 use super::super::smart_lists::SmartListSummaryCache;
-use crate::contract::{AnalyticsResponse, CleanupQueuesResponse};
+use crate::contract::{AnalyticsResponse, CleanupQueuesResponse, YearInReviewResponse};
 use std::sync::Arc;
 use tokio::sync::Mutex;
 
@@ -101,6 +101,11 @@ pub(crate) struct DerivedViews {
     /// client's local date: list definitions live outside the library revision,
     /// and `today()` filters change at the day boundary.
     pub(crate) smart_list_summaries: RevisionMemo<SmartListSummaryCache>,
+    /// Year in Review: a whole-library pass keyed on the content revision plus
+    /// the requested year and the client's local date (the running year's
+    /// review grows as days pass). One slot: flipping between years rebuilds,
+    /// which is cheap next to the round trip that asked for it.
+    pub(crate) year_in_review: RevisionMemo<YearInReviewResponse>,
 }
 
 impl DerivedViews {
@@ -110,6 +115,7 @@ impl DerivedViews {
             cleanup: RevisionMemo::new(),
             tags: RevisionMemo::new(),
             smart_list_summaries: RevisionMemo::new(),
+            year_in_review: RevisionMemo::new(),
         }
     }
 }

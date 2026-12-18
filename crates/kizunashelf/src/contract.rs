@@ -1,8 +1,8 @@
 use crate::calendar::CalendarDay;
 use crate::relations::Count;
 use crate::types::{
-    AppConfig, CanonicalStatus, Entity, EntitySummary, EntityTypeConfig, EpisodeTracking,
-    LibraryDiagnostic, Relation, VaultConfig,
+    AppConfig, CanonicalStatus, Entity, EntityRating, EntitySummary, EntityTypeConfig,
+    EpisodeTracking, LibraryDiagnostic, Relation, VaultConfig,
 };
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
@@ -1758,6 +1758,185 @@ dto! {
         pub distributions: AnalyticsDistributions,
         pub activity: AnalyticsActivity,
         pub data_quality: AnalyticsDataQuality,
+    }
+}
+
+dto! {
+    /// One year of the library, retold: what was finished, started, attended,
+    /// watched, and written about, derived entirely from schema roles (`dateRole`,
+    /// `enumRole: status`, `rating` fields, episode `✅` dates, daily-note links).
+    /// No field is read by name. See [`crate::year_in_review`] for the rules.
+    pub struct YearInReviewResponse {
+        pub generated_at: String,
+        /// The year this review covers.
+        pub year: i32,
+        /// Every year with at least one recorded activity, most recent first — the
+        /// year picker's options. May not contain `year` when an empty year was asked
+        /// for explicitly.
+        pub available_years: Vec<i32>,
+        /// Set while the year is still running: the review covers activity up to and
+        /// including this date (the client's local today).
+        opt through: String,
+        pub totals: YearInReviewTotals,
+        /// The same totals for the year before, when that year has any activity —
+        /// for "up from last year" comparisons.
+        opt previous_totals: YearInReviewTotals,
+        /// Twelve monthly rows, January first.
+        pub months: Vec<YearInReviewMonth>,
+        /// Every day with day-precise activity, ascending. Days without any are
+        /// omitted. Values that only name a month or season count toward `months`
+        /// and `totals`, never toward a day.
+        pub days: Vec<YearInReviewDay>,
+        /// Entity-days per weekday, Monday first (seven values).
+        pub weekdays: Vec<usize>,
+        /// The longest run of consecutive active days.
+        opt longest_streak: YearInReviewStreak,
+        /// The day with the most distinct entities touched (earliest on a tie).
+        opt busiest_day: YearInReviewBusiestDay,
+        /// Per-type breakdown, in schema order; types with no activity are omitted.
+        pub by_type: Vec<YearInReviewTypeStat>,
+        /// Everything finished this year, in completion order (at most
+        /// [`crate::year_in_review::COMPLETED_LIMIT`]; `totals.completed` is exact).
+        pub completed: Vec<YearInReviewCompletion>,
+        /// The highest-rated entities you engaged with this year. Ratings are only
+        /// compared on one scale: the most common one among this year's ratings.
+        pub top_rated: Vec<YearInReviewRated>,
+        /// The mean rating on that same scale.
+        opt rating_average: YearInReviewRatingAverage,
+        /// Entities by distinct daily-note days that mention them.
+        pub most_mentioned: Vec<YearInReviewEntityCount>,
+        /// Entities by episodes/tracks completed this year.
+        pub most_episodes: Vec<YearInReviewEntityCount>,
+        /// The most episodes of a single entity completed on one day (two or more).
+        opt biggest_binge: YearInReviewBinge,
+        /// Of the entities finished this year with a day-precise start, the one that
+        /// took the longest from start to finish…
+        opt longest_journey: YearInReviewJourney,
+        /// …and the one that took the least.
+        opt quickest_finish: YearInReviewJourney,
+        /// How the entities started this year stand now, by canonical status.
+        pub started_outcomes: CanonicalStatusCounts,
+        /// Engaged entities by the decade of their `planning`-role (release) date,
+        /// oldest decade first.
+        pub release_decades: Vec<YearInReviewDecade>,
+        /// Engaged entities whose release date falls in this same year.
+        pub new_releases: usize,
+        /// The engaged entity with the earliest release year.
+        opt oldest_release: YearInReviewRelease,
+        /// The most common tags across engaged entities.
+        pub top_tags: Vec<Count>,
+    }
+
+    #[derive(Copy, Default, Eq, PartialEq)]
+    pub struct YearInReviewTotals {
+        /// Distinct entities with any activity, daily-note mentions included.
+        pub touched: usize,
+        /// Distinct entities with a `completed`-role date in the year.
+        pub completed: usize,
+        /// Distinct entities with a `started`-role date in the year.
+        pub started: usize,
+        /// Distinct entities with an attended `event`-role date in the year (the
+        /// date has passed and the status is neither planning nor dropped).
+        pub events: usize,
+        /// Episodes/tracks with a completion (`✅`) date in the year.
+        pub episodes: usize,
+        /// Distinct daily-note days that link at least one entity.
+        pub journal_days: usize,
+        /// Distinct days with any day-precise activity.
+        pub active_days: usize,
+    }
+
+    #[derive(Copy, Default, Eq, PartialEq)]
+    pub struct YearInReviewMonth {
+        pub completed: usize,
+        pub started: usize,
+        pub events: usize,
+        pub episodes: usize,
+        /// Entity mentions in that month's daily notes (one per entity per day).
+        pub journal: usize,
+    }
+
+    pub struct YearInReviewDay {
+        /// `YYYY-MM-DD`.
+        pub date: String,
+        /// Distinct entities touched that day.
+        pub count: usize,
+    }
+
+    pub struct YearInReviewStreak {
+        pub days: usize,
+        pub start: String,
+        pub end: String,
+    }
+
+    pub struct YearInReviewBusiestDay {
+        pub date: String,
+        pub count: usize,
+        /// The entities touched that day (at most eight).
+        pub entities: Vec<EntitySummary>,
+    }
+
+    pub struct YearInReviewTypeStat {
+        pub id: String,
+        pub label: String,
+        opt icon: String,
+        pub touched: usize,
+        pub completed: usize,
+        pub started: usize,
+        pub events: usize,
+        pub episodes: usize,
+    }
+
+    pub struct YearInReviewCompletion {
+        pub entity: EntitySummary,
+        /// The completion date when it is day-precise (`YYYY-MM-DD`).
+        opt date: String,
+        /// The completion month (1–12), when the value names one.
+        opt month: u32,
+        /// The entity's first rating that carries a value.
+        opt rating: EntityRating,
+    }
+
+    pub struct YearInReviewRated {
+        pub entity: EntitySummary,
+        pub rating: EntityRating,
+    }
+
+    pub struct YearInReviewRatingAverage {
+        pub value: f64,
+        /// The shared scale, when the rating fields declare one.
+        opt max: f64,
+        pub count: usize,
+    }
+
+    pub struct YearInReviewEntityCount {
+        pub entity: EntitySummary,
+        pub count: usize,
+    }
+
+    pub struct YearInReviewBinge {
+        pub entity: EntitySummary,
+        pub date: String,
+        pub count: usize,
+    }
+
+    pub struct YearInReviewJourney {
+        pub entity: EntitySummary,
+        pub started: String,
+        pub completed: String,
+        /// Whole days from start to finish (`0` = finished the day it started).
+        pub days: i64,
+    }
+
+    pub struct YearInReviewDecade {
+        /// The decade's first year (`1990` for the 1990s).
+        pub decade: i32,
+        pub count: usize,
+    }
+
+    pub struct YearInReviewRelease {
+        pub entity: EntitySummary,
+        pub year: i32,
     }
 
     pub struct CalendarFilters {
