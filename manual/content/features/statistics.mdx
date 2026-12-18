@@ -19,6 +19,32 @@ See totals for entities and their connections, how your library breaks down by t
 
 For the individual entries behind your history, open the [activity feed](./calendar.mdx#what-have-i-done-recently).
 
+## Year in Review
+
+Year in Review looks back at one calendar year. Open it from the banner on Statistics or search for **Year in Review** in the command palette. It is available on web and desktop.
+
+The page shows:
+
+- **Your numbers** for things finished, started, episodes, events, and journal days, compared with the previous year.
+- **Every day of the year** as a heatmap. Select a day to open it in the calendar.
+- **Month-by-month** and **weekday** rhythms.
+- **Highlights**: your busiest day, longest streak, biggest binge, longest and quickest journeys from start to finish, the entity your journal mentioned most, and the oldest and newest releases you spent time with.
+- **Your highest rated** entities and a **shelf** of everything you finished, in order.
+- **Breakdowns** by type and tag, by release decade, and by where the things you started that year stand today.
+
+Select **Play your story** for a full-screen, slide-by-slide version that ends with a summary you can copy and share. Use the arrow keys or tap to move between slides, and hold to pause. If your system asks for reduced motion, slides don't advance on their own.
+
+Everything comes from your schema, never from field names:
+
+- **Finished** and **started** use fields with the `completed` and `started` [date roles](../reference/field-types.md#date-roles-daterole). **Events** use `event` dates, but skip entities whose status is planning or dropped.
+- **Release decades** use `planning` dates.
+- **Episodes** count the `✅ YYYY-MM-DD` dates on checked-off [episodes](./episodes.mdx).
+- **Journal days** count [daily notes](../reference/home-tags-daily-notes.md#daily-notes) that link to an entity.
+- **Ratings** use [rating fields](../reference/schema.md#rating-fields). When types rate on different scales, the most common scale is used.
+- **Where things stand** uses the [canonical statuses](../reference/field-types.md#canonical-statuses-statusvalues).
+
+Dates later than today aren't counted. In January and February the review opens on the previous year, as long as that year has any activity; you can pick any year that has dates.
+
 ## Review: cleanup queues & library diagnosis
 
 Use Review to find missing covers, broken assets, unmatched or unlinked entities, and duplicate filenames. Open a queue to work through its notes. To save covers that already have online URLs, use [Download remote covers](./covers.mdx).

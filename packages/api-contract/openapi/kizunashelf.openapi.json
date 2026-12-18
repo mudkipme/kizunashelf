@@ -594,6 +594,56 @@
         }
       }
     },
+    "/api/year-in-review": {
+      "get": {
+        "operationId": "getYearInReview",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "year",
+            "description": "The year to review. Omitted, the core picks one: the year that just ended\nduring January and February (when it has any activity), otherwise the\nrunning year.",
+            "schema": {
+              "description": "The year to review. Omitted, the core picks one: the year that just ended\nduring January and February (when it has any activity), otherwise the\nrunning year.",
+              "type": "number",
+              "format": "double"
+            },
+            "style": "form"
+          },
+          {
+            "in": "query",
+            "name": "today",
+            "description": "The client's **local** date (`YYYY-MM-DD`): nothing after it counts as\nhaving happened, and it decides the default year. Defaults to the\nserver's local date.",
+            "schema": {
+              "description": "The client's **local** date (`YYYY-MM-DD`): nothing after it counts as\nhaving happened, and it decides the default year. Defaults to the\nserver's local date.",
+              "type": "string"
+            },
+            "style": "form"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One year of the library, retold: what was finished, started, attended,\nwatched, and written about, derived entirely from schema roles (`dateRole`,\n`enumRole: status`, `rating` fields, episode `✅` dates, daily-note links).\nNo field is read by name. See [`crate::year_in_review`] for the rules.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/YearInReviewResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/cleanup-queues": {
       "get": {
         "operationId": "getCleanupQueues",
@@ -6397,6 +6447,637 @@
           "missingCover",
           "missingExternalRefs",
           "isolated"
+        ]
+      },
+      "YearInReviewQuery": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "description": "The year to review. Omitted, the core picks one: the year that just ended\nduring January and February (when it has any activity), otherwise the\nrunning year.",
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double"
+          },
+          "today": {
+            "description": "The client's **local** date (`YYYY-MM-DD`): nothing after it counts as\nhaving happened, and it decides the default year. Defaults to the\nserver's local date.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "YearInReviewResponse": {
+        "description": "One year of the library, retold: what was finished, started, attended,\nwatched, and written about, derived entirely from schema roles (`dateRole`,\n`enumRole: status`, `rating` fields, episode `✅` dates, daily-note links).\nNo field is read by name. See [`crate::year_in_review`] for the rules.",
+        "type": "object",
+        "properties": {
+          "generatedAt": {
+            "type": "string"
+          },
+          "year": {
+            "description": "The year this review covers.",
+            "type": "integer",
+            "format": "int32"
+          },
+          "availableYears": {
+            "description": "Every year with at least one recorded activity, most recent first — the\nyear picker's options. May not contain `year` when an empty year was asked\nfor explicitly.",
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "through": {
+            "description": "Set while the year is still running: the review covers activity up to and\nincluding this date (the client's local today).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "totals": {
+            "$ref": "#/components/schemas/YearInReviewTotals"
+          },
+          "previousTotals": {
+            "description": "The same totals for the year before, when that year has any activity —\nfor \"up from last year\" comparisons.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/YearInReviewTotals"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "months": {
+            "description": "Twelve monthly rows, January first.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YearInReviewMonth"
+            }
+          },
+          "days": {
+            "description": "Every day with day-precise activity, ascending. Days without any are\nomitted. Values that only name a month or season count toward `months`\nand `totals`, never toward a day.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YearInReviewDay"
+            }
+          },
+          "weekdays": {
+            "description": "Entity-days per weekday, Monday first (seven values).",
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "uint",
+              "minimum": 0
+            }
+          },
+          "longestStreak": {
+            "description": "The longest run of consecutive active days.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/YearInReviewStreak"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "busiestDay": {
+            "description": "The day with the most distinct entities touched (earliest on a tie).",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/YearInReviewBusiestDay"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "byType": {
+            "description": "Per-type breakdown, in schema order; types with no activity are omitted.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YearInReviewTypeStat"
+            }
+          },
+          "completed": {
+            "description": "Everything finished this year, in completion order (at most\n[`crate::year_in_review::COMPLETED_LIMIT`]; `totals.completed` is exact).",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YearInReviewCompletion"
+            }
+          },
+          "topRated": {
+            "description": "The highest-rated entities you engaged with this year. Ratings are only\ncompared on one scale: the most common one among this year's ratings.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YearInReviewRated"
+            }
+          },
+          "ratingAverage": {
+            "description": "The mean rating on that same scale.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/YearInReviewRatingAverage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mostMentioned": {
+            "description": "Entities by distinct daily-note days that mention them.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YearInReviewEntityCount"
+            }
+          },
+          "mostEpisodes": {
+            "description": "Entities by episodes/tracks completed this year.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YearInReviewEntityCount"
+            }
+          },
+          "biggestBinge": {
+            "description": "The most episodes of a single entity completed on one day (two or more).",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/YearInReviewBinge"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "longestJourney": {
+            "description": "Of the entities finished this year with a day-precise start, the one that\ntook the longest from start to finish…",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/YearInReviewJourney"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "quickestFinish": {
+            "description": "…and the one that took the least.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/YearInReviewJourney"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "startedOutcomes": {
+            "description": "How the entities started this year stand now, by canonical status.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CanonicalStatusCounts"
+              }
+            ]
+          },
+          "releaseDecades": {
+            "description": "Engaged entities by the decade of their `planning`-role (release) date,\noldest decade first.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YearInReviewDecade"
+            }
+          },
+          "newReleases": {
+            "description": "Engaged entities whose release date falls in this same year.",
+            "type": "integer",
+            "format": "uint",
+            "minimum": 0
+          },
+          "oldestRelease": {
+            "description": "The engaged entity with the earliest release year.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/YearInReviewRelease"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "topTags": {
+            "description": "The most common tags across engaged entities.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Count"
+            }
+          }
+        },
+        "required": [
+          "generatedAt",
+          "year",
+          "availableYears",
+          "totals",
+          "months",
+          "days",
+          "weekdays",
+          "byType",
+          "completed",
+          "topRated",
+          "mostMentioned",
+          "mostEpisodes",
+          "startedOutcomes",
+          "releaseDecades",
+          "newReleases",
+          "topTags"
+        ]
+      },
+      "YearInReviewTotals": {
+        "type": "object",
+        "properties": {
+          "touched": {
+            "description": "Distinct entities with any activity, daily-note mentions included.",
+            "type": "integer",
+            "format": "uint",
+            "minimum": 0
+          },
+          "completed": {
+            "description": "Distinct entities with a `completed`-role date in the year.",
+            "type": "integer",
+            "format": "uint",
+            "minimum": 0
+          },
+          "started": {
+            "description": "Distinct entities with a `started`-role date in the year.",
+            "type": "integer",
+            "format": "uint",
+            "minimum": 0
+          },
+          "events": {
+            "description": "Distinct entities with an attended `event`-role date in the year (the\ndate has passed and the status is neither planning nor dropped).",
+            "type": "integer",
+            "format": "uint",
+            "minimum": 0
+          },
+          "episodes": {
+            "description": "Episodes/tracks with a completion (`✅`) date in the year.",
+            "type": "integer",
+            "format": "uint",
+            "minimum": 0
+          },
+          "journalDays": {
+            "description": "Distinct daily-note days that link at least one entity.",
+            "type": "integer",
+            "format": "uint",
+            "minimum": 0
+          },
+          "activeDays": {
+            "description": "Distinct days with any day-precise activity.",
+            "type": "integer",
+            "format": "uint",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "touched",
+          "completed",
+          "started",
+          "events",
+          "episodes",
+          "journalDays",
+          "activeDays"
+        ]
+      },
+      "YearInReviewMonth": {
+        "type": "object",
+        "properties": {
+          "completed": {
+            "type": "integer",
+            "format": "uint",
+            "minimum": 0
+          },
+          "started": {
+            "type": "integer",
+            "format": "uint",
+            "minimum": 0
+          },
+          "events": {
+            "type": "integer",
+            "format": "uint",
+            "minimum": 0
+          },
+          "episodes": {
+            "type": "integer",
+            "format": "uint",
+            "minimum": 0
+          },
+          "journal": {
+            "description": "Entity mentions in that month's daily notes (one per entity per day).",
+            "type": "integer",
+            "format": "uint",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "completed",
+          "started",
+          "events",
+          "episodes",
+          "journal"
+        ]
+      },
+      "YearInReviewDay": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "description": "`YYYY-MM-DD`.",
+            "type": "string"
+          },
+          "count": {
+            "description": "Distinct entities touched that day.",
+            "type": "integer",
+            "format": "uint",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "date",
+          "count"
+        ]
+      },
+      "YearInReviewStreak": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "integer",
+            "format": "uint",
+            "minimum": 0
+          },
+          "start": {
+            "type": "string"
+          },
+          "end": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "days",
+          "start",
+          "end"
+        ]
+      },
+      "YearInReviewBusiestDay": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "format": "uint",
+            "minimum": 0
+          },
+          "entities": {
+            "description": "The entities touched that day (at most eight).",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EntitySummary"
+            }
+          }
+        },
+        "required": [
+          "date",
+          "count",
+          "entities"
+        ]
+      },
+      "YearInReviewTypeStat": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "icon": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "touched": {
+            "type": "integer",
+            "format": "uint",
+            "minimum": 0
+          },
+          "completed": {
+            "type": "integer",
+            "format": "uint",
+            "minimum": 0
+          },
+          "started": {
+            "type": "integer",
+            "format": "uint",
+            "minimum": 0
+          },
+          "events": {
+            "type": "integer",
+            "format": "uint",
+            "minimum": 0
+          },
+          "episodes": {
+            "type": "integer",
+            "format": "uint",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "touched",
+          "completed",
+          "started",
+          "events",
+          "episodes"
+        ]
+      },
+      "YearInReviewCompletion": {
+        "type": "object",
+        "properties": {
+          "entity": {
+            "$ref": "#/components/schemas/EntitySummary"
+          },
+          "date": {
+            "description": "The completion date when it is day-precise (`YYYY-MM-DD`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "month": {
+            "description": "The completion month (1–12), when the value names one.",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "uint32",
+            "minimum": 0
+          },
+          "rating": {
+            "description": "The entity's first rating that carries a value.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EntityRating"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "entity"
+        ]
+      },
+      "YearInReviewRated": {
+        "type": "object",
+        "properties": {
+          "entity": {
+            "$ref": "#/components/schemas/EntitySummary"
+          },
+          "rating": {
+            "$ref": "#/components/schemas/EntityRating"
+          }
+        },
+        "required": [
+          "entity",
+          "rating"
+        ]
+      },
+      "YearInReviewRatingAverage": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "format": "double"
+          },
+          "max": {
+            "description": "The shared scale, when the rating fields declare one.",
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double"
+          },
+          "count": {
+            "type": "integer",
+            "format": "uint",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "value",
+          "count"
+        ]
+      },
+      "YearInReviewEntityCount": {
+        "type": "object",
+        "properties": {
+          "entity": {
+            "$ref": "#/components/schemas/EntitySummary"
+          },
+          "count": {
+            "type": "integer",
+            "format": "uint",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "entity",
+          "count"
+        ]
+      },
+      "YearInReviewBinge": {
+        "type": "object",
+        "properties": {
+          "entity": {
+            "$ref": "#/components/schemas/EntitySummary"
+          },
+          "date": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "format": "uint",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "entity",
+          "date",
+          "count"
+        ]
+      },
+      "YearInReviewJourney": {
+        "type": "object",
+        "properties": {
+          "entity": {
+            "$ref": "#/components/schemas/EntitySummary"
+          },
+          "started": {
+            "type": "string"
+          },
+          "completed": {
+            "type": "string"
+          },
+          "days": {
+            "description": "Whole days from start to finish (`0` = finished the day it started).",
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "required": [
+          "entity",
+          "started",
+          "completed",
+          "days"
+        ]
+      },
+      "YearInReviewDecade": {
+        "type": "object",
+        "properties": {
+          "decade": {
+            "description": "The decade's first year (`1990` for the 1990s).",
+            "type": "integer",
+            "format": "int32"
+          },
+          "count": {
+            "type": "integer",
+            "format": "uint",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "decade",
+          "count"
+        ]
+      },
+      "YearInReviewRelease": {
+        "type": "object",
+        "properties": {
+          "entity": {
+            "$ref": "#/components/schemas/EntitySummary"
+          },
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "required": [
+          "entity",
+          "year"
         ]
       },
       "CleanupQuery": {

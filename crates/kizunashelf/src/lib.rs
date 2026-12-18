@@ -86,3 +86,4 @@ pub mod smart_lists;
 pub mod status;
 pub mod types;
 pub mod vfs;
+pub mod year_in_review;

@@ -9,6 +9,7 @@ import type { EntityListResponse } from "./generated/entityListResponse.zod.js";
 import type { ExternalProviderCatalogResponse } from "./generated/externalProviderCatalogResponse.zod.js";
 import type { ExternalSearchResponse } from "./generated/externalSearchResponse.zod.js";
 import type { HomeResponse } from "./generated/homeResponse.zod.js";
+import type { YearInReviewResponse } from "./generated/yearInReviewResponse.zod.js";
 
 export * from "./generated/client.js";
 export * from "./generated/activityResponse.zod.js";
@@ -55,6 +56,8 @@ export * from "./generated/searchExternalSourcesParams.zod.js";
 export * from "./generated/quickAddRequest.zod.js";
 export * from "./generated/updateEntityRequest.zod.js";
 export * from "./generated/statsResponse.zod.js";
+export * from "./generated/getYearInReviewParams.zod.js";
+export * from "./generated/yearInReviewResponse.zod.js";
 export * from "./generated/language.zod.js";
 export * from "./generated/languagesResponse.zod.js";
 export * from "./generated/getTypePresetsParams.zod.js";
@@ -118,6 +121,16 @@ export type TypeConfig = ConfigResponse["types"][number];
 export type AnalyticsActivity = AnalyticsResponse["activity"];
 export type ActivityItem = ActivityResponse["items"][number];
 export type ActivityEntry = ActivityItem["entries"][number];
+// Year in Review parts, by indexed access so they unify with the response's
+// inlined shapes (see the orval note in ARCHITECTURE.md).
+export type YearInReviewTotals = YearInReviewResponse["totals"];
+export type YearInReviewMonth = YearInReviewResponse["months"][number];
+export type YearInReviewDay = YearInReviewResponse["days"][number];
+export type YearInReviewCompletion = YearInReviewResponse["completed"][number];
+export type YearInReviewTypeStat = YearInReviewResponse["byType"][number];
+export type YearInReviewEntityCount = YearInReviewResponse["mostMentioned"][number];
+export type YearInReviewRated = YearInReviewResponse["topRated"][number];
+export type YearInReviewJourney = NonNullable<YearInReviewResponse["longestJourney"]>;
 
 export * from "./generated/setEntityRatingRequest.zod.js";
 

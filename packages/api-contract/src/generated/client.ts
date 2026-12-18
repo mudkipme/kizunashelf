@@ -224,6 +224,10 @@ import type {
   GetVaultChangesParams
 } from './getVaultChangesParams.zod';
 
+import type {
+  GetYearInReviewParams
+} from './getYearInReviewParams.zod';
+
 import {
   HealthResponse
 } from './healthResponse.zod';
@@ -387,6 +391,10 @@ import type {
 import {
   VaultChangesResponse
 } from './vaultChangesResponse.zod';
+
+import {
+  YearInReviewResponse
+} from './yearInReviewResponse.zod';
 
 export const getGetHealthUrl = () => {
 
@@ -942,6 +950,42 @@ export const getAnalytics = async ( options?: RequestInit, fetchFn?: typeof glob
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
   const data = contentType.includes('json') ? AnalyticsResponse.parse(parsedBody) : parsedBody
+  return data
+}
+
+
+
+export const getGetYearInReviewUrl = (params?: GetYearInReviewParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/year-in-review?${stringifiedParams}` : `/api/year-in-review`
+}
+
+export const getYearInReview = async (params?: GetYearInReviewParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<YearInReviewResponse> => {
+
+  const res = await (fetchFn ?? fetch)(getGetYearInReviewUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
+  const data = contentType.includes('json') ? YearInReviewResponse.parse(parsedBody) : parsedBody
   return data
 }
 

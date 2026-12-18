@@ -1,4 +1,4 @@
-use super::analytics::{analytics, cleanup_queues, stats};
+use super::analytics::{analytics, cleanup_queues, stats, year_in_review};
 use super::assets::{
     cancel_asset_job, create_asset_job, download_entity_assets, get_asset_job, ingest_entity_asset,
     list_asset_jobs, plan_asset_downloads, serve_asset, upload_entity_asset,
@@ -49,7 +49,7 @@ use crate::contract::{
     LanguagesResponse, ListDetail, ListsResponse, LogActivityResponse, PathSuggestionsResponse,
     QuickAddResponse, RawConfigResponse, ResolveTypePresetsResponse, SetEntityRatingResponse,
     SettingsConfigResponse, SmartListDetail, SmartListSuggestionsResponse, StatsResponse,
-    TagsResponse, TypePresetsResponse, VaultChangesResponse,
+    TagsResponse, TypePresetsResponse, VaultChangesResponse, YearInReviewResponse,
 };
 use crate::secrets::SecretStore;
 use crate::types::AppConfig;
@@ -218,6 +218,7 @@ fn api_router() -> ApiRouter<AppState> {
         "/api/home" => get(home, "getHome" => HomeResponse [500]);
         "/api/stats" => get(stats, "getStats" => StatsResponse [500]);
         "/api/analytics" => get(analytics, "getAnalytics" => AnalyticsResponse [500]);
+        "/api/year-in-review" => get(year_in_review, "getYearInReview" => YearInReviewResponse [500]);
         "/api/cleanup-queues" => get(cleanup_queues, "getCleanupQueues" => CleanupQueuesResponse [500]);
         "/api/calendar" => get(calendar, "getCalendar" => CalendarResponse [500]);
         "/api/activity" => get(activity, "getActivity" => ActivityResponse [500]);

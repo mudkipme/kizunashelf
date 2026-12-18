@@ -509,3 +509,46 @@ fn unique_relation_target_count(entity_id: &str, relations: &Value) -> usize {
 // ---------------------------------------------------------------------------
 // Asset download
 // ---------------------------------------------------------------------------
+
+#[tokio::test]
+async fn year_in_review_reads_schema_dates_and_daily_notes() {
+    let server = TestServer::new();
+
+    let review = server
+        .ok_json("/api/year-in-review?year=2025&today=2026-12-18")
+        .await;
+    assert_eq!(review["year"], 2025);
+    assert_eq!(review["availableYears"], json!([2025]));
+    assert!(review.get("through").is_none(), "a past year is complete");
+    // Steins;Gate 0 finished on its `completed`-role date; the 2025-04-21 daily note
+    // mentions it and Robotics;Notes, which touches both.
+    assert_eq!(review["totals"]["completed"], 1);
+    assert_eq!(review["totals"]["journalDays"], 1);
+    assert_eq!(review["totals"]["touched"], 2);
+    assert_eq!(review["totals"]["activeDays"], 2);
+    assert_eq!(
+        review["completed"][0]["entity"]["id"],
+        "anime:Steins;Gate 0 (Anime)"
+    );
+    assert_eq!(review["completed"][0]["date"], "2025-04-20");
+    assert_eq!(review["months"][3]["completed"], 1);
+    assert_eq!(review["months"][3]["journal"], 2);
+    // Release stats follow `planning`-role dates of entities you engaged with: a
+    // journal mention alone (Robotics;Notes) doesn't count.
+    assert_eq!(review["newReleases"], 1);
+    assert_eq!(
+        review["releaseDecades"],
+        json!([{ "decade": 2020, "count": 1 }])
+    );
+
+    // Early in the year the review defaults to last year; dates after `today` are
+    // left out, and the in-progress year reports how far it runs.
+    let default_review = server.ok_json("/api/year-in-review?today=2026-02-01").await;
+    assert_eq!(default_review["year"], 2025);
+    let partial = server
+        .ok_json("/api/year-in-review?year=2025&today=2025-04-20")
+        .await;
+    assert_eq!(partial["through"], "2025-04-20");
+    assert_eq!(partial["totals"]["completed"], 1);
+    assert_eq!(partial["totals"]["journalDays"], 0);
+}

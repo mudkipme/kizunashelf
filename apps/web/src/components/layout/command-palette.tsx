@@ -17,6 +17,7 @@ import {
   type LucideIcon,
   RefreshCwIcon,
   SearchIcon,
+  SparklesIcon,
   TablePropertiesIcon,
 } from "lucide-react";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
@@ -145,6 +146,12 @@ export function CommandPalette({
         label: t`Add`,
         icon: FilePlus2Icon,
         run: () => go("/entities/new"),
+      },
+      {
+        id: "action:year-in-review",
+        label: t`Year in Review`,
+        icon: SparklesIcon,
+        run: () => go("/statistics/year-in-review"),
       },
       {
         id: "action:rescan",

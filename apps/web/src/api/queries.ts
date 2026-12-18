@@ -13,6 +13,7 @@ import {
   getStats,
   getTags,
   getUpcoming,
+  getYearInReview,
   type GetActivityParams,
   type GetCalendarParams,
   type GetEntitiesParams,
@@ -83,6 +84,8 @@ export const queryKeys = {
   stats: (params?: GetStatsParams) => ["stats", params ?? {}] as const,
   tags: ["tags"] as const,
   typePresets: (language?: string) => ["typePresets", language ?? "en"] as const,
+  yearInReview: (year: number | undefined, today: string) =>
+    ["yearInReview", year ?? "default", today] as const,
 };
 
 /** A query family: the root segment shared by every key a `queryKeys` entry makes. */
@@ -174,6 +177,18 @@ export function cleanupQueuesQuery() {
   return queryOptions({
     queryKey: queryKeys.cleanupQueues(today),
     queryFn: ({ signal }) => getCleanupQueues({ today }, { signal }, apiFetch),
+  });
+}
+
+// One year of the library, retold. `year` undefined lets the core pick (the year
+// that just ended in Jan/Feb, else the running one). Scoped to the client's local
+// date: nothing after it has happened yet, and the running year grows daily.
+export function yearInReviewQuery(year: number | undefined) {
+  const today = todayLocal();
+  return queryOptions({
+    queryKey: queryKeys.yearInReview(year, today),
+    queryFn: ({ signal }) => getYearInReview({ year, today }, { signal }, apiFetch),
+    placeholderData: keepPreviousData,
   });
 }
 

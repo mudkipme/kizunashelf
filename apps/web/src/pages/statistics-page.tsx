@@ -10,6 +10,7 @@ import { StatTile } from "@/components/analytics/stat-tile";
 import { AppFrame } from "@/components/layout/app-frame";
 import { PageContainer } from "@/components/layout/page-container";
 import { Placeholder } from "@/components/ui/placeholder";
+import { YearInReviewBanner } from "@/components/year-in-review/year-in-review-banner";
 import { fieldLabelAcrossTypes } from "@/lib/type-config";
 
 export function StatisticsPage() {
@@ -45,6 +46,8 @@ export function StatisticsPage() {
             <Trans>Loading…</Trans>
           </Placeholder>
         ) : null}
+
+        <YearInReviewBanner />
 
         {data ? (
           <>
