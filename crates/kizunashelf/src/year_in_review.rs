@@ -35,7 +35,7 @@ use chrono::{Datelike, NaiveDate};
 use std::cmp::{Ordering, Reverse};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
-/// The most completions listed in one review. `totals.completed` stays exact.
+/// The most completions (and attended events) listed in one review. `totals.completed` stays exact.
 pub const COMPLETED_LIMIT: usize = 1000;
 /// Length of the ranked lists (top rated, most mentioned, most episodes).
 const RANKED_LIMIT: usize = 10;
@@ -479,12 +479,15 @@ fn first_rating(entity: &EntitySummary) -> Option<&EntityRating> {
     entity.ratings.iter().find(|rating| rating.value.is_some())
 }
 
+/// Everything finished this year, plus the events attended: having been there is
+/// how an event gets finished, and its type may have no `completed`-role date.
 fn completions(library: &Library, activities: &[&Activity]) -> Vec<YearInReviewCompletion> {
-    // An entity finished twice in a year is listed once, at its last finish.
+    // An entity finished twice in a year is listed once, at its last finish; its
+    // event date only stands in when it has no finish.
     let mut latest: HashMap<usize, &Activity> = HashMap::new();
     for activity in activities
         .iter()
-        .filter(|activity| activity.kind == Kind::Completed)
+        .filter(|activity| matches!(activity.kind, Kind::Completed | Kind::Event))
     {
         latest
             .entry(activity.record)
@@ -512,6 +515,7 @@ fn completions(library: &Library, activities: &[&Activity]) -> Vec<YearInReviewC
             let entity = &library.records[activity.record].summary;
             YearInReviewCompletion {
                 entity: entity.clone(),
+                attended: activity.kind == Kind::Event,
                 date: activity.date.map(format_day),
                 month: activity.month,
                 rating: first_rating(entity).cloned(),
@@ -520,8 +524,12 @@ fn completions(library: &Library, activities: &[&Activity]) -> Vec<YearInReviewC
         .collect()
 }
 
-fn completion_key(activity: &Activity) -> (Option<u32>, Option<NaiveDate>) {
-    (activity.month, activity.date)
+fn completion_key(activity: &Activity) -> (bool, Option<u32>, Option<NaiveDate>) {
+    (
+        activity.kind == Kind::Completed,
+        activity.month,
+        activity.date,
+    )
 }
 
 /// The top-rated engaged entities and their mean rating. Scores are never

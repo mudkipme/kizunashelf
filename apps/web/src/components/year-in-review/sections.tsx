@@ -314,7 +314,8 @@ export function CompletedShelf({ review }: { review: YearInReviewResponse }) {
   const formatMonth = useDateFormat({ month: "short" });
   const formatDay = useIsoDateFormat();
   const [expanded, setExpanded] = useState(false);
-  const total = review.totals.completed;
+  // Finishes and attended events alike, so not `totals.completed`.
+  const total = review.completed.length;
   const groups = useMemo(() => {
     const visible = expanded ? review.completed : review.completed.slice(0, SHELF_PREVIEW);
     const byMonth = new Map<number, YearInReviewCompletion[]>();
@@ -371,7 +372,7 @@ export function CompletedShelf({ review }: { review: YearInReviewResponse }) {
             </Fragment>
           ))}
         </div>
-        {!expanded && review.completed.length > SHELF_PREVIEW ? (
+        {!expanded && total > SHELF_PREVIEW ? (
           <Button
             variant="outline"
             size="sm"

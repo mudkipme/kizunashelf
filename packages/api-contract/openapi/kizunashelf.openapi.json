@@ -6563,7 +6563,7 @@
             }
           },
           "completed": {
-            "description": "Everything finished this year, in completion order (at most\n[`crate::year_in_review::COMPLETED_LIMIT`]; `totals.completed` is exact).",
+            "description": "Everything finished or attended this year, in date order (at most\n[`crate::year_in_review::COMPLETED_LIMIT`]). `totals.completed` counts\nonly the finishes, and is exact.",
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/YearInReviewCompletion"
@@ -6909,15 +6909,19 @@
           "entity": {
             "$ref": "#/components/schemas/EntitySummary"
           },
+          "attended": {
+            "description": "Whether this is an event attended this year, dated by its `event`-role\ndate, rather than a finish. An entity with both is listed as a finish.",
+            "type": "boolean"
+          },
           "date": {
-            "description": "The completion date when it is day-precise (`YYYY-MM-DD`).",
+            "description": "The completion (or event) date when it is day-precise (`YYYY-MM-DD`).",
             "type": [
               "string",
               "null"
             ]
           },
           "month": {
-            "description": "The completion month (1–12), when the value names one.",
+            "description": "The completion (or event) month (1–12), when the value names one.",
             "type": [
               "integer",
               "null"
@@ -6938,7 +6942,8 @@
           }
         },
         "required": [
-          "entity"
+          "entity",
+          "attended"
         ]
       },
       "YearInReviewRated": {

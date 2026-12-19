@@ -345,15 +345,16 @@ export const YearInReviewResponse = zod.object({
 }).describe('A schema-derived rating, without rounding or inferred scale.')).default(yearInReviewResponseCompletedItemEntityRatingsDefault).describe('Every configured rating field, including unrated fields, in schema order.'),
   "relationCount": zod.int().min(yearInReviewResponseCompletedItemEntityRelationCountMin)
 }),
-  "date": zod.string().nullish().describe('The completion date when it is day-precise (`YYYY-MM-DD`).'),
-  "month": zod.int().min(yearInReviewResponseCompletedItemMonthMin).nullish().describe('The completion month (1–12), when the value names one.'),
+  "attended": zod.boolean().describe('Whether this is an event attended this year, dated by its `event`-role\ndate, rather than a finish. An entity with both is listed as a finish.'),
+  "date": zod.string().nullish().describe('The completion (or event) date when it is day-precise (`YYYY-MM-DD`).'),
+  "month": zod.int().min(yearInReviewResponseCompletedItemMonthMin).nullish().describe('The completion (or event) month (1–12), when the value names one.'),
   "rating": zod.union([zod.object({
   "field": zod.string(),
   "label": zod.string(),
   "value": zod.number().nullish(),
   "max": zod.number().nullish()
 }).describe('A schema-derived rating, without rounding or inferred scale.'),zod.null()]).optional().describe('The entity\'s first rating that carries a value.')
-})).describe('Everything finished this year, in completion order (at most\n[`crate::year_in_review::COMPLETED_LIMIT`]; `totals.completed` is exact).'),
+})).describe('Everything finished or attended this year, in date order (at most\n[`crate::year_in_review::COMPLETED_LIMIT`]). `totals.completed` counts\nonly the finishes, and is exact.'),
   "topRated": zod.array(zod.object({
   "entity": zod.object({
   "id": zod.string(),

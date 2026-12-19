@@ -18,7 +18,7 @@ msgid "(daily-notes default)"
 msgstr "（每日笔记默认值）"
 
 #. placeholder {0}: totalsByMonth[peak]
-#: src/components/year-in-review/review-story.tsx:260
+#: src/components/year-in-review/review-story.tsx:262
 msgid "{0, plural, one {{peakCount} moment on your shelf in a single month.} other {{peakCount} moments on your shelf in a single month.}}"
 msgstr "{0, plural, other {一个月内共有 {peakCount} 条记录。}}"
 
@@ -60,7 +60,7 @@ msgid "{0, plural, one {# episode in a day} other {# episodes in a day}}"
 msgstr "{0, plural, other {一天 # 集}}"
 
 #. placeholder {0}: binge.count
-#: src/components/year-in-review/review-story.tsx:300
+#: src/components/year-in-review/review-story.tsx:302
 msgid "{0, plural, one {# episode on {bingeDate}} other {# episodes on {bingeDate}}}"
 msgstr "{0, plural, other {{bingeDate} 看了 # 集}}"
 
@@ -220,7 +220,7 @@ msgid "{0, plural, one {Imported # episode.} other {Imported # episodes.}}"
 msgstr "{0, plural, other {已导入 # 集。}}"
 
 #. placeholder {0}: review.completed.length
-#: src/components/year-in-review/sections.tsx:381
+#: src/components/year-in-review/sections.tsx:382
 msgid "{0, plural, one {Show all # entry} other {Show all # entries}}"
 msgstr "{0, plural, other {显示全部 # 个条目}}"
 
@@ -230,7 +230,7 @@ msgid "{0, plural, one {thing} other {things}}"
 msgstr "{0, plural, other {个条目}}"
 
 #. placeholder {0}: totals.journalDays
-#: src/components/year-in-review/review-story.tsx:446
+#: src/components/year-in-review/review-story.tsx:448
 msgid "{0, plural, one {Your journal mentioned something on {journalDays} day this year.} other {Your journal mentioned something on {journalDays} days this year.}}"
 msgstr "{0, plural, other {今年有 {journalDays} 天的日记提到了条目。}}"
 
@@ -314,16 +314,16 @@ msgstr "{configuredProviderCount, plural, other {# 个数据源}}"
 msgid "{count} new"
 msgstr "{count} 部新作"
 
-#: src/components/year-in-review/review-story.tsx:522
-#: src/components/year-in-review/sections.tsx:528
+#: src/components/year-in-review/review-story.tsx:524
+#: src/components/year-in-review/sections.tsx:529
 msgid "{decade}s"
 msgstr "{decade} 年代"
 
-#: src/components/year-in-review/sections.tsx:474
+#: src/components/year-in-review/sections.tsx:475
 msgid "{episodes} episodes"
 msgstr "{episodes} 集"
 
-#: src/components/year-in-review/sections.tsx:475
+#: src/components/year-in-review/sections.tsx:476
 msgid "{events} events"
 msgstr "{events} 场活动"
 
@@ -331,7 +331,7 @@ msgstr "{events} 场活动"
 msgid "{failedCovers, plural, one {Added, but # cover couldn't be downloaded (URL kept).} other {Added, but # covers couldn't be downloaded (URL kept).}}"
 msgstr "{failedCovers, plural, other {已添加，但有 # 张封面无法下载（已保留 URL）。}}"
 
-#: src/components/year-in-review/sections.tsx:472
+#: src/components/year-in-review/sections.tsx:473
 msgid "{finished} finished"
 msgstr "完成 {finished} 个"
 
@@ -353,7 +353,7 @@ msgstr "{monthLabel}：{0}"
 msgid "{monthLabel}: {0} — open in calendar"
 msgstr "{monthLabel}：{0} — 在日历中打开"
 
-#: src/components/year-in-review/sections.tsx:424
+#: src/components/year-in-review/sections.tsx:425
 msgid "{name}: {count}"
 msgstr "{name}：{count}"
 
@@ -369,7 +369,7 @@ msgstr "{ratedCount, plural, other {# 个已评分条目，平均 {averageValue}
 msgid "{start} – {end}"
 msgstr "{start} – {end}"
 
-#: src/components/year-in-review/review-story.tsx:490
+#: src/components/year-in-review/review-story.tsx:492
 msgid "{start} → {end}"
 msgstr "{start} → {end}"
 
@@ -377,15 +377,15 @@ msgstr "{start} → {end}"
 msgid "{start}–{end} of {total}"
 msgstr "共 {total} 项，第 {start}–{end} 项"
 
-#: src/components/year-in-review/sections.tsx:505
+#: src/components/year-in-review/sections.tsx:506
 msgid "{started, plural, one {The # entry you started this year, today} other {The # entries you started this year, today}}"
 msgstr "{started, plural, other {今年开始的 # 个条目，现在的状态}}"
 
-#: src/components/year-in-review/sections.tsx:473
+#: src/components/year-in-review/sections.tsx:474
 msgid "{started} started"
 msgstr "开始 {started} 个"
 
-#: src/components/year-in-review/sections.tsx:363
+#: src/components/year-in-review/sections.tsx:364
 msgid "{title} — {date}"
 msgstr "{title} — {date}"
 
@@ -393,7 +393,7 @@ msgstr "{title} — {date}"
 msgid "{toCreate, plural, one {Import # item} other {Import # items}}"
 msgstr "{toCreate, plural, other {导入 # 项}}"
 
-#: src/components/year-in-review/sections.tsx:334
+#: src/components/year-in-review/sections.tsx:335
 msgid "{total, plural, one {# entry finished, in order} other {# entries finished, in order}}"
 msgstr "{total, plural, other {按完成顺序排列的 # 个条目}}"
 
@@ -484,7 +484,7 @@ msgstr "同名列表已存在，或文件已在磁盘上被修改。"
 msgid "A type with the same name already exists, so {assignedIds} was used instead. You can rename it after adding."
 msgstr "已存在同名类型，因此改用了 {assignedIds}。添加后可重命名。"
 
-#: src/components/year-in-review/sections.tsx:464
+#: src/components/year-in-review/sections.tsx:465
 msgid "Across your shelf"
 msgstr "书架全览"
 
@@ -494,7 +494,7 @@ msgstr "书架全览"
 msgid "Actions"
 msgstr "操作"
 
-#: src/components/year-in-review/review-story.tsx:575
+#: src/components/year-in-review/review-story.tsx:577
 msgid "active days"
 msgstr "活跃天数"
 
@@ -781,7 +781,7 @@ msgstr "资源：{0}"
 msgid "Back"
 msgstr "返回"
 
-#: src/components/year-in-review/sections.tsx:498
+#: src/components/year-in-review/sections.tsx:499
 msgid "Back on the list"
 msgstr "重回清单"
 
@@ -793,7 +793,7 @@ msgstr "返回首页"
 msgid "Basics"
 msgstr "基础信息"
 
-#: src/components/year-in-review/review-story.tsx:291
+#: src/components/year-in-review/review-story.tsx:293
 #: src/components/year-in-review/sections.tsx:126
 msgid "Biggest binge"
 msgstr "最疯狂的连看"
@@ -941,7 +941,7 @@ msgid "Clear rating"
 msgstr "清除评分"
 
 #: src/components/ui/dialog.tsx:64
-#: src/components/year-in-review/review-story.tsx:826
+#: src/components/year-in-review/review-story.tsx:828
 msgid "Close"
 msgstr "关闭"
 
@@ -1043,7 +1043,7 @@ msgid "Copy file path"
 msgstr "复制文件路径"
 
 #: src/components/year-in-review/review-hero.tsx:240
-#: src/components/year-in-review/review-story.tsx:618
+#: src/components/year-in-review/review-story.tsx:620
 msgid "Copy summary"
 msgstr "复制总结"
 
@@ -1185,11 +1185,11 @@ msgstr "日复一日，从不缺席。"
 msgid "days"
 msgstr "天"
 
-#: src/components/year-in-review/review-story.tsx:487
+#: src/components/year-in-review/review-story.tsx:489
 msgid "days from start to finish"
 msgstr "天，从开始到完成"
 
-#: src/components/year-in-review/review-story.tsx:334
+#: src/components/year-in-review/review-story.tsx:336
 msgid "days in a row"
 msgstr "天连续不断"
 
@@ -1308,7 +1308,7 @@ msgstr "拖入图片或从设备选择"
 
 #: src/components/import/import-labels.ts:35
 #: src/components/settings/settings-field-form.tsx:307
-#: src/components/year-in-review/sections.tsx:497
+#: src/components/year-in-review/sections.tsx:498
 msgid "Dropped"
 msgstr "弃坑"
 
@@ -1439,7 +1439,7 @@ msgstr "枚举选项"
 msgid "Episode"
 msgstr "剧集"
 
-#: src/components/year-in-review/review-story.tsx:572
+#: src/components/year-in-review/review-story.tsx:574
 msgid "episodes"
 msgstr "集"
 
@@ -1449,7 +1449,7 @@ msgstr "集"
 msgid "Episodes"
 msgstr "剧集"
 
-#: src/components/year-in-review/review-story.tsx:281
+#: src/components/year-in-review/review-story.tsx:283
 msgid "Episodes watched"
 msgstr "看过的集数"
 
@@ -1466,7 +1466,7 @@ msgstr "事件"
 msgid "Event date"
 msgstr "活动日期"
 
-#: src/components/year-in-review/review-story.tsx:573
+#: src/components/year-in-review/review-story.tsx:575
 msgid "events"
 msgstr "活动"
 
@@ -1598,12 +1598,12 @@ msgid "Finish saving"
 msgstr "完成保存"
 
 #: src/components/year-in-review/review-hero.tsx:199
-#: src/components/year-in-review/review-story.tsx:570
+#: src/components/year-in-review/review-story.tsx:572
 msgid "finished"
 msgstr "完成"
 
 #: src/components/year-in-review/parts.tsx:22
-#: src/components/year-in-review/sections.tsx:494
+#: src/components/year-in-review/sections.tsx:495
 msgid "Finished"
 msgstr "完成"
 
@@ -1619,7 +1619,7 @@ msgstr ""
 msgid "Fresh off the press"
 msgstr "新鲜出炉"
 
-#: src/components/year-in-review/review-story.tsx:337
+#: src/components/year-in-review/review-story.tsx:339
 msgid "From {start} to {end}."
 msgstr "从 {start} 到 {end}。"
 
@@ -1877,7 +1877,7 @@ msgstr "不晚于"
 msgid "is yes"
 msgstr "为是"
 
-#: src/components/year-in-review/review-story.tsx:213
+#: src/components/year-in-review/review-story.tsx:215
 msgid "It started with <0/>."
 msgstr "一切从<0/>开始。"
 
@@ -1902,7 +1902,7 @@ msgstr "项目 <0>（{totalItems}）</0>"
 msgid "Japanese"
 msgstr "日语"
 
-#: src/components/year-in-review/review-story.tsx:574
+#: src/components/year-in-review/review-story.tsx:576
 msgid "journal days"
 msgstr "日记天数"
 
@@ -2203,7 +2203,7 @@ msgstr "个月"
 msgid "more"
 msgstr "展开"
 
-#: src/components/year-in-review/sections.tsx:413
+#: src/components/year-in-review/sections.tsx:414
 msgid "Most active on {favorite}"
 msgstr "{favorite}最活跃"
 
@@ -2569,7 +2569,7 @@ msgstr "早于过去"
 msgid "Oldest discovery"
 msgstr "最古老的发现"
 
-#: src/components/year-in-review/review-story.tsx:534
+#: src/components/year-in-review/review-story.tsx:536
 msgid "Oldest of all: <0/> ({oldestYear})."
 msgstr "最古老的是<0/>（{oldestYear} 年）。"
 
@@ -2587,7 +2587,7 @@ msgstr "开"
 msgid "on {date}"
 msgstr "于 {date}"
 
-#: src/components/year-in-review/review-story.tsx:425
+#: src/components/year-in-review/review-story.tsx:427
 #: src/components/year-in-review/sections.tsx:173
 msgid "On your mind"
 msgstr "念念不忘"
@@ -2690,13 +2690,13 @@ msgstr "路径"
 msgid "Paths"
 msgstr "路径"
 
-#: src/components/year-in-review/review-story.tsx:814
+#: src/components/year-in-review/review-story.tsx:816
 msgid "Pause"
 msgstr "暂停"
 
 #: src/components/import/import-labels.ts:33
 #: src/components/settings/settings-field-form.tsx:305
-#: src/components/year-in-review/sections.tsx:496
+#: src/components/year-in-review/sections.tsx:497
 msgid "Paused"
 msgstr "暂停"
 
@@ -2966,7 +2966,7 @@ msgstr "正在重命名…"
 msgid "replaces existing section"
 msgstr "替换现有板块"
 
-#: src/components/year-in-review/review-story.tsx:614
+#: src/components/year-in-review/review-story.tsx:616
 msgid "Replay"
 msgstr "重播"
 
@@ -2994,7 +2994,7 @@ msgstr ""
 msgid "Results"
 msgstr ""
 
-#: src/components/year-in-review/review-story.tsx:814
+#: src/components/year-in-review/review-story.tsx:816
 msgid "Resume"
 msgstr "继续"
 
@@ -3217,7 +3217,7 @@ msgstr "查看全部结果"
 msgid "See all results for “{query}”"
 msgstr "查看“{query}”的全部结果"
 
-#: src/components/year-in-review/review-story.tsx:621
+#: src/components/year-in-review/review-story.tsx:623
 msgid "See the full review"
 msgstr "查看完整回顾"
 
@@ -3332,7 +3332,7 @@ msgstr "此文件的部分语法不受支持，将被忽略:"
 msgid "Something went wrong"
 msgstr "出了点问题"
 
-#: src/components/year-in-review/sections.tsx:350
+#: src/components/year-in-review/sections.tsx:351
 msgid "Sometime in {year}"
 msgstr "{year} 年某时"
 
@@ -3368,7 +3368,7 @@ msgstr "重新开始"
 msgid "Start your library"
 msgstr "开始建立你的库"
 
-#: src/components/year-in-review/review-story.tsx:571
+#: src/components/year-in-review/review-story.tsx:573
 msgid "started"
 msgstr "开始"
 
@@ -3415,7 +3415,7 @@ msgstr "状态不匹配"
 msgid "Status, score & dates"
 msgstr "状态、评分和日期"
 
-#: src/components/year-in-review/sections.tsx:495
+#: src/components/year-in-review/sections.tsx:496
 msgid "Still going"
 msgstr "进行中"
 
@@ -3537,7 +3537,7 @@ msgstr "文件将在浏览器中读取。在您检查导入计划之前，不会
 msgid "The import failed."
 msgstr "导入失败。"
 
-#: src/components/year-in-review/review-story.tsx:470
+#: src/components/year-in-review/review-story.tsx:472
 #: src/components/year-in-review/sections.tsx:149
 msgid "The long way round"
 msgstr "漫漫长路"
@@ -3550,7 +3550,7 @@ msgstr "页面遇到意外错误。你可以重试，或重新加载应用。"
 msgid "The schema draft changed. Close this dialog and duplicate the type again."
 msgstr "架构草稿已更改。请关闭此对话框，然后重新复制该类型。"
 
-#: src/components/year-in-review/sections.tsx:332
+#: src/components/year-in-review/sections.tsx:333
 msgid "The shelf"
 msgstr "年度书架"
 
@@ -3631,8 +3631,8 @@ msgstr "本周"
 msgid "This year you spent time with"
 msgstr "今年陪伴你的有"
 
-#: src/components/year-in-review/review-story.tsx:511
-#: src/components/year-in-review/sections.tsx:522
+#: src/components/year-in-review/review-story.tsx:513
+#: src/components/year-in-review/sections.tsx:523
 msgid "Through the decades"
 msgstr "穿越年代"
 
@@ -3869,11 +3869,11 @@ msgstr "你想追踪什么？"
 msgid "When on, checking an episode or the Log button writes a line to the daily note. The title is auto-linked as a wikilink — just add your tag to the line format."
 msgstr "开启后，勾选剧集或点击「记录」按钮会在每日笔记中写入一行。标题会自动以 wikilink 形式关联 — 只需在行格式中添加你的标签。"
 
-#: src/components/year-in-review/sections.tsx:523
+#: src/components/year-in-review/sections.tsx:524
 msgid "When the things you spent time with were released"
 msgstr "陪伴你的作品的发行年代"
 
-#: src/components/year-in-review/sections.tsx:503
+#: src/components/year-in-review/sections.tsx:504
 msgid "Where things stand"
 msgstr "现在的进度"
 
@@ -3899,7 +3899,7 @@ msgstr "年份"
 #: src/components/layout/command-palette.tsx:152
 #: src/components/year-in-review/review-hero.tsx:128
 #: src/components/year-in-review/review-story.tsx:128
-#: src/components/year-in-review/review-story.tsx:591
+#: src/components/year-in-review/review-story.tsx:593
 #: src/components/year-in-review/year-in-review-banner.tsx:34
 msgid "Year in Review"
 msgstr "年度回顾"
@@ -3945,7 +3945,7 @@ msgstr "你仍可以打开库中已有的条目。"
 msgid "You finish what you start — and you started a lot."
 msgstr "有始有终——而且开始了很多。"
 
-#: src/components/year-in-review/review-story.tsx:199
+#: src/components/year-in-review/review-story.tsx:201
 msgid "You finished"
 msgstr "你完成了"
 
@@ -3970,16 +3970,16 @@ msgid "You spent the year in the archives, digging up classics."
 msgstr "这一年你沉浸在过去，发掘经典。"
 
 #. placeholder {0}: mentioned.count
-#: src/components/year-in-review/review-story.tsx:435
+#: src/components/year-in-review/review-story.tsx:437
 msgid "You wrote about <0/> on {0, plural, one {# day} other {# days}}."
 msgstr "你在{0, plural, other {# 天}}里写到了<0/>。"
 
-#: src/components/year-in-review/review-story.tsx:553
+#: src/components/year-in-review/review-story.tsx:555
 #: src/pages/year-in-review-page.tsx:190
 msgid "Your {year} in one word"
 msgstr "用一个词概括你的 {year} 年"
 
-#: src/components/year-in-review/review-story.tsx:763
+#: src/components/year-in-review/review-story.tsx:765
 msgid "Your {year} in review"
 msgstr "你的 {year} 年度回顾"
 
@@ -3987,7 +3987,7 @@ msgstr "你的 {year} 年度回顾"
 msgid "Your {year}, retold"
 msgstr "重温你的 {year} 年"
 
-#: src/components/year-in-review/review-story.tsx:238
+#: src/components/year-in-review/review-story.tsx:240
 msgid "Your busiest month"
 msgstr "最忙的月份"
 
@@ -3995,11 +3995,11 @@ msgstr "最忙的月份"
 msgid "Your edits can be combined with the latest version."
 msgstr "你的编辑可以与最新版本合并。"
 
-#: src/components/year-in-review/review-story.tsx:343
+#: src/components/year-in-review/review-story.tsx:345
 msgid "Your favourite day of the week: {weekday}."
 msgstr "你最喜欢的一天：{weekday}。"
 
-#: src/components/year-in-review/review-story.tsx:360
+#: src/components/year-in-review/review-story.tsx:362
 #: src/components/year-in-review/sections.tsx:221
 msgid "Your highest rated"
 msgstr "评分最高"
@@ -4008,15 +4008,15 @@ msgstr "评分最高"
 msgid "Your journal kept pace with everything you watched, read and played."
 msgstr "你看过、读过、玩过的一切，日记都一一记下。"
 
-#: src/components/year-in-review/review-story.tsx:328
+#: src/components/year-in-review/review-story.tsx:330
 msgid "Your longest streak"
 msgstr "最长连续记录"
 
-#: src/components/year-in-review/sections.tsx:412
+#: src/components/year-in-review/sections.tsx:413
 msgid "Your weekly rhythm"
 msgstr "每周节奏"
 
-#: src/components/year-in-review/sections.tsx:540
+#: src/components/year-in-review/sections.tsx:541
 msgid "Your year in tags"
 msgstr "标签里的一年"
 

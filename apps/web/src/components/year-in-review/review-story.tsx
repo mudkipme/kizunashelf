@@ -187,8 +187,10 @@ function useSlides(
     });
 
     if (totals.completed > 0) {
-      const wall = review.completed.slice(0, 18);
-      const firstEntity = review.completed[0]?.entity;
+      // Finishes only, to match the count; attended events have their own total.
+      const finished = review.completed.filter((item) => !item.attended);
+      const wall = finished.slice(0, 18);
+      const firstEntity = finished[0]?.entity;
       slides.push({
         id: "completed",
         tone: ["#143d8f", "#081226"],

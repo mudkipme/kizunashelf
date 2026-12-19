@@ -18,7 +18,7 @@ msgid "(daily-notes default)"
 msgstr "（デイリーノートのデフォルト）"
 
 #. placeholder {0}: totalsByMonth[peak]
-#: src/components/year-in-review/review-story.tsx:260
+#: src/components/year-in-review/review-story.tsx:262
 msgid "{0, plural, one {{peakCount} moment on your shelf in a single month.} other {{peakCount} moments on your shelf in a single month.}}"
 msgstr "{0, plural, other {ひと月で{peakCount}件の記録。}}"
 
@@ -60,7 +60,7 @@ msgid "{0, plural, one {# episode in a day} other {# episodes in a day}}"
 msgstr "{0, plural, other {1日で#話}}"
 
 #. placeholder {0}: binge.count
-#: src/components/year-in-review/review-story.tsx:300
+#: src/components/year-in-review/review-story.tsx:302
 msgid "{0, plural, one {# episode on {bingeDate}} other {# episodes on {bingeDate}}}"
 msgstr "{0, plural, other {{bingeDate}に#話}}"
 
@@ -220,7 +220,7 @@ msgid "{0, plural, one {Imported # episode.} other {Imported # episodes.}}"
 msgstr "{0, plural, other {# 話のエピソードをインポートしました。}}"
 
 #. placeholder {0}: review.completed.length
-#: src/components/year-in-review/sections.tsx:381
+#: src/components/year-in-review/sections.tsx:382
 msgid "{0, plural, one {Show all # entry} other {Show all # entries}}"
 msgstr "{0, plural, other {全#件を表示}}"
 
@@ -230,7 +230,7 @@ msgid "{0, plural, one {thing} other {things}}"
 msgstr "{0, plural, other {件のアイテム}}"
 
 #. placeholder {0}: totals.journalDays
-#: src/components/year-in-review/review-story.tsx:446
+#: src/components/year-in-review/review-story.tsx:448
 msgid "{0, plural, one {Your journal mentioned something on {journalDays} day this year.} other {Your journal mentioned something on {journalDays} days this year.}}"
 msgstr "{0, plural, other {今年、日記でアイテムに触れた日は{journalDays}日。}}"
 
@@ -314,16 +314,16 @@ msgstr "{configuredProviderCount, plural, other {# 件のプロバイダー}}"
 msgid "{count} new"
 msgstr "新作{count}件"
 
-#: src/components/year-in-review/review-story.tsx:522
-#: src/components/year-in-review/sections.tsx:528
+#: src/components/year-in-review/review-story.tsx:524
+#: src/components/year-in-review/sections.tsx:529
 msgid "{decade}s"
 msgstr "{decade}年代"
 
-#: src/components/year-in-review/sections.tsx:474
+#: src/components/year-in-review/sections.tsx:475
 msgid "{episodes} episodes"
 msgstr "{episodes}話"
 
-#: src/components/year-in-review/sections.tsx:475
+#: src/components/year-in-review/sections.tsx:476
 msgid "{events} events"
 msgstr "イベント{events}件"
 
@@ -331,7 +331,7 @@ msgstr "イベント{events}件"
 msgid "{failedCovers, plural, one {Added, but # cover couldn't be downloaded (URL kept).} other {Added, but # covers couldn't be downloaded (URL kept).}}"
 msgstr "{failedCovers, plural, other {追加しました。ただし # 件のカバー画像をダウンロードできませんでした（URL は保持）。}}"
 
-#: src/components/year-in-review/sections.tsx:472
+#: src/components/year-in-review/sections.tsx:473
 msgid "{finished} finished"
 msgstr "完了{finished}件"
 
@@ -353,7 +353,7 @@ msgstr "{monthLabel}: {0}"
 msgid "{monthLabel}: {0} — open in calendar"
 msgstr "{monthLabel}: {0} — カレンダーで開く"
 
-#: src/components/year-in-review/sections.tsx:424
+#: src/components/year-in-review/sections.tsx:425
 msgid "{name}: {count}"
 msgstr "{name}：{count}"
 
@@ -369,7 +369,7 @@ msgstr "{ratedCount, plural, other {評価済み#件の平均 {averageValue}}}"
 msgid "{start} – {end}"
 msgstr "{start} – {end}"
 
-#: src/components/year-in-review/review-story.tsx:490
+#: src/components/year-in-review/review-story.tsx:492
 msgid "{start} → {end}"
 msgstr "{start} → {end}"
 
@@ -377,15 +377,15 @@ msgstr "{start} → {end}"
 msgid "{start}–{end} of {total}"
 msgstr "{total} 件中 {start}–{end} 件"
 
-#: src/components/year-in-review/sections.tsx:505
+#: src/components/year-in-review/sections.tsx:506
 msgid "{started, plural, one {The # entry you started this year, today} other {The # entries you started this year, today}}"
 msgstr "{started, plural, other {今年始めた#件の現在}}"
 
-#: src/components/year-in-review/sections.tsx:473
+#: src/components/year-in-review/sections.tsx:474
 msgid "{started} started"
 msgstr "開始{started}件"
 
-#: src/components/year-in-review/sections.tsx:363
+#: src/components/year-in-review/sections.tsx:364
 msgid "{title} — {date}"
 msgstr "{title} — {date}"
 
@@ -393,7 +393,7 @@ msgstr "{title} — {date}"
 msgid "{toCreate, plural, one {Import # item} other {Import # items}}"
 msgstr "{toCreate, plural, other {# 件のアイテムをインポート}}"
 
-#: src/components/year-in-review/sections.tsx:334
+#: src/components/year-in-review/sections.tsx:335
 msgid "{total, plural, one {# entry finished, in order} other {# entries finished, in order}}"
 msgstr "{total, plural, other {完了した#件を順番に}}"
 
@@ -484,7 +484,7 @@ msgstr "同名のリストが既に存在するか、ファイルがディスク
 msgid "A type with the same name already exists, so {assignedIds} was used instead. You can rename it after adding."
 msgstr "同名のタイプがすでに存在するため、代わりに {assignedIds} を使用しました。追加後に名前を変更できます。"
 
-#: src/components/year-in-review/sections.tsx:464
+#: src/components/year-in-review/sections.tsx:465
 msgid "Across your shelf"
 msgstr "棚全体で"
 
@@ -494,7 +494,7 @@ msgstr "棚全体で"
 msgid "Actions"
 msgstr "操作"
 
-#: src/components/year-in-review/review-story.tsx:575
+#: src/components/year-in-review/review-story.tsx:577
 msgid "active days"
 msgstr "アクティブな日"
 
@@ -781,7 +781,7 @@ msgstr "アセット: {0}"
 msgid "Back"
 msgstr "戻る"
 
-#: src/components/year-in-review/sections.tsx:498
+#: src/components/year-in-review/sections.tsx:499
 msgid "Back on the list"
 msgstr "リストに戻した"
 
@@ -793,7 +793,7 @@ msgstr "ホームに戻る"
 msgid "Basics"
 msgstr "基本"
 
-#: src/components/year-in-review/review-story.tsx:291
+#: src/components/year-in-review/review-story.tsx:293
 #: src/components/year-in-review/sections.tsx:126
 msgid "Biggest binge"
 msgstr "最大の一気見"
@@ -941,7 +941,7 @@ msgid "Clear rating"
 msgstr "評価をクリア"
 
 #: src/components/ui/dialog.tsx:64
-#: src/components/year-in-review/review-story.tsx:826
+#: src/components/year-in-review/review-story.tsx:828
 msgid "Close"
 msgstr "閉じる"
 
@@ -1043,7 +1043,7 @@ msgid "Copy file path"
 msgstr "ファイルパスをコピー"
 
 #: src/components/year-in-review/review-hero.tsx:240
-#: src/components/year-in-review/review-story.tsx:618
+#: src/components/year-in-review/review-story.tsx:620
 msgid "Copy summary"
 msgstr "サマリーをコピー"
 
@@ -1185,11 +1185,11 @@ msgstr "毎日欠かさず、向き合い続けた。"
 msgid "days"
 msgstr "日"
 
-#: src/components/year-in-review/review-story.tsx:487
+#: src/components/year-in-review/review-story.tsx:489
 msgid "days from start to finish"
 msgstr "日（開始から完了まで）"
 
-#: src/components/year-in-review/review-story.tsx:334
+#: src/components/year-in-review/review-story.tsx:336
 msgid "days in a row"
 msgstr "日連続"
 
@@ -1308,7 +1308,7 @@ msgstr "画像をドロップするか、デバイスから選択"
 
 #: src/components/import/import-labels.ts:35
 #: src/components/settings/settings-field-form.tsx:307
-#: src/components/year-in-review/sections.tsx:497
+#: src/components/year-in-review/sections.tsx:498
 msgid "Dropped"
 msgstr "中止"
 
@@ -1439,7 +1439,7 @@ msgstr "列挙オプション"
 msgid "Episode"
 msgstr "エピソード"
 
-#: src/components/year-in-review/review-story.tsx:572
+#: src/components/year-in-review/review-story.tsx:574
 msgid "episodes"
 msgstr "エピソード"
 
@@ -1449,7 +1449,7 @@ msgstr "エピソード"
 msgid "Episodes"
 msgstr "エピソード"
 
-#: src/components/year-in-review/review-story.tsx:281
+#: src/components/year-in-review/review-story.tsx:283
 msgid "Episodes watched"
 msgstr "視聴したエピソード"
 
@@ -1466,7 +1466,7 @@ msgstr "イベント"
 msgid "Event date"
 msgstr "イベント日"
 
-#: src/components/year-in-review/review-story.tsx:573
+#: src/components/year-in-review/review-story.tsx:575
 msgid "events"
 msgstr "イベント"
 
@@ -1598,12 +1598,12 @@ msgid "Finish saving"
 msgstr "保存を完了"
 
 #: src/components/year-in-review/review-hero.tsx:199
-#: src/components/year-in-review/review-story.tsx:570
+#: src/components/year-in-review/review-story.tsx:572
 msgid "finished"
 msgstr "完了"
 
 #: src/components/year-in-review/parts.tsx:22
-#: src/components/year-in-review/sections.tsx:494
+#: src/components/year-in-review/sections.tsx:495
 msgid "Finished"
 msgstr "完了"
 
@@ -1619,7 +1619,7 @@ msgstr ""
 msgid "Fresh off the press"
 msgstr "出たばかり"
 
-#: src/components/year-in-review/review-story.tsx:337
+#: src/components/year-in-review/review-story.tsx:339
 msgid "From {start} to {end}."
 msgstr "{start}から{end}まで。"
 
@@ -1877,7 +1877,7 @@ msgstr "が次の日付以前"
 msgid "is yes"
 msgstr "がはい"
 
-#: src/components/year-in-review/review-story.tsx:213
+#: src/components/year-in-review/review-story.tsx:215
 msgid "It started with <0/>."
 msgstr "始まりは<0/>でした。"
 
@@ -1902,7 +1902,7 @@ msgstr "アイテム <0>({totalItems})</0>"
 msgid "Japanese"
 msgstr "日本語"
 
-#: src/components/year-in-review/review-story.tsx:574
+#: src/components/year-in-review/review-story.tsx:576
 msgid "journal days"
 msgstr "日記の日"
 
@@ -2203,7 +2203,7 @@ msgstr "か月"
 msgid "more"
 msgstr "もっと見る"
 
-#: src/components/year-in-review/sections.tsx:413
+#: src/components/year-in-review/sections.tsx:414
 msgid "Most active on {favorite}"
 msgstr "{favorite}がいちばんアクティブ"
 
@@ -2569,7 +2569,7 @@ msgstr "が次より古い"
 msgid "Oldest discovery"
 msgstr "最も古い発見"
 
-#: src/components/year-in-review/review-story.tsx:534
+#: src/components/year-in-review/review-story.tsx:536
 msgid "Oldest of all: <0/> ({oldestYear})."
 msgstr "最も古いのは<0/>（{oldestYear}年）。"
 
@@ -2587,7 +2587,7 @@ msgstr "オン"
 msgid "on {date}"
 msgstr "{date}"
 
-#: src/components/year-in-review/review-story.tsx:425
+#: src/components/year-in-review/review-story.tsx:427
 #: src/components/year-in-review/sections.tsx:173
 msgid "On your mind"
 msgstr "気になっていたもの"
@@ -2690,13 +2690,13 @@ msgstr "パス"
 msgid "Paths"
 msgstr "パス"
 
-#: src/components/year-in-review/review-story.tsx:814
+#: src/components/year-in-review/review-story.tsx:816
 msgid "Pause"
 msgstr "一時停止"
 
 #: src/components/import/import-labels.ts:33
 #: src/components/settings/settings-field-form.tsx:305
-#: src/components/year-in-review/sections.tsx:496
+#: src/components/year-in-review/sections.tsx:497
 msgid "Paused"
 msgstr "中断"
 
@@ -2966,7 +2966,7 @@ msgstr "名前を変更中…"
 msgid "replaces existing section"
 msgstr "既存のセクションを置き換え"
 
-#: src/components/year-in-review/review-story.tsx:614
+#: src/components/year-in-review/review-story.tsx:616
 msgid "Replay"
 msgstr "もう一度"
 
@@ -2994,7 +2994,7 @@ msgstr ""
 msgid "Results"
 msgstr ""
 
-#: src/components/year-in-review/review-story.tsx:814
+#: src/components/year-in-review/review-story.tsx:816
 msgid "Resume"
 msgstr "再開"
 
@@ -3217,7 +3217,7 @@ msgstr "すべての結果を表示"
 msgid "See all results for “{query}”"
 msgstr "「{query}」のすべての結果を表示"
 
-#: src/components/year-in-review/review-story.tsx:621
+#: src/components/year-in-review/review-story.tsx:623
 msgid "See the full review"
 msgstr "振り返りをすべて見る"
 
@@ -3332,7 +3332,7 @@ msgstr "このファイルの一部の構文はサポートされていないた
 msgid "Something went wrong"
 msgstr "問題が発生しました"
 
-#: src/components/year-in-review/sections.tsx:350
+#: src/components/year-in-review/sections.tsx:351
 msgid "Sometime in {year}"
 msgstr "{year}年のいつか"
 
@@ -3368,7 +3368,7 @@ msgstr "最初からやり直す"
 msgid "Start your library"
 msgstr "ライブラリを始めましょう"
 
-#: src/components/year-in-review/review-story.tsx:571
+#: src/components/year-in-review/review-story.tsx:573
 msgid "started"
 msgstr "開始"
 
@@ -3415,7 +3415,7 @@ msgstr "ステータスの不一致"
 msgid "Status, score & dates"
 msgstr "ステータス、評価、日付"
 
-#: src/components/year-in-review/sections.tsx:495
+#: src/components/year-in-review/sections.tsx:496
 msgid "Still going"
 msgstr "継続中"
 
@@ -3537,7 +3537,7 @@ msgstr "ファイルはブラウザ内で読み込まれます。プランを確
 msgid "The import failed."
 msgstr "インポートに失敗しました。"
 
-#: src/components/year-in-review/review-story.tsx:470
+#: src/components/year-in-review/review-story.tsx:472
 #: src/components/year-in-review/sections.tsx:149
 msgid "The long way round"
 msgstr "長い道のり"
@@ -3550,7 +3550,7 @@ msgstr "ページで予期しないエラーが発生しました。もう一度
 msgid "The schema draft changed. Close this dialog and duplicate the type again."
 msgstr "スキーマの下書きが変更されました。このダイアログを閉じて、もう一度タイプを複製してください。"
 
-#: src/components/year-in-review/sections.tsx:332
+#: src/components/year-in-review/sections.tsx:333
 msgid "The shelf"
 msgstr "今年の棚"
 
@@ -3631,8 +3631,8 @@ msgstr "今週"
 msgid "This year you spent time with"
 msgstr "今年あなたが向き合ったのは"
 
-#: src/components/year-in-review/review-story.tsx:511
-#: src/components/year-in-review/sections.tsx:522
+#: src/components/year-in-review/review-story.tsx:513
+#: src/components/year-in-review/sections.tsx:523
 msgid "Through the decades"
 msgstr "年代をたどって"
 
@@ -3869,11 +3869,11 @@ msgstr "何をトラッキングしますか？"
 msgid "When on, checking an episode or the Log button writes a line to the daily note. The title is auto-linked as a wikilink — just add your tag to the line format."
 msgstr "オンにすると、エピソードにチェックを入れるか「記録」ボタンを押すと、デイリーノートに1行書き込まれます。タイトルは自動的にウィキリンクとしてリンクされます — 行フォーマットにタグを追加するだけです。"
 
-#: src/components/year-in-review/sections.tsx:523
+#: src/components/year-in-review/sections.tsx:524
 msgid "When the things you spent time with were released"
 msgstr "向き合った作品のリリース年代"
 
-#: src/components/year-in-review/sections.tsx:503
+#: src/components/year-in-review/sections.tsx:504
 msgid "Where things stand"
 msgstr "現在の状況"
 
@@ -3899,7 +3899,7 @@ msgstr "年"
 #: src/components/layout/command-palette.tsx:152
 #: src/components/year-in-review/review-hero.tsx:128
 #: src/components/year-in-review/review-story.tsx:128
-#: src/components/year-in-review/review-story.tsx:591
+#: src/components/year-in-review/review-story.tsx:593
 #: src/components/year-in-review/year-in-review-banner.tsx:34
 msgid "Year in Review"
 msgstr "年間振り返り"
@@ -3945,7 +3945,7 @@ msgstr "すでにライブラリにあるアイテムは引き続き開けます
 msgid "You finish what you start — and you started a lot."
 msgstr "始めたものは最後まで。しかもたくさん始めた。"
 
-#: src/components/year-in-review/review-story.tsx:199
+#: src/components/year-in-review/review-story.tsx:201
 msgid "You finished"
 msgstr "完了したのは"
 
@@ -3970,16 +3970,16 @@ msgid "You spent the year in the archives, digging up classics."
 msgstr "名作を掘り起こしながら、過去の作品とともに過ごした一年。"
 
 #. placeholder {0}: mentioned.count
-#: src/components/year-in-review/review-story.tsx:435
+#: src/components/year-in-review/review-story.tsx:437
 msgid "You wrote about <0/> on {0, plural, one {# day} other {# days}}."
 msgstr "<0/>について{0, plural, other {#日}}書きました。"
 
-#: src/components/year-in-review/review-story.tsx:553
+#: src/components/year-in-review/review-story.tsx:555
 #: src/pages/year-in-review-page.tsx:190
 msgid "Your {year} in one word"
 msgstr "ひと言で表すあなたの{year}年"
 
-#: src/components/year-in-review/review-story.tsx:763
+#: src/components/year-in-review/review-story.tsx:765
 msgid "Your {year} in review"
 msgstr "あなたの{year}年の振り返り"
 
@@ -3987,7 +3987,7 @@ msgstr "あなたの{year}年の振り返り"
 msgid "Your {year}, retold"
 msgstr "あなたの{year}年をもう一度"
 
-#: src/components/year-in-review/review-story.tsx:238
+#: src/components/year-in-review/review-story.tsx:240
 msgid "Your busiest month"
 msgstr "いちばん忙しかった月"
 
@@ -3995,11 +3995,11 @@ msgstr "いちばん忙しかった月"
 msgid "Your edits can be combined with the latest version."
 msgstr "編集内容を最新の内容と統合できます。"
 
-#: src/components/year-in-review/review-story.tsx:343
+#: src/components/year-in-review/review-story.tsx:345
 msgid "Your favourite day of the week: {weekday}."
 msgstr "お気に入りの曜日：{weekday}。"
 
-#: src/components/year-in-review/review-story.tsx:360
+#: src/components/year-in-review/review-story.tsx:362
 #: src/components/year-in-review/sections.tsx:221
 msgid "Your highest rated"
 msgstr "最高評価"
@@ -4008,15 +4008,15 @@ msgstr "最高評価"
 msgid "Your journal kept pace with everything you watched, read and played."
 msgstr "観たもの、読んだもの、遊んだもの。日記はそのすべてに寄り添った。"
 
-#: src/components/year-in-review/review-story.tsx:328
+#: src/components/year-in-review/review-story.tsx:330
 msgid "Your longest streak"
 msgstr "最長連続記録"
 
-#: src/components/year-in-review/sections.tsx:412
+#: src/components/year-in-review/sections.tsx:413
 msgid "Your weekly rhythm"
 msgstr "1週間のリズム"
 
-#: src/components/year-in-review/sections.tsx:540
+#: src/components/year-in-review/sections.tsx:541
 msgid "Your year in tags"
 msgstr "タグで見る一年"
 

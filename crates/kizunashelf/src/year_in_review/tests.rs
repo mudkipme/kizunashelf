@@ -261,11 +261,21 @@ async fn completions_ratings_and_rankings() {
     // Chronological, the month-only finish after the dated ones.
     assert_eq!(
         titles(review.completed.iter().map(|item| &item.entity)),
-        ["A", "B", "D"]
+        ["A", "B", "Live", "D"]
     );
     assert_eq!(review.completed[0].date.as_deref(), Some("2026-02-10"));
-    assert_eq!(review.completed[2].date, None);
-    assert_eq!(review.completed[2].month, Some(4));
+    assert_eq!(review.completed[2].date.as_deref(), Some("2026-03-02"));
+    assert_eq!(review.completed[3].date, None);
+    assert_eq!(review.completed[3].month, Some(4));
+    // Live was attended (Missed wasn't); the rest are finishes.
+    assert_eq!(
+        review
+            .completed
+            .iter()
+            .map(|item| item.attended)
+            .collect::<Vec<_>>(),
+        [false, false, true, false]
+    );
     assert_eq!(
         review.completed[0].rating.as_ref().unwrap().value,
         Some(9.0)
@@ -302,6 +312,26 @@ async fn completions_ratings_and_rankings() {
         ),
         ("A", "2026-02-09", 2)
     );
+}
+
+#[tokio::test]
+async fn a_finish_outranks_the_event_date_of_the_same_entity() {
+    let mut config = config();
+    config.types[1]
+        .fields
+        .push(date("wrapped", DateRole::Completed));
+    let vfs = Arc::new(InMemoryVfs::new());
+    vfs.insert_dir("Taxonomy/Concert");
+    vfs.insert_file(
+        "Taxonomy/Concert/Tour.md",
+        "---\nname: Tour\nstate: Done\nwrapped: 2026-03-01\non: 2026-06-01\n---\n",
+    );
+    let library = read_library(config, vfs).await.unwrap();
+    let review = build_year_in_review(&library, Some(2026), TODAY);
+
+    assert_eq!(review.completed.len(), 1);
+    assert!(!review.completed[0].attended);
+    assert_eq!(review.completed[0].date.as_deref(), Some("2026-03-01"));
 }
 
 #[tokio::test]

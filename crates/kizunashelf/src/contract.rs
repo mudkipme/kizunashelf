@@ -1795,8 +1795,9 @@ dto! {
         opt busiest_day: YearInReviewBusiestDay,
         /// Per-type breakdown, in schema order; types with no activity are omitted.
         pub by_type: Vec<YearInReviewTypeStat>,
-        /// Everything finished this year, in completion order (at most
-        /// [`crate::year_in_review::COMPLETED_LIMIT`]; `totals.completed` is exact).
+        /// Everything finished or attended this year, in date order (at most
+        /// [`crate::year_in_review::COMPLETED_LIMIT`]). `totals.completed` counts
+        /// only the finishes, and is exact.
         pub completed: Vec<YearInReviewCompletion>,
         /// The highest-rated entities you engaged with this year. Ratings are only
         /// compared on one scale: the most common one among this year's ratings.
@@ -1889,9 +1890,12 @@ dto! {
 
     pub struct YearInReviewCompletion {
         pub entity: EntitySummary,
-        /// The completion date when it is day-precise (`YYYY-MM-DD`).
+        /// Whether this is an event attended this year, dated by its `event`-role
+        /// date, rather than a finish. An entity with both is listed as a finish.
+        pub attended: bool,
+        /// The completion (or event) date when it is day-precise (`YYYY-MM-DD`).
         opt date: String,
-        /// The completion month (1–12), when the value names one.
+        /// The completion (or event) month (1–12), when the value names one.
         opt month: u32,
         /// The entity's first rating that carries a value.
         opt rating: EntityRating,

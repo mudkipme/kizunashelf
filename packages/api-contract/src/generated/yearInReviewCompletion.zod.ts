@@ -65,8 +65,9 @@ export const YearInReviewCompletion = zod.object({
 }).describe('A schema-derived rating, without rounding or inferred scale.')).default(yearInReviewCompletionEntityRatingsDefault).describe('Every configured rating field, including unrated fields, in schema order.'),
   "relationCount": zod.int().min(yearInReviewCompletionEntityRelationCountMin)
 }),
-  "date": zod.string().nullish().describe('The completion date when it is day-precise (`YYYY-MM-DD`).'),
-  "month": zod.int().min(yearInReviewCompletionMonthMin).nullish().describe('The completion month (1–12), when the value names one.'),
+  "attended": zod.boolean().describe('Whether this is an event attended this year, dated by its `event`-role\ndate, rather than a finish. An entity with both is listed as a finish.'),
+  "date": zod.string().nullish().describe('The completion (or event) date when it is day-precise (`YYYY-MM-DD`).'),
+  "month": zod.int().min(yearInReviewCompletionMonthMin).nullish().describe('The completion (or event) month (1–12), when the value names one.'),
   "rating": zod.union([zod.object({
   "field": zod.string(),
   "label": zod.string(),

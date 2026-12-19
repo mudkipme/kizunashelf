@@ -18,7 +18,7 @@ msgid "(daily-notes default)"
 msgstr "(daily-notes default)"
 
 #. placeholder {0}: totalsByMonth[peak]
-#: src/components/year-in-review/review-story.tsx:260
+#: src/components/year-in-review/review-story.tsx:262
 msgid "{0, plural, one {{peakCount} moment on your shelf in a single month.} other {{peakCount} moments on your shelf in a single month.}}"
 msgstr "{0, plural, one {{peakCount} moment on your shelf in a single month.} other {{peakCount} moments on your shelf in a single month.}}"
 
@@ -60,7 +60,7 @@ msgid "{0, plural, one {# episode in a day} other {# episodes in a day}}"
 msgstr "{0, plural, one {# episode in a day} other {# episodes in a day}}"
 
 #. placeholder {0}: binge.count
-#: src/components/year-in-review/review-story.tsx:300
+#: src/components/year-in-review/review-story.tsx:302
 msgid "{0, plural, one {# episode on {bingeDate}} other {# episodes on {bingeDate}}}"
 msgstr "{0, plural, one {# episode on {bingeDate}} other {# episodes on {bingeDate}}}"
 
@@ -220,7 +220,7 @@ msgid "{0, plural, one {Imported # episode.} other {Imported # episodes.}}"
 msgstr "{0, plural, one {Imported # episode.} other {Imported # episodes.}}"
 
 #. placeholder {0}: review.completed.length
-#: src/components/year-in-review/sections.tsx:381
+#: src/components/year-in-review/sections.tsx:382
 msgid "{0, plural, one {Show all # entry} other {Show all # entries}}"
 msgstr "{0, plural, one {Show all # entry} other {Show all # entries}}"
 
@@ -230,7 +230,7 @@ msgid "{0, plural, one {thing} other {things}}"
 msgstr "{0, plural, one {thing} other {things}}"
 
 #. placeholder {0}: totals.journalDays
-#: src/components/year-in-review/review-story.tsx:446
+#: src/components/year-in-review/review-story.tsx:448
 msgid "{0, plural, one {Your journal mentioned something on {journalDays} day this year.} other {Your journal mentioned something on {journalDays} days this year.}}"
 msgstr "{0, plural, one {Your journal mentioned something on {journalDays} day this year.} other {Your journal mentioned something on {journalDays} days this year.}}"
 
@@ -314,16 +314,16 @@ msgstr "{configuredProviderCount, plural, one {# provider} other {# providers}}"
 msgid "{count} new"
 msgstr "{count} new"
 
-#: src/components/year-in-review/review-story.tsx:522
-#: src/components/year-in-review/sections.tsx:528
+#: src/components/year-in-review/review-story.tsx:524
+#: src/components/year-in-review/sections.tsx:529
 msgid "{decade}s"
 msgstr "{decade}s"
 
-#: src/components/year-in-review/sections.tsx:474
+#: src/components/year-in-review/sections.tsx:475
 msgid "{episodes} episodes"
 msgstr "{episodes} episodes"
 
-#: src/components/year-in-review/sections.tsx:475
+#: src/components/year-in-review/sections.tsx:476
 msgid "{events} events"
 msgstr "{events} events"
 
@@ -331,7 +331,7 @@ msgstr "{events} events"
 msgid "{failedCovers, plural, one {Added, but # cover couldn't be downloaded (URL kept).} other {Added, but # covers couldn't be downloaded (URL kept).}}"
 msgstr "{failedCovers, plural, one {Added, but # cover couldn't be downloaded (URL kept).} other {Added, but # covers couldn't be downloaded (URL kept).}}"
 
-#: src/components/year-in-review/sections.tsx:472
+#: src/components/year-in-review/sections.tsx:473
 msgid "{finished} finished"
 msgstr "{finished} finished"
 
@@ -353,7 +353,7 @@ msgstr "{monthLabel}: {0}"
 msgid "{monthLabel}: {0} — open in calendar"
 msgstr "{monthLabel}: {0} — open in calendar"
 
-#: src/components/year-in-review/sections.tsx:424
+#: src/components/year-in-review/sections.tsx:425
 msgid "{name}: {count}"
 msgstr "{name}: {count}"
 
@@ -369,7 +369,7 @@ msgstr "{ratedCount, plural, one {Averaging {averageValue} across # rated entry}
 msgid "{start} – {end}"
 msgstr "{start} – {end}"
 
-#: src/components/year-in-review/review-story.tsx:490
+#: src/components/year-in-review/review-story.tsx:492
 msgid "{start} → {end}"
 msgstr "{start} → {end}"
 
@@ -377,15 +377,15 @@ msgstr "{start} → {end}"
 msgid "{start}–{end} of {total}"
 msgstr "{start}–{end} of {total}"
 
-#: src/components/year-in-review/sections.tsx:505
+#: src/components/year-in-review/sections.tsx:506
 msgid "{started, plural, one {The # entry you started this year, today} other {The # entries you started this year, today}}"
 msgstr "{started, plural, one {The # entry you started this year, today} other {The # entries you started this year, today}}"
 
-#: src/components/year-in-review/sections.tsx:473
+#: src/components/year-in-review/sections.tsx:474
 msgid "{started} started"
 msgstr "{started} started"
 
-#: src/components/year-in-review/sections.tsx:363
+#: src/components/year-in-review/sections.tsx:364
 msgid "{title} — {date}"
 msgstr "{title} — {date}"
 
@@ -393,7 +393,7 @@ msgstr "{title} — {date}"
 msgid "{toCreate, plural, one {Import # item} other {Import # items}}"
 msgstr "{toCreate, plural, one {Import # item} other {Import # items}}"
 
-#: src/components/year-in-review/sections.tsx:334
+#: src/components/year-in-review/sections.tsx:335
 msgid "{total, plural, one {# entry finished, in order} other {# entries finished, in order}}"
 msgstr "{total, plural, one {# entry finished, in order} other {# entries finished, in order}}"
 
@@ -484,7 +484,7 @@ msgstr "A list with this name already exists, or the file changed on disk."
 msgid "A type with the same name already exists, so {assignedIds} was used instead. You can rename it after adding."
 msgstr "A type with the same name already exists, so {assignedIds} was used instead. You can rename it after adding."
 
-#: src/components/year-in-review/sections.tsx:464
+#: src/components/year-in-review/sections.tsx:465
 msgid "Across your shelf"
 msgstr "Across your shelf"
 
@@ -494,7 +494,7 @@ msgstr "Across your shelf"
 msgid "Actions"
 msgstr "Actions"
 
-#: src/components/year-in-review/review-story.tsx:575
+#: src/components/year-in-review/review-story.tsx:577
 msgid "active days"
 msgstr "active days"
 
@@ -781,7 +781,7 @@ msgstr "assets: {0}"
 msgid "Back"
 msgstr "Back"
 
-#: src/components/year-in-review/sections.tsx:498
+#: src/components/year-in-review/sections.tsx:499
 msgid "Back on the list"
 msgstr "Back on the list"
 
@@ -793,7 +793,7 @@ msgstr "Back to home"
 msgid "Basics"
 msgstr "Basics"
 
-#: src/components/year-in-review/review-story.tsx:291
+#: src/components/year-in-review/review-story.tsx:293
 #: src/components/year-in-review/sections.tsx:126
 msgid "Biggest binge"
 msgstr "Biggest binge"
@@ -941,7 +941,7 @@ msgid "Clear rating"
 msgstr "Clear rating"
 
 #: src/components/ui/dialog.tsx:64
-#: src/components/year-in-review/review-story.tsx:826
+#: src/components/year-in-review/review-story.tsx:828
 msgid "Close"
 msgstr "Close"
 
@@ -1043,7 +1043,7 @@ msgid "Copy file path"
 msgstr "Copy file path"
 
 #: src/components/year-in-review/review-hero.tsx:240
-#: src/components/year-in-review/review-story.tsx:618
+#: src/components/year-in-review/review-story.tsx:620
 msgid "Copy summary"
 msgstr "Copy summary"
 
@@ -1185,11 +1185,11 @@ msgstr "Day after day, you showed up."
 msgid "days"
 msgstr "days"
 
-#: src/components/year-in-review/review-story.tsx:487
+#: src/components/year-in-review/review-story.tsx:489
 msgid "days from start to finish"
 msgstr "days from start to finish"
 
-#: src/components/year-in-review/review-story.tsx:334
+#: src/components/year-in-review/review-story.tsx:336
 msgid "days in a row"
 msgstr "days in a row"
 
@@ -1308,7 +1308,7 @@ msgstr "Drop an image or choose from your device"
 
 #: src/components/import/import-labels.ts:35
 #: src/components/settings/settings-field-form.tsx:307
-#: src/components/year-in-review/sections.tsx:497
+#: src/components/year-in-review/sections.tsx:498
 msgid "Dropped"
 msgstr "Dropped"
 
@@ -1439,7 +1439,7 @@ msgstr "Enum options"
 msgid "Episode"
 msgstr "Episode"
 
-#: src/components/year-in-review/review-story.tsx:572
+#: src/components/year-in-review/review-story.tsx:574
 msgid "episodes"
 msgstr "episodes"
 
@@ -1449,7 +1449,7 @@ msgstr "episodes"
 msgid "Episodes"
 msgstr "Episodes"
 
-#: src/components/year-in-review/review-story.tsx:281
+#: src/components/year-in-review/review-story.tsx:283
 msgid "Episodes watched"
 msgstr "Episodes watched"
 
@@ -1466,7 +1466,7 @@ msgstr "Event"
 msgid "Event date"
 msgstr "Event date"
 
-#: src/components/year-in-review/review-story.tsx:573
+#: src/components/year-in-review/review-story.tsx:575
 msgid "events"
 msgstr "events"
 
@@ -1598,12 +1598,12 @@ msgid "Finish saving"
 msgstr "Finish saving"
 
 #: src/components/year-in-review/review-hero.tsx:199
-#: src/components/year-in-review/review-story.tsx:570
+#: src/components/year-in-review/review-story.tsx:572
 msgid "finished"
 msgstr "finished"
 
 #: src/components/year-in-review/parts.tsx:22
-#: src/components/year-in-review/sections.tsx:494
+#: src/components/year-in-review/sections.tsx:495
 msgid "Finished"
 msgstr "Finished"
 
@@ -1619,7 +1619,7 @@ msgstr "Forward"
 msgid "Fresh off the press"
 msgstr "Fresh off the press"
 
-#: src/components/year-in-review/review-story.tsx:337
+#: src/components/year-in-review/review-story.tsx:339
 msgid "From {start} to {end}."
 msgstr "From {start} to {end}."
 
@@ -1877,7 +1877,7 @@ msgstr "is on or before"
 msgid "is yes"
 msgstr "is yes"
 
-#: src/components/year-in-review/review-story.tsx:213
+#: src/components/year-in-review/review-story.tsx:215
 msgid "It started with <0/>."
 msgstr "It started with <0/>."
 
@@ -1902,7 +1902,7 @@ msgstr "Items <0>({totalItems})</0>"
 msgid "Japanese"
 msgstr "Japanese"
 
-#: src/components/year-in-review/review-story.tsx:574
+#: src/components/year-in-review/review-story.tsx:576
 msgid "journal days"
 msgstr "journal days"
 
@@ -2203,7 +2203,7 @@ msgstr "months"
 msgid "more"
 msgstr "more"
 
-#: src/components/year-in-review/sections.tsx:413
+#: src/components/year-in-review/sections.tsx:414
 msgid "Most active on {favorite}"
 msgstr "Most active on {favorite}"
 
@@ -2569,7 +2569,7 @@ msgstr "older than"
 msgid "Oldest discovery"
 msgstr "Oldest discovery"
 
-#: src/components/year-in-review/review-story.tsx:534
+#: src/components/year-in-review/review-story.tsx:536
 msgid "Oldest of all: <0/> ({oldestYear})."
 msgstr "Oldest of all: <0/> ({oldestYear})."
 
@@ -2587,7 +2587,7 @@ msgstr "On"
 msgid "on {date}"
 msgstr "on {date}"
 
-#: src/components/year-in-review/review-story.tsx:425
+#: src/components/year-in-review/review-story.tsx:427
 #: src/components/year-in-review/sections.tsx:173
 msgid "On your mind"
 msgstr "On your mind"
@@ -2690,13 +2690,13 @@ msgstr "Path"
 msgid "Paths"
 msgstr "Paths"
 
-#: src/components/year-in-review/review-story.tsx:814
+#: src/components/year-in-review/review-story.tsx:816
 msgid "Pause"
 msgstr "Pause"
 
 #: src/components/import/import-labels.ts:33
 #: src/components/settings/settings-field-form.tsx:305
-#: src/components/year-in-review/sections.tsx:496
+#: src/components/year-in-review/sections.tsx:497
 msgid "Paused"
 msgstr "Paused"
 
@@ -2966,7 +2966,7 @@ msgstr "Renaming…"
 msgid "replaces existing section"
 msgstr "replaces existing section"
 
-#: src/components/year-in-review/review-story.tsx:614
+#: src/components/year-in-review/review-story.tsx:616
 msgid "Replay"
 msgstr "Replay"
 
@@ -2994,7 +2994,7 @@ msgstr "Resize sidebar"
 msgid "Results"
 msgstr "Results"
 
-#: src/components/year-in-review/review-story.tsx:814
+#: src/components/year-in-review/review-story.tsx:816
 msgid "Resume"
 msgstr "Resume"
 
@@ -3217,7 +3217,7 @@ msgstr "See all results"
 msgid "See all results for “{query}”"
 msgstr "See all results for “{query}”"
 
-#: src/components/year-in-review/review-story.tsx:621
+#: src/components/year-in-review/review-story.tsx:623
 msgid "See the full review"
 msgstr "See the full review"
 
@@ -3332,7 +3332,7 @@ msgstr "Some of this file's syntax isn't supported here and is ignored:"
 msgid "Something went wrong"
 msgstr "Something went wrong"
 
-#: src/components/year-in-review/sections.tsx:350
+#: src/components/year-in-review/sections.tsx:351
 msgid "Sometime in {year}"
 msgstr "Sometime in {year}"
 
@@ -3368,7 +3368,7 @@ msgstr "Start over"
 msgid "Start your library"
 msgstr "Start your library"
 
-#: src/components/year-in-review/review-story.tsx:571
+#: src/components/year-in-review/review-story.tsx:573
 msgid "started"
 msgstr "started"
 
@@ -3415,7 +3415,7 @@ msgstr "Status Mismatch"
 msgid "Status, score & dates"
 msgstr "Status, score & dates"
 
-#: src/components/year-in-review/sections.tsx:495
+#: src/components/year-in-review/sections.tsx:496
 msgid "Still going"
 msgstr "Still going"
 
@@ -3537,7 +3537,7 @@ msgstr "The file is read in your browser. Nothing is written until you review th
 msgid "The import failed."
 msgstr "The import failed."
 
-#: src/components/year-in-review/review-story.tsx:470
+#: src/components/year-in-review/review-story.tsx:472
 #: src/components/year-in-review/sections.tsx:149
 msgid "The long way round"
 msgstr "The long way round"
@@ -3550,7 +3550,7 @@ msgstr "The page hit an unexpected error. You can try again, or reload the app."
 msgid "The schema draft changed. Close this dialog and duplicate the type again."
 msgstr "The schema draft changed. Close this dialog and duplicate the type again."
 
-#: src/components/year-in-review/sections.tsx:332
+#: src/components/year-in-review/sections.tsx:333
 msgid "The shelf"
 msgstr "The shelf"
 
@@ -3631,8 +3631,8 @@ msgstr "This week"
 msgid "This year you spent time with"
 msgstr "This year you spent time with"
 
-#: src/components/year-in-review/review-story.tsx:511
-#: src/components/year-in-review/sections.tsx:522
+#: src/components/year-in-review/review-story.tsx:513
+#: src/components/year-in-review/sections.tsx:523
 msgid "Through the decades"
 msgstr "Through the decades"
 
@@ -3869,11 +3869,11 @@ msgstr "What do you want to track?"
 msgid "When on, checking an episode or the Log button writes a line to the daily note. The title is auto-linked as a wikilink — just add your tag to the line format."
 msgstr "When on, checking an episode or the Log button writes a line to the daily note. The title is auto-linked as a wikilink — just add your tag to the line format."
 
-#: src/components/year-in-review/sections.tsx:523
+#: src/components/year-in-review/sections.tsx:524
 msgid "When the things you spent time with were released"
 msgstr "When the things you spent time with were released"
 
-#: src/components/year-in-review/sections.tsx:503
+#: src/components/year-in-review/sections.tsx:504
 msgid "Where things stand"
 msgstr "Where things stand"
 
@@ -3899,7 +3899,7 @@ msgstr "Year"
 #: src/components/layout/command-palette.tsx:152
 #: src/components/year-in-review/review-hero.tsx:128
 #: src/components/year-in-review/review-story.tsx:128
-#: src/components/year-in-review/review-story.tsx:591
+#: src/components/year-in-review/review-story.tsx:593
 #: src/components/year-in-review/year-in-review-banner.tsx:34
 msgid "Year in Review"
 msgstr "Year in Review"
@@ -3945,7 +3945,7 @@ msgstr "You can still open entities already in your library."
 msgid "You finish what you start — and you started a lot."
 msgstr "You finish what you start — and you started a lot."
 
-#: src/components/year-in-review/review-story.tsx:199
+#: src/components/year-in-review/review-story.tsx:201
 msgid "You finished"
 msgstr "You finished"
 
@@ -3970,16 +3970,16 @@ msgid "You spent the year in the archives, digging up classics."
 msgstr "You spent the year in the archives, digging up classics."
 
 #. placeholder {0}: mentioned.count
-#: src/components/year-in-review/review-story.tsx:435
+#: src/components/year-in-review/review-story.tsx:437
 msgid "You wrote about <0/> on {0, plural, one {# day} other {# days}}."
 msgstr "You wrote about <0/> on {0, plural, one {# day} other {# days}}."
 
-#: src/components/year-in-review/review-story.tsx:553
+#: src/components/year-in-review/review-story.tsx:555
 #: src/pages/year-in-review-page.tsx:190
 msgid "Your {year} in one word"
 msgstr "Your {year} in one word"
 
-#: src/components/year-in-review/review-story.tsx:763
+#: src/components/year-in-review/review-story.tsx:765
 msgid "Your {year} in review"
 msgstr "Your {year} in review"
 
@@ -3987,7 +3987,7 @@ msgstr "Your {year} in review"
 msgid "Your {year}, retold"
 msgstr "Your {year}, retold"
 
-#: src/components/year-in-review/review-story.tsx:238
+#: src/components/year-in-review/review-story.tsx:240
 msgid "Your busiest month"
 msgstr "Your busiest month"
 
@@ -3995,11 +3995,11 @@ msgstr "Your busiest month"
 msgid "Your edits can be combined with the latest version."
 msgstr "Your edits can be combined with the latest version."
 
-#: src/components/year-in-review/review-story.tsx:343
+#: src/components/year-in-review/review-story.tsx:345
 msgid "Your favourite day of the week: {weekday}."
 msgstr "Your favourite day of the week: {weekday}."
 
-#: src/components/year-in-review/review-story.tsx:360
+#: src/components/year-in-review/review-story.tsx:362
 #: src/components/year-in-review/sections.tsx:221
 msgid "Your highest rated"
 msgstr "Your highest rated"
@@ -4008,15 +4008,15 @@ msgstr "Your highest rated"
 msgid "Your journal kept pace with everything you watched, read and played."
 msgstr "Your journal kept pace with everything you watched, read and played."
 
-#: src/components/year-in-review/review-story.tsx:328
+#: src/components/year-in-review/review-story.tsx:330
 msgid "Your longest streak"
 msgstr "Your longest streak"
 
-#: src/components/year-in-review/sections.tsx:412
+#: src/components/year-in-review/sections.tsx:413
 msgid "Your weekly rhythm"
 msgstr "Your weekly rhythm"
 
-#: src/components/year-in-review/sections.tsx:540
+#: src/components/year-in-review/sections.tsx:541
 msgid "Your year in tags"
 msgstr "Your year in tags"
 
