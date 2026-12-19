@@ -8,7 +8,7 @@ import * as zod from 'zod';
 
 export const GetYearInReviewParams = zod.object({
   "year": zod.number().optional().describe('The year to review. Omitted, the core picks one: the year that just ended\nduring January and February (when it has any activity), otherwise the\nrunning year.'),
-  "today": zod.string().optional().describe('The client\'s \*\*local\*\* date (`YYYY-MM-DD`): nothing after it counts as\nhaving happened, and it decides the default year. Defaults to the\nserver\'s local date.')
+  "today": zod.string().optional().describe('The client\'s **local** date (`YYYY-MM-DD`): nothing after it counts as\nhaving happened, and it decides the default year. Defaults to the\nserver\'s local date.')
 })
 
 export type GetYearInReviewParams = zod.input<typeof GetYearInReviewParams>;

@@ -31,7 +31,7 @@ export const ExternalReviewResponse = zod.object({
   "hasValue": zod.boolean(),
   "selected": zod.boolean(),
   "locked": zod.boolean()
-}).describe('One frontmatter field of a reviewed candidate, with its default selection.\n`selected`\/`locked` follow the shared policy: a valueless or no-op entry is\nlocked off, the external ref is locked on, an empty target defaults on, and a\npopulated target defaults off so hand-entered metadata is only overwritten by\nan explicit choice.')),
+}).describe('One frontmatter field of a reviewed candidate, with its default selection.\n`selected`/`locked` follow the shared policy: a valueless or no-op entry is\nlocked off, the external ref is locked on, an empty target defaults on, and a\npopulated target defaults off so hand-entered metadata is only overwritten by\nan explicit choice.')),
   "sections": zod.array(zod.object({
   "key": zod.string().describe('Stable selection key (`heading:source:field`), as on [`MappedBodySection`].'),
   "heading": zod.string(),

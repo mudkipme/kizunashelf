@@ -33,7 +33,7 @@ export const UpdateSmartListRequest = zod.object({
   "revision": zod.string(),
   "scope": zod.string().nullish(),
   "filters": zod.union([zod.object({
-  "conjunction": zod.enum(['all', 'any', 'none']).describe('How a smart-list filter group combines its members: every rule must match,\nany rule may match, or no rule may match (Bases `and`\/`or`\/`not`).'),
+  "conjunction": zod.enum(['all', 'any', 'none']).describe('How a smart-list filter group combines its members: every rule must match,\nany rule may match, or no rule may match (Bases `and`/`or`/`not`).'),
   "rules": zod.array(zod.object({
   "kind": zod.enum(['compare', 'contains', 'startsWith', 'endsWith', 'isEmpty', 'hasTag', 'linksTo', 'inFolder', 'unsupported']).describe('The editable smart-list rule shapes. `unsupported` is the read-mostly\nescape hatch: a construct the editor can\'t model, carried as raw YAML.'),
   "field": zod.string().nullish(),
@@ -47,13 +47,13 @@ export const UpdateSmartListRequest = zod.object({
   "date": zod.string().nullish().describe('An absolute date literal, ISO `YYYY-MM-DD`.'),
   "relative": zod.union([zod.object({
   "amount": zod.int().min(updateSmartListRequestFiltersOneRulesItemRelativeOneAmountMin),
-  "unit": zod.enum(['days', 'weeks', 'months', 'years']).describe('The calendar unit of a relative-date rule (\"in the last N …\").'),
+  "unit": zod.enum(['days', 'weeks', 'months', 'years']).describe('The calendar unit of a relative-date rule ("in the last N …").'),
   "future": zod.boolean().default(updateSmartListRequestFiltersOneRulesItemRelativeOneFutureDefault)
-}).describe('A date relative to today: `amount`×`unit` into the past (default) or the\nfuture (`future: true`) — \"started in the last 90 days\", \"airing in the\nnext 2 weeks\". On `file.mtime` rules it is relative to `now()` instead.'),zod.null()]).optional(),
+}).describe('A date relative to today: `amount`×`unit` into the past (default) or the\nfuture (`future: true`) — "started in the last 90 days", "airing in the\nnext 2 weeks". On `file.mtime` rules it is relative to `now()` instead.'),zod.null()]).optional(),
   "raw": zod.string().nullish().describe('`kind = unsupported`: the construct\'s raw YAML, round-tripped verbatim.')
-}).describe('One smart-list criterion. Which of the optional members apply depends on\n`kind`:\n\n- `compare` — `field`, `op`, and exactly one of `value`\/`number`\/`boolean`\/\n  `date` (ISO `YYYY-MM-DD`)\/`relative`.\n- `contains` — `field`, `values` (with `mode`, default any-of).\n- `startsWith` \/ `endsWith` — `field`, `values[0]`.\n- `isEmpty` — `field` (`negated: true` reads as \"has a value\").\n- `hasTag` — `values` (any listed tag).\n- `linksTo` — `values[0]`: an entity basename\/path the note must link to.\n  An optional `field` scopes it to one relation field (\"studio links to X\"\n  rather than \"links to X anywhere\").\n- `inFolder` — `values[0]`: a vault-relative folder.\n- `unsupported` — `raw` only; preserved verbatim, ignored by evaluation.\n\n`field` is a frontmatter key, or the special `file.name` \/ `file.mtime`.')).default(updateSmartListRequestFiltersOneRulesDefault),
+}).describe('One smart-list criterion. Which of the optional members apply depends on\n`kind`:\n\n- `compare` — `field`, `op`, and exactly one of `value`/`number`/`boolean`/\n  `date` (ISO `YYYY-MM-DD`)/`relative`.\n- `contains` — `field`, `values` (with `mode`, default any-of).\n- `startsWith` / `endsWith` — `field`, `values[0]`.\n- `isEmpty` — `field` (`negated: true` reads as "has a value").\n- `hasTag` — `values` (any listed tag).\n- `linksTo` — `values[0]`: an entity basename/path the note must link to.\n  An optional `field` scopes it to one relation field ("studio links to X"\n  rather than "links to X anywhere").\n- `inFolder` — `values[0]`: a vault-relative folder.\n- `unsupported` — `raw` only; preserved verbatim, ignored by evaluation.\n\n`field` is a frontmatter key, or the special `file.name` / `file.mtime`.')).default(updateSmartListRequestFiltersOneRulesDefault),
   "groups": zod.array(zod.object({
-  "conjunction": zod.enum(['all', 'any', 'none']).describe('How a smart-list filter group combines its members: every rule must match,\nany rule may match, or no rule may match (Bases `and`\/`or`\/`not`).'),
+  "conjunction": zod.enum(['all', 'any', 'none']).describe('How a smart-list filter group combines its members: every rule must match,\nany rule may match, or no rule may match (Bases `and`/`or`/`not`).'),
   "rules": zod.array(zod.object({
   "kind": zod.enum(['compare', 'contains', 'startsWith', 'endsWith', 'isEmpty', 'hasTag', 'linksTo', 'inFolder', 'unsupported']).describe('The editable smart-list rule shapes. `unsupported` is the read-mostly\nescape hatch: a construct the editor can\'t model, carried as raw YAML.'),
   "field": zod.string().nullish(),
@@ -67,18 +67,18 @@ export const UpdateSmartListRequest = zod.object({
   "date": zod.string().nullish().describe('An absolute date literal, ISO `YYYY-MM-DD`.'),
   "relative": zod.union([zod.object({
   "amount": zod.int().min(updateSmartListRequestFiltersOneGroupsItemRulesItemRelativeOneAmountMin),
-  "unit": zod.enum(['days', 'weeks', 'months', 'years']).describe('The calendar unit of a relative-date rule (\"in the last N …\").'),
+  "unit": zod.enum(['days', 'weeks', 'months', 'years']).describe('The calendar unit of a relative-date rule ("in the last N …").'),
   "future": zod.boolean().default(updateSmartListRequestFiltersOneGroupsItemRulesItemRelativeOneFutureDefault)
-}).describe('A date relative to today: `amount`×`unit` into the past (default) or the\nfuture (`future: true`) — \"started in the last 90 days\", \"airing in the\nnext 2 weeks\". On `file.mtime` rules it is relative to `now()` instead.'),zod.null()]).optional(),
+}).describe('A date relative to today: `amount`×`unit` into the past (default) or the\nfuture (`future: true`) — "started in the last 90 days", "airing in the\nnext 2 weeks". On `file.mtime` rules it is relative to `now()` instead.'),zod.null()]).optional(),
   "raw": zod.string().nullish().describe('`kind = unsupported`: the construct\'s raw YAML, round-tripped verbatim.')
-}).describe('One smart-list criterion. Which of the optional members apply depends on\n`kind`:\n\n- `compare` — `field`, `op`, and exactly one of `value`\/`number`\/`boolean`\/\n  `date` (ISO `YYYY-MM-DD`)\/`relative`.\n- `contains` — `field`, `values` (with `mode`, default any-of).\n- `startsWith` \/ `endsWith` — `field`, `values[0]`.\n- `isEmpty` — `field` (`negated: true` reads as \"has a value\").\n- `hasTag` — `values` (any listed tag).\n- `linksTo` — `values[0]`: an entity basename\/path the note must link to.\n  An optional `field` scopes it to one relation field (\"studio links to X\"\n  rather than \"links to X anywhere\").\n- `inFolder` — `values[0]`: a vault-relative folder.\n- `unsupported` — `raw` only; preserved verbatim, ignored by evaluation.\n\n`field` is a frontmatter key, or the special `file.name` \/ `file.mtime`.')).default(updateSmartListRequestFiltersOneGroupsItemRulesDefault)
+}).describe('One smart-list criterion. Which of the optional members apply depends on\n`kind`:\n\n- `compare` — `field`, `op`, and exactly one of `value`/`number`/`boolean`/\n  `date` (ISO `YYYY-MM-DD`)/`relative`.\n- `contains` — `field`, `values` (with `mode`, default any-of).\n- `startsWith` / `endsWith` — `field`, `values[0]`.\n- `isEmpty` — `field` (`negated: true` reads as "has a value").\n- `hasTag` — `values` (any listed tag).\n- `linksTo` — `values[0]`: an entity basename/path the note must link to.\n  An optional `field` scopes it to one relation field ("studio links to X"\n  rather than "links to X anywhere").\n- `inFolder` — `values[0]`: a vault-relative folder.\n- `unsupported` — `raw` only; preserved verbatim, ignored by evaluation.\n\n`field` is a frontmatter key, or the special `file.name` / `file.mtime`.')).default(updateSmartListRequestFiltersOneGroupsItemRulesDefault)
 }).describe('A nested rule group — one level deep only (see the module note above).')).optional()
-}).describe('A smart list\'s criteria: a conjunction over rules and (one level of)\nsubgroups. The type scope is \*not\* in here — it rides separately as\n`scope` on the detail\/requests and the server maintains its\n`file.inFolder(...)` atom.'),zod.null()]).optional(),
+}).describe('A smart list\'s criteria: a conjunction over rules and (one level of)\nsubgroups. The type scope is *not* in here — it rides separately as\n`scope` on the detail/requests and the server maintains its\n`file.inFolder(...)` atom.'),zod.null()]).optional(),
   "views": zod.array(zod.object({
   "name": zod.string(),
   "layout": zod.enum(['list', 'grid']).describe('The app layout of one smart-list view: `list` ⇔ a Bases `table` view,\n`grid` ⇔ a Bases `cards` view.'),
   "filters": zod.union([zod.object({
-  "conjunction": zod.enum(['all', 'any', 'none']).describe('How a smart-list filter group combines its members: every rule must match,\nany rule may match, or no rule may match (Bases `and`\/`or`\/`not`).'),
+  "conjunction": zod.enum(['all', 'any', 'none']).describe('How a smart-list filter group combines its members: every rule must match,\nany rule may match, or no rule may match (Bases `and`/`or`/`not`).'),
   "rules": zod.array(zod.object({
   "kind": zod.enum(['compare', 'contains', 'startsWith', 'endsWith', 'isEmpty', 'hasTag', 'linksTo', 'inFolder', 'unsupported']).describe('The editable smart-list rule shapes. `unsupported` is the read-mostly\nescape hatch: a construct the editor can\'t model, carried as raw YAML.'),
   "field": zod.string().nullish(),
@@ -92,13 +92,13 @@ export const UpdateSmartListRequest = zod.object({
   "date": zod.string().nullish().describe('An absolute date literal, ISO `YYYY-MM-DD`.'),
   "relative": zod.union([zod.object({
   "amount": zod.int().min(updateSmartListRequestViewsItemFiltersOneRulesItemRelativeOneAmountMin),
-  "unit": zod.enum(['days', 'weeks', 'months', 'years']).describe('The calendar unit of a relative-date rule (\"in the last N …\").'),
+  "unit": zod.enum(['days', 'weeks', 'months', 'years']).describe('The calendar unit of a relative-date rule ("in the last N …").'),
   "future": zod.boolean().default(updateSmartListRequestViewsItemFiltersOneRulesItemRelativeOneFutureDefault)
-}).describe('A date relative to today: `amount`×`unit` into the past (default) or the\nfuture (`future: true`) — \"started in the last 90 days\", \"airing in the\nnext 2 weeks\". On `file.mtime` rules it is relative to `now()` instead.'),zod.null()]).optional(),
+}).describe('A date relative to today: `amount`×`unit` into the past (default) or the\nfuture (`future: true`) — "started in the last 90 days", "airing in the\nnext 2 weeks". On `file.mtime` rules it is relative to `now()` instead.'),zod.null()]).optional(),
   "raw": zod.string().nullish().describe('`kind = unsupported`: the construct\'s raw YAML, round-tripped verbatim.')
-}).describe('One smart-list criterion. Which of the optional members apply depends on\n`kind`:\n\n- `compare` — `field`, `op`, and exactly one of `value`\/`number`\/`boolean`\/\n  `date` (ISO `YYYY-MM-DD`)\/`relative`.\n- `contains` — `field`, `values` (with `mode`, default any-of).\n- `startsWith` \/ `endsWith` — `field`, `values[0]`.\n- `isEmpty` — `field` (`negated: true` reads as \"has a value\").\n- `hasTag` — `values` (any listed tag).\n- `linksTo` — `values[0]`: an entity basename\/path the note must link to.\n  An optional `field` scopes it to one relation field (\"studio links to X\"\n  rather than \"links to X anywhere\").\n- `inFolder` — `values[0]`: a vault-relative folder.\n- `unsupported` — `raw` only; preserved verbatim, ignored by evaluation.\n\n`field` is a frontmatter key, or the special `file.name` \/ `file.mtime`.')).default(updateSmartListRequestViewsItemFiltersOneRulesDefault),
+}).describe('One smart-list criterion. Which of the optional members apply depends on\n`kind`:\n\n- `compare` — `field`, `op`, and exactly one of `value`/`number`/`boolean`/\n  `date` (ISO `YYYY-MM-DD`)/`relative`.\n- `contains` — `field`, `values` (with `mode`, default any-of).\n- `startsWith` / `endsWith` — `field`, `values[0]`.\n- `isEmpty` — `field` (`negated: true` reads as "has a value").\n- `hasTag` — `values` (any listed tag).\n- `linksTo` — `values[0]`: an entity basename/path the note must link to.\n  An optional `field` scopes it to one relation field ("studio links to X"\n  rather than "links to X anywhere").\n- `inFolder` — `values[0]`: a vault-relative folder.\n- `unsupported` — `raw` only; preserved verbatim, ignored by evaluation.\n\n`field` is a frontmatter key, or the special `file.name` / `file.mtime`.')).default(updateSmartListRequestViewsItemFiltersOneRulesDefault),
   "groups": zod.array(zod.object({
-  "conjunction": zod.enum(['all', 'any', 'none']).describe('How a smart-list filter group combines its members: every rule must match,\nany rule may match, or no rule may match (Bases `and`\/`or`\/`not`).'),
+  "conjunction": zod.enum(['all', 'any', 'none']).describe('How a smart-list filter group combines its members: every rule must match,\nany rule may match, or no rule may match (Bases `and`/`or`/`not`).'),
   "rules": zod.array(zod.object({
   "kind": zod.enum(['compare', 'contains', 'startsWith', 'endsWith', 'isEmpty', 'hasTag', 'linksTo', 'inFolder', 'unsupported']).describe('The editable smart-list rule shapes. `unsupported` is the read-mostly\nescape hatch: a construct the editor can\'t model, carried as raw YAML.'),
   "field": zod.string().nullish(),
@@ -112,13 +112,13 @@ export const UpdateSmartListRequest = zod.object({
   "date": zod.string().nullish().describe('An absolute date literal, ISO `YYYY-MM-DD`.'),
   "relative": zod.union([zod.object({
   "amount": zod.int().min(updateSmartListRequestViewsItemFiltersOneGroupsItemRulesItemRelativeOneAmountMin),
-  "unit": zod.enum(['days', 'weeks', 'months', 'years']).describe('The calendar unit of a relative-date rule (\"in the last N …\").'),
+  "unit": zod.enum(['days', 'weeks', 'months', 'years']).describe('The calendar unit of a relative-date rule ("in the last N …").'),
   "future": zod.boolean().default(updateSmartListRequestViewsItemFiltersOneGroupsItemRulesItemRelativeOneFutureDefault)
-}).describe('A date relative to today: `amount`×`unit` into the past (default) or the\nfuture (`future: true`) — \"started in the last 90 days\", \"airing in the\nnext 2 weeks\". On `file.mtime` rules it is relative to `now()` instead.'),zod.null()]).optional(),
+}).describe('A date relative to today: `amount`×`unit` into the past (default) or the\nfuture (`future: true`) — "started in the last 90 days", "airing in the\nnext 2 weeks". On `file.mtime` rules it is relative to `now()` instead.'),zod.null()]).optional(),
   "raw": zod.string().nullish().describe('`kind = unsupported`: the construct\'s raw YAML, round-tripped verbatim.')
-}).describe('One smart-list criterion. Which of the optional members apply depends on\n`kind`:\n\n- `compare` — `field`, `op`, and exactly one of `value`\/`number`\/`boolean`\/\n  `date` (ISO `YYYY-MM-DD`)\/`relative`.\n- `contains` — `field`, `values` (with `mode`, default any-of).\n- `startsWith` \/ `endsWith` — `field`, `values[0]`.\n- `isEmpty` — `field` (`negated: true` reads as \"has a value\").\n- `hasTag` — `values` (any listed tag).\n- `linksTo` — `values[0]`: an entity basename\/path the note must link to.\n  An optional `field` scopes it to one relation field (\"studio links to X\"\n  rather than \"links to X anywhere\").\n- `inFolder` — `values[0]`: a vault-relative folder.\n- `unsupported` — `raw` only; preserved verbatim, ignored by evaluation.\n\n`field` is a frontmatter key, or the special `file.name` \/ `file.mtime`.')).default(updateSmartListRequestViewsItemFiltersOneGroupsItemRulesDefault)
+}).describe('One smart-list criterion. Which of the optional members apply depends on\n`kind`:\n\n- `compare` — `field`, `op`, and exactly one of `value`/`number`/`boolean`/\n  `date` (ISO `YYYY-MM-DD`)/`relative`.\n- `contains` — `field`, `values` (with `mode`, default any-of).\n- `startsWith` / `endsWith` — `field`, `values[0]`.\n- `isEmpty` — `field` (`negated: true` reads as "has a value").\n- `hasTag` — `values` (any listed tag).\n- `linksTo` — `values[0]`: an entity basename/path the note must link to.\n  An optional `field` scopes it to one relation field ("studio links to X"\n  rather than "links to X anywhere").\n- `inFolder` — `values[0]`: a vault-relative folder.\n- `unsupported` — `raw` only; preserved verbatim, ignored by evaluation.\n\n`field` is a frontmatter key, or the special `file.name` / `file.mtime`.')).default(updateSmartListRequestViewsItemFiltersOneGroupsItemRulesDefault)
 }).describe('A nested rule group — one level deep only (see the module note above).')).optional()
-}).describe('A smart list\'s criteria: a conjunction over rules and (one level of)\nsubgroups. The type scope is \*not\* in here — it rides separately as\n`scope` on the detail\/requests and the server maintains its\n`file.inFolder(...)` atom.'),zod.null()]).optional(),
+}).describe('A smart list\'s criteria: a conjunction over rules and (one level of)\nsubgroups. The type scope is *not* in here — it rides separately as\n`scope` on the detail/requests and the server maintains its\n`file.inFolder(...)` atom.'),zod.null()]).optional(),
   "sort": zod.array(zod.object({
   "property": zod.string(),
   "direction": zod.enum(['asc', 'desc'])
@@ -127,7 +127,7 @@ export const UpdateSmartListRequest = zod.object({
   "image": zod.string().nullish().describe('Cards image property reference (grid views), e.g. `note.cover`.')
 }).describe('One view of a smart list — a named tab with its own layout, extra filters\n(AND-ed with the global criteria), sort, and result limit.')).default(updateSmartListRequestViewsDefault),
   "renameTo": zod.string().nullish()
-}).describe('Full rewrite of a smart list\'s criteria and views. Constructs the editor\ndoesn\'t model (`unsupported` rules, non-table\/cards views, unknown YAML\nkeys) are preserved server-side.')
+}).describe('Full rewrite of a smart list\'s criteria and views. Constructs the editor\ndoesn\'t model (`unsupported` rules, non-table/cards views, unknown YAML\nkeys) are preserved server-side.')
 
 export type UpdateSmartListRequest = zod.input<typeof UpdateSmartListRequest>;
 export type UpdateSmartListRequestOutput = zod.output<typeof UpdateSmartListRequest>;

@@ -9,12 +9,12 @@ import * as zod from 'zod';
 export const LanguagesResponse = zod.object({
   "languages": zod.array(zod.object({
   "code": zod.string()
-}).describe('A title-language option for the schema editor: an ISO 639-1 `code`. The\ndisplay name is rendered client-side from the code with the platform\'s\nlocalized language-name API (`Locale.localizedString` \/ `Intl.DisplayNames`),\nso it follows the UI language instead of being a hardcoded English exonym.\nSee [`crate::languages`].')),
+}).describe('A title-language option for the schema editor: an ISO 639-1 `code`. The\ndisplay name is rendered client-side from the code with the platform\'s\nlocalized language-name API (`Locale.localizedString` / `Intl.DisplayNames`),\nso it follows the UI language instead of being a hardcoded English exonym.\nSee [`crate::languages`].')),
   "userLanguages": zod.array(zod.object({
   "code": zod.string(),
   "label": zod.string(),
   "titleLanguage": zod.string()
-}).describe('A user-language preference option for the clients\' single language picker:\nthe preference code (which, unlike a title language, may carry a script\nsubtag — `zh-Hans`\/`zh-Hant`), its endonym label, and the bare title\/content\nlanguage it maps to. Whether the UI is \*translated\* into a code is a\nper-client build fact, not core data, so each client derives it from its own\nshipped-locale set. See [`crate::languages`].')).describe('The language-picker options the preference is chosen from; every\nlanguage-sensitive behavior (UI locale, title language, provider request\nlanguage) derives from the picked entry.')
+}).describe('A user-language preference option for the clients\' single language picker:\nthe preference code (which, unlike a title language, may carry a script\nsubtag — `zh-Hans`/`zh-Hant`), its endonym label, and the bare title/content\nlanguage it maps to. Whether the UI is *translated* into a code is a\nper-client build fact, not core data, so each client derives it from its own\nshipped-locale set. See [`crate::languages`].')).describe('The language-picker options the preference is chosen from; every\nlanguage-sensitive behavior (UI locale, title language, provider request\nlanguage) derives from the picked entry.')
 })
 
 export type LanguagesResponse = zod.input<typeof LanguagesResponse>;

@@ -6,7 +6,7 @@
  */
 import * as zod from 'zod';
 
-export const SmartFilterConjunction = zod.enum(['all', 'any', 'none']).describe('How a smart-list filter group combines its members: every rule must match,\nany rule may match, or no rule may match (Bases `and`\/`or`\/`not`).')
+export const SmartFilterConjunction = zod.enum(['all', 'any', 'none']).describe('How a smart-list filter group combines its members: every rule must match,\nany rule may match, or no rule may match (Bases `and`/`or`/`not`).')
 
 export type SmartFilterConjunction = zod.input<typeof SmartFilterConjunction>;
 export type SmartFilterConjunctionOutput = zod.output<typeof SmartFilterConjunction>;

@@ -12,7 +12,7 @@ export const StatusValues = zod.object({
   "paused": zod.array(zod.string()).optional(),
   "completed": zod.array(zod.string()).optional(),
   "dropped": zod.array(zod.string()).optional()
-}).describe('Maps each canonical status to the user-defined option strings that mean it. The\n\*\*first\*\* option listed for a canonical is the \*write target\* — what a log flip\nwrites when it sets that status. An empty vec means that canonical is unmapped\n(no behavior fires for it). Fixed optional keys (not an open map) for\ncodegen-friendliness and clean \"unmapped\" semantics.')
+}).describe('Maps each canonical status to the user-defined option strings that mean it. The\n**first** option listed for a canonical is the *write target* — what a log flip\nwrites when it sets that status. An empty vec means that canonical is unmapped\n(no behavior fires for it). Fixed optional keys (not an open map) for\ncodegen-friendliness and clean "unmapped" semantics.')
 
 export type StatusValues = zod.input<typeof StatusValues>;
 export type StatusValuesOutput = zod.output<typeof StatusValues>;

@@ -8,7 +8,7 @@ import * as zod from 'zod';
 
 export const HomeQuery = zod.object({
   "titleLanguage": zod.string().nullish(),
-  "today": zod.string().nullish().describe('Today\'s date (`YYYY-MM-DD`), the client\'s \*\*local\*\* date, so date-relative\nsmart-list criteria (`today() - \"30d\"`) are judged against the user\'s day\nrather than the host\'s clock. Falls back to the host\'s local date.')
+  "today": zod.string().nullish().describe('Today\'s date (`YYYY-MM-DD`), the client\'s **local** date, so date-relative\nsmart-list criteria (`today() - "30d"`) are judged against the user\'s day\nrather than the host\'s clock. Falls back to the host\'s local date.')
 })
 
 export type HomeQuery = zod.input<typeof HomeQuery>;

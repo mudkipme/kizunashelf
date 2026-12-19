@@ -1,4 +1,4 @@
-import type { EntityEditReviewResponse, EntityEditDraft } from "@kizunashelf/api-contract";
+import type { EntityEditReviewResponseOutput, EntityEditDraft } from "@kizunashelf/api-contract";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { CheckIcon, XIcon } from "lucide-react";
@@ -49,7 +49,7 @@ export function EntityEditPage() {
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<unknown>();
   const [reviewing, setReviewing] = useState(false);
-  const [review, setReview] = useState<EntityEditReviewResponse>();
+  const [review, setReview] = useState<EntityEditReviewResponseOutput>();
   const baselineRef = useRef<NonNullable<typeof entity> | undefined>(undefined);
   const draftBasenameRef = useRef<string | undefined>(undefined);
   const schemaRevisionRef = useRef<string | undefined>(undefined);

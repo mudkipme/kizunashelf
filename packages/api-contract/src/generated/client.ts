@@ -7,6 +7,9 @@
 import {
   ActivityResponse
 } from './activityResponse.zod';
+import type {
+  ActivityResponseOutput
+} from './activityResponse.zod';
 
 import type {
   AddListItemRequest
@@ -15,13 +18,22 @@ import type {
 import {
   AnalyticsResponse
 } from './analyticsResponse.zod';
+import type {
+  AnalyticsResponseOutput
+} from './analyticsResponse.zod';
 
 import {
   AssetDownloadJob
 } from './assetDownloadJob.zod';
+import type {
+  AssetDownloadJobOutput
+} from './assetDownloadJob.zod';
 
 import {
   AssetDownloadJobListResponse
+} from './assetDownloadJobListResponse.zod';
+import type {
+  AssetDownloadJobListResponseOutput
 } from './assetDownloadJobListResponse.zod';
 
 import type {
@@ -31,6 +43,9 @@ import type {
 import {
   AssetDownloadPlan
 } from './assetDownloadPlan.zod';
+import type {
+  AssetDownloadPlanOutput
+} from './assetDownloadPlan.zod';
 
 import type {
   AssetDownloadRequest
@@ -38,6 +53,9 @@ import type {
 
 import {
   AssetDownloadResponse
+} from './assetDownloadResponse.zod';
+import type {
+  AssetDownloadResponseOutput
 } from './assetDownloadResponse.zod';
 
 import type {
@@ -47,6 +65,9 @@ import type {
 import {
   AssetIngestResponse
 } from './assetIngestResponse.zod';
+import type {
+  AssetIngestResponseOutput
+} from './assetIngestResponse.zod';
 
 import type {
   AssetUploadRequest
@@ -55,17 +76,29 @@ import type {
 import {
   AssetUploadResponse
 } from './assetUploadResponse.zod';
+import type {
+  AssetUploadResponseOutput
+} from './assetUploadResponse.zod';
 
 import {
   CalendarResponse
+} from './calendarResponse.zod';
+import type {
+  CalendarResponseOutput
 } from './calendarResponse.zod';
 
 import {
   CapabilitiesResponse
 } from './capabilitiesResponse.zod';
+import type {
+  CapabilitiesResponseOutput
+} from './capabilitiesResponse.zod';
 
 import {
   CleanupQueuesResponse
+} from './cleanupQueuesResponse.zod';
+import type {
+  CleanupQueuesResponseOutput
 } from './cleanupQueuesResponse.zod';
 
 import type {
@@ -74,6 +107,9 @@ import type {
 
 import {
   ConfigResponse
+} from './configResponse.zod';
+import type {
+  ConfigResponseOutput
 } from './configResponse.zod';
 
 import type {
@@ -99,6 +135,9 @@ import type {
 import {
   CreateSuggestedSmartListsResponse
 } from './createSuggestedSmartListsResponse.zod';
+import type {
+  CreateSuggestedSmartListsResponseOutput
+} from './createSuggestedSmartListsResponse.zod';
 
 import type {
   DeleteEntityRequest
@@ -107,9 +146,15 @@ import type {
 import {
   DeleteEntityResponse
 } from './deleteEntityResponse.zod';
+import type {
+  DeleteEntityResponseOutput
+} from './deleteEntityResponse.zod';
 
 import {
   DeleteListResponse
+} from './deleteListResponse.zod';
+import type {
+  DeleteListResponseOutput
 } from './deleteListResponse.zod';
 
 import type {
@@ -119,13 +164,22 @@ import type {
 import {
   DuplicateEntityTypeResponse
 } from './duplicateEntityTypeResponse.zod';
+import type {
+  DuplicateEntityTypeResponseOutput
+} from './duplicateEntityTypeResponse.zod';
 
 import {
   EntityDatesResponse
 } from './entityDatesResponse.zod';
+import type {
+  EntityDatesResponseOutput
+} from './entityDatesResponse.zod';
 
 import {
   EntityDetailResponse
+} from './entityDetailResponse.zod';
+import type {
+  EntityDetailResponseOutput
 } from './entityDetailResponse.zod';
 
 import type {
@@ -135,17 +189,29 @@ import type {
 import {
   EntityEditReviewResponse
 } from './entityEditReviewResponse.zod';
+import type {
+  EntityEditReviewResponseOutput
+} from './entityEditReviewResponse.zod';
 
 import {
   EntityListResponse
+} from './entityListResponse.zod';
+import type {
+  EntityListResponseOutput
 } from './entityListResponse.zod';
 
 import {
   EntityMutationResponse
 } from './entityMutationResponse.zod';
+import type {
+  EntityMutationResponseOutput
+} from './entityMutationResponse.zod';
 
 import {
   EpisodeSyncResponse
+} from './episodeSyncResponse.zod';
+import type {
+  EpisodeSyncResponseOutput
 } from './episodeSyncResponse.zod';
 
 import type {
@@ -155,6 +221,9 @@ import type {
 import {
   ExternalProviderCatalogResponse
 } from './externalProviderCatalogResponse.zod';
+import type {
+  ExternalProviderCatalogResponseOutput
+} from './externalProviderCatalogResponse.zod';
 
 import type {
   ExternalReviewRequest
@@ -163,9 +232,15 @@ import type {
 import {
   ExternalReviewResponse
 } from './externalReviewResponse.zod';
+import type {
+  ExternalReviewResponseOutput
+} from './externalReviewResponse.zod';
 
 import {
   ExternalSearchResponse
+} from './externalSearchResponse.zod';
+import type {
+  ExternalSearchResponseOutput
 } from './externalSearchResponse.zod';
 
 import type {
@@ -231,9 +306,15 @@ import type {
 import {
   HealthResponse
 } from './healthResponse.zod';
+import type {
+  HealthResponseOutput
+} from './healthResponse.zod';
 
 import {
   HomeResponse
+} from './homeResponse.zod';
+import type {
+  HomeResponseOutput
 } from './homeResponse.zod';
 
 import type {
@@ -243,29 +324,50 @@ import type {
 import {
   ImportJob
 } from './importJob.zod';
+import type {
+  ImportJobOutput
+} from './importJob.zod';
 
 import {
   ImportJobListResponse
+} from './importJobListResponse.zod';
+import type {
+  ImportJobListResponseOutput
 } from './importJobListResponse.zod';
 
 import {
   ImportPlanSnapshot
 } from './importPlanSnapshot.zod';
+import type {
+  ImportPlanSnapshotOutput
+} from './importPlanSnapshot.zod';
 
 import {
   ImportSourceCatalogResponse
+} from './importSourceCatalogResponse.zod';
+import type {
+  ImportSourceCatalogResponseOutput
 } from './importSourceCatalogResponse.zod';
 
 import {
   LanguagesResponse
 } from './languagesResponse.zod';
+import type {
+  LanguagesResponseOutput
+} from './languagesResponse.zod';
 
 import {
   ListDetail
 } from './listDetail.zod';
+import type {
+  ListDetailOutput
+} from './listDetail.zod';
 
 import {
   ListsResponse
+} from './listsResponse.zod';
+import type {
+  ListsResponseOutput
 } from './listsResponse.zod';
 
 import type {
@@ -279,9 +381,15 @@ import type {
 import {
   LogActivityResponse
 } from './logActivityResponse.zod';
+import type {
+  LogActivityResponseOutput
+} from './logActivityResponse.zod';
 
 import {
   PathSuggestionsResponse
+} from './pathSuggestionsResponse.zod';
+import type {
+  PathSuggestionsResponseOutput
 } from './pathSuggestionsResponse.zod';
 
 import type {
@@ -295,9 +403,15 @@ import type {
 import {
   QuickAddResponse
 } from './quickAddResponse.zod';
+import type {
+  QuickAddResponseOutput
+} from './quickAddResponse.zod';
 
 import {
   RawConfigResponse
+} from './rawConfigResponse.zod';
+import type {
+  RawConfigResponseOutput
 } from './rawConfigResponse.zod';
 
 import type {
@@ -310,6 +424,9 @@ import type {
 
 import {
   ResolveTypePresetsResponse
+} from './resolveTypePresetsResponse.zod';
+import type {
+  ResolveTypePresetsResponseOutput
 } from './resolveTypePresetsResponse.zod';
 
 import type {
@@ -331,6 +448,9 @@ import type {
 import {
   SetEntityRatingResponse
 } from './setEntityRatingResponse.zod';
+import type {
+  SetEntityRatingResponseOutput
+} from './setEntityRatingResponse.zod';
 
 import type {
   SetSmartListHomeRequest
@@ -339,9 +459,15 @@ import type {
 import {
   SettingsConfigResponse
 } from './settingsConfigResponse.zod';
+import type {
+  SettingsConfigResponseOutput
+} from './settingsConfigResponse.zod';
 
 import {
   SmartListDetail
+} from './smartListDetail.zod';
+import type {
+  SmartListDetailOutput
 } from './smartListDetail.zod';
 
 import type {
@@ -351,13 +477,22 @@ import type {
 import {
   SmartListSuggestionsResponse
 } from './smartListSuggestionsResponse.zod';
+import type {
+  SmartListSuggestionsResponseOutput
+} from './smartListSuggestionsResponse.zod';
 
 import {
   StatsResponse
 } from './statsResponse.zod';
+import type {
+  StatsResponseOutput
+} from './statsResponse.zod';
 
 import {
   TagsResponse
+} from './tagsResponse.zod';
+import type {
+  TagsResponseOutput
 } from './tagsResponse.zod';
 
 import type {
@@ -371,9 +506,15 @@ import type {
 import {
   TypePresetsResponse
 } from './typePresetsResponse.zod';
+import type {
+  TypePresetsResponseOutput
+} from './typePresetsResponse.zod';
 
 import {
   UpcomingResponse
+} from './upcomingResponse.zod';
+import type {
+  UpcomingResponseOutput
 } from './upcomingResponse.zod';
 
 import type {
@@ -391,10 +532,42 @@ import type {
 import {
   VaultChangesResponse
 } from './vaultChangesResponse.zod';
+import type {
+  VaultChangesResponseOutput
+} from './vaultChangesResponse.zod';
 
 import {
   YearInReviewResponse
 } from './yearInReviewResponse.zod';
+import type {
+  YearInReviewResponseOutput
+} from './yearInReviewResponse.zod';
+
+const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | number | boolean | bigint | readonly string[] | undefined>)[]) => {
+  const seen = new Set<string>();
+  const layers: [string, string | readonly string[]][][] = [];
+  for (const source of sources.reverse()) {
+    if (!source) continue;
+    const entries = source instanceof Headers
+      ? source.entries()
+      : Symbol.iterator in source
+        ? Array.from(source as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string])
+        : Object.entries<string | number | boolean | bigint | readonly string[] | undefined>(source);
+    const layer: [string, string | readonly string[]][] = [];
+    for (const [name, value] of entries) {
+      if (value !== undefined && !seen.has(name.toLowerCase())) layer.push([name, typeof value === 'object' ? value : String(value)]);
+    }
+    for (const [name] of layer) seen.add(name.toLowerCase());
+    layers.push(layer);
+  }
+  return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
+};
+
+const jsonRequestOptions = <Method extends string>(method: Method, body: unknown, headers: globalThis.Parameters<typeof getHeaders>[number]) => ({
+  method,
+  headers: getHeaders({ 'Content-Type': 'application/json' }, headers),
+  body: JSON.stringify(body),
+});
 
 export const getGetHealthUrl = () => {
 
@@ -404,7 +577,7 @@ export const getGetHealthUrl = () => {
   return `/api/health`
 }
 
-export const getHealth = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<HealthResponse> => {
+export const getHealth = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<HealthResponseOutput> => {
 
   const res = await (fetchFn ?? fetch)(getGetHealthUrl(),
   {
@@ -419,7 +592,7 @@ export const getHealth = async ( options?: RequestInit, fetchFn?: typeof globalT
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? HealthResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? HealthResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -440,7 +613,7 @@ export const getRefreshLibraryUrl = (params?: RefreshLibraryParams,) => {
   return stringifiedParams.length > 0 ? `/api/refresh?${stringifiedParams}` : `/api/refresh`
 }
 
-export const refreshLibrary = async (params?: RefreshLibraryParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<HealthResponse> => {
+export const refreshLibrary = async (params?: RefreshLibraryParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<HealthResponseOutput> => {
 
   const res = await (fetchFn ?? fetch)(getRefreshLibraryUrl(params),
   {
@@ -455,7 +628,7 @@ export const refreshLibrary = async (params?: RefreshLibraryParams, options?: Re
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? HealthResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? HealthResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -469,7 +642,7 @@ export const getGetCapabilitiesUrl = () => {
   return `/api/capabilities`
 }
 
-export const getCapabilities = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<CapabilitiesResponse> => {
+export const getCapabilities = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<CapabilitiesResponseOutput> => {
 
   const res = await (fetchFn ?? fetch)(getGetCapabilitiesUrl(),
   {
@@ -484,7 +657,7 @@ export const getCapabilities = async ( options?: RequestInit, fetchFn?: typeof g
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? CapabilitiesResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? CapabilitiesResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -505,7 +678,7 @@ export const getGetVaultChangesUrl = (params?: GetVaultChangesParams,) => {
   return stringifiedParams.length > 0 ? `/api/vault/changes?${stringifiedParams}` : `/api/vault/changes`
 }
 
-export const getVaultChanges = async (params?: GetVaultChangesParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<VaultChangesResponse> => {
+export const getVaultChanges = async (params?: GetVaultChangesParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<VaultChangesResponseOutput> => {
 
   const res = await (fetchFn ?? fetch)(getGetVaultChangesUrl(params),
   {
@@ -520,7 +693,7 @@ export const getVaultChanges = async (params?: GetVaultChangesParams, options?: 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? VaultChangesResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? VaultChangesResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -534,7 +707,7 @@ export const getGetConfigUrl = () => {
   return `/api/config`
 }
 
-export const getConfig = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ConfigResponse> => {
+export const getConfig = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ConfigResponseOutput> => {
 
   const res = await (fetchFn ?? fetch)(getGetConfigUrl(),
   {
@@ -549,7 +722,7 @@ export const getConfig = async ( options?: RequestInit, fetchFn?: typeof globalT
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? ConfigResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? ConfigResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -563,7 +736,7 @@ export const getGetSettingsConfigUrl = () => {
   return `/api/settings/config`
 }
 
-export const getSettingsConfig = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<SettingsConfigResponse> => {
+export const getSettingsConfig = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<SettingsConfigResponseOutput> => {
 
   const res = await (fetchFn ?? fetch)(getGetSettingsConfigUrl(),
   {
@@ -578,7 +751,7 @@ export const getSettingsConfig = async ( options?: RequestInit, fetchFn?: typeof
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? SettingsConfigResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? SettingsConfigResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -592,20 +765,12 @@ export const getSaveSettingsConfigUrl = () => {
   return `/api/settings/config`
 }
 
-export const saveSettingsConfig = async (saveSettingsRequest: SaveSettingsRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<SettingsConfigResponse> => {
+export const saveSettingsConfig = async (saveSettingsRequest: SaveSettingsRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<SettingsConfigResponseOutput> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Array.isArray(h)) return Object.fromEntries(h);
-    return h;
-  };
-const res = await (fetchFn ?? fetch)(getSaveSettingsConfigUrl(),
+  const res = await (fetchFn ?? fetch)(getSaveSettingsConfigUrl(),
   {
     ...options,
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(saveSettingsRequest)
+    ...jsonRequestOptions('PUT', saveSettingsRequest, options?.headers)
   }
 )
 
@@ -613,7 +778,7 @@ const res = await (fetchFn ?? fetch)(getSaveSettingsConfigUrl(),
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? SettingsConfigResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? SettingsConfigResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -627,7 +792,7 @@ export const getGetRawSettingsConfigUrl = () => {
   return `/api/settings/config/raw`
 }
 
-export const getRawSettingsConfig = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<RawConfigResponse> => {
+export const getRawSettingsConfig = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<RawConfigResponseOutput> => {
 
   const res = await (fetchFn ?? fetch)(getGetRawSettingsConfigUrl(),
   {
@@ -642,7 +807,7 @@ export const getRawSettingsConfig = async ( options?: RequestInit, fetchFn?: typ
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? RawConfigResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? RawConfigResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -656,20 +821,12 @@ export const getSaveRawSettingsConfigUrl = () => {
   return `/api/settings/config/raw`
 }
 
-export const saveRawSettingsConfig = async (saveRawConfigRequest: SaveRawConfigRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<RawConfigResponse> => {
+export const saveRawSettingsConfig = async (saveRawConfigRequest: SaveRawConfigRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<RawConfigResponseOutput> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Array.isArray(h)) return Object.fromEntries(h);
-    return h;
-  };
-const res = await (fetchFn ?? fetch)(getSaveRawSettingsConfigUrl(),
+  const res = await (fetchFn ?? fetch)(getSaveRawSettingsConfigUrl(),
   {
     ...options,
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(saveRawConfigRequest)
+    ...jsonRequestOptions('PUT', saveRawConfigRequest, options?.headers)
   }
 )
 
@@ -677,7 +834,7 @@ const res = await (fetchFn ?? fetch)(getSaveRawSettingsConfigUrl(),
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? RawConfigResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? RawConfigResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -698,7 +855,7 @@ export const getGetPathSuggestionsUrl = (params?: GetPathSuggestionsParams,) => 
   return stringifiedParams.length > 0 ? `/api/settings/path-suggestions?${stringifiedParams}` : `/api/settings/path-suggestions`
 }
 
-export const getPathSuggestions = async (params?: GetPathSuggestionsParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<PathSuggestionsResponse> => {
+export const getPathSuggestions = async (params?: GetPathSuggestionsParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<PathSuggestionsResponseOutput> => {
 
   const res = await (fetchFn ?? fetch)(getGetPathSuggestionsUrl(params),
   {
@@ -713,7 +870,7 @@ export const getPathSuggestions = async (params?: GetPathSuggestionsParams, opti
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? PathSuggestionsResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? PathSuggestionsResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -734,7 +891,7 @@ export const getGetTypePresetsUrl = (params?: GetTypePresetsParams,) => {
   return stringifiedParams.length > 0 ? `/api/type-presets?${stringifiedParams}` : `/api/type-presets`
 }
 
-export const getTypePresets = async (params?: GetTypePresetsParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<TypePresetsResponse> => {
+export const getTypePresets = async (params?: GetTypePresetsParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<TypePresetsResponseOutput> => {
 
   const res = await (fetchFn ?? fetch)(getGetTypePresetsUrl(params),
   {
@@ -749,7 +906,7 @@ export const getTypePresets = async (params?: GetTypePresetsParams, options?: Re
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? TypePresetsResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? TypePresetsResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -763,20 +920,12 @@ export const getResolveTypePresetsUrl = () => {
   return `/api/type-presets/resolve`
 }
 
-export const resolveTypePresets = async (resolveTypePresetsRequest: ResolveTypePresetsRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ResolveTypePresetsResponse> => {
+export const resolveTypePresets = async (resolveTypePresetsRequest: ResolveTypePresetsRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ResolveTypePresetsResponseOutput> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Array.isArray(h)) return Object.fromEntries(h);
-    return h;
-  };
-const res = await (fetchFn ?? fetch)(getResolveTypePresetsUrl(),
+  const res = await (fetchFn ?? fetch)(getResolveTypePresetsUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(resolveTypePresetsRequest)
+    ...jsonRequestOptions('POST', resolveTypePresetsRequest, options?.headers)
   }
 )
 
@@ -784,7 +933,7 @@ const res = await (fetchFn ?? fetch)(getResolveTypePresetsUrl(),
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? ResolveTypePresetsResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? ResolveTypePresetsResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -798,20 +947,12 @@ export const getDuplicateEntityTypeUrl = () => {
   return `/api/settings/entity-types/duplicate`
 }
 
-export const duplicateEntityType = async (duplicateEntityTypeRequest: DuplicateEntityTypeRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<DuplicateEntityTypeResponse> => {
+export const duplicateEntityType = async (duplicateEntityTypeRequest: DuplicateEntityTypeRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<DuplicateEntityTypeResponseOutput> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Array.isArray(h)) return Object.fromEntries(h);
-    return h;
-  };
-const res = await (fetchFn ?? fetch)(getDuplicateEntityTypeUrl(),
+  const res = await (fetchFn ?? fetch)(getDuplicateEntityTypeUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(duplicateEntityTypeRequest)
+    ...jsonRequestOptions('POST', duplicateEntityTypeRequest, options?.headers)
   }
 )
 
@@ -819,7 +960,7 @@ const res = await (fetchFn ?? fetch)(getDuplicateEntityTypeUrl(),
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? DuplicateEntityTypeResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? DuplicateEntityTypeResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -833,7 +974,7 @@ export const getGetLanguagesUrl = () => {
   return `/api/languages`
 }
 
-export const getLanguages = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<LanguagesResponse> => {
+export const getLanguages = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<LanguagesResponseOutput> => {
 
   const res = await (fetchFn ?? fetch)(getGetLanguagesUrl(),
   {
@@ -848,7 +989,7 @@ export const getLanguages = async ( options?: RequestInit, fetchFn?: typeof glob
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? LanguagesResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? LanguagesResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -869,7 +1010,7 @@ export const getGetHomeUrl = (params?: GetHomeParams,) => {
   return stringifiedParams.length > 0 ? `/api/home?${stringifiedParams}` : `/api/home`
 }
 
-export const getHome = async (params?: GetHomeParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<HomeResponse> => {
+export const getHome = async (params?: GetHomeParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<HomeResponseOutput> => {
 
   const res = await (fetchFn ?? fetch)(getGetHomeUrl(params),
   {
@@ -884,7 +1025,7 @@ export const getHome = async (params?: GetHomeParams, options?: RequestInit, fet
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? HomeResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? HomeResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -905,7 +1046,7 @@ export const getGetStatsUrl = (params?: GetStatsParams,) => {
   return stringifiedParams.length > 0 ? `/api/stats?${stringifiedParams}` : `/api/stats`
 }
 
-export const getStats = async (params?: GetStatsParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<StatsResponse> => {
+export const getStats = async (params?: GetStatsParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<StatsResponseOutput> => {
 
   const res = await (fetchFn ?? fetch)(getGetStatsUrl(params),
   {
@@ -920,7 +1061,7 @@ export const getStats = async (params?: GetStatsParams, options?: RequestInit, f
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? StatsResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? StatsResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -934,7 +1075,7 @@ export const getGetAnalyticsUrl = () => {
   return `/api/analytics`
 }
 
-export const getAnalytics = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<AnalyticsResponse> => {
+export const getAnalytics = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<AnalyticsResponseOutput> => {
 
   const res = await (fetchFn ?? fetch)(getGetAnalyticsUrl(),
   {
@@ -949,7 +1090,7 @@ export const getAnalytics = async ( options?: RequestInit, fetchFn?: typeof glob
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? AnalyticsResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? AnalyticsResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -970,7 +1111,7 @@ export const getGetYearInReviewUrl = (params?: GetYearInReviewParams,) => {
   return stringifiedParams.length > 0 ? `/api/year-in-review?${stringifiedParams}` : `/api/year-in-review`
 }
 
-export const getYearInReview = async (params?: GetYearInReviewParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<YearInReviewResponse> => {
+export const getYearInReview = async (params?: GetYearInReviewParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<YearInReviewResponseOutput> => {
 
   const res = await (fetchFn ?? fetch)(getGetYearInReviewUrl(params),
   {
@@ -985,7 +1126,7 @@ export const getYearInReview = async (params?: GetYearInReviewParams, options?: 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? YearInReviewResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? YearInReviewResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1006,7 +1147,7 @@ export const getGetCleanupQueuesUrl = (params?: GetCleanupQueuesParams,) => {
   return stringifiedParams.length > 0 ? `/api/cleanup-queues?${stringifiedParams}` : `/api/cleanup-queues`
 }
 
-export const getCleanupQueues = async (params?: GetCleanupQueuesParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<CleanupQueuesResponse> => {
+export const getCleanupQueues = async (params?: GetCleanupQueuesParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<CleanupQueuesResponseOutput> => {
 
   const res = await (fetchFn ?? fetch)(getGetCleanupQueuesUrl(params),
   {
@@ -1021,7 +1162,7 @@ export const getCleanupQueues = async (params?: GetCleanupQueuesParams, options?
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? CleanupQueuesResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? CleanupQueuesResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1042,7 +1183,7 @@ export const getGetCalendarUrl = (params?: GetCalendarParams,) => {
   return stringifiedParams.length > 0 ? `/api/calendar?${stringifiedParams}` : `/api/calendar`
 }
 
-export const getCalendar = async (params?: GetCalendarParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<CalendarResponse> => {
+export const getCalendar = async (params?: GetCalendarParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<CalendarResponseOutput> => {
 
   const res = await (fetchFn ?? fetch)(getGetCalendarUrl(params),
   {
@@ -1057,7 +1198,7 @@ export const getCalendar = async (params?: GetCalendarParams, options?: RequestI
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? CalendarResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? CalendarResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1078,7 +1219,7 @@ export const getGetActivityUrl = (params?: GetActivityParams,) => {
   return stringifiedParams.length > 0 ? `/api/activity?${stringifiedParams}` : `/api/activity`
 }
 
-export const getActivity = async (params?: GetActivityParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ActivityResponse> => {
+export const getActivity = async (params?: GetActivityParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ActivityResponseOutput> => {
 
   const res = await (fetchFn ?? fetch)(getGetActivityUrl(params),
   {
@@ -1093,7 +1234,7 @@ export const getActivity = async (params?: GetActivityParams, options?: RequestI
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? ActivityResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? ActivityResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1114,7 +1255,7 @@ export const getGetUpcomingUrl = (params?: GetUpcomingParams,) => {
   return stringifiedParams.length > 0 ? `/api/upcoming?${stringifiedParams}` : `/api/upcoming`
 }
 
-export const getUpcoming = async (params?: GetUpcomingParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<UpcomingResponse> => {
+export const getUpcoming = async (params?: GetUpcomingParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<UpcomingResponseOutput> => {
 
   const res = await (fetchFn ?? fetch)(getGetUpcomingUrl(params),
   {
@@ -1129,7 +1270,7 @@ export const getUpcoming = async (params?: GetUpcomingParams, options?: RequestI
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? UpcomingResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? UpcomingResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1143,7 +1284,7 @@ export const getGetExternalProviderCatalogUrl = () => {
   return `/api/external/providers`
 }
 
-export const getExternalProviderCatalog = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ExternalProviderCatalogResponse> => {
+export const getExternalProviderCatalog = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ExternalProviderCatalogResponseOutput> => {
 
   const res = await (fetchFn ?? fetch)(getGetExternalProviderCatalogUrl(),
   {
@@ -1158,7 +1299,7 @@ export const getExternalProviderCatalog = async ( options?: RequestInit, fetchFn
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? ExternalProviderCatalogResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? ExternalProviderCatalogResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1179,7 +1320,7 @@ export const getSearchExternalSourcesUrl = (params: SearchExternalSourcesParams,
   return stringifiedParams.length > 0 ? `/api/external/search?${stringifiedParams}` : `/api/external/search`
 }
 
-export const searchExternalSources = async (params: SearchExternalSourcesParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ExternalSearchResponse> => {
+export const searchExternalSources = async (params: SearchExternalSourcesParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ExternalSearchResponseOutput> => {
 
   const res = await (fetchFn ?? fetch)(getSearchExternalSourcesUrl(params),
   {
@@ -1194,7 +1335,7 @@ export const searchExternalSources = async (params: SearchExternalSourcesParams,
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? ExternalSearchResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? ExternalSearchResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1208,20 +1349,12 @@ export const getQuickAddExternalEntityUrl = () => {
   return `/api/external/quick-add`
 }
 
-export const quickAddExternalEntity = async (quickAddRequest: QuickAddRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<QuickAddResponse> => {
+export const quickAddExternalEntity = async (quickAddRequest: QuickAddRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<QuickAddResponseOutput> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Array.isArray(h)) return Object.fromEntries(h);
-    return h;
-  };
-const res = await (fetchFn ?? fetch)(getQuickAddExternalEntityUrl(),
+  const res = await (fetchFn ?? fetch)(getQuickAddExternalEntityUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(quickAddRequest)
+    ...jsonRequestOptions('POST', quickAddRequest, options?.headers)
   }
 )
 
@@ -1229,7 +1362,7 @@ const res = await (fetchFn ?? fetch)(getQuickAddExternalEntityUrl(),
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? QuickAddResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? QuickAddResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1250,7 +1383,7 @@ export const getGetEntitiesUrl = (params?: GetEntitiesParams,) => {
   return stringifiedParams.length > 0 ? `/api/entities?${stringifiedParams}` : `/api/entities`
 }
 
-export const getEntities = async (params?: GetEntitiesParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<EntityListResponse> => {
+export const getEntities = async (params?: GetEntitiesParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<EntityListResponseOutput> => {
 
   const res = await (fetchFn ?? fetch)(getGetEntitiesUrl(params),
   {
@@ -1265,7 +1398,7 @@ export const getEntities = async (params?: GetEntitiesParams, options?: RequestI
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? EntityListResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? EntityListResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1279,20 +1412,12 @@ export const getCreateEntityUrl = () => {
   return `/api/entities`
 }
 
-export const createEntity = async (createEntityRequest: CreateEntityRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<EntityMutationResponse> => {
+export const createEntity = async (createEntityRequest: CreateEntityRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<EntityMutationResponseOutput> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Array.isArray(h)) return Object.fromEntries(h);
-    return h;
-  };
-const res = await (fetchFn ?? fetch)(getCreateEntityUrl(),
+  const res = await (fetchFn ?? fetch)(getCreateEntityUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(createEntityRequest)
+    ...jsonRequestOptions('POST', createEntityRequest, options?.headers)
   }
 )
 
@@ -1300,7 +1425,7 @@ const res = await (fetchFn ?? fetch)(getCreateEntityUrl(),
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? EntityMutationResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? EntityMutationResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1314,7 +1439,7 @@ export const getGetEntityDatesUrl = (id: string,) => {
   return `/api/entities/${encodeURIComponent(String(id))}/dates`
 }
 
-export const getEntityDates = async (id: string, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<EntityDatesResponse> => {
+export const getEntityDates = async (id: string, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<EntityDatesResponseOutput> => {
 
   const res = await (fetchFn ?? fetch)(getGetEntityDatesUrl(id),
   {
@@ -1329,7 +1454,7 @@ export const getEntityDates = async (id: string, options?: RequestInit, fetchFn?
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? EntityDatesResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? EntityDatesResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1343,7 +1468,7 @@ export const getGetEntityUrl = (id: string,) => {
   return `/api/entities/${encodeURIComponent(String(id))}`
 }
 
-export const getEntity = async (id: string, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<EntityDetailResponse> => {
+export const getEntity = async (id: string, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<EntityDetailResponseOutput> => {
 
   const res = await (fetchFn ?? fetch)(getGetEntityUrl(id),
   {
@@ -1358,7 +1483,7 @@ export const getEntity = async (id: string, options?: RequestInit, fetchFn?: typ
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? EntityDetailResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? EntityDetailResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1373,20 +1498,12 @@ export const getUpdateEntityUrl = (id: string,) => {
 }
 
 export const updateEntity = async (id: string,
-    updateEntityRequest: UpdateEntityRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<EntityMutationResponse> => {
+    updateEntityRequest: UpdateEntityRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<EntityMutationResponseOutput> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Array.isArray(h)) return Object.fromEntries(h);
-    return h;
-  };
-const res = await (fetchFn ?? fetch)(getUpdateEntityUrl(id),
+  const res = await (fetchFn ?? fetch)(getUpdateEntityUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(updateEntityRequest)
+    ...jsonRequestOptions('POST', updateEntityRequest, options?.headers)
   }
 )
 
@@ -1394,7 +1511,7 @@ const res = await (fetchFn ?? fetch)(getUpdateEntityUrl(id),
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? EntityMutationResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? EntityMutationResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1409,20 +1526,12 @@ export const getDeleteEntityUrl = (id: string,) => {
 }
 
 export const deleteEntity = async (id: string,
-    deleteEntityRequest: DeleteEntityRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<DeleteEntityResponse> => {
+    deleteEntityRequest: DeleteEntityRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<DeleteEntityResponseOutput> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Array.isArray(h)) return Object.fromEntries(h);
-    return h;
-  };
-const res = await (fetchFn ?? fetch)(getDeleteEntityUrl(id),
+  const res = await (fetchFn ?? fetch)(getDeleteEntityUrl(id),
   {
     ...options,
-    method: 'DELETE',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(deleteEntityRequest)
+    ...jsonRequestOptions('DELETE', deleteEntityRequest, options?.headers)
   }
 )
 
@@ -1430,7 +1539,7 @@ const res = await (fetchFn ?? fetch)(getDeleteEntityUrl(id),
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? DeleteEntityResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? DeleteEntityResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1445,20 +1554,12 @@ export const getSetEntityRatingUrl = (id: string,) => {
 }
 
 export const setEntityRating = async (id: string,
-    setEntityRatingRequest: SetEntityRatingRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<SetEntityRatingResponse> => {
+    setEntityRatingRequest: SetEntityRatingRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<SetEntityRatingResponseOutput> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Array.isArray(h)) return Object.fromEntries(h);
-    return h;
-  };
-const res = await (fetchFn ?? fetch)(getSetEntityRatingUrl(id),
+  const res = await (fetchFn ?? fetch)(getSetEntityRatingUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(setEntityRatingRequest)
+    ...jsonRequestOptions('POST', setEntityRatingRequest, options?.headers)
   }
 )
 
@@ -1466,7 +1567,7 @@ const res = await (fetchFn ?? fetch)(getSetEntityRatingUrl(id),
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? SetEntityRatingResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? SetEntityRatingResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1481,20 +1582,12 @@ export const getReviewEntityEditUrl = (id: string,) => {
 }
 
 export const reviewEntityEdit = async (id: string,
-    entityEditReviewRequest: EntityEditReviewRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<EntityEditReviewResponse> => {
+    entityEditReviewRequest: EntityEditReviewRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<EntityEditReviewResponseOutput> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Array.isArray(h)) return Object.fromEntries(h);
-    return h;
-  };
-const res = await (fetchFn ?? fetch)(getReviewEntityEditUrl(id),
+  const res = await (fetchFn ?? fetch)(getReviewEntityEditUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(entityEditReviewRequest)
+    ...jsonRequestOptions('POST', entityEditReviewRequest, options?.headers)
   }
 )
 
@@ -1502,7 +1595,7 @@ const res = await (fetchFn ?? fetch)(getReviewEntityEditUrl(id),
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? EntityEditReviewResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? EntityEditReviewResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1517,20 +1610,12 @@ export const getReviewExternalCandidateUrl = (id: string,) => {
 }
 
 export const reviewExternalCandidate = async (id: string,
-    externalReviewRequest: ExternalReviewRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ExternalReviewResponse> => {
+    externalReviewRequest: ExternalReviewRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ExternalReviewResponseOutput> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Array.isArray(h)) return Object.fromEntries(h);
-    return h;
-  };
-const res = await (fetchFn ?? fetch)(getReviewExternalCandidateUrl(id),
+  const res = await (fetchFn ?? fetch)(getReviewExternalCandidateUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(externalReviewRequest)
+    ...jsonRequestOptions('POST', externalReviewRequest, options?.headers)
   }
 )
 
@@ -1538,7 +1623,7 @@ const res = await (fetchFn ?? fetch)(getReviewExternalCandidateUrl(id),
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? ExternalReviewResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? ExternalReviewResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1553,20 +1638,12 @@ export const getApplyExternalCandidateUrl = (id: string,) => {
 }
 
 export const applyExternalCandidate = async (id: string,
-    externalApplyRequest: ExternalApplyRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<EntityMutationResponse> => {
+    externalApplyRequest: ExternalApplyRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<EntityMutationResponseOutput> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Array.isArray(h)) return Object.fromEntries(h);
-    return h;
-  };
-const res = await (fetchFn ?? fetch)(getApplyExternalCandidateUrl(id),
+  const res = await (fetchFn ?? fetch)(getApplyExternalCandidateUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(externalApplyRequest)
+    ...jsonRequestOptions('POST', externalApplyRequest, options?.headers)
   }
 )
 
@@ -1574,7 +1651,7 @@ const res = await (fetchFn ?? fetch)(getApplyExternalCandidateUrl(id),
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? EntityMutationResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? EntityMutationResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1589,20 +1666,12 @@ export const getToggleEpisodeUrl = (id: string,) => {
 }
 
 export const toggleEpisode = async (id: string,
-    toggleEpisodeRequest: ToggleEpisodeRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<EntityDetailResponse> => {
+    toggleEpisodeRequest: ToggleEpisodeRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<EntityDetailResponseOutput> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Array.isArray(h)) return Object.fromEntries(h);
-    return h;
-  };
-const res = await (fetchFn ?? fetch)(getToggleEpisodeUrl(id),
+  const res = await (fetchFn ?? fetch)(getToggleEpisodeUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(toggleEpisodeRequest)
+    ...jsonRequestOptions('POST', toggleEpisodeRequest, options?.headers)
   }
 )
 
@@ -1610,7 +1679,7 @@ const res = await (fetchFn ?? fetch)(getToggleEpisodeUrl(id),
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? EntityDetailResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? EntityDetailResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1625,20 +1694,12 @@ export const getToggleTaskUrl = (id: string,) => {
 }
 
 export const toggleTask = async (id: string,
-    toggleTaskRequest: ToggleTaskRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<EntityDetailResponse> => {
+    toggleTaskRequest: ToggleTaskRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<EntityDetailResponseOutput> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Array.isArray(h)) return Object.fromEntries(h);
-    return h;
-  };
-const res = await (fetchFn ?? fetch)(getToggleTaskUrl(id),
+  const res = await (fetchFn ?? fetch)(getToggleTaskUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(toggleTaskRequest)
+    ...jsonRequestOptions('POST', toggleTaskRequest, options?.headers)
   }
 )
 
@@ -1646,7 +1707,7 @@ const res = await (fetchFn ?? fetch)(getToggleTaskUrl(id),
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? EntityDetailResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? EntityDetailResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1661,20 +1722,12 @@ export const getFetchEpisodesUrl = (id: string,) => {
 }
 
 export const fetchEpisodes = async (id: string,
-    fetchEpisodesRequest: FetchEpisodesRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<EpisodeSyncResponse> => {
+    fetchEpisodesRequest: FetchEpisodesRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<EpisodeSyncResponseOutput> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Array.isArray(h)) return Object.fromEntries(h);
-    return h;
-  };
-const res = await (fetchFn ?? fetch)(getFetchEpisodesUrl(id),
+  const res = await (fetchFn ?? fetch)(getFetchEpisodesUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(fetchEpisodesRequest)
+    ...jsonRequestOptions('POST', fetchEpisodesRequest, options?.headers)
   }
 )
 
@@ -1682,7 +1735,7 @@ const res = await (fetchFn ?? fetch)(getFetchEpisodesUrl(id),
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? EpisodeSyncResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? EpisodeSyncResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1697,20 +1750,12 @@ export const getImportEpisodesUrl = (id: string,) => {
 }
 
 export const importEpisodes = async (id: string,
-    importEpisodesRequest: ImportEpisodesRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<EntityDetailResponse> => {
+    importEpisodesRequest: ImportEpisodesRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<EntityDetailResponseOutput> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Array.isArray(h)) return Object.fromEntries(h);
-    return h;
-  };
-const res = await (fetchFn ?? fetch)(getImportEpisodesUrl(id),
+  const res = await (fetchFn ?? fetch)(getImportEpisodesUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(importEpisodesRequest)
+    ...jsonRequestOptions('POST', importEpisodesRequest, options?.headers)
   }
 )
 
@@ -1718,7 +1763,7 @@ const res = await (fetchFn ?? fetch)(getImportEpisodesUrl(id),
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? EntityDetailResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? EntityDetailResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1742,20 +1787,12 @@ export const getLogActivityUrl = (id: string,
 
 export const logActivity = async (id: string,
     logActivityRequest: LogActivityRequest,
-    params?: LogActivityParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<LogActivityResponse> => {
+    params?: LogActivityParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<LogActivityResponseOutput> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Array.isArray(h)) return Object.fromEntries(h);
-    return h;
-  };
-const res = await (fetchFn ?? fetch)(getLogActivityUrl(id,params),
+  const res = await (fetchFn ?? fetch)(getLogActivityUrl(id,params),
   {
     ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(logActivityRequest)
+    ...jsonRequestOptions('POST', logActivityRequest, options?.headers)
   }
 )
 
@@ -1763,7 +1800,7 @@ const res = await (fetchFn ?? fetch)(getLogActivityUrl(id,params),
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? LogActivityResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? LogActivityResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1778,20 +1815,12 @@ export const getDownloadEntityAssetsUrl = (id: string,) => {
 }
 
 export const downloadEntityAssets = async (id: string,
-    assetDownloadRequest: AssetDownloadRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<AssetDownloadResponse> => {
+    assetDownloadRequest: AssetDownloadRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<AssetDownloadResponseOutput> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Array.isArray(h)) return Object.fromEntries(h);
-    return h;
-  };
-const res = await (fetchFn ?? fetch)(getDownloadEntityAssetsUrl(id),
+  const res = await (fetchFn ?? fetch)(getDownloadEntityAssetsUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(assetDownloadRequest)
+    ...jsonRequestOptions('POST', assetDownloadRequest, options?.headers)
   }
 )
 
@@ -1799,7 +1828,7 @@ const res = await (fetchFn ?? fetch)(getDownloadEntityAssetsUrl(id),
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? AssetDownloadResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? AssetDownloadResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1813,7 +1842,7 @@ export const getListAssetJobsUrl = () => {
   return `/api/asset-jobs`
 }
 
-export const listAssetJobs = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<AssetDownloadJobListResponse> => {
+export const listAssetJobs = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<AssetDownloadJobListResponseOutput> => {
 
   const res = await (fetchFn ?? fetch)(getListAssetJobsUrl(),
   {
@@ -1828,7 +1857,7 @@ export const listAssetJobs = async ( options?: RequestInit, fetchFn?: typeof glo
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? AssetDownloadJobListResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? AssetDownloadJobListResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1842,20 +1871,12 @@ export const getCreateAssetJobUrl = () => {
   return `/api/asset-jobs`
 }
 
-export const createAssetJob = async (assetDownloadJobRequest: AssetDownloadJobRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<AssetDownloadJob> => {
+export const createAssetJob = async (assetDownloadJobRequest: AssetDownloadJobRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<AssetDownloadJobOutput> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Array.isArray(h)) return Object.fromEntries(h);
-    return h;
-  };
-const res = await (fetchFn ?? fetch)(getCreateAssetJobUrl(),
+  const res = await (fetchFn ?? fetch)(getCreateAssetJobUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(assetDownloadJobRequest)
+    ...jsonRequestOptions('POST', assetDownloadJobRequest, options?.headers)
   }
 )
 
@@ -1863,7 +1884,7 @@ const res = await (fetchFn ?? fetch)(getCreateAssetJobUrl(),
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? AssetDownloadJob.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? AssetDownloadJob.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1877,7 +1898,7 @@ export const getGetAssetJobUrl = (id: string,) => {
   return `/api/asset-jobs/${encodeURIComponent(String(id))}`
 }
 
-export const getAssetJob = async (id: string, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<AssetDownloadJob> => {
+export const getAssetJob = async (id: string, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<AssetDownloadJobOutput> => {
 
   const res = await (fetchFn ?? fetch)(getGetAssetJobUrl(id),
   {
@@ -1892,7 +1913,7 @@ export const getAssetJob = async (id: string, options?: RequestInit, fetchFn?: t
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? AssetDownloadJob.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? AssetDownloadJob.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1906,7 +1927,7 @@ export const getCancelAssetJobUrl = (id: string,) => {
   return `/api/asset-jobs/${encodeURIComponent(String(id))}/cancel`
 }
 
-export const cancelAssetJob = async (id: string, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<AssetDownloadJob> => {
+export const cancelAssetJob = async (id: string, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<AssetDownloadJobOutput> => {
 
   const res = await (fetchFn ?? fetch)(getCancelAssetJobUrl(id),
   {
@@ -1921,7 +1942,7 @@ export const cancelAssetJob = async (id: string, options?: RequestInit, fetchFn?
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? AssetDownloadJob.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? AssetDownloadJob.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1935,7 +1956,7 @@ export const getListImportSourcesUrl = () => {
   return `/api/import/sources`
 }
 
-export const listImportSources = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ImportSourceCatalogResponse> => {
+export const listImportSources = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ImportSourceCatalogResponseOutput> => {
 
   const res = await (fetchFn ?? fetch)(getListImportSourcesUrl(),
   {
@@ -1950,7 +1971,7 @@ export const listImportSources = async ( options?: RequestInit, fetchFn?: typeof
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? ImportSourceCatalogResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? ImportSourceCatalogResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1964,7 +1985,7 @@ export const getListImportJobsUrl = () => {
   return `/api/import-jobs`
 }
 
-export const listImportJobs = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ImportJobListResponse> => {
+export const listImportJobs = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ImportJobListResponseOutput> => {
 
   const res = await (fetchFn ?? fetch)(getListImportJobsUrl(),
   {
@@ -1979,7 +2000,7 @@ export const listImportJobs = async ( options?: RequestInit, fetchFn?: typeof gl
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? ImportJobListResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? ImportJobListResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1993,20 +2014,12 @@ export const getCreateImportJobUrl = () => {
   return `/api/import-jobs`
 }
 
-export const createImportJob = async (createImportJobRequest: CreateImportJobRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ImportJob> => {
+export const createImportJob = async (createImportJobRequest: CreateImportJobRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ImportJobOutput> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Array.isArray(h)) return Object.fromEntries(h);
-    return h;
-  };
-const res = await (fetchFn ?? fetch)(getCreateImportJobUrl(),
+  const res = await (fetchFn ?? fetch)(getCreateImportJobUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(createImportJobRequest)
+    ...jsonRequestOptions('POST', createImportJobRequest, options?.headers)
   }
 )
 
@@ -2014,7 +2027,7 @@ const res = await (fetchFn ?? fetch)(getCreateImportJobUrl(),
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? ImportJob.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? ImportJob.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2028,7 +2041,7 @@ export const getGetImportJobUrl = (id: string,) => {
   return `/api/import-jobs/${encodeURIComponent(String(id))}`
 }
 
-export const getImportJob = async (id: string, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ImportJob> => {
+export const getImportJob = async (id: string, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ImportJobOutput> => {
 
   const res = await (fetchFn ?? fetch)(getGetImportJobUrl(id),
   {
@@ -2043,7 +2056,7 @@ export const getImportJob = async (id: string, options?: RequestInit, fetchFn?: 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? ImportJob.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? ImportJob.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2057,7 +2070,7 @@ export const getExportImportPlanUrl = (id: string,) => {
   return `/api/import-jobs/${encodeURIComponent(String(id))}/snapshot`
 }
 
-export const exportImportPlan = async (id: string, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ImportPlanSnapshot> => {
+export const exportImportPlan = async (id: string, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ImportPlanSnapshotOutput> => {
 
   const res = await (fetchFn ?? fetch)(getExportImportPlanUrl(id),
   {
@@ -2072,7 +2085,7 @@ export const exportImportPlan = async (id: string, options?: RequestInit, fetchF
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? ImportPlanSnapshot.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? ImportPlanSnapshot.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2086,20 +2099,12 @@ export const getRestoreImportPlanUrl = () => {
   return `/api/import-jobs/restore-plan`
 }
 
-export const restoreImportPlan = async (importPlanSnapshot: ImportPlanSnapshot, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ImportJob> => {
+export const restoreImportPlan = async (importPlanSnapshot: ImportPlanSnapshot, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ImportJobOutput> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Array.isArray(h)) return Object.fromEntries(h);
-    return h;
-  };
-const res = await (fetchFn ?? fetch)(getRestoreImportPlanUrl(),
+  const res = await (fetchFn ?? fetch)(getRestoreImportPlanUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(importPlanSnapshot)
+    ...jsonRequestOptions('POST', importPlanSnapshot, options?.headers)
   }
 )
 
@@ -2107,7 +2112,7 @@ const res = await (fetchFn ?? fetch)(getRestoreImportPlanUrl(),
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? ImportJob.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? ImportJob.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2122,20 +2127,12 @@ export const getCommitImportJobUrl = (id: string,) => {
 }
 
 export const commitImportJob = async (id: string,
-    commitImportJobRequest: CommitImportJobRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ImportJob> => {
+    commitImportJobRequest: CommitImportJobRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ImportJobOutput> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Array.isArray(h)) return Object.fromEntries(h);
-    return h;
-  };
-const res = await (fetchFn ?? fetch)(getCommitImportJobUrl(id),
+  const res = await (fetchFn ?? fetch)(getCommitImportJobUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(commitImportJobRequest)
+    ...jsonRequestOptions('POST', commitImportJobRequest, options?.headers)
   }
 )
 
@@ -2143,7 +2140,7 @@ const res = await (fetchFn ?? fetch)(getCommitImportJobUrl(id),
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? ImportJob.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? ImportJob.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2157,7 +2154,7 @@ export const getPauseImportJobUrl = (id: string,) => {
   return `/api/import-jobs/${encodeURIComponent(String(id))}/pause`
 }
 
-export const pauseImportJob = async (id: string, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ImportJob> => {
+export const pauseImportJob = async (id: string, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ImportJobOutput> => {
 
   const res = await (fetchFn ?? fetch)(getPauseImportJobUrl(id),
   {
@@ -2172,7 +2169,7 @@ export const pauseImportJob = async (id: string, options?: RequestInit, fetchFn?
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? ImportJob.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? ImportJob.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2186,7 +2183,7 @@ export const getResumeImportJobUrl = (id: string,) => {
   return `/api/import-jobs/${encodeURIComponent(String(id))}/resume`
 }
 
-export const resumeImportJob = async (id: string, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ImportJob> => {
+export const resumeImportJob = async (id: string, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ImportJobOutput> => {
 
   const res = await (fetchFn ?? fetch)(getResumeImportJobUrl(id),
   {
@@ -2201,7 +2198,7 @@ export const resumeImportJob = async (id: string, options?: RequestInit, fetchFn
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? ImportJob.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? ImportJob.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2215,7 +2212,7 @@ export const getCancelImportJobUrl = (id: string,) => {
   return `/api/import-jobs/${encodeURIComponent(String(id))}/cancel`
 }
 
-export const cancelImportJob = async (id: string, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ImportJob> => {
+export const cancelImportJob = async (id: string, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ImportJobOutput> => {
 
   const res = await (fetchFn ?? fetch)(getCancelImportJobUrl(id),
   {
@@ -2230,7 +2227,7 @@ export const cancelImportJob = async (id: string, options?: RequestInit, fetchFn
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? ImportJob.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? ImportJob.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2251,7 +2248,7 @@ export const getPlanAssetDownloadsUrl = (params?: PlanAssetDownloadsParams,) => 
   return stringifiedParams.length > 0 ? `/api/asset-downloads/plan?${stringifiedParams}` : `/api/asset-downloads/plan`
 }
 
-export const planAssetDownloads = async (params?: PlanAssetDownloadsParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<AssetDownloadPlan> => {
+export const planAssetDownloads = async (params?: PlanAssetDownloadsParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<AssetDownloadPlanOutput> => {
 
   const res = await (fetchFn ?? fetch)(getPlanAssetDownloadsUrl(params),
   {
@@ -2266,7 +2263,7 @@ export const planAssetDownloads = async (params?: PlanAssetDownloadsParams, opti
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? AssetDownloadPlan.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? AssetDownloadPlan.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2281,20 +2278,12 @@ export const getIngestEntityAssetUrl = (id: string,) => {
 }
 
 export const ingestEntityAsset = async (id: string,
-    assetIngestRequest: AssetIngestRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<AssetIngestResponse> => {
+    assetIngestRequest: AssetIngestRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<AssetIngestResponseOutput> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Array.isArray(h)) return Object.fromEntries(h);
-    return h;
-  };
-const res = await (fetchFn ?? fetch)(getIngestEntityAssetUrl(id),
+  const res = await (fetchFn ?? fetch)(getIngestEntityAssetUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(assetIngestRequest)
+    ...jsonRequestOptions('POST', assetIngestRequest, options?.headers)
   }
 )
 
@@ -2302,7 +2291,7 @@ const res = await (fetchFn ?? fetch)(getIngestEntityAssetUrl(id),
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? AssetIngestResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? AssetIngestResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2317,20 +2306,12 @@ export const getUploadEntityAssetUrl = (id: string,) => {
 }
 
 export const uploadEntityAsset = async (id: string,
-    assetUploadRequest: AssetUploadRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<AssetUploadResponse> => {
+    assetUploadRequest: AssetUploadRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<AssetUploadResponseOutput> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Array.isArray(h)) return Object.fromEntries(h);
-    return h;
-  };
-const res = await (fetchFn ?? fetch)(getUploadEntityAssetUrl(id),
+  const res = await (fetchFn ?? fetch)(getUploadEntityAssetUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(assetUploadRequest)
+    ...jsonRequestOptions('POST', assetUploadRequest, options?.headers)
   }
 )
 
@@ -2338,7 +2319,7 @@ const res = await (fetchFn ?? fetch)(getUploadEntityAssetUrl(id),
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? AssetUploadResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? AssetUploadResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2352,7 +2333,7 @@ export const getGetTagsUrl = () => {
   return `/api/tags`
 }
 
-export const getTags = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<TagsResponse> => {
+export const getTags = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<TagsResponseOutput> => {
 
   const res = await (fetchFn ?? fetch)(getGetTagsUrl(),
   {
@@ -2367,7 +2348,7 @@ export const getTags = async ( options?: RequestInit, fetchFn?: typeof globalThi
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? TagsResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? TagsResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2388,7 +2369,7 @@ export const getGetListsUrl = (params?: GetListsParams,) => {
   return stringifiedParams.length > 0 ? `/api/lists?${stringifiedParams}` : `/api/lists`
 }
 
-export const getLists = async (params?: GetListsParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ListsResponse> => {
+export const getLists = async (params?: GetListsParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ListsResponseOutput> => {
 
   const res = await (fetchFn ?? fetch)(getGetListsUrl(params),
   {
@@ -2403,7 +2384,7 @@ export const getLists = async (params?: GetListsParams, options?: RequestInit, f
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? ListsResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? ListsResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2417,20 +2398,12 @@ export const getCreateListUrl = () => {
   return `/api/lists`
 }
 
-export const createList = async (createListRequest: CreateListRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ListDetail> => {
+export const createList = async (createListRequest: CreateListRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ListDetailOutput> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Array.isArray(h)) return Object.fromEntries(h);
-    return h;
-  };
-const res = await (fetchFn ?? fetch)(getCreateListUrl(),
+  const res = await (fetchFn ?? fetch)(getCreateListUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(createListRequest)
+    ...jsonRequestOptions('POST', createListRequest, options?.headers)
   }
 )
 
@@ -2438,7 +2411,7 @@ const res = await (fetchFn ?? fetch)(getCreateListUrl(),
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? ListDetail.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? ListDetail.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2452,7 +2425,7 @@ export const getGetListUrl = (id: string,) => {
   return `/api/lists/${encodeURIComponent(String(id))}`
 }
 
-export const getList = async (id: string, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ListDetail> => {
+export const getList = async (id: string, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ListDetailOutput> => {
 
   const res = await (fetchFn ?? fetch)(getGetListUrl(id),
   {
@@ -2467,7 +2440,7 @@ export const getList = async (id: string, options?: RequestInit, fetchFn?: typeo
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? ListDetail.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? ListDetail.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2482,20 +2455,12 @@ export const getUpdateListUrl = (id: string,) => {
 }
 
 export const updateList = async (id: string,
-    updateListRequest: UpdateListRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ListDetail> => {
+    updateListRequest: UpdateListRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ListDetailOutput> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Array.isArray(h)) return Object.fromEntries(h);
-    return h;
-  };
-const res = await (fetchFn ?? fetch)(getUpdateListUrl(id),
+  const res = await (fetchFn ?? fetch)(getUpdateListUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(updateListRequest)
+    ...jsonRequestOptions('POST', updateListRequest, options?.headers)
   }
 )
 
@@ -2503,7 +2468,7 @@ const res = await (fetchFn ?? fetch)(getUpdateListUrl(id),
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? ListDetail.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? ListDetail.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2517,7 +2482,7 @@ export const getDeleteListUrl = (id: string,) => {
   return `/api/lists/${encodeURIComponent(String(id))}`
 }
 
-export const deleteList = async (id: string, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<DeleteListResponse> => {
+export const deleteList = async (id: string, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<DeleteListResponseOutput> => {
 
   const res = await (fetchFn ?? fetch)(getDeleteListUrl(id),
   {
@@ -2532,7 +2497,7 @@ export const deleteList = async (id: string, options?: RequestInit, fetchFn?: ty
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? DeleteListResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? DeleteListResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2547,20 +2512,12 @@ export const getAddListItemUrl = (id: string,) => {
 }
 
 export const addListItem = async (id: string,
-    addListItemRequest: AddListItemRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ListDetail> => {
+    addListItemRequest: AddListItemRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ListDetailOutput> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Array.isArray(h)) return Object.fromEntries(h);
-    return h;
-  };
-const res = await (fetchFn ?? fetch)(getAddListItemUrl(id),
+  const res = await (fetchFn ?? fetch)(getAddListItemUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(addListItemRequest)
+    ...jsonRequestOptions('POST', addListItemRequest, options?.headers)
   }
 )
 
@@ -2568,7 +2525,7 @@ const res = await (fetchFn ?? fetch)(getAddListItemUrl(id),
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? ListDetail.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? ListDetail.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2584,7 +2541,7 @@ export const getRemoveListItemUrl = (id: string,
 }
 
 export const removeListItem = async (id: string,
-    entityId: string, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ListDetail> => {
+    entityId: string, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ListDetailOutput> => {
 
   const res = await (fetchFn ?? fetch)(getRemoveListItemUrl(id,entityId),
   {
@@ -2599,7 +2556,7 @@ export const removeListItem = async (id: string,
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? ListDetail.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? ListDetail.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2613,20 +2570,12 @@ export const getCreateSmartListUrl = () => {
   return `/api/smart-lists`
 }
 
-export const createSmartList = async (createSmartListRequest: CreateSmartListRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<SmartListDetail> => {
+export const createSmartList = async (createSmartListRequest: CreateSmartListRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<SmartListDetailOutput> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Array.isArray(h)) return Object.fromEntries(h);
-    return h;
-  };
-const res = await (fetchFn ?? fetch)(getCreateSmartListUrl(),
+  const res = await (fetchFn ?? fetch)(getCreateSmartListUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(createSmartListRequest)
+    ...jsonRequestOptions('POST', createSmartListRequest, options?.headers)
   }
 )
 
@@ -2634,7 +2583,7 @@ const res = await (fetchFn ?? fetch)(getCreateSmartListUrl(),
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? SmartListDetail.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? SmartListDetail.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2655,7 +2604,7 @@ export const getGetSmartListSuggestionsUrl = (params?: GetSmartListSuggestionsPa
   return stringifiedParams.length > 0 ? `/api/smart-list-suggestions?${stringifiedParams}` : `/api/smart-list-suggestions`
 }
 
-export const getSmartListSuggestions = async (params?: GetSmartListSuggestionsParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<SmartListSuggestionsResponse> => {
+export const getSmartListSuggestions = async (params?: GetSmartListSuggestionsParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<SmartListSuggestionsResponseOutput> => {
 
   const res = await (fetchFn ?? fetch)(getGetSmartListSuggestionsUrl(params),
   {
@@ -2670,7 +2619,7 @@ export const getSmartListSuggestions = async (params?: GetSmartListSuggestionsPa
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? SmartListSuggestionsResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? SmartListSuggestionsResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2684,20 +2633,12 @@ export const getCreateSuggestedSmartListsUrl = () => {
   return `/api/smart-list-suggestions`
 }
 
-export const createSuggestedSmartLists = async (createSuggestedSmartListsRequest: CreateSuggestedSmartListsRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<CreateSuggestedSmartListsResponse> => {
+export const createSuggestedSmartLists = async (createSuggestedSmartListsRequest: CreateSuggestedSmartListsRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<CreateSuggestedSmartListsResponseOutput> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Array.isArray(h)) return Object.fromEntries(h);
-    return h;
-  };
-const res = await (fetchFn ?? fetch)(getCreateSuggestedSmartListsUrl(),
+  const res = await (fetchFn ?? fetch)(getCreateSuggestedSmartListsUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(createSuggestedSmartListsRequest)
+    ...jsonRequestOptions('POST', createSuggestedSmartListsRequest, options?.headers)
   }
 )
 
@@ -2705,7 +2646,7 @@ const res = await (fetchFn ?? fetch)(getCreateSuggestedSmartListsUrl(),
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? CreateSuggestedSmartListsResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? CreateSuggestedSmartListsResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2720,20 +2661,12 @@ export const getSetSmartListHomeUrl = (id: string,) => {
 }
 
 export const setSmartListHome = async (id: string,
-    setSmartListHomeRequest: SetSmartListHomeRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<SmartListDetail> => {
+    setSmartListHomeRequest: SetSmartListHomeRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<SmartListDetailOutput> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Array.isArray(h)) return Object.fromEntries(h);
-    return h;
-  };
-const res = await (fetchFn ?? fetch)(getSetSmartListHomeUrl(id),
+  const res = await (fetchFn ?? fetch)(getSetSmartListHomeUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(setSmartListHomeRequest)
+    ...jsonRequestOptions('POST', setSmartListHomeRequest, options?.headers)
   }
 )
 
@@ -2741,7 +2674,7 @@ const res = await (fetchFn ?? fetch)(getSetSmartListHomeUrl(id),
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? SmartListDetail.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? SmartListDetail.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2755,20 +2688,12 @@ export const getPreviewSmartListUrl = () => {
   return `/api/smart-lists/preview`
 }
 
-export const previewSmartList = async (smartListPreviewRequest: SmartListPreviewRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<EntityListResponse> => {
+export const previewSmartList = async (smartListPreviewRequest: SmartListPreviewRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<EntityListResponseOutput> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Array.isArray(h)) return Object.fromEntries(h);
-    return h;
-  };
-const res = await (fetchFn ?? fetch)(getPreviewSmartListUrl(),
+  const res = await (fetchFn ?? fetch)(getPreviewSmartListUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(smartListPreviewRequest)
+    ...jsonRequestOptions('POST', smartListPreviewRequest, options?.headers)
   }
 )
 
@@ -2776,7 +2701,7 @@ const res = await (fetchFn ?? fetch)(getPreviewSmartListUrl(),
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? EntityListResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? EntityListResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2790,7 +2715,7 @@ export const getGetSmartListUrl = (id: string,) => {
   return `/api/smart-lists/${encodeURIComponent(String(id))}`
 }
 
-export const getSmartList = async (id: string, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<SmartListDetail> => {
+export const getSmartList = async (id: string, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<SmartListDetailOutput> => {
 
   const res = await (fetchFn ?? fetch)(getGetSmartListUrl(id),
   {
@@ -2805,7 +2730,7 @@ export const getSmartList = async (id: string, options?: RequestInit, fetchFn?: 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? SmartListDetail.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? SmartListDetail.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2820,20 +2745,12 @@ export const getUpdateSmartListUrl = (id: string,) => {
 }
 
 export const updateSmartList = async (id: string,
-    updateSmartListRequest: UpdateSmartListRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<SmartListDetail> => {
+    updateSmartListRequest: UpdateSmartListRequest, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<SmartListDetailOutput> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Array.isArray(h)) return Object.fromEntries(h);
-    return h;
-  };
-const res = await (fetchFn ?? fetch)(getUpdateSmartListUrl(id),
+  const res = await (fetchFn ?? fetch)(getUpdateSmartListUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(updateSmartListRequest)
+    ...jsonRequestOptions('POST', updateSmartListRequest, options?.headers)
   }
 )
 
@@ -2841,7 +2758,7 @@ const res = await (fetchFn ?? fetch)(getUpdateSmartListUrl(id),
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? SmartListDetail.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? SmartListDetail.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2855,7 +2772,7 @@ export const getDeleteSmartListUrl = (id: string,) => {
   return `/api/smart-lists/${encodeURIComponent(String(id))}`
 }
 
-export const deleteSmartList = async (id: string, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<DeleteListResponse> => {
+export const deleteSmartList = async (id: string, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<DeleteListResponseOutput> => {
 
   const res = await (fetchFn ?? fetch)(getDeleteSmartListUrl(id),
   {
@@ -2870,7 +2787,7 @@ export const deleteSmartList = async (id: string, options?: RequestInit, fetchFn
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? DeleteListResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? DeleteListResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2893,7 +2810,7 @@ export const getGetSmartListResultsUrl = (id: string,
 }
 
 export const getSmartListResults = async (id: string,
-    params?: GetSmartListResultsParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<EntityListResponse> => {
+    params?: GetSmartListResultsParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<EntityListResponseOutput> => {
 
   const res = await (fetchFn ?? fetch)(getGetSmartListResultsUrl(id,params),
   {
@@ -2908,6 +2825,6 @@ export const getSmartListResults = async (id: string,
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
   const parsedBody = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  const data = contentType.includes('json') ? EntityListResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes('json') ? EntityListResponse.parse(parsedBody) : parsedBody
   return data
 }

@@ -11,9 +11,9 @@ export const smartRelativeDateAmountMin = 0;
 export const smartRelativeDateFutureDefault = false;
 export const SmartRelativeDate = zod.object({
   "amount": zod.int().min(smartRelativeDateAmountMin),
-  "unit": zod.enum(['days', 'weeks', 'months', 'years']).describe('The calendar unit of a relative-date rule (\"in the last N …\").'),
+  "unit": zod.enum(['days', 'weeks', 'months', 'years']).describe('The calendar unit of a relative-date rule ("in the last N …").'),
   "future": zod.boolean().default(smartRelativeDateFutureDefault)
-}).describe('A date relative to today: `amount`×`unit` into the past (default) or the\nfuture (`future: true`) — \"started in the last 90 days\", \"airing in the\nnext 2 weeks\". On `file.mtime` rules it is relative to `now()` instead.')
+}).describe('A date relative to today: `amount`×`unit` into the past (default) or the\nfuture (`future: true`) — "started in the last 90 days", "airing in the\nnext 2 weeks". On `file.mtime` rules it is relative to `now()` instead.')
 
 export type SmartRelativeDate = zod.input<typeof SmartRelativeDate>;
 export type SmartRelativeDateOutput = zod.output<typeof SmartRelativeDate>;

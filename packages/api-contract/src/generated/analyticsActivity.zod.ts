@@ -36,7 +36,7 @@ export const AnalyticsActivity = zod.object({
   "months": zod.array(zod.int().min(analyticsActivityYearsItemByTypeItemMonthsItemMin)).describe('Twelve monthly counts (Jan..Dec) for this type within the year.')
 })).describe('Per-type monthly breakdown, for the type filter.')
 })).describe('Per-year rows, most recent year first.')
-}).describe('Year-over-year activity: a year × month matrix of dated entities, filterable\nby type. Backs the statistics heatmap + per-year totals. (Browsing dated\nentities by period lives in the calendar\'s year\/season views; this is the\nat-a-glance cross-year comparison.)')
+}).describe('Year-over-year activity: a year × month matrix of dated entities, filterable\nby type. Backs the statistics heatmap + per-year totals. (Browsing dated\nentities by period lives in the calendar\'s year/season views; this is the\nat-a-glance cross-year comparison.)')
 
 export type AnalyticsActivity = zod.input<typeof AnalyticsActivity>;
 export type AnalyticsActivityOutput = zod.output<typeof AnalyticsActivity>;

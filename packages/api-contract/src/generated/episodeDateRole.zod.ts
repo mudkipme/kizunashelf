@@ -6,7 +6,7 @@
  */
 import * as zod from 'zod';
 
-export const EpisodeDateRole = zod.enum(['scheduled', 'completed']).describe('Which episode date a calendar placement came from: the air\/release date\n(`📅`, \"scheduled\") or the completion date (`✅`, \"completed\").')
+export const EpisodeDateRole = zod.enum(['scheduled', 'completed']).describe('Which episode date a calendar placement came from: the air/release date\n(`📅`, "scheduled") or the completion date (`✅`, "completed").')
 
 export type EpisodeDateRole = zod.input<typeof EpisodeDateRole>;
 export type EpisodeDateRoleOutput = zod.output<typeof EpisodeDateRole>;

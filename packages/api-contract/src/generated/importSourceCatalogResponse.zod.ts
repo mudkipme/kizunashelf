@@ -12,15 +12,15 @@ export const ImportSourceCatalogResponse = zod.object({
   "id": zod.string(),
   "label": zod.string(),
   "input": zod.enum(['profile', 'csv']).describe('How an import source receives its input.'),
-  "inputLabel": zod.string().describe('Human label for the input field (\"Bangumi username\", \"Yamtrack CSV export\").'),
+  "inputLabel": zod.string().describe('Human label for the input field ("Bangumi username", "Yamtrack CSV export").'),
   "providers": zod.array(zod.string()).describe('Provider ids this source resolves items to.'),
   "credentials": zod.array(zod.object({
   "key": zod.string(),
   "label": zod.string(),
-  "secret": zod.boolean().describe('Render as a masked\/password input and never echo back the stored value.'),
+  "secret": zod.boolean().describe('Render as a masked/password input and never echo back the stored value.'),
   "required": zod.boolean().describe('A required credential gates the provider; an optional one only refines it.'),
   "hasBundledDefault": zod.boolean().default(importSourceCatalogResponseSourcesItemCredentialsItemHasBundledDefaultDefault).describe('Whether this build ships a compiled-in default for this credential.\nNever exposes the value itself; lets clients hint that an empty field is\nstill backed by a built-in key and that entering a value overrides it.')
-}).describe('One credential input a provider requires (e.g. an API key). The `key` is the\nsecret-store key (also the `KIZUNASHELF_<UPPER_KEY>` env var on web\/desktop).')).optional(),
+}).describe('One credential input a provider requires (e.g. an API key). The `key` is the\nsecret-store key (also the `KIZUNASHELF_<UPPER_KEY>` env var on web/desktop).')).optional(),
   "available": zod.boolean(),
   "unavailableReason": zod.string().nullish()
 }).describe('One selectable import source in the catalog.'))

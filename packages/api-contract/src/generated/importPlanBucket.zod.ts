@@ -11,7 +11,7 @@ export const ImportPlanBucket = zod.object({
   "provider": zod.string(),
   "candidateTypes": zod.array(zod.string()),
   "selectedType": zod.string().nullish()
-}).describe('A source \"bucket\" (the provider\'s own media kind, e.g. Bangumi `anime`) and\nthe entity types it can map to. One candidate type is auto-selected; several\nleave `selected_type` empty for the user to pick.')
+}).describe('A source "bucket" (the provider\'s own media kind, e.g. Bangumi `anime`) and\nthe entity types it can map to. One candidate type is auto-selected; several\nleave `selected_type` empty for the user to pick.')
 
 export type ImportPlanBucket = zod.input<typeof ImportPlanBucket>;
 export type ImportPlanBucketOutput = zod.output<typeof ImportPlanBucket>;

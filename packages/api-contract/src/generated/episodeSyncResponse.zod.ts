@@ -18,11 +18,11 @@ export const EpisodeSyncResponse = zod.object({
 }).describe('A provider that can supply episodes for an entity (it supports episode import\nand the entity has a matching external ref with a value).')),
   "provider": zod.string().describe('The provider these `groups` came from (empty when there are no sources).'),
   "groups": zod.array(zod.object({
-  "label": zod.string().describe('Season\/disc label (e.g. \"Season 1\"); empty for a flat provider.'),
+  "label": zod.string().describe('Season/disc label (e.g. "Season 1"); empty for a flat provider.'),
   "items": zod.array(zod.object({
   "key": zod.string(),
   "title": zod.string(),
-  "date": zod.string().nullish().describe('The item\'s air\/release date (`YYYY-MM-DD`) when the provider exposes one;\nabsent otherwise (e.g. CD tracks).')
+  "date": zod.string().nullish().describe('The item\'s air/release date (`YYYY-MM-DD`) when the provider exposes one;\nabsent otherwise (e.g. CD tracks).')
 }))
 })),
   "review": zod.union([zod.object({

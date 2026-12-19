@@ -10,17 +10,17 @@ export const activityEntrySnippetsItemLineMin = 0;
 
 
 export const ActivityEntry = zod.object({
-  "source": zod.enum(['taxonomy', 'daily-note', 'episode']).describe('Identifies whether a calendar entry came from taxonomy metadata, a daily\nnote, or a dated episode\/track in the entity body.'),
+  "source": zod.enum(['taxonomy', 'daily-note', 'episode']).describe('Identifies whether a calendar entry came from taxonomy metadata, a daily\nnote, or a dated episode/track in the entity body.'),
   "dateField": zod.string().nullish().describe('`taxonomy`: the date field\'s name, its raw value, and its resolved role.'),
   "rawDate": zod.string().nullish(),
   "role": zod.union([zod.enum(['planning', 'started', 'completed', 'event']),zod.null()]).optional(),
-  "notePath": zod.string().nullish().describe('`daily-note`: the note path and the mention snippets for this entity\/date.'),
+  "notePath": zod.string().nullish().describe('`daily-note`: the note path and the mention snippets for this entity/date.'),
   "snippets": zod.array(zod.object({
   "text": zod.string(),
   "heading": zod.string().nullish(),
   "line": zod.int().min(activityEntrySnippetsItemLineMin)
 })).nullish(),
-  "episodeRole": zod.union([zod.enum(['scheduled', 'completed']).describe('Which episode date a calendar placement came from: the air\/release date\n(`📅`, \"scheduled\") or the completion date (`✅`, \"completed\").'),zod.null()]).optional().describe('`episode`: the air-vs-completion role, the schema section heading, and the\nepisodes sharing this date (a binge collapses into one entry).'),
+  "episodeRole": zod.union([zod.enum(['scheduled', 'completed']).describe('Which episode date a calendar placement came from: the air/release date\n(`📅`, "scheduled") or the completion date (`✅`, "completed").'),zod.null()]).optional().describe('`episode`: the air-vs-completion role, the schema section heading, and the\nepisodes sharing this date (a binge collapses into one entry).'),
   "heading": zod.string().nullish(),
   "episodes": zod.array(zod.object({
   "key": zod.string(),

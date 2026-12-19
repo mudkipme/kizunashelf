@@ -15,20 +15,20 @@ export const EntityEpisodes = zod.object({
   "heading": zod.string(),
   "tracking": zod.enum(['checklist', 'none']),
   "groups": zod.array(zod.object({
-  "label": zod.string().describe('Sub-heading label (season\/disc); empty for the ungrouped group.'),
+  "label": zod.string().describe('Sub-heading label (season/disc); empty for the ungrouped group.'),
   "items": zod.array(zod.object({
-  "key": zod.string().describe('The episode\/track number or identifier (e.g. `0`, `12.5`, `OVA1`); may be\nempty for an item with no parseable number.'),
+  "key": zod.string().describe('The episode/track number or identifier (e.g. `0`, `12.5`, `OVA1`); may be\nempty for an item with no parseable number.'),
   "title": zod.string(),
   "watched": zod.boolean(),
-  "date": zod.string().nullish().describe('The air\/release date (`YYYY-MM-DD`), rendered as an Obsidian Tasks\n`📅 YYYY-MM-DD` suffix on the list item. Absent when the provider has no\nper-item date (e.g. album tracks).'),
+  "date": zod.string().nullish().describe('The air/release date (`YYYY-MM-DD`), rendered as an Obsidian Tasks\n`📅 YYYY-MM-DD` suffix on the list item. Absent when the provider has no\nper-item date (e.g. album tracks).'),
   "done": zod.string().nullish().describe('The completion date (`YYYY-MM-DD`), rendered as an Obsidian Tasks\n`✅ YYYY-MM-DD` suffix. Stamped when the item is checked and cleared when\nunchecked; preserved across external syncs.')
 }))
 })),
   "total": zod.int().min(entityEpisodesTotalMin),
   "watched": zod.int().min(entityEpisodesWatchedMin),
-  "description": zod.string().describe('Free-text Markdown the user wrote \*above\* the list (between the heading and\nthe first item\/sub-heading); empty when there is none. Shown by the\ndedicated episodes UI since the body\'s generic render drops this section.'),
-  "trailing": zod.string().describe('Free-text Markdown \*below\* the last list item; empty when there is none.')
-}).describe('The parsed contents of an entity\'s episodes\/tracks body section: groups\n(season\/disc sub-headings; ungrouped items land in one unlabeled group) and a\nwatched\/total roll-up. Derived from the Markdown body, which stays the source\nof truth.')
+  "description": zod.string().describe('Free-text Markdown the user wrote *above* the list (between the heading and\nthe first item/sub-heading); empty when there is none. Shown by the\ndedicated episodes UI since the body\'s generic render drops this section.'),
+  "trailing": zod.string().describe('Free-text Markdown *below* the last list item; empty when there is none.')
+}).describe('The parsed contents of an entity\'s episodes/tracks body section: groups\n(season/disc sub-headings; ungrouped items land in one unlabeled group) and a\nwatched/total roll-up. Derived from the Markdown body, which stays the source\nof truth.')
 
 export type EntityEpisodes = zod.input<typeof EntityEpisodes>;
 export type EntityEpisodesOutput = zod.output<typeof EntityEpisodes>;

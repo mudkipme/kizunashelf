@@ -14,7 +14,7 @@ export const episodeProgressTotalMin = 0;
 export const EpisodeProgress = zod.object({
   "watched": zod.int().min(episodeProgressWatchedMin),
   "total": zod.int().min(episodeProgressTotalMin)
-}).describe('A watched\/total count for an entity\'s episodes\/tracks section.')
+}).describe('A watched/total count for an entity\'s episodes/tracks section.')
 
 export type EpisodeProgress = zod.input<typeof EpisodeProgress>;
 export type EpisodeProgressOutput = zod.output<typeof EpisodeProgress>;

@@ -13,7 +13,7 @@ export const MappedBodySection = zod.object({
   "externalField": zod.string(),
   "markdown": zod.string(),
   "hasValue": zod.boolean()
-}).describe('A body-section heading filled from a candidate\'s metadata, pre-rendered to\nMarkdown. Clients merge it into the entity body (replace\/append by heading).')
+}).describe('A body-section heading filled from a candidate\'s metadata, pre-rendered to\nMarkdown. Clients merge it into the entity body (replace/append by heading).')
 
 export type MappedBodySection = zod.input<typeof MappedBodySection>;
 export type MappedBodySectionOutput = zod.output<typeof MappedBodySection>;

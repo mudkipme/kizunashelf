@@ -24,12 +24,12 @@ export const ResolveTypePresetsResponse = zod.object({
   "source": zod.string(),
   "field": zod.string()
 })).optional().describe('`kind = external`: the provider field(s) that fill this heading. The matched\ncandidate\'s source is chosen, exactly like [`FieldConfig::external_fields`],\nso one heading can be filled from multiple providers.'),
-  "tracking": zod.union([zod.enum(['checklist', 'none']),zod.null()]).optional().describe('`kind = episodes`: how watched\/read state is tracked. Defaults to `checklist`.')
-}).describe('A declared section of an entity\'s Markdown body, addressed by its heading.\nGeneralizes the old `bodyMappings`: a flat struct discriminated by `kind`\n(mirroring `FieldConfig`), so the same per-type mechanism covers\nexternal-metadata sections \*and\* the built-in episodes\/tracks list.')).optional(),
+  "tracking": zod.union([zod.enum(['checklist', 'none']),zod.null()]).optional().describe('`kind = episodes`: how watched/read state is tracked. Defaults to `checklist`.')
+}).describe('A declared section of an entity\'s Markdown body, addressed by its heading.\nGeneralizes the old `bodyMappings`: a flat struct discriminated by `kind`\n(mirroring `FieldConfig`), so the same per-type mechanism covers\nexternal-metadata sections *and* the built-in episodes/tracks list.')).optional(),
   "log": zod.union([zod.object({
   "section": zod.string().nullish(),
   "lineFormat": zod.string().nullish()
-}).describe('Per-type daily-note logging config, under `types[].log`. \*\*Presence opts the\ntype into logging.\*\* The type\'s hashtag is written as a literal inside\n`lineFormat` (e.g. `- {title} {note} #Anime`), not a separate field —\nso it\'s explicit, never inferred from the type name. Unset fields fall back to\n`dailyNotes.log`, then the built-ins.'),zod.null()]).optional().describe('Daily-note logging config. \*\*Its presence opts the type into logging\*\* — the\nquick-log \/ \"check episode\" flows write a line to the daily note only for\ntypes that declare a `log` block. The type\'s hashtag lives as a literal in\n`lineFormat`; unset fields fall back to `dailyNotes.log`. Resolve via\n[`KizunaConfig::resolve_log_config`].'),
+}).describe('Per-type daily-note logging config, under `types[].log`. **Presence opts the\ntype into logging.** The type\'s hashtag is written as a literal inside\n`lineFormat` (e.g. `- {title} {note} #Anime`), not a separate field —\nso it\'s explicit, never inferred from the type name. Unset fields fall back to\n`dailyNotes.log`, then the built-ins.'),zod.null()]).optional().describe('Daily-note logging config. **Its presence opts the type into logging** — the\nquick-log / "check episode" flows write a line to the daily note only for\ntypes that declare a `log` block. The type\'s hashtag lives as a literal in\n`lineFormat`; unset fields fall back to `dailyNotes.log`. Resolve via\n[`KizunaConfig::resolve_log_config`].'),
   "fields": zod.array(zod.object({
   "field": zod.string(),
   "fieldType": zod.enum(['id', 'title', 'image', 'imageList', 'enum', 'enumList', 'number', 'rating', 'bool', 'season', 'date', 'externalRef', 'relation', 'text', 'textList']),
@@ -41,14 +41,14 @@ export const ResolveTypePresetsResponse = zod.object({
   "field": zod.string()
 })).optional(),
   "enumOptions": zod.array(zod.string()).optional(),
-  "enumRole": zod.union([zod.enum(['status']).describe('A field\'s semantic \*role\* beyond its raw `FieldType`. Currently only `status`:\nit marks the one enum field the engine treats as the entity\'s lifecycle status.\nLike `DateRole`\/`TitleRole`, meaning flows from this role, never from the field\nname. Kept a flat string enum so swift-openapi-generator renders proper cases.'),zod.null()]).optional().describe('Semantic role of an `enum` field. `status` marks the one field the engine\ntreats as the entity\'s lifecycle status; behavior keys off this role, never\nthe field name. See [`EnumRole`].'),
+  "enumRole": zod.union([zod.enum(['status']).describe('A field\'s semantic *role* beyond its raw `FieldType`. Currently only `status`:\nit marks the one enum field the engine treats as the entity\'s lifecycle status.\nLike `DateRole`/`TitleRole`, meaning flows from this role, never from the field\nname. Kept a flat string enum so swift-openapi-generator renders proper cases.'),zod.null()]).optional().describe('Semantic role of an `enum` field. `status` marks the one field the engine\ntreats as the entity\'s lifecycle status; behavior keys off this role, never\nthe field name. See [`EnumRole`].'),
   "statusValues": zod.union([zod.object({
   "planning": zod.array(zod.string()).optional(),
   "ongoing": zod.array(zod.string()).optional(),
   "paused": zod.array(zod.string()).optional(),
   "completed": zod.array(zod.string()).optional(),
   "dropped": zod.array(zod.string()).optional()
-}).describe('Maps each canonical status to the user-defined option strings that mean it. The\n\*\*first\*\* option listed for a canonical is the \*write target\* — what a log flip\nwrites when it sets that status. An empty vec means that canonical is unmapped\n(no behavior fires for it). Fixed optional keys (not an open map) for\ncodegen-friendliness and clean \"unmapped\" semantics.'),zod.null()]).optional().describe('For an `enumRole: status` field: maps each canonical status to the user\noption strings that mean it. Absent (or a canonical absent from it) leaves\nthat canonical unmapped — the field is still the status field, but no\ncanonical behavior fires. See [`StatusValues`].'),
+}).describe('Maps each canonical status to the user-defined option strings that mean it. The\n**first** option listed for a canonical is the *write target* — what a log flip\nwrites when it sets that status. An empty vec means that canonical is unmapped\n(no behavior fires for it). Fixed optional keys (not an open map) for\ncodegen-friendliness and clean "unmapped" semantics.'),zod.null()]).optional().describe('For an `enumRole: status` field: maps each canonical status to the user\noption strings that mean it. Absent (or a canonical absent from it) leaves\nthat canonical unmapped — the field is still the status field, but no\ncanonical behavior fires. See [`StatusValues`].'),
   "dateRole": zod.union([zod.enum(['planning', 'started', 'completed', 'event']),zod.null()]).optional(),
   "seasonLanguage": zod.union([zod.enum(['zh', 'ja', 'en']),zod.null()]).optional(),
   "externalRef": zod.string().nullish(),
@@ -56,7 +56,7 @@ export const ResolveTypePresetsResponse = zod.object({
   "relationType": zod.string().nullish(),
   "ratingMax": zod.number().nullish().describe('Upper bound of a 0-based rating scale. Omit for legacy, unscaled scores.')
 }))
-})).describe('New entity types to append, with relations to absent types stripped and\nrelations to co-selected\/existing types kept, and any id\/path collisions\nalready suffixed (see `collisions`).'),
+})).describe('New entity types to append, with relations to absent types stripped and\nrelations to co-selected/existing types kept, and any id/path collisions\nalready suffixed (see `collisions`).'),
   "backfills": zod.array(zod.object({
   "typeId": zod.string().describe('The existing type to add the field to.'),
   "typeLabel": zod.string(),
@@ -73,14 +73,14 @@ export const ResolveTypePresetsResponse = zod.object({
   "field": zod.string()
 })).optional(),
   "enumOptions": zod.array(zod.string()).optional(),
-  "enumRole": zod.union([zod.enum(['status']).describe('A field\'s semantic \*role\* beyond its raw `FieldType`. Currently only `status`:\nit marks the one enum field the engine treats as the entity\'s lifecycle status.\nLike `DateRole`\/`TitleRole`, meaning flows from this role, never from the field\nname. Kept a flat string enum so swift-openapi-generator renders proper cases.'),zod.null()]).optional().describe('Semantic role of an `enum` field. `status` marks the one field the engine\ntreats as the entity\'s lifecycle status; behavior keys off this role, never\nthe field name. See [`EnumRole`].'),
+  "enumRole": zod.union([zod.enum(['status']).describe('A field\'s semantic *role* beyond its raw `FieldType`. Currently only `status`:\nit marks the one enum field the engine treats as the entity\'s lifecycle status.\nLike `DateRole`/`TitleRole`, meaning flows from this role, never from the field\nname. Kept a flat string enum so swift-openapi-generator renders proper cases.'),zod.null()]).optional().describe('Semantic role of an `enum` field. `status` marks the one field the engine\ntreats as the entity\'s lifecycle status; behavior keys off this role, never\nthe field name. See [`EnumRole`].'),
   "statusValues": zod.union([zod.object({
   "planning": zod.array(zod.string()).optional(),
   "ongoing": zod.array(zod.string()).optional(),
   "paused": zod.array(zod.string()).optional(),
   "completed": zod.array(zod.string()).optional(),
   "dropped": zod.array(zod.string()).optional()
-}).describe('Maps each canonical status to the user-defined option strings that mean it. The\n\*\*first\*\* option listed for a canonical is the \*write target\* — what a log flip\nwrites when it sets that status. An empty vec means that canonical is unmapped\n(no behavior fires for it). Fixed optional keys (not an open map) for\ncodegen-friendliness and clean \"unmapped\" semantics.'),zod.null()]).optional().describe('For an `enumRole: status` field: maps each canonical status to the user\noption strings that mean it. Absent (or a canonical absent from it) leaves\nthat canonical unmapped — the field is still the status field, but no\ncanonical behavior fires. See [`StatusValues`].'),
+}).describe('Maps each canonical status to the user-defined option strings that mean it. The\n**first** option listed for a canonical is the *write target* — what a log flip\nwrites when it sets that status. An empty vec means that canonical is unmapped\n(no behavior fires for it). Fixed optional keys (not an open map) for\ncodegen-friendliness and clean "unmapped" semantics.'),zod.null()]).optional().describe('For an `enumRole: status` field: maps each canonical status to the user\noption strings that mean it. Absent (or a canonical absent from it) leaves\nthat canonical unmapped — the field is still the status field, but no\ncanonical behavior fires. See [`StatusValues`].'),
   "dateRole": zod.union([zod.enum(['planning', 'started', 'completed', 'event']),zod.null()]).optional(),
   "seasonLanguage": zod.union([zod.enum(['zh', 'ja', 'en']),zod.null()]).optional(),
   "externalRef": zod.string().nullish(),
@@ -88,15 +88,15 @@ export const ResolveTypePresetsResponse = zod.object({
   "relationType": zod.string().nullish(),
   "ratingMax": zod.number().nullish().describe('Upper bound of a 0-based rating scale. Omit for legacy, unscaled scores.')
 })
-}).describe('A proposed relation field to add to an existing type.')).optional().describe('Proposed relation fields to add to \*existing\* types so they can link to a\nnewly added type (the \"add one, then another later\" case). Proposals only —\nthe client applies the ones the user accepts.'),
+}).describe('A proposed relation field to add to an existing type.')).optional().describe('Proposed relation fields to add to *existing* types so they can link to a\nnewly added type (the "add one, then another later" case). Proposals only —\nthe client applies the ones the user accepts.'),
   "collisions": zod.array(zod.object({
   "presetId": zod.string(),
   "requestedId": zod.string(),
   "assignedId": zod.string(),
   "requestedPath": zod.string(),
   "assignedPath": zod.string()
-}).describe('A preset whose default id\/path collided with an existing type and was suffixed.')).optional().describe('Presets whose id\/path collided with an existing type and were suffixed, so\nthe UI can surface a rename.')
-}).describe('The result of resolving presets: ready-to-insert types plus proposed edits to\nexisting types. The client shows any back-fills\/collisions for confirmation and\nmerges the accepted result into its editor state — no merge logic is duplicated\nper runtime.')
+}).describe('A preset whose default id/path collided with an existing type and was suffixed.')).optional().describe('Presets whose id/path collided with an existing type and were suffixed, so\nthe UI can surface a rename.')
+}).describe('The result of resolving presets: ready-to-insert types plus proposed edits to\nexisting types. The client shows any back-fills/collisions for confirmation and\nmerges the accepted result into its editor state — no merge logic is duplicated\nper runtime.')
 
 export type ResolveTypePresetsResponse = zod.input<typeof ResolveTypePresetsResponse>;
 export type ResolveTypePresetsResponseOutput = zod.output<typeof ResolveTypePresetsResponse>;

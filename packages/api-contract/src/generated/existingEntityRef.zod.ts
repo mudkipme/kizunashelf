@@ -9,7 +9,7 @@ import * as zod from 'zod';
 export const ExistingEntityRef = zod.object({
   "id": zod.string(),
   "title": zod.string()
-}).describe('A library entity a candidate already resolves to, via one of the entity\'s\n`externalRef` fields matching the candidate\'s provider + URL\/id. Lets the UI\nmark a result \"in library\" and link straight to it instead of re-adding.')
+}).describe('A library entity a candidate already resolves to, via one of the entity\'s\n`externalRef` fields matching the candidate\'s provider + URL/id. Lets the UI\nmark a result "in library" and link straight to it instead of re-adding.')
 
 export type ExistingEntityRef = zod.input<typeof ExistingEntityRef>;
 export type ExistingEntityRefOutput = zod.output<typeof ExistingEntityRef>;

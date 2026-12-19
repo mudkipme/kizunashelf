@@ -39,7 +39,7 @@ export const ImportJob = zod.object({
   "skipped": zod.int().min(importJobSkippedMin),
   "needsReview": zod.int().min(importJobNeedsReviewMin),
   "failed": zod.int().min(importJobFailedMin),
-  "episodesTotal": zod.int().min(importJobEpisodesTotalMin).nullish().describe('Present once the post-create episode-enrichment phase starts: how many\ncreated entities will have their episodes fetched, and how many are done.\nOne provider fetch per entity, so on big imports this phase outlasts the\ncreate phase — clients show it as its own progress instead of sitting on\na full `processed`\/`total` bar while the job is still `committing`.'),
+  "episodesTotal": zod.int().min(importJobEpisodesTotalMin).nullish().describe('Present once the post-create episode-enrichment phase starts: how many\ncreated entities will have their episodes fetched, and how many are done.\nOne provider fetch per entity, so on big imports this phase outlasts the\ncreate phase — clients show it as its own progress instead of sitting on\na full `processed`/`total` bar while the job is still `committing`.'),
   "episodesProcessed": zod.int().min(importJobEpisodesProcessedMin).nullish(),
   "errors": zod.array(zod.string()).optional(),
   "startedAt": zod.string(),
@@ -50,7 +50,7 @@ export const ImportJob = zod.object({
   "provider": zod.string(),
   "candidateTypes": zod.array(zod.string()),
   "selectedType": zod.string().nullish()
-}).describe('A source \"bucket\" (the provider\'s own media kind, e.g. Bangumi `anime`) and\nthe entity types it can map to. One candidate type is auto-selected; several\nleave `selected_type` empty for the user to pick.')),
+}).describe('A source "bucket" (the provider\'s own media kind, e.g. Bangumi `anime`) and\nthe entity types it can map to. One candidate type is auto-selected; several\nleave `selected_type` empty for the user to pick.')),
   "items": zod.array(zod.object({
   "index": zod.int().min(importJobPlanOneItemsItemIndexMin),
   "title": zod.string(),
@@ -61,10 +61,10 @@ export const ImportJob = zod.object({
   "existing": zod.union([zod.object({
   "id": zod.string(),
   "title": zod.string()
-}).describe('A library entity a candidate already resolves to, via one of the entity\'s\n`externalRef` fields matching the candidate\'s provider + URL\/id. Lets the UI\nmark a result \"in library\" and link straight to it instead of re-adding.'),zod.null()]).optional(),
+}).describe('A library entity a candidate already resolves to, via one of the entity\'s\n`externalRef` fields matching the candidate\'s provider + URL/id. Lets the UI\nmark a result "in library" and link straight to it instead of re-adding.'),zod.null()]).optional(),
   "reviewReason": zod.union([zod.enum(['noSupportedId', 'noTypeMatch', 'duplicateInBatch', 'providerUnavailable']).describe('Why a planned item needs manual review.'),zod.null()]).optional(),
   "userData": zod.object({
-  "status": zod.union([zod.enum(['planning', 'ongoing', 'paused', 'completed', 'dropped']).describe('The small fixed set of lifecycle statuses the engine can reason about. User\noption strings map onto these via [`StatusValues`]; an entity\'s own value may\nresolve to `None` (unmapped) and is still preserved. `Paused` and `Dropped` sit\n\*outside\* the planning→ongoing→completed progression (see\n[`CanonicalStatus::rank`]); both are suppressed from \"up next\" (a paused\/dropped\nthing isn\'t something to act on now), but `Paused` still auto-resumes on a log\nwhile `Dropped` never does.'),zod.null()]).optional(),
+  "status": zod.union([zod.enum(['planning', 'ongoing', 'paused', 'completed', 'dropped']).describe('The small fixed set of lifecycle statuses the engine can reason about. User\noption strings map onto these via [`StatusValues`]; an entity\'s own value may\nresolve to `None` (unmapped) and is still preserved. `Paused` and `Dropped` sit\n*outside* the planning→ongoing→completed progression (see\n[`CanonicalStatus::rank`]); both are suppressed from "up next" (a paused/dropped\nthing isn\'t something to act on now), but `Paused` still auto-resumes on a log\nwhile `Dropped` never does.'),zod.null()]).optional(),
   "score10": zod.number().nullish(),
   "watchedCount": zod.int().min(importJobPlanOneItemsItemUserDataWatchedCountMin).nullish(),
   "started": zod.string().nullish(),

@@ -8,7 +8,7 @@ import * as zod from 'zod';
 
 export const TypePresetSummary = zod.object({
   "id": zod.string().describe('Stable preset id — also the default [`EntityTypeConfig::id`] and the key a\nclient uses to match an already-added type (id equality). Never localized.'),
-  "category": zod.enum(['watch', 'play', 'read', 'listen', 'people', 'life']).describe('A preset category — the \"what do you want to track?\" grouping. A flat string\nenum (not doc-commented variants) so swift-openapi-generator renders proper\nSwift cases, matching `FieldType`\/`DateRole`.'),
+  "category": zod.enum(['watch', 'play', 'read', 'listen', 'people', 'life']).describe('A preset category — the "what do you want to track?" grouping. A flat string\nenum (not doc-commented variants) so swift-openapi-generator renders proper\nSwift cases, matching `FieldType`/`DateRole`.'),
   "icon": zod.string(),
   "label": zod.string().describe('Display label in the requested `language` (English for languages the\npresets aren\'t written in). Localized by the core — presets seed user\ndata, so their text ships with the registry rather than client catalogs.'),
   "description": zod.string().describe('One-line, plain-language description for the picker card, localized like\n`label`.'),
@@ -16,7 +16,7 @@ export const TypePresetSummary = zod.object({
   "id": zod.string(),
   "label": zod.string()
 }).describe('A provider chip on a preset card (id + display label from the catalog).')).describe('Providers this preset wires up, in priority order — rendered as chips.'),
-  "relationTargets": zod.array(zod.string()).optional().describe('Preset ids this type links to via relation fields (e.g. `[\"franchise\"]`).\nDrives the picker\'s \"pairs well with\" suggestions entirely client-side.')
+  "relationTargets": zod.array(zod.string()).optional().describe('Preset ids this type links to via relation fields (e.g. `["franchise"]`).\nDrives the picker\'s "pairs well with" suggestions entirely client-side.')
 }).describe('One built-in type the picker can offer. Metadata only: the concrete\n[`EntityTypeConfig`] comes from the resolve endpoint, since it depends on the\nchosen title language and which other presets are being added alongside it.')
 
 export type TypePresetSummary = zod.input<typeof TypePresetSummary>;

@@ -43,7 +43,7 @@ export const CalendarResponse = zod.object({
   "date": zod.string(),
   "items": zod.array(zod.object({
   "date": zod.string(),
-  "dateText": zod.string().nullish().describe('What to show in place of [`Self::date`], when the item sits on that date\nonly because something fuzzy had to be ordered against real ones — a\n`season` planning field, which is anchored to a day but names a period\n(`2026 Spring`). Set only when \*every\* entry reads that same way, so an\nitem that also carries a real date still shows its day.'),
+  "dateText": zod.string().nullish().describe('What to show in place of [`Self::date`], when the item sits on that date\nonly because something fuzzy had to be ordered against real ones — a\n`season` planning field, which is anchored to a day but names a period\n(`2026 Spring`). Set only when *every* entry reads that same way, so an\nitem that also carries a real date still shows its day.'),
   "entity": zod.object({
   "id": zod.string(),
   "type": zod.string(),
@@ -72,12 +72,12 @@ export const CalendarResponse = zod.object({
   "episodeProgress": zod.union([zod.object({
   "watched": zod.int().min(calendarResponseDaysItemItemsItemEntityEpisodeProgressOneWatchedMin),
   "total": zod.int().min(calendarResponseDaysItemItemsItemEntityEpisodeProgressOneTotalMin)
-}).describe('A watched\/total count for an entity\'s episodes\/tracks section.'),zod.null()]).optional().describe('Watched\/total for the type\'s episodes section, when it declares one — a\nresident derived stat (computed at parse time) so list\/grid views can show\nprogress without reading bodies. `None` for types without episodes.'),
+}).describe('A watched/total count for an entity\'s episodes/tracks section.'),zod.null()]).optional().describe('Watched/total for the type\'s episodes section, when it declares one — a\nresident derived stat (computed at parse time) so list/grid views can show\nprogress without reading bodies. `None` for types without episodes.'),
   "status": zod.union([zod.object({
   "field": zod.string(),
   "value": zod.string(),
-  "canonical": zod.union([zod.enum(['planning', 'ongoing', 'paused', 'completed', 'dropped']).describe('The small fixed set of lifecycle statuses the engine can reason about. User\noption strings map onto these via [`StatusValues`]; an entity\'s own value may\nresolve to `None` (unmapped) and is still preserved. `Paused` and `Dropped` sit\n\*outside\* the planning→ongoing→completed progression (see\n[`CanonicalStatus::rank`]); both are suppressed from \"up next\" (a paused\/dropped\nthing isn\'t something to act on now), but `Paused` still auto-resumes on a log\nwhile `Dropped` never does.'),zod.null()]).optional()
-}).describe('An entity\'s resolved status: the status field\'s name, the raw user value, and\nthe canonical it maps to (`None` when the value is unmapped or no mapping is\nconfigured). Present on [`EntitySummary`] only when the type declares a status\nfield and the entity carries a value for it.'),zod.null()]).optional().describe('The entity\'s resolved lifecycle status — present only when the type declares\nan `enumRole: status` field and the entity carries a value for it. Resolved\nat parse time (see [`crate::status::resolve_status`]) so feed\/filters\/badges\nread it without re-deriving. `None` for types without a status field.'),
+  "canonical": zod.union([zod.enum(['planning', 'ongoing', 'paused', 'completed', 'dropped']).describe('The small fixed set of lifecycle statuses the engine can reason about. User\noption strings map onto these via [`StatusValues`]; an entity\'s own value may\nresolve to `None` (unmapped) and is still preserved. `Paused` and `Dropped` sit\n*outside* the planning→ongoing→completed progression (see\n[`CanonicalStatus::rank`]); both are suppressed from "up next" (a paused/dropped\nthing isn\'t something to act on now), but `Paused` still auto-resumes on a log\nwhile `Dropped` never does.'),zod.null()]).optional()
+}).describe('An entity\'s resolved status: the status field\'s name, the raw user value, and\nthe canonical it maps to (`None` when the value is unmapped or no mapping is\nconfigured). Present on [`EntitySummary`] only when the type declares a status\nfield and the entity carries a value for it.'),zod.null()]).optional().describe('The entity\'s resolved lifecycle status — present only when the type declares\nan `enumRole: status` field and the entity carries a value for it. Resolved\nat parse time (see [`crate::status::resolve_status`]) so feed/filters/badges\nread it without re-deriving. `None` for types without a status field.'),
   "ratings": zod.array(zod.object({
   "field": zod.string(),
   "label": zod.string(),
@@ -87,24 +87,24 @@ export const CalendarResponse = zod.object({
   "relationCount": zod.int().min(calendarResponseDaysItemItemsItemEntityRelationCountMin)
 }),
   "entries": zod.array(zod.object({
-  "source": zod.enum(['taxonomy', 'daily-note', 'episode']).describe('Identifies whether a calendar entry came from taxonomy metadata, a daily\nnote, or a dated episode\/track in the entity body.'),
+  "source": zod.enum(['taxonomy', 'daily-note', 'episode']).describe('Identifies whether a calendar entry came from taxonomy metadata, a daily\nnote, or a dated episode/track in the entity body.'),
   "dateField": zod.string().nullish().describe('`taxonomy`: the date field\'s name, its raw value, and its resolved role.'),
   "rawDate": zod.string().nullish(),
   "role": zod.union([zod.enum(['planning', 'started', 'completed', 'event']),zod.null()]).optional(),
-  "notePath": zod.string().nullish().describe('`daily-note`: the note path and the mention snippets for this entity\/date.'),
+  "notePath": zod.string().nullish().describe('`daily-note`: the note path and the mention snippets for this entity/date.'),
   "snippets": zod.array(zod.object({
   "text": zod.string(),
   "heading": zod.string().nullish(),
   "line": zod.int().min(calendarResponseDaysItemItemsItemEntriesItemSnippetsItemLineMin)
 })).nullish(),
-  "episodeRole": zod.union([zod.enum(['scheduled', 'completed']).describe('Which episode date a calendar placement came from: the air\/release date\n(`📅`, \"scheduled\") or the completion date (`✅`, \"completed\").'),zod.null()]).optional().describe('`episode`: the air-vs-completion role, the schema section heading, and the\nepisodes sharing this date (a binge collapses into one entry).'),
+  "episodeRole": zod.union([zod.enum(['scheduled', 'completed']).describe('Which episode date a calendar placement came from: the air/release date\n(`📅`, "scheduled") or the completion date (`✅`, "completed").'),zod.null()]).optional().describe('`episode`: the air-vs-completion role, the schema section heading, and the\nepisodes sharing this date (a binge collapses into one entry).'),
   "heading": zod.string().nullish(),
   "episodes": zod.array(zod.object({
   "key": zod.string(),
   "title": zod.string()
 })).nullish()
 }).describe('A constituent of an [`ActivityItem`], discriminated by `source` — the same\nflat-struct-plus-discriminator shape as [`CalendarEntry`] (the contract has no\ntagged enums). Only the fields for that source are populated.'))
-}).describe('One reverse-chronological activity item: everything that happened to a single\nentity on a single date, collapsed together. A daily-note mention, a\nstarted\/completed date stamp, and episode air\/completion dates that share a\n`(date, entity)` all land in one item\'s `entries`.')),
+}).describe('One reverse-chronological activity item: everything that happened to a single\nentity on a single date, collapsed together. A daily-note mention, a\nstarted/completed date stamp, and episode air/completion dates that share a\n`(date, entity)` all land in one item\'s `entries`.')),
   "counts": zod.object({
   "total": zod.int().min(calendarResponseDaysItemCountsTotalMin),
   "taxonomy": zod.int().min(calendarResponseDaysItemCountsTaxonomyMin),

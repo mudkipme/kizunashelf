@@ -53,12 +53,12 @@ export const EntityMutationResponse = zod.object({
   "episodeProgress": zod.union([zod.object({
   "watched": zod.int().min(entityMutationResponseEntityEpisodeProgressOneWatchedMin),
   "total": zod.int().min(entityMutationResponseEntityEpisodeProgressOneTotalMin)
-}).describe('A watched\/total count for an entity\'s episodes\/tracks section.'),zod.null()]).optional().describe('Watched\/total for the type\'s episodes section, when it declares one — a\nresident derived stat (computed at parse time) so list\/grid views can show\nprogress without reading bodies. `None` for types without episodes.'),
+}).describe('A watched/total count for an entity\'s episodes/tracks section.'),zod.null()]).optional().describe('Watched/total for the type\'s episodes section, when it declares one — a\nresident derived stat (computed at parse time) so list/grid views can show\nprogress without reading bodies. `None` for types without episodes.'),
   "status": zod.union([zod.object({
   "field": zod.string(),
   "value": zod.string(),
-  "canonical": zod.union([zod.enum(['planning', 'ongoing', 'paused', 'completed', 'dropped']).describe('The small fixed set of lifecycle statuses the engine can reason about. User\noption strings map onto these via [`StatusValues`]; an entity\'s own value may\nresolve to `None` (unmapped) and is still preserved. `Paused` and `Dropped` sit\n\*outside\* the planning→ongoing→completed progression (see\n[`CanonicalStatus::rank`]); both are suppressed from \"up next\" (a paused\/dropped\nthing isn\'t something to act on now), but `Paused` still auto-resumes on a log\nwhile `Dropped` never does.'),zod.null()]).optional()
-}).describe('An entity\'s resolved status: the status field\'s name, the raw user value, and\nthe canonical it maps to (`None` when the value is unmapped or no mapping is\nconfigured). Present on [`EntitySummary`] only when the type declares a status\nfield and the entity carries a value for it.'),zod.null()]).optional().describe('The entity\'s resolved lifecycle status — present only when the type declares\nan `enumRole: status` field and the entity carries a value for it. Resolved\nat parse time (see [`crate::status::resolve_status`]) so feed\/filters\/badges\nread it without re-deriving. `None` for types without a status field.'),
+  "canonical": zod.union([zod.enum(['planning', 'ongoing', 'paused', 'completed', 'dropped']).describe('The small fixed set of lifecycle statuses the engine can reason about. User\noption strings map onto these via [`StatusValues`]; an entity\'s own value may\nresolve to `None` (unmapped) and is still preserved. `Paused` and `Dropped` sit\n*outside* the planning→ongoing→completed progression (see\n[`CanonicalStatus::rank`]); both are suppressed from "up next" (a paused/dropped\nthing isn\'t something to act on now), but `Paused` still auto-resumes on a log\nwhile `Dropped` never does.'),zod.null()]).optional()
+}).describe('An entity\'s resolved status: the status field\'s name, the raw user value, and\nthe canonical it maps to (`None` when the value is unmapped or no mapping is\nconfigured). Present on [`EntitySummary`] only when the type declares a status\nfield and the entity carries a value for it.'),zod.null()]).optional().describe('The entity\'s resolved lifecycle status — present only when the type declares\nan `enumRole: status` field and the entity carries a value for it. Resolved\nat parse time (see [`crate::status::resolve_status`]) so feed/filters/badges\nread it without re-deriving. `None` for types without a status field.'),
   "ratings": zod.array(zod.object({
   "field": zod.string(),
   "label": zod.string(),
@@ -74,7 +74,7 @@ export const EntityMutationResponse = zod.object({
   "updatedLinks": zod.union([zod.object({
   "files": zod.int().min(entityMutationResponseUpdatedLinksOneFilesMin),
   "links": zod.int().min(entityMutationResponseUpdatedLinksOneLinksMin)
-}).describe('Tally of the wikilink repointing a rename performed. See\n[`EntityMutationResponse::updated_links`].'),zod.null()]).optional().describe('Present only for a rename that repointed `[[wikilinks]]` in other managed\nfiles (configured type folders, daily notes, and list pages): how many\nlinks changed and across how many files. Absent for non-rename updates and\nfor renames that touched nothing, so a client can show \"Updated N links\"\nonly when it happened.')
+}).describe('Tally of the wikilink repointing a rename performed. See\n[`EntityMutationResponse::updated_links`].'),zod.null()]).optional().describe('Present only for a rename that repointed `[[wikilinks]]` in other managed\nfiles (configured type folders, daily notes, and list pages): how many\nlinks changed and across how many files. Absent for non-rename updates and\nfor renames that touched nothing, so a client can show "Updated N links"\nonly when it happened.')
 })
 
 export type EntityMutationResponse = zod.input<typeof EntityMutationResponse>;

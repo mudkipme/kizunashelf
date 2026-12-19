@@ -6,7 +6,7 @@
  */
 import * as zod from 'zod';
 
-export const TypePresetCategory = zod.enum(['watch', 'play', 'read', 'listen', 'people', 'life']).describe('A preset category — the \"what do you want to track?\" grouping. A flat string\nenum (not doc-commented variants) so swift-openapi-generator renders proper\nSwift cases, matching `FieldType`\/`DateRole`.')
+export const TypePresetCategory = zod.enum(['watch', 'play', 'read', 'listen', 'people', 'life']).describe('A preset category — the "what do you want to track?" grouping. A flat string\nenum (not doc-commented variants) so swift-openapi-generator renders proper\nSwift cases, matching `FieldType`/`DateRole`.')
 
 export type TypePresetCategory = zod.input<typeof TypePresetCategory>;
 export type TypePresetCategoryOutput = zod.output<typeof TypePresetCategory>;

@@ -7,7 +7,7 @@
 import * as zod from 'zod';
 
 export const UpcomingQuery = zod.object({
-  "today": zod.string().nullish().describe('Today\'s date (`YYYY-MM-DD`), the client\'s \*\*local\*\* date — so \"upcoming\" is\njudged against the user\'s day rather than a UTC server clock (matters for a\nreminder that fires at a local morning). Falls back to the server\'s UTC date.'),
+  "today": zod.string().nullish().describe('Today\'s date (`YYYY-MM-DD`), the client\'s **local** date — so "upcoming" is\njudged against the user\'s day rather than a UTC server clock (matters for a\nreminder that fires at a local morning). Falls back to the server\'s UTC date.'),
   "months": zod.number().nullish().describe('Horizon: how many non-empty months of upcoming items to include (1–12,\ndefault 3). Items are ascending, so the soonest come first.'),
   "type": zod.string().nullish()
 })

@@ -14,8 +14,8 @@ export const ToggleTaskBody = zod.object({
   "line": zod.int().min(toggleTaskBodyLineMin).describe('The task item\'s 1-based line number within `notesBody`.'),
   "text": zod.string().describe('That line\'s source text, exactly as it appears in `notesBody`. Verified\nagainst the located line, so a locator that has drifted fails with a 404\ninstead of silently toggling a different item.'),
   "done": zod.boolean(),
-  "date": zod.string().describe('The completion date (`YYYY-MM-DD`) to stamp when checking — \*\*required\*\*, the\nclient\'s local date, so the `✅` matches the user\'s day rather than a UTC\nserver clock. Ignored when unchecking.')
-}).describe('Checks\/unchecks one Markdown task item (`- [ ]`) written in the entity\'s body.\nAddressed in the coordinate space the clients render — `notesBody`, i.e. the\nbody minus sections that have their own UI.')
+  "date": zod.string().describe('The completion date (`YYYY-MM-DD`) to stamp when checking — **required**, the\nclient\'s local date, so the `✅` matches the user\'s day rather than a UTC\nserver clock. Ignored when unchecking.')
+}).describe('Checks/unchecks one Markdown task item (`- [ ]`) written in the entity\'s body.\nAddressed in the coordinate space the clients render — `notesBody`, i.e. the\nbody minus sections that have their own UI.')
 
 export type ToggleTaskBody = zod.input<typeof ToggleTaskBody>;
 export type ToggleTaskBodyOutput = zod.output<typeof ToggleTaskBody>;

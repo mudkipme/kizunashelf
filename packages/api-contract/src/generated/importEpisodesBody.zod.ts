@@ -10,17 +10,17 @@ export const importEpisodesBodyOverwriteDefault = false;
 export const ImportEpisodesBody = zod.object({
   "revision": zod.string(),
   "groups": zod.array(zod.object({
-  "label": zod.string().describe('Sub-heading label (season\/disc); empty for the ungrouped group.'),
+  "label": zod.string().describe('Sub-heading label (season/disc); empty for the ungrouped group.'),
   "items": zod.array(zod.object({
-  "key": zod.string().describe('The episode\/track number or identifier (e.g. `0`, `12.5`, `OVA1`); may be\nempty for an item with no parseable number.'),
+  "key": zod.string().describe('The episode/track number or identifier (e.g. `0`, `12.5`, `OVA1`); may be\nempty for an item with no parseable number.'),
   "title": zod.string(),
   "watched": zod.boolean(),
-  "date": zod.string().nullish().describe('The air\/release date (`YYYY-MM-DD`), rendered as an Obsidian Tasks\n`📅 YYYY-MM-DD` suffix on the list item. Absent when the provider has no\nper-item date (e.g. album tracks).'),
+  "date": zod.string().nullish().describe('The air/release date (`YYYY-MM-DD`), rendered as an Obsidian Tasks\n`📅 YYYY-MM-DD` suffix on the list item. Absent when the provider has no\nper-item date (e.g. album tracks).'),
   "done": zod.string().nullish().describe('The completion date (`YYYY-MM-DD`), rendered as an Obsidian Tasks\n`✅ YYYY-MM-DD` suffix. Stamped when the item is checked and cleared when\nunchecked; preserved across external syncs.')
 }))
 })),
   "overwrite": zod.boolean().default(importEpisodesBodyOverwriteDefault).describe('When true, a matched existing item\'s title is overwritten with the incoming\none (the client ticked it). Defaults false — matched titles are only filled\nwhen empty, never replacing a hand edit — so older clients keep that behavior.')
-}).describe('Imports provider episodes (the chosen subset, already grouped\/flattened by the\nclient) by merging them into the entity\'s existing episodes.')
+}).describe('Imports provider episodes (the chosen subset, already grouped/flattened by the\nclient) by merging them into the entity\'s existing episodes.')
 
 export type ImportEpisodesBody = zod.input<typeof ImportEpisodesBody>;
 export type ImportEpisodesBodyOutput = zod.output<typeof ImportEpisodesBody>;

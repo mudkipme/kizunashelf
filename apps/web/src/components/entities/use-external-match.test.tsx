@@ -7,14 +7,11 @@ import { externalProvidersQuery } from "@/api/queries";
 import { useExternalMatch } from "@/components/entities/use-external-match";
 import { useLanguageStore } from "@/lib/language";
 import { render } from "@/test/render";
-import type {
-  ExternalMatch,
-  ExternalProviderCatalog,
-  ExternalSearchResponse,
-  TypeConfig,
-} from "@/types/api";
+import type { ExternalMatch, ExternalProviderCatalog, TypeConfig } from "@/types/api";
 
 vi.mock("@/api/entities", { spy: true });
+
+type SearchResult = Awaited<ReturnType<typeof searchSources>>;
 
 const providerCatalog: ExternalProviderCatalog = {
   providers: [
@@ -36,7 +33,7 @@ const typeConfig: TypeConfig = {
   fields: [{ field: "source", fieldType: "externalRef", externalRef: "bangumi" }],
 };
 const providers = [{ id: "bangumi", label: "Bangumi", enabled: true, searchSupported: true }];
-function result(title: string): ExternalSearchResponse {
+function result(title: string): SearchResult {
   return {
     providers,
     items: [
@@ -56,7 +53,7 @@ function result(title: string): ExternalSearchResponse {
 }
 const pending = new Map<
   string,
-  { resolve: (value: ExternalSearchResponse) => void; signal?: AbortSignal | null }
+  { resolve: (value: SearchResult) => void; signal?: AbortSignal | null }
 >();
 
 beforeEach(() => {

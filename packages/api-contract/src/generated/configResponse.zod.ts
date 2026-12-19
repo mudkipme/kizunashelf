@@ -9,10 +9,10 @@ import * as zod from 'zod';
 export const configResponseCreationDefaultsDefault = [];
 export const ConfigResponse = zod.object({
   "taxonomyRoot": zod.string(),
-  "vaultRoot": zod.string().describe('Absolute vault root, used by the desktop runtime to resolve local assets\ndirectly from disk (the web runtime uses the `\/api\/assets` route instead).'),
+  "vaultRoot": zod.string().describe('Absolute vault root, used by the desktop runtime to resolve local assets\ndirectly from disk (the web runtime uses the `/api/assets` route instead).'),
   "assetRoot": zod.string().describe('Vault-relative directory where downloaded assets are stored.'),
-  "tagsField": zod.string().nullish().describe('The resolved frontmatter key for the built-in tags field (configured via\n`tags.field`), or absent when the tags feature is disabled — it is opt-in,\nenabled only by setting `tags.field`. Clients use this for the tag editor,\nthe Library tag filter, and to hide tags from the generic \"Details\" view —\nand hide the tag UI entirely when it is absent.'),
-  "aliasesField": zod.string().nullish().describe('The resolved frontmatter key for the built-in aliases field (configured\nvia `aliases.field`), or absent when the opt-in aliases feature is\ndisabled. Clients use it for the alias editor, the detail header, and to\nhide aliases from the generic \"Details\" view.'),
+  "tagsField": zod.string().nullish().describe('The resolved frontmatter key for the built-in tags field (configured via\n`tags.field`), or absent when the tags feature is disabled — it is opt-in,\nenabled only by setting `tags.field`. Clients use this for the tag editor,\nthe Library tag filter, and to hide tags from the generic "Details" view —\nand hide the tag UI entirely when it is absent.'),
+  "aliasesField": zod.string().nullish().describe('The resolved frontmatter key for the built-in aliases field (configured\nvia `aliases.field`), or absent when the opt-in aliases feature is\ndisabled. Clients use it for the alias editor, the detail header, and to\nhide aliases from the generic "Details" view.'),
   "types": zod.array(zod.object({
   "id": zod.string(),
   "label": zod.string(),
@@ -30,12 +30,12 @@ export const ConfigResponse = zod.object({
   "source": zod.string(),
   "field": zod.string()
 })).optional().describe('`kind = external`: the provider field(s) that fill this heading. The matched\ncandidate\'s source is chosen, exactly like [`FieldConfig::external_fields`],\nso one heading can be filled from multiple providers.'),
-  "tracking": zod.union([zod.enum(['checklist', 'none']),zod.null()]).optional().describe('`kind = episodes`: how watched\/read state is tracked. Defaults to `checklist`.')
-}).describe('A declared section of an entity\'s Markdown body, addressed by its heading.\nGeneralizes the old `bodyMappings`: a flat struct discriminated by `kind`\n(mirroring `FieldConfig`), so the same per-type mechanism covers\nexternal-metadata sections \*and\* the built-in episodes\/tracks list.')).optional(),
+  "tracking": zod.union([zod.enum(['checklist', 'none']),zod.null()]).optional().describe('`kind = episodes`: how watched/read state is tracked. Defaults to `checklist`.')
+}).describe('A declared section of an entity\'s Markdown body, addressed by its heading.\nGeneralizes the old `bodyMappings`: a flat struct discriminated by `kind`\n(mirroring `FieldConfig`), so the same per-type mechanism covers\nexternal-metadata sections *and* the built-in episodes/tracks list.')).optional(),
   "log": zod.union([zod.object({
   "section": zod.string().nullish(),
   "lineFormat": zod.string().nullish()
-}).describe('Per-type daily-note logging config, under `types[].log`. \*\*Presence opts the\ntype into logging.\*\* The type\'s hashtag is written as a literal inside\n`lineFormat` (e.g. `- {title} {note} #Anime`), not a separate field —\nso it\'s explicit, never inferred from the type name. Unset fields fall back to\n`dailyNotes.log`, then the built-ins.'),zod.null()]).optional().describe('Daily-note logging config. \*\*Its presence opts the type into logging\*\* — the\nquick-log \/ \"check episode\" flows write a line to the daily note only for\ntypes that declare a `log` block. The type\'s hashtag lives as a literal in\n`lineFormat`; unset fields fall back to `dailyNotes.log`. Resolve via\n[`KizunaConfig::resolve_log_config`].'),
+}).describe('Per-type daily-note logging config, under `types[].log`. **Presence opts the\ntype into logging.** The type\'s hashtag is written as a literal inside\n`lineFormat` (e.g. `- {title} {note} #Anime`), not a separate field —\nso it\'s explicit, never inferred from the type name. Unset fields fall back to\n`dailyNotes.log`, then the built-ins.'),zod.null()]).optional().describe('Daily-note logging config. **Its presence opts the type into logging** — the\nquick-log / "check episode" flows write a line to the daily note only for\ntypes that declare a `log` block. The type\'s hashtag lives as a literal in\n`lineFormat`; unset fields fall back to `dailyNotes.log`. Resolve via\n[`KizunaConfig::resolve_log_config`].'),
   "fields": zod.array(zod.object({
   "field": zod.string(),
   "fieldType": zod.enum(['id', 'title', 'image', 'imageList', 'enum', 'enumList', 'number', 'rating', 'bool', 'season', 'date', 'externalRef', 'relation', 'text', 'textList']),
@@ -47,14 +47,14 @@ export const ConfigResponse = zod.object({
   "field": zod.string()
 })).optional(),
   "enumOptions": zod.array(zod.string()).optional(),
-  "enumRole": zod.union([zod.enum(['status']).describe('A field\'s semantic \*role\* beyond its raw `FieldType`. Currently only `status`:\nit marks the one enum field the engine treats as the entity\'s lifecycle status.\nLike `DateRole`\/`TitleRole`, meaning flows from this role, never from the field\nname. Kept a flat string enum so swift-openapi-generator renders proper cases.'),zod.null()]).optional().describe('Semantic role of an `enum` field. `status` marks the one field the engine\ntreats as the entity\'s lifecycle status; behavior keys off this role, never\nthe field name. See [`EnumRole`].'),
+  "enumRole": zod.union([zod.enum(['status']).describe('A field\'s semantic *role* beyond its raw `FieldType`. Currently only `status`:\nit marks the one enum field the engine treats as the entity\'s lifecycle status.\nLike `DateRole`/`TitleRole`, meaning flows from this role, never from the field\nname. Kept a flat string enum so swift-openapi-generator renders proper cases.'),zod.null()]).optional().describe('Semantic role of an `enum` field. `status` marks the one field the engine\ntreats as the entity\'s lifecycle status; behavior keys off this role, never\nthe field name. See [`EnumRole`].'),
   "statusValues": zod.union([zod.object({
   "planning": zod.array(zod.string()).optional(),
   "ongoing": zod.array(zod.string()).optional(),
   "paused": zod.array(zod.string()).optional(),
   "completed": zod.array(zod.string()).optional(),
   "dropped": zod.array(zod.string()).optional()
-}).describe('Maps each canonical status to the user-defined option strings that mean it. The\n\*\*first\*\* option listed for a canonical is the \*write target\* — what a log flip\nwrites when it sets that status. An empty vec means that canonical is unmapped\n(no behavior fires for it). Fixed optional keys (not an open map) for\ncodegen-friendliness and clean \"unmapped\" semantics.'),zod.null()]).optional().describe('For an `enumRole: status` field: maps each canonical status to the user\noption strings that mean it. Absent (or a canonical absent from it) leaves\nthat canonical unmapped — the field is still the status field, but no\ncanonical behavior fires. See [`StatusValues`].'),
+}).describe('Maps each canonical status to the user-defined option strings that mean it. The\n**first** option listed for a canonical is the *write target* — what a log flip\nwrites when it sets that status. An empty vec means that canonical is unmapped\n(no behavior fires for it). Fixed optional keys (not an open map) for\ncodegen-friendliness and clean "unmapped" semantics.'),zod.null()]).optional().describe('For an `enumRole: status` field: maps each canonical status to the user\noption strings that mean it. Absent (or a canonical absent from it) leaves\nthat canonical unmapped — the field is still the status field, but no\ncanonical behavior fires. See [`StatusValues`].'),
   "dateRole": zod.union([zod.enum(['planning', 'started', 'completed', 'event']),zod.null()]).optional(),
   "seasonLanguage": zod.union([zod.enum(['zh', 'ja', 'en']),zod.null()]).optional(),
   "externalRef": zod.string().nullish(),
@@ -65,7 +65,7 @@ export const ConfigResponse = zod.object({
 })),
   "creationDefaults": zod.array(zod.object({
   "type": zod.string(),
-  "canonicalStatus": zod.enum(['planning', 'ongoing', 'paused', 'completed', 'dropped']).describe('The small fixed set of lifecycle statuses the engine can reason about. User\noption strings map onto these via [`StatusValues`]; an entity\'s own value may\nresolve to `None` (unmapped) and is still preserved. `Paused` and `Dropped` sit\n\*outside\* the planning→ongoing→completed progression (see\n[`CanonicalStatus::rank`]); both are suppressed from \"up next\" (a paused\/dropped\nthing isn\'t something to act on now), but `Paused` still auto-resumes on a log\nwhile `Dropped` never does.'),
+  "canonicalStatus": zod.enum(['planning', 'ongoing', 'paused', 'completed', 'dropped']).describe('The small fixed set of lifecycle statuses the engine can reason about. User\noption strings map onto these via [`StatusValues`]; an entity\'s own value may\nresolve to `None` (unmapped) and is still preserved. `Paused` and `Dropped` sit\n*outside* the planning→ongoing→completed progression (see\n[`CanonicalStatus::rank`]); both are suppressed from "up next" (a paused/dropped\nthing isn\'t something to act on now), but `Paused` still auto-resumes on a log\nwhile `Dropped` never does.'),
   "frontmatter": zod.record(zod.string(), zod.unknown())
 })).default(configResponseCreationDefaultsDefault).describe('Reviewed creation seeds derived from each type\'s status-role mapping.\nClients copy a matching seed into a new draft only, keeping user edits.')
 })

@@ -6,7 +6,7 @@
  */
 import * as zod from 'zod';
 
-export const EnumRole = zod.enum(['status']).describe('A field\'s semantic \*role\* beyond its raw `FieldType`. Currently only `status`:\nit marks the one enum field the engine treats as the entity\'s lifecycle status.\nLike `DateRole`\/`TitleRole`, meaning flows from this role, never from the field\nname. Kept a flat string enum so swift-openapi-generator renders proper cases.')
+export const EnumRole = zod.enum(['status']).describe('A field\'s semantic *role* beyond its raw `FieldType`. Currently only `status`:\nit marks the one enum field the engine treats as the entity\'s lifecycle status.\nLike `DateRole`/`TitleRole`, meaning flows from this role, never from the field\nname. Kept a flat string enum so swift-openapi-generator renders proper cases.')
 
 export type EnumRole = zod.input<typeof EnumRole>;
 export type EnumRoleOutput = zod.output<typeof EnumRole>;

@@ -19,11 +19,11 @@ export const UpdateListRequest = zod.object({
   "marker": zod.enum(['unordered', 'ordered', 'todo']).describe('How a list section renders: plain bullets, a numbered list, or a task list\nwith checkboxes. Per-section, since each Markdown list block is independent.'),
   "items": zod.array(zod.object({
   "text": zod.string(),
-  "checked": zod.boolean().nullish().describe('Task state for an item in a `todo` section; `null`\/omitted otherwise.')
-}).describe('One item as supplied by the client on a full list rewrite. Only the raw `text`\nis sent; the server re-derives the target\/entity on the next read.')).default(updateListRequestSectionsItemItemsDefault)
-}).describe('One section as supplied by the client on a full list rewrite: an optional\nheading (`null`\/empty for the ungrouped block), its marker style, and its items\nin their authoritative order.')).default(updateListRequestSectionsDefault),
+  "checked": zod.boolean().nullish().describe('Task state for an item in a `todo` section; `null`/omitted otherwise.')
+}).describe('One item as supplied by the client on a full list rewrite. Only the raw `text`\nis sent; the server re-derives the target/entity on the next read.')).default(updateListRequestSectionsItemItemsDefault)
+}).describe('One section as supplied by the client on a full list rewrite: an optional\nheading (`null`/empty for the ungrouped block), its marker style, and its items\nin their authoritative order.')).default(updateListRequestSectionsDefault),
   "renameTo": zod.string().nullish()
-}).describe('Full rewrite of a list (reorder within and across sections, section add\/rename,\nper-section marker toggle, description\/trailing edits, item removal). The server\nrenders the whole body from these parts, so the section and item order is\nauthoritative.')
+}).describe('Full rewrite of a list (reorder within and across sections, section add/rename,\nper-section marker toggle, description/trailing edits, item removal). The server\nrenders the whole body from these parts, so the section and item order is\nauthoritative.')
 
 export type UpdateListRequest = zod.input<typeof UpdateListRequest>;
 export type UpdateListRequestOutput = zod.output<typeof UpdateListRequest>;

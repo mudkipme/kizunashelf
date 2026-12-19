@@ -6,7 +6,7 @@
  */
 import * as zod from 'zod';
 
-export const SmartDurationUnit = zod.enum(['days', 'weeks', 'months', 'years']).describe('The calendar unit of a relative-date rule (\"in the last N …\").')
+export const SmartDurationUnit = zod.enum(['days', 'weeks', 'months', 'years']).describe('The calendar unit of a relative-date rule ("in the last N …").')
 
 export type SmartDurationUnit = zod.input<typeof SmartDurationUnit>;
 export type SmartDurationUnitOutput = zod.output<typeof SmartDurationUnit>;

@@ -26,7 +26,7 @@ export const YearInReviewTotals = zod.object({
   "completed": zod.int().min(yearInReviewTotalsCompletedMin).describe('Distinct entities with a `completed`-role date in the year.'),
   "started": zod.int().min(yearInReviewTotalsStartedMin).describe('Distinct entities with a `started`-role date in the year.'),
   "events": zod.int().min(yearInReviewTotalsEventsMin).describe('Distinct entities with an attended `event`-role date in the year (the\ndate has passed and the status is neither planning nor dropped).'),
-  "episodes": zod.int().min(yearInReviewTotalsEpisodesMin).describe('Episodes\/tracks with a completion (`✅`) date in the year.'),
+  "episodes": zod.int().min(yearInReviewTotalsEpisodesMin).describe('Episodes/tracks with a completion (`✅`) date in the year.'),
   "journalDays": zod.int().min(yearInReviewTotalsJournalDaysMin).describe('Distinct daily-note days that link at least one entity.'),
   "activeDays": zod.int().min(yearInReviewTotalsActiveDaysMin).describe('Distinct days with any day-precise activity.')
 })

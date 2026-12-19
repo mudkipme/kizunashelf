@@ -12,7 +12,7 @@ export const TypePresetCollision = zod.object({
   "assignedId": zod.string(),
   "requestedPath": zod.string(),
   "assignedPath": zod.string()
-}).describe('A preset whose default id\/path collided with an existing type and was suffixed.')
+}).describe('A preset whose default id/path collided with an existing type and was suffixed.')
 
 export type TypePresetCollision = zod.input<typeof TypePresetCollision>;
 export type TypePresetCollisionOutput = zod.output<typeof TypePresetCollision>;

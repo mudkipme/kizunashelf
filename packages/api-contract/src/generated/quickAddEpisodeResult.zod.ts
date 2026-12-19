@@ -12,7 +12,7 @@ export const quickAddEpisodeResultImportedMin = 0;
 export const QuickAddEpisodeResult = zod.object({
   "provider": zod.string(),
   "imported": zod.int().min(quickAddEpisodeResultImportedMin),
-  "error": zod.string().nullish().describe('A fetch\/import failure. The entity is still created; the client can retry\nfrom the detail page.')
+  "error": zod.string().nullish().describe('A fetch/import failure. The entity is still created; the client can retry\nfrom the detail page.')
 }).describe('The episode-import outcome of a quick-add. Present only when the type declares\nan episodes section and the candidate\'s provider supports episodes.')
 
 export type QuickAddEpisodeResult = zod.input<typeof QuickAddEpisodeResult>;

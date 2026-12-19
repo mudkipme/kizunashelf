@@ -7,7 +7,7 @@
 import * as zod from 'zod';
 
 export const CleanupQuery = zod.object({
-  "today": zod.string().nullish().describe('The client\'s \*\*local\*\* date (`YYYY-MM-DD`), so the date-relative\nstatus-mismatch queue (\"completed in the future\", \"missed event\") is scoped\nto the user\'s today rather than UTC. Defaults to the server\'s UTC date.')
+  "today": zod.string().nullish().describe('The client\'s **local** date (`YYYY-MM-DD`), so the date-relative\nstatus-mismatch queue ("completed in the future", "missed event") is scoped\nto the user\'s today rather than UTC. Defaults to the server\'s UTC date.')
 })
 
 export type CleanupQuery = zod.input<typeof CleanupQuery>;
