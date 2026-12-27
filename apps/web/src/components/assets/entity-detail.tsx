@@ -18,6 +18,7 @@ import { EntityRatings } from "@/components/entities/entity-ratings";
 import { StatusBadge } from "@/components/entities/status-badge";
 import { CONTENT_MEASURE } from "@/components/layout/page-container";
 import { Badge } from "@/components/ui/badge";
+import { useScrollMemory } from "@/hooks/use-scroll-memory";
 import { useTitleLanguage } from "@/lib/language";
 import { relationKey } from "@/lib/relations";
 import {
@@ -119,6 +120,10 @@ export function EntityDetail({
 }) {
   const { t, i18n } = useLingui();
   const language = useTitleLanguage();
+  // One scroll below `lg`, two panes above it; whichever is not scrolling simply
+  // stays at zero.
+  const bodyRef = useScrollMemory<HTMLDivElement>("entity");
+  const contentRef = useScrollMemory<HTMLDivElement>("entity-content");
   const { text: displayTitle, lang: displayTitleLang } = entityTitleParts(entity, language);
   // Stamp `lang` on the title only when it differs from the viewer's language,
   // so a foreign-language title (e.g. a Japanese original in a Chinese UI) gets
@@ -158,10 +163,16 @@ export function EntityDetail({
           {actions ? <div className="ml-auto flex items-center gap-2">{actions}</div> : null}
         </div>
 
-        <div className="flex min-h-0 flex-1 flex-col overflow-auto overscroll-contain lg:flex-row lg:overflow-hidden">
+        <div
+          ref={bodyRef}
+          className="flex min-h-0 flex-1 flex-col overflow-auto overscroll-contain lg:flex-row lg:overflow-hidden"
+        >
           {/* The pane takes the whole width — it owns the scrollbar and the
               hairline beside it — and only the content inside is bounded. */}
-          <div className="min-w-0 flex-1 px-4 py-4 lg:overflow-auto lg:overscroll-contain">
+          <div
+            ref={contentRef}
+            className="min-w-0 flex-1 px-4 py-4 lg:overflow-auto lg:overscroll-contain"
+          >
             <div className={CONTENT_MEASURE}>
               <header className="mb-8 flex min-w-0 items-start gap-4">
                 {showCover ? <HeroCover entity={entity} /> : null}
@@ -585,7 +596,7 @@ function RelationGridItem({
     <>
       <AssetImage
         src={summary?.image}
-        alt={label}
+        // Decorative: the title is written out right below it.
         className={cn("aspect-square w-full rounded-md object-cover", COVER_EDGE)}
         fallback={
           <CoverFallback

@@ -50,7 +50,7 @@ msgid "{0, plural, one {# day} other {# days}}"
 msgstr "{0, plural, other {#日}}"
 
 #. placeholder {0}: selectedDay.items.length
-#: src/pages/calendar-page.tsx:159
+#: src/pages/calendar-page.tsx:163
 msgid "{0, plural, one {# entry} other {# entries}}"
 msgstr "{0, plural, other {# 件}}"
 
@@ -102,13 +102,13 @@ msgid "{0, plural, one {# found} other {# found}}"
 msgstr "{0, plural, other {# 件見つかりました}}"
 
 #. placeholder {0}: health.diagnosticCount
-#: src/pages/review-page.tsx:266
+#: src/pages/review-page.tsx:280
 msgid "{0, plural, one {# issue} other {# issues}}"
 msgstr "{0, plural, other {# 件の問題}}"
 
 #. placeholder {0}: list.itemCount
-#: src/pages/entity-page.tsx:686
-#: src/pages/lists-page.tsx:87
+#: src/pages/entity-page.tsx:689
+#: src/pages/lists-page.tsx:90
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, other {# 件のアイテム}}"
 
@@ -146,13 +146,13 @@ msgstr "{0, plural, other {# 件のプロバイダー}}"
 
 #. placeholder {0}: activeSummary.remaining
 #. placeholder {0}: summary.remaining
-#: src/pages/review-page.tsx:150
-#: src/pages/review-page.tsx:330
+#: src/pages/review-page.tsx:157
+#: src/pages/review-page.tsx:344
 msgid "{0, plural, one {# remaining} other {# remaining}}"
 msgstr "{0, plural, other {残り # 件}}"
 
 #. placeholder {0}: list.sectionCount
-#: src/pages/lists-page.tsx:91
+#: src/pages/lists-page.tsx:94
 msgid "{0, plural, one {# section} other {# sections}}"
 msgstr "{0, plural, other {# 件のセクション}}"
 
@@ -259,7 +259,7 @@ msgstr "{1} 件中 {0} 件を選択"
 
 #. placeholder {0}: filteredItems.length
 #. placeholder {1}: items.length
-#: src/pages/review-page.tsx:211
+#: src/pages/review-page.tsx:225
 msgid "{0} of {1} shown"
 msgstr "{1} 件中 {0} 件を表示"
 
@@ -373,7 +373,7 @@ msgstr "{start} – {end}"
 msgid "{start} → {end}"
 msgstr "{start} → {end}"
 
-#: src/components/assets/pagination-bar.tsx:30
+#: src/components/assets/pagination-bar.tsx:33
 msgid "{start}–{end} of {total}"
 msgstr "{total} 件中 {start}–{end} 件"
 
@@ -389,7 +389,7 @@ msgstr "開始{started}件"
 msgid "{title} — {date}"
 msgstr "{title} — {date}"
 
-#: src/pages/import-wizard-page.tsx:277
+#: src/pages/import-wizard-page.tsx:280
 msgid "{toCreate, plural, one {Import # item} other {Import # items}}"
 msgstr "{toCreate, plural, other {# 件のアイテムをインポート}}"
 
@@ -397,11 +397,11 @@ msgstr "{toCreate, plural, other {# 件のアイテムをインポート}}"
 msgid "{total, plural, one {# entry finished, in order} other {# entries finished, in order}}"
 msgstr "{total, plural, other {完了した#件を順番に}}"
 
-#: src/pages/library-page.tsx:333
+#: src/pages/library-page.tsx:394
 msgid "{total, plural, one {# entry} other {# entries}}"
 msgstr "{total, plural, other {# 件}}"
 
-#: src/pages/smart-list-page.tsx:244
+#: src/pages/smart-list-page.tsx:365
 msgid "{total, plural, one {# match} other {# matches}}"
 msgstr "{total, plural, other {# 件が一致}}"
 
@@ -455,7 +455,7 @@ msgstr "≤"
 msgid "≥"
 msgstr "≥"
 
-#: src/pages/activity-page.tsx:283
+#: src/pages/activity-page.tsx:288
 msgid "✅ Completed"
 msgstr "✅ 完了"
 
@@ -463,7 +463,7 @@ msgstr "✅ 完了"
 msgid "✨ Pairs well with your picks"
 msgstr "✨ お気に入りとの相性が良い作品"
 
-#: src/pages/activity-page.tsx:283
+#: src/pages/activity-page.tsx:288
 msgid "📅 Scheduled"
 msgstr "📅 予定"
 
@@ -476,7 +476,7 @@ msgstr "一つひとつを丁寧に選んだ、思慮深い一年。"
 msgid "A file named for this title already existed, so it was saved as “{0}”."
 msgstr "このタイトルと同名のファイルがすでに存在したため、「{0}」として保存しました。"
 
-#: src/pages/smart-list-page.tsx:565
+#: src/pages/smart-list-page.tsx:627
 msgid "A list with this name already exists, or the file changed on disk."
 msgstr "同名のリストが既に存在するか、ファイルがディスク上で変更されています。"
 
@@ -489,8 +489,10 @@ msgid "Across your shelf"
 msgstr "棚全体で"
 
 #: src/components/layout/command-palette.tsx:198
-#: src/pages/entity-page.tsx:495
 #: src/pages/entity-page.tsx:498
+#: src/pages/entity-page.tsx:501
+#: src/pages/list-detail-page.tsx:415
+#: src/pages/smart-list-page.tsx:330
 msgid "Actions"
 msgstr "操作"
 
@@ -505,7 +507,8 @@ msgstr "アクティブな日"
 #: src/components/assets/quick-log-dialog.tsx:29
 #: src/components/assets/quick-log-dialog.tsx:178
 #: src/components/layout/nav-destinations.ts:41
-#: src/pages/statistics-page.tsx:84
+#: src/pages/activity-page.tsx:109
+#: src/pages/statistics-page.tsx:87
 msgid "Activity"
 msgstr "アクティビティ"
 
@@ -518,12 +521,12 @@ msgstr "アクティビティの操作"
 #: src/components/settings/settings-controls.tsx:65
 #: src/components/settings/settings-dialogs.tsx:409
 #: src/components/settings/settings-external-mappings.tsx:51
-#: src/pages/home-page.tsx:51
-#: src/pages/home-page.tsx:57
-#: src/pages/home-page.tsx:62
-#: src/pages/library-page.tsx:352
-#: src/pages/library-page.tsx:358
-#: src/pages/library-page.tsx:363
+#: src/pages/home-page.tsx:59
+#: src/pages/home-page.tsx:65
+#: src/pages/home-page.tsx:70
+#: src/pages/library-page.tsx:459
+#: src/pages/library-page.tsx:470
+#: src/pages/quick-capture-page.tsx:244
 #: src/pages/quick-capture-page.tsx:249
 #: src/pages/quick-capture-page.tsx:436
 msgid "Add"
@@ -577,12 +580,13 @@ msgid "Add group"
 msgstr "グループを追加"
 
 #: src/components/lists/add-items-dialog.tsx:67
-#: src/pages/list-detail-page.tsx:466
+#: src/pages/list-detail-page.tsx:507
 msgid "Add items"
 msgstr "アイテムを追加"
 
+#: src/pages/entity-create-page.tsx:148
 #: src/pages/entity-create-page.tsx:198
-#: src/pages/home-page.tsx:155
+#: src/pages/home-page.tsx:163
 #: src/pages/quick-capture-page.tsx:255
 msgid "Add manually"
 msgstr "手動で追加"
@@ -604,7 +608,7 @@ msgstr "シーズンを追加"
 msgid "Add Season"
 msgstr ""
 
-#: src/pages/list-detail-page.tsx:457
+#: src/pages/list-detail-page.tsx:498
 msgid "Add section"
 msgstr "セクションを追加"
 
@@ -613,7 +617,7 @@ msgstr "セクションを追加"
 msgid "Add suggested lists"
 msgstr "おすすめリストを追加"
 
-#: src/pages/home-page.tsx:89
+#: src/pages/home-page.tsx:97
 msgid "Add suggested lists, or open a smart list and choose Add to Home."
 msgstr "おすすめリストを追加するか、スマートリストを開いて「ホームに追加」を選んでください。"
 
@@ -621,7 +625,7 @@ msgstr "おすすめリストを追加するか、スマートリストを開い
 msgid "Add to daily note"
 msgstr "デイリーノートに追加"
 
-#: src/components/smart-lists/home-toggle.tsx:30
+#: src/components/smart-lists/home-toggle.tsx:27
 #: src/components/smart-lists/suggested-lists-dialog.tsx:126
 msgid "Add to Home"
 msgstr "ホームに追加"
@@ -680,7 +684,7 @@ msgstr "別名は無効です。"
 msgid "All"
 msgstr "すべて"
 
-#: src/pages/review-page.tsx:199
+#: src/pages/review-page.tsx:213
 msgid "All dates"
 msgstr "すべての日付"
 
@@ -696,16 +700,16 @@ msgstr "すべてのプロバイダー"
 
 #: src/components/analytics/activity-heatmap.tsx:98
 #: src/components/assets/asset-download-panel.tsx:117
-#: src/pages/activity-page.tsx:128
-#: src/pages/calendar-page.tsx:112
-#: src/pages/lists-page.tsx:214
-#: src/pages/review-page.tsx:187
-#: src/pages/smart-list-page.tsx:476
+#: src/pages/activity-page.tsx:132
+#: src/pages/calendar-page.tsx:114
+#: src/pages/lists-page.tsx:219
+#: src/pages/review-page.tsx:201
+#: src/pages/smart-list-page.tsx:538
 msgid "All types"
 msgstr "すべてのタイプ"
 
 #. placeholder {0}: formatNumber(globalStats.data?.total ?? 0)
-#: src/pages/library-page.tsx:252
+#: src/pages/library-page.tsx:310
 msgid "All types ({0})"
 msgstr "すべてのタイプ（{0}）"
 
@@ -718,7 +722,7 @@ msgid "Already on Home"
 msgstr "ホームに追加済み"
 
 #. Label before an entity's alternate names (aliases) in the detail header
-#: src/components/assets/entity-detail.tsx:203
+#: src/components/assets/entity-detail.tsx:214
 msgid "Also known as"
 msgstr "別名"
 
@@ -774,7 +778,7 @@ msgstr "アセットのルート"
 msgid "assets: {0}"
 msgstr "アセット: {0}"
 
-#: src/components/layout/app-frame.tsx:212
+#: src/components/layout/app-frame.tsx:244
 #: src/components/settings/preset-picker.tsx:198
 #: src/components/settings/settings-dialogs.tsx:75
 #: src/components/settings/settings-editor.tsx:225
@@ -785,7 +789,7 @@ msgstr "戻る"
 msgid "Back on the list"
 msgstr "リストに戻した"
 
-#: src/pages/not-found-page.tsx:24
+#: src/pages/not-found-page.tsx:25
 msgid "Back to home"
 msgstr "ホームに戻る"
 
@@ -806,15 +810,15 @@ msgstr "本文セクション"
 msgid "Book"
 msgstr "書籍"
 
-#: src/pages/review-page.tsx:52
+#: src/pages/review-page.tsx:53
 msgid "Broken Assets"
 msgstr "壊れたアセット"
 
-#: src/pages/home-page.tsx:95
+#: src/pages/home-page.tsx:103
 msgid "Browse library"
 msgstr "ライブラリを閲覧"
 
-#: src/pages/home-page.tsx:100
+#: src/pages/home-page.tsx:108
 msgid "Browse lists"
 msgstr "リストを見る"
 
@@ -839,14 +843,14 @@ msgstr "カレンダー"
 #: src/components/settings/settings-dialogs.tsx:575
 #: src/components/smart-lists/save-smart-list-dialog.tsx:123
 #: src/components/smart-lists/suggested-lists-dialog.tsx:119
-#: src/pages/entity-edit-page.tsx:213
-#: src/pages/entity-page.tsx:583
-#: src/pages/import-wizard-page.tsx:252
-#: src/pages/import-wizard-page.tsx:293
-#: src/pages/list-detail-page.tsx:545
-#: src/pages/lists-page.tsx:232
-#: src/pages/smart-list-page.tsx:259
-#: src/pages/smart-list-page.tsx:418
+#: src/pages/entity-edit-page.tsx:215
+#: src/pages/entity-page.tsx:586
+#: src/pages/import-wizard-page.tsx:255
+#: src/pages/import-wizard-page.tsx:296
+#: src/pages/list-detail-page.tsx:586
+#: src/pages/lists-page.tsx:237
+#: src/pages/smart-list-page.tsx:271
+#: src/pages/smart-list-page.tsx:480
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -895,8 +899,8 @@ msgstr "候補を選択してフィールドを比較します。"
 msgid "Choose a type"
 msgstr "タイプを選択"
 
-#: src/pages/library-page.tsx:320
-#: src/pages/smart-list-page.tsx:515
+#: src/pages/library-page.tsx:380
+#: src/pages/smart-list-page.tsx:577
 msgid "Choose a type to filter by its fields."
 msgstr "タイプを選ぶと、そのフィールドで絞り込めます。"
 
@@ -940,13 +944,13 @@ msgstr "すべてクリア"
 msgid "Clear rating"
 msgstr "評価をクリア"
 
-#: src/components/ui/dialog.tsx:64
+#: src/components/ui/dialog.tsx:66
 #: src/components/year-in-review/review-story.tsx:828
 msgid "Close"
 msgstr "閉じる"
 
-#: src/components/layout/app-frame.tsx:475
-#: src/components/layout/app-frame.tsx:503
+#: src/components/layout/app-frame.tsx:533
+#: src/components/layout/app-frame.tsx:563
 msgid "Close navigation"
 msgstr "ナビゲーションを閉じる"
 
@@ -965,7 +969,7 @@ msgstr "この項目と比較中…"
 #: src/components/settings/settings-field-form.tsx:215
 #: src/components/settings/settings-field-form.tsx:306
 #: src/pages/activity-page.tsx:42
-#: src/pages/entity-page.tsx:420
+#: src/pages/entity-page.tsx:423
 msgid "Completed"
 msgstr "完了"
 
@@ -986,16 +990,16 @@ msgstr "新しいフィールドを設定し、「完了」を選択して追加
 msgid "Configure Vault"
 msgstr "保管庫を設定"
 
-#: src/pages/statistics-page.tsx:58
+#: src/pages/statistics-page.tsx:61
 msgid "Connected"
 msgstr "接続済み"
 
-#: src/pages/statistics-page.tsx:74
+#: src/pages/statistics-page.tsx:77
 msgid "Connection Fields"
 msgstr "接続フィールド"
 
-#: src/components/assets/entity-detail.tsx:273
-#: src/pages/statistics-page.tsx:56
+#: src/components/assets/entity-detail.tsx:284
+#: src/pages/statistics-page.tsx:59
 msgid "Connections"
 msgstr "接続"
 
@@ -1025,7 +1029,7 @@ msgstr "が次のいずれかを含む"
 msgid "Content writes are disabled."
 msgstr ""
 
-#: src/pages/entity-page.tsx:563
+#: src/pages/entity-page.tsx:566
 msgid "Content writes are disabled. Editing actions are unavailable."
 msgstr ""
 
@@ -1038,7 +1042,7 @@ msgstr "続行"
 msgid "Continue ({0})"
 msgstr "続行（{0}）"
 
-#: src/pages/entity-page.tsx:522
+#: src/pages/entity-page.tsx:525
 msgid "Copy file path"
 msgstr "ファイルパスをコピー"
 
@@ -1078,7 +1082,7 @@ msgstr "更新できませんでした。前回読み込んだ内容を表示し
 
 #: src/components/smart-lists/save-smart-list-dialog.tsx:130
 #: src/pages/entity-create-page.tsx:168
-#: src/pages/lists-page.tsx:239
+#: src/pages/lists-page.tsx:244
 msgid "Create"
 msgstr "作成"
 
@@ -1086,7 +1090,7 @@ msgstr "作成"
 msgid "Create “{query}” manually →"
 msgstr "「{query}」を手動で作成 →"
 
-#: src/pages/entity-page.tsx:723
+#: src/pages/entity-page.tsx:726
 msgid "Create & add"
 msgstr "作成して追加"
 
@@ -1106,8 +1110,8 @@ msgid "Create vault ({0})"
 msgstr "保管庫を作成（{0}）"
 
 #: src/components/smart-lists/save-smart-list-dialog.tsx:130
-#: src/pages/entity-page.tsx:723
-#: src/pages/lists-page.tsx:239
+#: src/pages/entity-page.tsx:726
+#: src/pages/lists-page.tsx:244
 #: src/pages/onboarding-page.tsx:254
 msgid "Creating…"
 msgstr "作成中…"
@@ -1151,7 +1155,7 @@ msgstr "ダークテーマ"
 msgid "Dark theme. Switch to system theme."
 msgstr "ダークテーマ。システムテーマに切り替えます。"
 
-#: src/pages/activity-page.tsx:261
+#: src/pages/activity-page.tsx:266
 msgid "date"
 msgstr "日付"
 
@@ -1159,8 +1163,8 @@ msgstr "日付"
 #: src/components/smart-lists/rule-value-input.tsx:71
 #: src/lib/type-config.ts:195
 #: src/lib/type-config.ts:226
-#: src/pages/activity-page.tsx:260
-#: src/pages/review-page.tsx:197
+#: src/pages/activity-page.tsx:265
+#: src/pages/review-page.tsx:211
 msgid "Date"
 msgstr "日付"
 
@@ -1168,11 +1172,11 @@ msgstr "日付"
 msgid "Date format"
 msgstr "日付フォーマット"
 
-#: src/pages/statistics-page.tsx:57
+#: src/pages/statistics-page.tsx:60
 msgid "Dated"
 msgstr "日付あり"
 
-#: src/components/assets/entity-detail.tsx:347
+#: src/components/assets/entity-detail.tsx:358
 msgid "Dates"
 msgstr "日付"
 
@@ -1202,14 +1206,16 @@ msgid "Default line format"
 msgstr "デフォルトの行フォーマット"
 
 #: src/components/lists/section-block.tsx:121
-#: src/pages/entity-page.tsx:556
-#: src/pages/list-detail-page.tsx:396
-#: src/pages/smart-list-page.tsx:302
-#: src/pages/smart-list-page.tsx:421
+#: src/pages/entity-page.tsx:559
+#: src/pages/list-detail-page.tsx:406
+#: src/pages/list-detail-page.tsx:435
+#: src/pages/smart-list-page.tsx:321
+#: src/pages/smart-list-page.tsx:355
+#: src/pages/smart-list-page.tsx:483
 msgid "Delete"
 msgstr "削除"
 
-#: src/pages/smart-list-page.tsx:407
+#: src/pages/smart-list-page.tsx:469
 msgid "Delete this smart list?"
 msgstr "このスマートリストを削除しますか？"
 
@@ -1217,11 +1223,11 @@ msgstr "このスマートリストを削除しますか？"
 msgid "Descending"
 msgstr "降順"
 
-#: src/pages/list-detail-page.tsx:437
+#: src/pages/list-detail-page.tsx:478
 msgid "Describe this list (appears above the items)…"
 msgstr "このリストの説明（アイテムの上に表示されます）…"
 
-#: src/pages/list-detail-page.tsx:435
+#: src/pages/list-detail-page.tsx:476
 msgid "Description"
 msgstr "説明"
 
@@ -1229,7 +1235,7 @@ msgstr "説明"
 msgid "Deselect group"
 msgstr "グループの選択を解除"
 
-#: src/components/assets/entity-detail.tsx:228
+#: src/components/assets/entity-detail.tsx:239
 msgid "Details"
 msgstr "詳細"
 
@@ -1242,9 +1248,9 @@ msgid "Disable"
 msgstr "無効にする"
 
 #: src/pages/entity-create-page.tsx:322
-#: src/pages/entity-edit-page.tsx:324
-#: src/pages/settings-page.tsx:183
-#: src/pages/settings-page.tsx:228
+#: src/pages/entity-edit-page.tsx:326
+#: src/pages/settings-page.tsx:185
+#: src/pages/settings-page.tsx:230
 msgid "Discard"
 msgstr "破棄"
 
@@ -1253,7 +1259,7 @@ msgid "Discard and switch"
 msgstr "破棄して切り替え"
 
 #: src/hooks/use-vault-actions.tsx:52
-#: src/pages/settings-page.tsx:204
+#: src/pages/settings-page.tsx:206
 msgid "Discard unsaved changes?"
 msgstr "保存していない変更を破棄しますか？"
 
@@ -1274,11 +1280,11 @@ msgstr "にリンクしていない"
 #: src/components/lists/add-items-dialog.tsx:126
 #: src/components/settings/settings-dialogs.tsx:514
 #: src/components/settings/settings-dialogs.tsx:550
-#: src/pages/entity-page.tsx:731
+#: src/pages/entity-page.tsx:734
 msgid "Done"
 msgstr "完了"
 
-#: src/pages/entity-page.tsx:544
+#: src/pages/entity-page.tsx:547
 msgid "Download cover"
 msgstr "カバー画像をダウンロード"
 
@@ -1298,7 +1304,7 @@ msgstr "ダウンロード範囲"
 msgid "Drag items here"
 msgstr "ここにアイテムをドラッグ"
 
-#: src/components/lists/section-block.tsx:229
+#: src/components/lists/section-block.tsx:230
 msgid "Drag to reorder"
 msgstr "ドラッグして並べ替え"
 
@@ -1317,7 +1323,7 @@ msgstr "中止"
 msgid "Duplicate {0}"
 msgstr "{0}を複製"
 
-#: src/pages/review-page.tsx:57
+#: src/pages/review-page.tsx:58
 msgid "Duplicate Filenames"
 msgstr "重複したファイル名"
 
@@ -1334,13 +1340,13 @@ msgstr "1マスが1日。多くのことがあった日ほど濃く表示され�
 msgid "Each square is a day, darker when more happened. Through {through}."
 msgstr "1マスが1日。多くのことがあった日ほど濃く表示されます。{through}まで。"
 
-#: src/pages/entity-page.tsx:394
-#: src/pages/list-detail-page.tsx:595
+#: src/pages/entity-page.tsx:397
+#: src/pages/list-detail-page.tsx:636
 msgid "Edit"
 msgstr "編集"
 
 #. placeholder {0}: entityTitle(entity, language)
-#: src/pages/entity-edit-page.tsx:230
+#: src/pages/entity-edit-page.tsx:201
 msgid "Edit {0}"
 msgstr "{0} を編集"
 
@@ -1353,11 +1359,12 @@ msgstr "入れ子の値と型を保持するため、JSON として編集しま�
 msgid "Edit config.yaml"
 msgstr "config.yaml を編集"
 
-#: src/pages/smart-list-page.tsx:281
+#: src/pages/smart-list-page.tsx:294
+#: src/pages/smart-list-page.tsx:338
 msgid "Edit criteria"
 msgstr "条件を編集"
 
-#: src/pages/entity-edit-page.tsx:230
+#: src/pages/entity-edit-page.tsx:201
 msgid "Edit entity"
 msgstr "アイテムを編集"
 
@@ -1405,7 +1412,7 @@ msgid "Enter a valid JSON object or array."
 msgstr "有効な JSON オブジェクトまたは配列を入力してください。"
 
 #: src/components/layout/command-palette.tsx:195
-#: src/pages/statistics-page.tsx:55
+#: src/pages/statistics-page.tsx:58
 msgid "Entities"
 msgstr "アイテム"
 
@@ -1413,8 +1420,8 @@ msgstr "アイテム"
 msgid "Entity name"
 msgstr "アイテム名"
 
-#: src/pages/entity-edit-page.tsx:276
-#: src/pages/entity-page.tsx:447
+#: src/pages/entity-edit-page.tsx:278
+#: src/pages/entity-page.tsx:450
 msgid "Entity not found"
 msgstr "アイテムが見つかりません"
 
@@ -1435,7 +1442,7 @@ msgstr "複数選択"
 msgid "Enum options"
 msgstr "列挙オプション"
 
-#: src/components/home/coming-up-section.tsx:176
+#: src/components/home/coming-up-section.tsx:187
 msgid "Episode"
 msgstr "エピソード"
 
@@ -1445,7 +1452,7 @@ msgstr "エピソード"
 
 #: src/components/import/import-status.tsx:36
 #: src/components/year-in-review/parts.tsx:24
-#: src/pages/activity-page.tsx:289
+#: src/pages/activity-page.tsx:294
 msgid "Episodes"
 msgstr "エピソード"
 
@@ -1525,7 +1532,7 @@ msgid "Fetching episodes…"
 msgstr "エピソードを取得中…"
 
 #. placeholder {0}: source?.label ?? sourceId
-#: src/pages/import-wizard-page.tsx:244
+#: src/pages/import-wizard-page.tsx:247
 msgid "Fetching your library from {0}…"
 msgstr "{0} からライブラリを取得しています…"
 
@@ -1542,7 +1549,7 @@ msgid "Fields"
 msgstr "フィールド"
 
 #: src/pages/entity-create-page.tsx:203
-#: src/pages/review-page.tsx:288
+#: src/pages/review-page.tsx:302
 msgid "File"
 msgstr "ファイル"
 
@@ -1551,11 +1558,11 @@ msgstr "ファイル"
 #: src/pages/entity-create-page.tsx:236
 #: src/pages/entity-create-page.tsx:244
 #: src/pages/entity-create-page.tsx:247
-#: src/pages/entity-page.tsx:317
+#: src/pages/entity-page.tsx:320
 msgid "File name"
 msgstr "ファイル名"
 
-#: src/pages/entity-page.tsx:485
+#: src/pages/entity-page.tsx:488
 msgid "File path copied"
 msgstr "ファイルパスをコピーしました"
 
@@ -1572,17 +1579,17 @@ msgstr "ファイル名タイトル — 用途"
 msgid "Filename title language"
 msgstr "ファイル名タイトルの言語"
 
-#: src/pages/review-page.tsx:262
+#: src/pages/review-page.tsx:276
 msgid "Files the library could not parse cleanly."
 msgstr "ライブラリが正常に解析できなかったファイルです。"
 
-#: src/pages/library-page.tsx:268
+#: src/pages/library-page.tsx:329
 msgid "Filter"
 msgstr "絞り込み"
 
 #: src/components/analytics/activity-heatmap.tsx:96
-#: src/pages/activity-page.tsx:126
-#: src/pages/calendar-page.tsx:109
+#: src/pages/activity-page.tsx:130
+#: src/pages/calendar-page.tsx:111
 msgid "Filter by type"
 msgstr "タイプで絞り込む"
 
@@ -1607,11 +1614,11 @@ msgstr "完了"
 msgid "Finished"
 msgstr "完了"
 
-#: src/pages/settings-page.tsx:113
+#: src/pages/settings-page.tsx:114
 msgid "Form"
 msgstr "フォーム"
 
-#: src/components/layout/app-frame.tsx:223
+#: src/components/layout/app-frame.tsx:255
 msgid "Forward"
 msgstr ""
 
@@ -1631,7 +1638,7 @@ msgstr "{year}年の作品"
 msgid "from start ({start}) to finish"
 msgstr "開始（{start}）から完了まで"
 
-#: src/pages/review-page.tsx:286
+#: src/pages/review-page.tsx:300
 msgid "Frontmatter"
 msgstr "フロントマター"
 
@@ -1644,11 +1651,11 @@ msgstr "フロントマターのキー"
 msgid "Game"
 msgstr "ゲーム"
 
-#: src/components/layout/app-frame.tsx:211
+#: src/components/layout/app-frame.tsx:243
 msgid "Go back"
 msgstr "戻る"
 
-#: src/components/layout/app-frame.tsx:222
+#: src/components/layout/app-frame.tsx:254
 msgid "Go forward"
 msgstr ""
 
@@ -1656,11 +1663,11 @@ msgstr ""
 msgid "Go to"
 msgstr ""
 
-#: src/pages/import-wizard-page.tsx:298
+#: src/pages/import-wizard-page.tsx:301
 msgid "Go to library"
 msgstr "ライブラリへ移動"
 
-#: src/pages/library-page.tsx:310
+#: src/pages/library-page.tsx:290
 msgid "Grid"
 msgstr "グリッド"
 
@@ -1676,7 +1683,7 @@ msgstr "に値がある"
 msgid "has any of"
 msgstr "が次のいずれかを含む"
 
-#: src/pages/review-page.tsx:200
+#: src/pages/review-page.tsx:214
 msgid "Has date"
 msgstr "日付あり"
 
@@ -1689,7 +1696,7 @@ msgstr "が次のいずれも含まない"
 msgid "Heading"
 msgstr "見出し"
 
-#: src/components/layout/app-frame.tsx:181
+#: src/components/layout/app-frame.tsx:212
 msgid "Hide sidebar"
 msgstr ""
 
@@ -1702,7 +1709,7 @@ msgid "Highlights"
 msgstr "ハイライト"
 
 #: src/components/layout/nav-destinations.ts:38
-#: src/pages/home-page.tsx:43
+#: src/pages/home-page.tsx:51
 msgid "Home"
 msgstr "ホーム"
 
@@ -1738,6 +1745,7 @@ msgid "Image preview"
 msgstr ""
 
 #: src/components/layout/nav-destinations.ts:43
+#: src/pages/import-wizard-page.tsx:193
 msgid "Import"
 msgstr "インポート"
 
@@ -1750,7 +1758,7 @@ msgstr "インポート（新規 {0} 件 · 更新 {already} 件）"
 msgid "Import ({incoming})"
 msgstr "インポート（{incoming}）"
 
-#: src/pages/import-wizard-page.tsx:301
+#: src/pages/import-wizard-page.tsx:304
 msgid "Import another"
 msgstr "別のものをインポート"
 
@@ -1762,11 +1770,11 @@ msgstr ""
 msgid "Import complete"
 msgstr "インポート完了"
 
-#: src/pages/home-page.tsx:149
+#: src/pages/home-page.tsx:157
 msgid "Import from another service"
 msgstr "他のサービスからインポート"
 
-#: src/pages/import-wizard-page.tsx:203
+#: src/pages/import-wizard-page.tsx:206
 msgid "Importing creates files, so it is unavailable here."
 msgstr "インポートはファイルを作成するため、ここでは利用できません。"
 
@@ -1780,15 +1788,15 @@ msgstr "インポート中…"
 msgid "in"
 msgstr "フォルダ:"
 
-#: src/components/home/coming-up-section.tsx:156
+#: src/components/home/coming-up-section.tsx:167
 msgid "in {days, plural, one {# day} other {# days}}"
 msgstr "{days, plural, other {# 日後}}"
 
-#: src/components/home/coming-up-section.tsx:162
+#: src/components/home/coming-up-section.tsx:173
 msgid "in {months} mo"
 msgstr "{months} か月後"
 
-#: src/components/home/coming-up-section.tsx:159
+#: src/components/home/coming-up-section.tsx:170
 msgid "in {weeks} wk"
 msgstr "{weeks} 週間後"
 
@@ -1894,7 +1902,7 @@ msgstr "アイテムリスト"
 msgid "Items"
 msgstr "アイテム"
 
-#: src/pages/list-detail-page.tsx:445
+#: src/pages/list-detail-page.tsx:486
 msgid "Items <0>({totalItems})</0>"
 msgstr "アイテム <0>({totalItems})</0>"
 
@@ -1925,9 +1933,9 @@ msgstr "JSON 値"
 #: src/components/entities/edit-conflict-review.tsx:112
 #: src/hooks/use-vault-actions.tsx:60
 #: src/pages/entity-create-page.tsx:312
-#: src/pages/entity-edit-page.tsx:314
-#: src/pages/settings-page.tsx:174
-#: src/pages/settings-page.tsx:220
+#: src/pages/entity-edit-page.tsx:316
+#: src/pages/settings-page.tsx:176
+#: src/pages/settings-page.tsx:222
 msgid "Keep editing"
 msgstr "編集を続ける"
 
@@ -1955,7 +1963,7 @@ msgstr "言語 {0}"
 msgid "Language"
 msgstr "言語"
 
-#: src/components/home/coming-up-section.tsx:203
+#: src/components/home/coming-up-section.tsx:214
 msgid "Later"
 msgstr "後で"
 
@@ -1977,10 +1985,11 @@ msgid "Let's look back at everything you finished, started, watched and wrote ab
 msgstr "完了したもの、始めたもの、観たもの、書き留めたもの。この一年を振り返りましょう。"
 
 #: src/components/layout/nav-destinations.ts:39
+#: src/pages/library-page.tsx:297
 msgid "Library"
 msgstr "ライブラリ"
 
-#: src/pages/review-page.tsx:259
+#: src/pages/review-page.tsx:273
 msgid "Library Issues"
 msgstr "ライブラリの問題"
 
@@ -1992,7 +2001,7 @@ msgstr "ライトテーマ"
 msgid "Light theme. Switch to dark theme."
 msgstr "ライトテーマ。ダークテーマに切り替えます。"
 
-#: src/pages/smart-list-page.tsx:502
+#: src/pages/smart-list-page.tsx:564
 msgid "Limit"
 msgstr "上限"
 
@@ -2013,11 +2022,11 @@ msgstr "リンク先"
 msgid "Link your new types"
 msgstr "新しいタイプをリンク"
 
-#: src/components/assets/entity-detail.tsx:283
+#: src/components/assets/entity-detail.tsx:294
 msgid "Linked from"
 msgstr "リンク元"
 
-#: src/components/assets/entity-detail.tsx:318
+#: src/components/assets/entity-detail.tsx:329
 msgid "Links"
 msgstr "リンク"
 
@@ -2028,25 +2037,25 @@ msgstr "リンク"
 msgid "links to"
 msgstr "リンク先:"
 
-#: src/components/assets/entity-detail.tsx:276
+#: src/components/assets/entity-detail.tsx:287
 msgid "Links to"
 msgstr "リンク先"
 
-#: src/pages/library-page.tsx:310
-#: src/pages/lists-page.tsx:185
+#: src/pages/library-page.tsx:290
+#: src/pages/lists-page.tsx:189
 msgid "List"
 msgstr "リスト"
 
-#: src/pages/entity-page.tsx:647
-#: src/pages/lists-page.tsx:148
+#: src/pages/entity-page.tsx:650
+#: src/pages/lists-page.tsx:151
 msgid "List created"
 msgstr "リストを作成しました"
 
-#: src/pages/list-detail-page.tsx:347
+#: src/pages/list-detail-page.tsx:355
 msgid "List deleted"
 msgstr "リストを削除しました"
 
-#: src/pages/list-detail-page.tsx:371
+#: src/pages/list-detail-page.tsx:379
 msgid "List not found"
 msgstr "リストが見つかりません"
 
@@ -2055,10 +2064,11 @@ msgid "List style"
 msgstr "リストのスタイル"
 
 #: src/components/layout/nav-destinations.ts:42
+#: src/pages/lists-page.tsx:41
 msgid "Lists"
 msgstr "リスト"
 
-#: src/pages/activity-page.tsx:180
+#: src/pages/activity-page.tsx:184
 msgid "Load more"
 msgstr "さらに読み込む"
 
@@ -2066,7 +2076,7 @@ msgstr "さらに読み込む"
 msgid "Loading"
 msgstr "読み込み中"
 
-#: src/pages/activity-page.tsx:140
+#: src/pages/activity-page.tsx:144
 msgid "Loading activity…"
 msgstr "アクティビティを読み込み中…"
 
@@ -2074,7 +2084,7 @@ msgstr "アクティビティを読み込み中…"
 msgid "Loading built-in types…"
 msgstr "組み込みタイプを読み込み中…"
 
-#: src/components/layout/app-frame.tsx:591
+#: src/components/layout/app-frame.tsx:654
 msgid "Loading taxonomy"
 msgstr "分類を読み込み中"
 
@@ -2087,19 +2097,19 @@ msgstr "タイプを読み込み中…"
 #: src/components/lists/add-items-dialog.tsx:79
 #: src/components/settings/raw-config-editor.tsx:176
 #: src/components/smart-lists/suggested-lists-dialog.tsx:73
-#: src/pages/activity-page.tsx:180
-#: src/pages/entity-edit-page.tsx:261
-#: src/pages/entity-page.tsx:308
-#: src/pages/entity-page.tsx:666
-#: src/pages/home-page.tsx:70
-#: src/pages/import-wizard-page.tsx:231
-#: src/pages/list-detail-page.tsx:367
-#: src/pages/lists-page.tsx:54
+#: src/pages/activity-page.tsx:184
+#: src/pages/entity-edit-page.tsx:263
+#: src/pages/entity-page.tsx:311
+#: src/pages/entity-page.tsx:669
+#: src/pages/home-page.tsx:78
+#: src/pages/import-wizard-page.tsx:234
+#: src/pages/list-detail-page.tsx:375
+#: src/pages/lists-page.tsx:57
 #: src/pages/onboarding-page.tsx:87
-#: src/pages/review-page.tsx:157
-#: src/pages/settings-page.tsx:135
-#: src/pages/smart-list-page.tsx:231
-#: src/pages/statistics-page.tsx:46
+#: src/pages/review-page.tsx:169
+#: src/pages/settings-page.tsx:137
+#: src/pages/smart-list-page.tsx:240
+#: src/pages/statistics-page.tsx:49
 msgid "Loading…"
 msgstr "読み込み中…"
 
@@ -2129,8 +2139,8 @@ msgstr "記録のデフォルト — 記録行を書き込む見出しと、フ�
 msgid "Longest streak"
 msgstr "最長連続記録"
 
-#: src/pages/entity-page.tsx:535
-#: src/pages/entity-page.tsx:660
+#: src/pages/entity-page.tsx:538
+#: src/pages/entity-page.tsx:663
 msgid "Manage lists"
 msgstr "リストを管理"
 
@@ -2148,11 +2158,11 @@ msgstr "各オプションをステータスに割り当て"
 msgid "Mark as {0}"
 msgstr "{0}に変更"
 
-#: src/components/lists/section-block.tsx:244
+#: src/components/lists/section-block.tsx:245
 msgid "Mark as done"
 msgstr "完了にする"
 
-#: src/components/lists/section-block.tsx:244
+#: src/components/lists/section-block.tsx:245
 msgid "Mark as not done"
 msgstr "未完了にする"
 
@@ -2164,7 +2174,7 @@ msgstr "視聴済みの進捗を記録"
 msgid "Markdown body sections"
 msgstr "Markdown 本文セクション"
 
-#: src/pages/entity-page.tsx:539
+#: src/pages/entity-page.tsx:542
 msgid "Match"
 msgstr "マッチ"
 
@@ -2177,11 +2187,11 @@ msgstr "一致モード"
 msgid "Metadata"
 msgstr "メタデータ"
 
-#: src/pages/activity-page.tsx:275
+#: src/pages/activity-page.tsx:280
 msgid "Missed?"
 msgstr "見逃した？"
 
-#: src/pages/review-page.tsx:51
+#: src/pages/review-page.tsx:52
 msgid "Missing Cover"
 msgstr "カバー画像なし"
 
@@ -2219,16 +2229,16 @@ msgstr "{label}を下へ移動"
 msgid "Move {label} up"
 msgstr "{label}を上へ移動"
 
-#: src/pages/list-detail-page.tsx:534
+#: src/pages/list-detail-page.tsx:575
 msgid "Move list to trash?"
 msgstr "リストをゴミ箱に移動しますか？"
 
-#: src/pages/entity-page.tsx:586
-#: src/pages/list-detail-page.tsx:554
+#: src/pages/entity-page.tsx:589
+#: src/pages/list-detail-page.tsx:595
 msgid "Move to Trash"
 msgstr "ゴミ箱に移動"
 
-#: src/pages/entity-page.tsx:572
+#: src/pages/entity-page.tsx:575
 msgid "Move to trash?"
 msgstr "ゴミ箱に移動しますか？"
 
@@ -2254,11 +2264,11 @@ msgstr "マイ保管庫"
 
 #: src/components/rename-dialog.tsx:67
 #: src/components/smart-lists/save-smart-list-dialog.tsx:105
-#: src/pages/lists-page.tsx:197
+#: src/pages/lists-page.tsx:202
 msgid "Name"
 msgstr "名前"
 
-#: src/components/layout/app-frame.tsx:480
+#: src/components/layout/app-frame.tsx:540
 msgid "Navigation"
 msgstr "ナビゲーション"
 
@@ -2270,13 +2280,13 @@ msgstr "要レビュー"
 msgid "New field"
 msgstr "新しいフィールド"
 
-#: src/pages/entity-page.tsx:707
-#: src/pages/lists-page.tsx:48
-#: src/pages/lists-page.tsx:167
+#: src/pages/entity-page.tsx:710
+#: src/pages/lists-page.tsx:51
+#: src/pages/lists-page.tsx:170
 msgid "New list"
 msgstr "新しいリスト"
 
-#: src/pages/list-detail-page.tsx:278
+#: src/pages/list-detail-page.tsx:286
 msgid "New section"
 msgstr "新しいセクション"
 
@@ -2289,8 +2299,8 @@ msgid "New: {newValue}"
 msgstr "新規: {newValue}"
 
 #. Calendar navigation button for the next month
-#: src/components/assets/pagination-bar.tsx:68
-#: src/pages/calendar-page.tsx:102
+#: src/components/assets/pagination-bar.tsx:71
+#: src/pages/calendar-page.tsx:104
 msgid "Next"
 msgstr "次月"
 
@@ -2313,7 +2323,7 @@ msgstr "いいえ"
 msgid "No activity actions are available."
 msgstr "利用できるアクティビティの操作はありません。"
 
-#: src/pages/activity-page.tsx:144
+#: src/pages/activity-page.tsx:148
 msgid "No activity yet. Dated entities, episode air/completion dates, and daily-note mentions show up here."
 msgstr "まだアクティビティはありません。日付付きアイテム、エピソードの放送日・完了日、デイリーノートでの言及がここに表示されます。"
 
@@ -2321,15 +2331,15 @@ msgstr "まだアクティビティはありません。日付付きアイテム
 msgid "No candidate fields or body sections match this type schema."
 msgstr "このタイプのスキーマに一致する候補フィールドまたは本文セクションがありません。"
 
-#: src/pages/smart-list-page.tsx:368
+#: src/pages/smart-list-page.tsx:430
 msgid "No criteria — everything in the library matches."
 msgstr "条件がありません — ライブラリのすべてが一致します。"
 
-#: src/pages/review-page.tsx:201
+#: src/pages/review-page.tsx:215
 msgid "No date"
 msgstr "日付なし"
 
-#: src/pages/calendar-page.tsx:155
+#: src/pages/calendar-page.tsx:159
 msgid "No date selected"
 msgstr "日付が選択されていません"
 
@@ -2345,13 +2355,13 @@ msgstr "{unmatchedLabels} に対応するアイテムのタイプがありませ
 msgid "No entity types configured."
 msgstr "アイテムのタイプが設定されていません。"
 
-#: src/pages/calendar-page.tsx:160
-#: src/pages/calendar-page.tsx:175
-#: src/pages/library-page.tsx:379
+#: src/pages/calendar-page.tsx:164
+#: src/pages/calendar-page.tsx:179
+#: src/pages/library-page.tsx:421
 msgid "No entries"
 msgstr "エントリなし"
 
-#: src/pages/smart-list-page.tsx:389
+#: src/pages/smart-list-page.tsx:451
 msgid "No entries match the criteria"
 msgstr "条件に一致する項目がありません"
 
@@ -2371,7 +2381,7 @@ msgstr "フィールドが設定されていません。"
 msgid "No folder selected"
 msgstr "フォルダーが選択されていません"
 
-#: src/pages/smart-list-page.tsx:366
+#: src/pages/smart-list-page.tsx:428
 msgid "No further criteria — every entity of this type matches."
 msgstr "追加の条件はありません — このタイプのすべてのアイテムが一致します。"
 
@@ -2380,19 +2390,19 @@ msgstr "追加の条件はありません — このタイプのすべてのア�
 msgid "No items yet — sync from a provider or add a list under the <0>{0}</0> heading."
 msgstr "まだアイテムがありません — プロバイダーから同期するか、<0>{0}</0> 見出しの下にリストを追加してください。"
 
-#: src/pages/list-detail-page.tsx:472
+#: src/pages/list-detail-page.tsx:513
 msgid "No items yet. Use “Add items” to put entities on this list, or “Add section” to group them."
 msgstr "まだアイテムがありません。「アイテムを追加」でこのリストにアイテムを入れるか、「セクションを追加」でグループ化してください。"
 
-#: src/pages/smart-list-page.tsx:500
+#: src/pages/smart-list-page.tsx:562
 msgid "No limit"
 msgstr "制限なし"
 
-#: src/pages/entity-page.tsx:670
+#: src/pages/entity-page.tsx:673
 msgid "No lists yet. Create one below."
 msgstr "まだリストがありません。下で作成してください。"
 
-#: src/pages/lists-page.tsx:58
+#: src/pages/lists-page.tsx:61
 msgid "No lists yet. Create one to start collecting entities."
 msgstr "まだリストがありません。作成してアイテムの収集を始めましょう。"
 
@@ -2421,7 +2431,7 @@ msgstr "一致するアイテムがありません。"
 msgid "No matching type"
 msgstr "一致するタイプがありません"
 
-#: src/pages/review-page.tsx:272
+#: src/pages/review-page.tsx:286
 msgid "No parsing issues found."
 msgstr "解析上の問題は見つかりませんでした。"
 
@@ -2433,7 +2443,7 @@ msgstr "プロバイダーなし"
 msgid "No provider with a list is linked on this entity."
 msgstr "このアイテムにはリストを持つプロバイダーがリンクされていません。"
 
-#: src/pages/review-page.tsx:220
+#: src/pages/review-page.tsx:234
 msgid "No queue items match the current filters"
 msgstr "現在のフィルターに一致するキューアイテムがありません"
 
@@ -2441,7 +2451,7 @@ msgstr "現在のフィルターに一致するキューアイテムがありま
 msgid "No search provider is enabled for this type — check its provider credentials in Settings, or add the entity manually."
 msgstr "このタイプで有効な検索プロバイダーがありません — 設定でプロバイダーの認証情報を確認するか、手動で追加してください。"
 
-#: src/pages/home-page.tsx:86
+#: src/pages/home-page.tsx:94
 msgid "No smart lists on Home yet"
 msgstr "ホームにスマートリストはまだありません"
 
@@ -2513,17 +2523,17 @@ msgstr "ノート <0>(任意)</0>"
 msgid "notes"
 msgstr "ノート"
 
-#: src/components/assets/entity-detail.tsx:294
+#: src/components/assets/entity-detail.tsx:305
 #: src/components/entities/edit-conflict-review.tsx:88
 #: src/components/entities/metadata-editor.tsx:177
 #: src/components/entities/metadata-editor.tsx:184
 #: src/lib/type-config.ts:10
-#: src/pages/list-detail-page.tsx:504
+#: src/pages/list-detail-page.tsx:545
 #: src/pages/statistics-page.tsx:36
 msgid "Notes"
 msgstr "ノート"
 
-#: src/pages/list-detail-page.tsx:506
+#: src/pages/list-detail-page.tsx:547
 msgid "Notes shown below the items…"
 msgstr "アイテムの下に表示されるノート…"
 
@@ -2627,11 +2637,11 @@ msgstr "既存の保管庫を開く"
 msgid "Open folder"
 msgstr "フォルダーを開く"
 
-#: src/pages/entity-page.tsx:518
+#: src/pages/entity-page.tsx:521
 msgid "Open in default editor"
 msgstr "既定のエディターで開く"
 
-#: src/components/layout/app-frame.tsx:193
+#: src/components/layout/app-frame.tsx:225
 msgid "Open navigation"
 msgstr "ナビゲーションを開く"
 
@@ -2664,15 +2674,16 @@ msgstr "原題: {0}"
 msgid "Overview"
 msgstr "概要"
 
-#: src/components/assets/pagination-bar.tsx:52
+#: src/components/assets/pagination-bar.tsx:55
 msgid "Page {item}"
 msgstr "{item} ページ"
 
-#: src/pages/not-found-page.tsx:17
+#: src/pages/not-found-page.tsx:14
+#: src/pages/not-found-page.tsx:18
 msgid "Page not found"
 msgstr "ページが見つかりません"
 
-#: src/components/assets/pagination-bar.tsx:34
+#: src/components/assets/pagination-bar.tsx:37
 msgid "Pagination"
 msgstr "ページ切り替え"
 
@@ -2727,11 +2738,11 @@ msgid "Preparing image…"
 msgstr "画像を準備中…"
 
 #. Calendar navigation button for the previous month
-#: src/pages/calendar-page.tsx:96
+#: src/pages/calendar-page.tsx:98
 msgid "Prev"
 msgstr "前月"
 
-#: src/pages/list-detail-page.tsx:595
+#: src/pages/list-detail-page.tsx:636
 msgid "Preview"
 msgstr "プレビュー"
 
@@ -2739,7 +2750,7 @@ msgstr "プレビュー"
 msgid "Previewing…"
 msgstr "プレビュー中…"
 
-#: src/components/assets/pagination-bar.tsx:42
+#: src/components/assets/pagination-bar.tsx:45
 msgid "Previous"
 msgstr "前へ"
 
@@ -2784,7 +2795,7 @@ msgid "Quickest finish"
 msgstr "最速の完了"
 
 #: src/components/entities/entity-ratings.tsx:73
-#: src/pages/entity-page.tsx:421
+#: src/pages/entity-page.tsx:424
 msgid "Rate"
 msgstr "評価する"
 
@@ -2842,7 +2853,7 @@ msgstr "関連タイプ"
 msgid "released in {year} itself"
 msgstr "{year}年にリリース"
 
-#: src/pages/library-page.tsx:275
+#: src/pages/library-page.tsx:253
 msgid "Relevance"
 msgstr "関連度"
 
@@ -2853,8 +2864,8 @@ msgstr "再読み込み"
 
 #: src/components/settings/raw-config-editor.tsx:169
 #: src/components/settings/settings-editor.tsx:270
-#: src/pages/list-detail-page.tsx:429
-#: src/pages/smart-list-page.tsx:346
+#: src/pages/list-detail-page.tsx:470
+#: src/pages/smart-list-page.tsx:408
 msgid "Reload latest version"
 msgstr "最新バージョンを再読み込み"
 
@@ -2890,7 +2901,7 @@ msgstr "外部フィールドのマッピングを削除"
 msgid "Remove field"
 msgstr "フィールドを削除"
 
-#: src/components/smart-lists/home-toggle.tsx:30
+#: src/components/smart-lists/home-toggle.tsx:27
 msgid "Remove from Home"
 msgstr "ホームから削除"
 
@@ -2907,7 +2918,7 @@ msgstr "アイコンを削除"
 msgid "Remove image"
 msgstr "画像を削除"
 
-#: src/components/lists/section-block.tsx:301
+#: src/components/lists/section-block.tsx:302
 msgid "Remove item"
 msgstr "アイテムを削除"
 
@@ -2930,18 +2941,20 @@ msgstr "削除済み"
 
 #: src/components/lists/section-block.tsx:117
 #: src/components/rename-dialog.tsx:94
-#: src/pages/entity-page.tsx:316
-#: src/pages/entity-page.tsx:531
-#: src/pages/list-detail-page.tsx:386
-#: src/pages/smart-list-page.tsx:292
+#: src/pages/entity-page.tsx:319
+#: src/pages/entity-page.tsx:534
+#: src/pages/list-detail-page.tsx:395
+#: src/pages/list-detail-page.tsx:426
+#: src/pages/smart-list-page.tsx:310
+#: src/pages/smart-list-page.tsx:346
 msgid "Rename"
 msgstr "名前を変更"
 
-#: src/pages/list-detail-page.tsx:519
+#: src/pages/list-detail-page.tsx:560
 msgid "Rename list"
 msgstr "リストの名前を変更"
 
-#: src/pages/smart-list-page.tsx:575
+#: src/pages/smart-list-page.tsx:637
 msgid "Rename smart list"
 msgstr "スマートリストの名前を変更"
 
@@ -2980,8 +2993,8 @@ msgstr "必須 — ここにファイル名を入力するか、下のタイト�
 msgid "Required — enter a file name."
 msgstr "必須 — ファイル名を入力してください。"
 
-#: src/components/layout/app-frame.tsx:352
-#: src/components/layout/app-frame.tsx:353
+#: src/components/layout/app-frame.tsx:391
+#: src/components/layout/app-frame.tsx:392
 #: src/components/layout/command-palette.tsx:158
 msgid "Rescan vault"
 msgstr "保管庫を再スキャン"
@@ -3005,24 +3018,25 @@ msgstr "再開"
 msgid "Retry"
 msgstr "再試行"
 
-#: src/pages/entity-page.tsx:511
+#: src/pages/entity-page.tsx:514
 msgid "Reveal in Explorer"
 msgstr "エクスプローラーで表示"
 
-#: src/pages/entity-page.tsx:513
+#: src/pages/entity-page.tsx:516
 msgid "Reveal in file manager"
 msgstr "ファイルマネージャーで表示"
 
-#: src/pages/entity-page.tsx:509
+#: src/pages/entity-page.tsx:512
 msgid "Reveal in Finder"
 msgstr "Finderで表示"
 
 #: src/components/layout/nav-destinations.ts:45
+#: src/pages/review-page.tsx:163
 msgid "Review"
 msgstr "レビュー"
 
 #: src/components/entities/edit-conflict-review.tsx:64
-#: src/pages/entity-edit-page.tsx:249
+#: src/pages/entity-edit-page.tsx:251
 msgid "Review changes"
 msgstr "変更を確認"
 
@@ -3049,21 +3063,22 @@ msgstr "同じ日"
 #: src/components/entities/entity-ratings.tsx:244
 #: src/components/settings/raw-config-editor.tsx:134
 #: src/components/settings/settings-editor.tsx:234
-#: src/pages/entity-edit-page.tsx:222
-#: src/pages/list-detail-page.tsx:408
-#: src/pages/smart-list-page.tsx:268
+#: src/pages/entity-edit-page.tsx:224
+#: src/pages/list-detail-page.tsx:449
+#: src/pages/smart-list-page.tsx:280
 msgid "Save"
 msgstr "保存"
 
 #. Saves the entity draft and then continues the navigation the user requested
-#: src/pages/entity-edit-page.tsx:334
-#: src/pages/settings-page.tsx:189
+#: src/pages/entity-edit-page.tsx:336
+#: src/pages/settings-page.tsx:191
 msgid "Save and leave"
 msgstr "保存して移動"
 
 #: src/components/smart-lists/save-smart-list-dialog.tsx:83
-#: src/pages/library-page.tsx:341
-#: src/pages/library-page.tsx:345
+#: src/pages/library-page.tsx:364
+#: src/pages/library-page.tsx:402
+#: src/pages/library-page.tsx:406
 msgid "Save as smart list"
 msgstr "スマートリストとして保存"
 
@@ -3073,8 +3088,8 @@ msgstr "認証情報を保存"
 
 #. Explains the options for leaving an entity editor with an unsaved draft
 #: src/pages/entity-create-page.tsx:307
-#: src/pages/entity-edit-page.tsx:306
-#: src/pages/settings-page.tsx:168
+#: src/pages/entity-edit-page.tsx:308
+#: src/pages/settings-page.tsx:170
 msgid "Save your edits before leaving, or discard them."
 msgstr "移動する前に編集内容を保存するか、破棄してください。"
 
@@ -3095,11 +3110,11 @@ msgstr "現在のタイプ・条件・並び順をスマートリストとして
 #: src/components/settings/raw-config-editor.tsx:134
 #: src/components/settings/settings-editor.tsx:234
 #: src/pages/entity-create-page.tsx:164
-#: src/pages/entity-edit-page.tsx:222
-#: src/pages/entity-edit-page.tsx:332
-#: src/pages/list-detail-page.tsx:408
-#: src/pages/settings-page.tsx:189
-#: src/pages/smart-list-page.tsx:268
+#: src/pages/entity-edit-page.tsx:224
+#: src/pages/entity-edit-page.tsx:334
+#: src/pages/list-detail-page.tsx:449
+#: src/pages/settings-page.tsx:191
+#: src/pages/smart-list-page.tsx:280
 msgid "Saving…"
 msgstr "保存中…"
 
@@ -3108,9 +3123,9 @@ msgstr "保存中…"
 msgid "Schema editing is disabled on this instance (read-only). Set<0>KIZUNASHELF_SETTINGS_WRITABLE=true</0>to enable it."
 msgstr "このインスタンスではスキーマ編集が無効です（読み取り専用）。有効にするには <0>KIZUNASHELF_SETTINGS_WRITABLE=true</0> を設定してください。"
 
-#: src/pages/lists-page.tsx:208
-#: src/pages/smart-list-page.tsx:467
-#: src/pages/smart-list-page.tsx:472
+#: src/pages/lists-page.tsx:213
+#: src/pages/smart-list-page.tsx:529
+#: src/pages/smart-list-page.tsx:534
 msgid "Scope"
 msgstr "範囲"
 
@@ -3120,15 +3135,15 @@ msgstr "範囲"
 msgid "Search"
 msgstr "検索"
 
-#: src/components/layout/app-frame.tsx:92
+#: src/components/layout/app-frame.tsx:109
 msgid "Search {activeTypeLabel}"
 msgstr "{activeTypeLabel} を検索"
 
-#: src/pages/home-page.tsx:129
+#: src/pages/home-page.tsx:137
 msgid "Search a catalog to add your first entry with its cover and details, or bring in what you already track elsewhere."
 msgstr "カタログを検索して、カバーや詳細付きで最初の項目を追加しましょう。他のサービスで記録しているものを取り込むこともできます。"
 
-#: src/pages/home-page.tsx:143
+#: src/pages/home-page.tsx:151
 msgid "Search and add"
 msgstr "検索して追加"
 
@@ -3149,8 +3164,8 @@ msgstr "アイテムを検索…"
 msgid "Search for a match"
 msgstr "一致する項目を検索"
 
-#: src/components/layout/app-frame.tsx:93
-#: src/components/layout/app-frame.tsx:242
+#: src/components/layout/app-frame.tsx:110
+#: src/components/layout/app-frame.tsx:274
 #: src/components/layout/header-search.tsx:151
 msgid "Search library"
 msgstr "ライブラリを検索"
@@ -3163,8 +3178,8 @@ msgstr "{relationType} を検索または追加"
 msgid "Search or add relation"
 msgstr "関連を検索または追加"
 
-#: src/pages/review-page.tsx:178
-#: src/pages/review-page.tsx:179
+#: src/pages/review-page.tsx:192
+#: src/pages/review-page.tsx:193
 msgid "Search queue"
 msgstr "キューを検索"
 
@@ -3273,12 +3288,12 @@ msgstr "設定を保存しました"
 msgid "Show all"
 msgstr "すべて表示"
 
-#: src/components/layout/app-frame.tsx:181
+#: src/components/layout/app-frame.tsx:212
 msgid "Show sidebar"
 msgstr ""
 
 #. placeholder {0}: health.diagnosticCount
-#: src/pages/review-page.tsx:302
+#: src/pages/review-page.tsx:316
 msgid "Showing {shownCount} of {0} issues."
 msgstr "全{0}件中{shownCount}件の問題を表示しています。"
 
@@ -3287,32 +3302,32 @@ msgid "Showing {visibleCount} of {total}"
 msgstr "{total}件中{visibleCount}件を表示"
 
 #. Badge on a list card marking a smart list (criteria-driven, updates automatically)
-#: src/pages/lists-page.tsx:96
+#: src/pages/lists-page.tsx:99
 msgid "Smart"
 msgstr "スマート"
 
-#: src/pages/lists-page.tsx:193
+#: src/pages/lists-page.tsx:198
 msgid "Smart list"
 msgstr "スマートリスト"
 
 #: src/components/smart-lists/save-smart-list-dialog.tsx:64
-#: src/pages/lists-page.tsx:148
+#: src/pages/lists-page.tsx:151
 msgid "Smart list created"
 msgstr "スマートリストを作成しました"
 
-#: src/pages/smart-list-page.tsx:192
+#: src/pages/smart-list-page.tsx:200
 msgid "Smart list deleted"
 msgstr "スマートリストを削除しました"
 
-#: src/pages/smart-list-page.tsx:235
+#: src/pages/smart-list-page.tsx:244
 msgid "Smart list not found"
 msgstr "スマートリストが見つかりません"
 
-#: src/pages/smart-list-page.tsx:556
+#: src/pages/smart-list-page.tsx:618
 msgid "Smart list renamed"
 msgstr "スマートリストの名前を変更しました"
 
-#: src/pages/smart-list-page.tsx:175
+#: src/pages/smart-list-page.tsx:183
 msgid "Smart list saved"
 msgstr "スマートリストを保存しました"
 
@@ -3324,7 +3339,7 @@ msgstr "一部の画像をダウンロードできませんでした"
 msgid "Some images could not be downloaded: {reasons}"
 msgstr "一部の画像をダウンロードできませんでした: {reasons}"
 
-#: src/pages/smart-list-page.tsx:593
+#: src/pages/smart-list-page.tsx:655
 msgid "Some of this file's syntax isn't supported here and is ignored:"
 msgstr "このファイルの一部の構文はサポートされていないため無視されます:"
 
@@ -3342,7 +3357,7 @@ msgstr "並び替え"
 
 #. Label before the sort-key picker of the active smart-list view
 #. placeholder {0}: activeView.name
-#: src/pages/smart-list-page.tsx:486
+#: src/pages/smart-list-page.tsx:548
 msgid "Sort {0} by"
 msgstr "{0} の並び順"
 
@@ -3358,13 +3373,13 @@ msgstr "ソース"
 msgid "Start"
 msgstr "開始"
 
-#: src/pages/import-wizard-page.tsx:195
-#: src/pages/import-wizard-page.tsx:226
-#: src/pages/import-wizard-page.tsx:239
+#: src/pages/import-wizard-page.tsx:198
+#: src/pages/import-wizard-page.tsx:229
+#: src/pages/import-wizard-page.tsx:242
 msgid "Start over"
 msgstr "最初からやり直す"
 
-#: src/pages/home-page.tsx:125
+#: src/pages/home-page.tsx:133
 msgid "Start your library"
 msgstr "ライブラリを始めましょう"
 
@@ -3395,6 +3410,7 @@ msgid "starts with"
 msgstr "が次で始まる:"
 
 #: src/components/layout/nav-destinations.ts:44
+#: src/pages/statistics-page.tsx:45
 #: src/pages/year-in-review-page.tsx:97
 msgid "Statistics"
 msgstr "統計"
@@ -3407,7 +3423,7 @@ msgstr "ステータス"
 msgid "Status field"
 msgstr "ステータスフィールド"
 
-#: src/pages/review-page.tsx:56
+#: src/pages/review-page.tsx:57
 msgid "Status Mismatch"
 msgstr "ステータスの不一致"
 
@@ -3497,7 +3513,7 @@ msgstr "テキスト"
 msgid "Text list"
 msgstr "テキストリスト"
 
-#: src/pages/smart-list-page.tsx:410
+#: src/pages/smart-list-page.tsx:472
 msgid "The .base file moves to the vault's trash folder. Entities it matches are not touched."
 msgstr ".base ファイルは保管庫のゴミ箱フォルダに移動します。一致するアイテムには影響しません。"
 
@@ -3533,7 +3549,7 @@ msgstr "探検家"
 msgid "The file is read in your browser. Nothing is written until you review the plan."
 msgstr "ファイルはブラウザ内で読み込まれます。プランを確認するまで何も書き込まれません。"
 
-#: src/pages/import-wizard-page.tsx:236
+#: src/pages/import-wizard-page.tsx:239
 msgid "The import failed."
 msgstr "インポートに失敗しました。"
 
@@ -3575,7 +3591,7 @@ msgstr "これらの既存のタイプは、追加するものにリンクでき
 msgid "This changed elsewhere since you opened it — reload and try again."
 msgstr ""
 
-#: src/pages/entity-edit-page.tsx:238
+#: src/pages/entity-edit-page.tsx:240
 msgid "This changed elsewhere. Review the latest version to keep your edits."
 msgstr "別の場所で変更されました。編集内容を残すため、最新の内容を確認してください。"
 
@@ -3588,25 +3604,25 @@ msgid "This entity changed elsewhere. Reload the latest version before trying ag
 msgstr "この項目は別の場所で変更されました。最新の内容を読み込み直してから、もう一度お試しください。"
 
 #. Warning banner in the static-list editor after another app changes its Markdown file; the local draft has been preserved
-#: src/pages/list-detail-page.tsx:415
+#: src/pages/list-detail-page.tsx:456
 msgid "This list changed on disk. Your unsaved edits are still here."
 msgstr "このリストはディスク上で変更されました。未保存の編集内容はそのまま残っています。"
 
-#: src/components/home/coming-up-section.tsx:202
+#: src/components/home/coming-up-section.tsx:213
 msgid "This month"
 msgstr "今月"
 
 #. placeholder {0}: entityTitle(entity, language)
-#: src/pages/entity-page.tsx:575
+#: src/pages/entity-page.tsx:578
 msgid "This moves {0} to the Trash. You can restore it later if you need it."
 msgstr "{0} をゴミ箱に移動します。必要になったら後で復元できます。"
 
 #. placeholder {0}: data.name
-#: src/pages/list-detail-page.tsx:537
+#: src/pages/list-detail-page.tsx:578
 msgid "This moves <0>{0}</0> to the Trash. The items it contains are untouched."
 msgstr "<0>{0}</0> をゴミ箱に移動します。含まれるアイテムはそのままです。"
 
-#: src/pages/not-found-page.tsx:20
+#: src/pages/not-found-page.tsx:21
 msgid "This page doesn’t exist or may have moved."
 msgstr "このページは存在しないか、移動された可能性があります。"
 
@@ -3614,16 +3630,16 @@ msgstr "このページは存在しないか、移動された可能性があり
 msgid "This rating field is no longer available."
 msgstr "この評価フィールドは利用できなくなりました。"
 
-#: src/pages/smart-list-page.tsx:183
+#: src/pages/smart-list-page.tsx:191
 msgid "This smart list changed on disk. Reload the page and redo your edits."
 msgstr "このスマートリストはディスク上で変更されました。ページを再読み込みして編集をやり直してください。"
 
 #. Warning banner in the smart-list editor after another app changes its .base file; the local draft has been preserved
-#: src/pages/smart-list-page.tsx:341
+#: src/pages/smart-list-page.tsx:403
 msgid "This smart list changed on disk. Your unsaved edits are still here."
 msgstr "このスマートリストはディスク上で変更されました。未保存の編集内容はそのまま残っています。"
 
-#: src/components/home/coming-up-section.tsx:201
+#: src/components/home/coming-up-section.tsx:212
 msgid "This week"
 msgstr "今週"
 
@@ -3650,8 +3666,8 @@ msgstr "タイトルの言語"
 msgid "Title, or paste a provider URL"
 msgstr "タイトル、またはプロバイダーの URL を貼り付け"
 
-#: src/components/home/coming-up-section.tsx:154
-#: src/pages/calendar-page.tsx:99
+#: src/components/home/coming-up-section.tsx:165
+#: src/pages/calendar-page.tsx:101
 msgid "Today"
 msgstr "今日"
 
@@ -3659,7 +3675,7 @@ msgstr "今日"
 msgid "Todo"
 msgstr "未対応"
 
-#: src/components/home/coming-up-section.tsx:155
+#: src/components/home/coming-up-section.tsx:166
 msgid "Tomorrow"
 msgstr "明日"
 
@@ -3674,9 +3690,9 @@ msgstr "もう一度試す"
 #: src/components/settings/settings-field-form.tsx:54
 #: src/pages/entity-create-page.tsx:207
 #: src/pages/entity-create-page.tsx:210
-#: src/pages/library-page.tsx:249
+#: src/pages/library-page.tsx:307
 #: src/pages/quick-capture-page.tsx:268
-#: src/pages/review-page.tsx:185
+#: src/pages/review-page.tsx:199
 msgid "Type"
 msgstr "タイプ"
 
@@ -3684,7 +3700,7 @@ msgstr "タイプ"
 msgid "Type at least {MIN_QUERY_LENGTH} characters to search."
 msgstr "検索するには {MIN_QUERY_LENGTH} 文字以上入力してください。"
 
-#: src/pages/statistics-page.tsx:63
+#: src/pages/statistics-page.tsx:66
 msgid "Type Distribution"
 msgstr "タイプの分布"
 
@@ -3710,7 +3726,7 @@ msgstr "グループなし"
 msgid "Unit"
 msgstr "単位"
 
-#: src/pages/review-page.tsx:54
+#: src/pages/review-page.tsx:55
 msgid "Unlinked entities"
 msgstr "リンクされていないアイテム"
 
@@ -3718,7 +3734,7 @@ msgstr "リンクされていないアイテム"
 msgid "Unmapped"
 msgstr "未マッピング"
 
-#: src/pages/review-page.tsx:53
+#: src/pages/review-page.tsx:54
 msgid "Unmatched"
 msgstr "未マッチ"
 
@@ -3730,22 +3746,22 @@ msgstr "順序なし"
 msgid "Unrated"
 msgstr "未評価"
 
-#: src/pages/statistics-page.tsx:59
+#: src/pages/statistics-page.tsx:62
 msgid "Unresolved"
 msgstr "未解決"
 
-#: src/components/lists/section-block.tsx:286
+#: src/components/lists/section-block.tsx:287
 msgid "Unresolved link"
 msgstr "未解決のリンク"
 
-#: src/pages/review-page.tsx:55
+#: src/pages/review-page.tsx:56
 msgid "Unresolved Relations"
 msgstr "未解決の関連"
 
 #. Title of the confirmation dialog when navigating away from an entity editor with an unsaved draft
 #: src/pages/entity-create-page.tsx:304
-#: src/pages/entity-edit-page.tsx:301
-#: src/pages/settings-page.tsx:165
+#: src/pages/entity-edit-page.tsx:303
+#: src/pages/settings-page.tsx:167
 msgid "Unsaved changes"
 msgstr "未保存の変更"
 
@@ -3757,7 +3773,7 @@ msgstr "上限なし"
 msgid "Untitled section"
 msgstr "無題のセクション"
 
-#: src/components/home/coming-up-section.tsx:63
+#: src/components/home/coming-up-section.tsx:67
 #: src/pages/activity-page.tsx:33
 msgid "Up next"
 msgstr "次に見る"
@@ -3847,12 +3863,16 @@ msgstr "保管庫"
 msgid "View as table"
 msgstr "表で表示"
 
+#: src/pages/library-page.tsx:345
+msgid "View options"
+msgstr "表示オプション"
+
 #: src/components/smart-lists/save-smart-list-dialog.tsx:109
 msgid "Watching now"
 msgstr "視聴中"
 
-#: src/pages/entity-page.tsx:714
-#: src/pages/lists-page.tsx:201
+#: src/pages/entity-page.tsx:717
+#: src/pages/lists-page.tsx:206
 msgid "Watchlist"
 msgstr "ウォッチリスト"
 
@@ -3888,7 +3908,7 @@ msgstr "タイトルから「{0}.md」として作成されます。"
 msgid "within the next"
 msgstr "今後"
 
-#: src/pages/settings-page.tsx:122
+#: src/pages/settings-page.tsx:124
 msgid "YAML"
 msgstr "YAML"
 
@@ -3901,6 +3921,7 @@ msgstr "年"
 #: src/components/year-in-review/review-story.tsx:128
 #: src/components/year-in-review/review-story.tsx:593
 #: src/components/year-in-review/year-in-review-banner.tsx:34
+#: src/pages/year-in-review-page.tsx:90
 msgid "Year in Review"
 msgstr "年間振り返り"
 
@@ -3949,11 +3970,11 @@ msgstr "始めたものは最後まで。しかもたくさん始めた。"
 msgid "You finished"
 msgstr "完了したのは"
 
-#: src/pages/settings-page.tsx:208
+#: src/pages/settings-page.tsx:210
 msgid "You have unsaved changes in the form editor. Switching editors will discard them."
 msgstr "フォームエディターに保存していない変更があります。エディターを切り替えると破棄されます。"
 
-#: src/pages/settings-page.tsx:212
+#: src/pages/settings-page.tsx:214
 msgid "You have unsaved changes in the YAML editor. Switching editors will discard them."
 msgstr "YAML エディターに保存していない変更があります。エディターを切り替えると破棄されます。"
 

@@ -198,8 +198,10 @@ export function EntityEditPage() {
     else navigate("/library");
   }
 
+  const pageTitle = entity ? t`Edit ${entityTitle(entity, language)}` : t`Edit entity`;
+
   return (
-    <AppFrame error={queryError ? errorMessage(queryError) : undefined}>
+    <AppFrame title={pageTitle} error={queryError ? errorMessage(queryError) : undefined}>
       {/* A fixed toolbar and one scrolling column, matching the detail page. */}
       <div className="flex h-full min-h-0 flex-col overflow-hidden">
         <div className="flex min-h-(--toolbar-height) shrink-0 flex-wrap items-center gap-2 border-b px-3 py-1.5">
@@ -227,7 +229,7 @@ export function EntityEditPage() {
         <div className="min-h-0 flex-1 overflow-auto overscroll-contain px-4 py-4">
           <div className={CONTENT_MEASURE}>
             <h1 className="mb-8 text-2xl leading-tight font-semibold tracking-tight">
-              {entity ? t`Edit ${entityTitle(entity, language)}` : t`Edit entity`}
+              {pageTitle}
             </h1>
 
             {!contentWritable ? <Alert className="mb-6">{contentWritesDisabled()}</Alert> : null}

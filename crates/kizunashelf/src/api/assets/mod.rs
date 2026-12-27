@@ -32,7 +32,7 @@ use crate::types::{FieldType, Library};
 use crate::vfs::{normalize_relative, read_nfc_tolerant};
 use axum::body::Body;
 use axum::extract::{Path as AxumPath, Query, State};
-use axum::http::header;
+use axum::http::{header, HeaderMap, StatusCode};
 use axum::response::Response;
 use axum::Json;
 use schemars::JsonSchema;
@@ -46,7 +46,7 @@ use download::{
 };
 use util::{
     all_local_asset_paths, content_type_for_extension, entity_local_asset_paths, is_remote_url,
-    resolve_entity_asset_dir, value_to_list,
+    resolve_entity_asset_dir, short_hash_bytes, value_to_list,
 };
 
 // ----------------------------------------------------------------------------
@@ -383,9 +383,24 @@ pub(crate) async fn upload_entity_asset(
 // Serve route: GET /api/assets/{*path}
 // ----------------------------------------------------------------------------
 
+const ASSET_CACHE_CONTROL: &str = "private, max-age=3600";
+
+/// Whether the client's `If-None-Match` already names `etag`. The comparison is
+/// weak (a `W/` prefix is ignored), as the header requires.
+fn etag_matches(headers: &HeaderMap, etag: &str) -> bool {
+    headers
+        .get_all(header::IF_NONE_MATCH)
+        .iter()
+        .filter_map(|value| value.to_str().ok())
+        .flat_map(|value| value.split(','))
+        .map(str::trim)
+        .any(|tag| tag == "*" || tag.strip_prefix("W/").unwrap_or(tag) == etag)
+}
+
 pub(crate) async fn serve_asset(
     State(state): State<AppState>,
     AxumPath(path): AxumPath<String>,
+    headers: HeaderMap,
 ) -> Result<Response, ApiError> {
     let library = get_library(&state).await?;
     // The wildcard path is vault-relative and includes the asset-root prefix
@@ -415,9 +430,23 @@ pub(crate) async fn serve_asset(
         .map(|ext| content_type_for_extension(&ext.to_lowercase()))
         .unwrap_or("application/octet-stream");
 
+    // Covers are by far the heaviest thing a page loads and almost never change,
+    // so once `max-age` lapses the browser asks by content hash instead of
+    // downloading every one of them again.
+    let etag = format!("\"{}\"", short_hash_bytes(&bytes));
+    if etag_matches(&headers, &etag) {
+        return Response::builder()
+            .status(StatusCode::NOT_MODIFIED)
+            .header(header::CACHE_CONTROL, ASSET_CACHE_CONTROL)
+            .header(header::ETAG, etag)
+            .body(Body::empty())
+            .map_err(|error| ApiError::from(anyhow::anyhow!(error.to_string())));
+    }
+
     Response::builder()
         .header(header::CONTENT_TYPE, content_type)
-        .header(header::CACHE_CONTROL, "private, max-age=3600")
+        .header(header::CACHE_CONTROL, ASSET_CACHE_CONTROL)
+        .header(header::ETAG, etag)
         // Assets are user/provider-supplied files served from the app's own
         // origin. `nosniff` stops a mislabeled file being interpreted as HTML,
         // and `sandbox` neuters script/network access if one is navigated to

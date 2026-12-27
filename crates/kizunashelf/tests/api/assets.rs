@@ -191,6 +191,42 @@ async fn asset_download_writes_local_file_and_serves_it() {
     assert_eq!(content_type.as_deref(), Some("image/png"));
     assert_eq!(bytes, PNG_1X1);
 }
+
+#[tokio::test]
+async fn an_unchanged_asset_is_confirmed_instead_of_sent_again() {
+    let (app, _temp, vault) = asset_test_app(true, |_| {});
+    let file = vault.join("Assets/cover.png");
+    fs::create_dir_all(file.parent().unwrap()).unwrap();
+    fs::write(&file, PNG_1X1).unwrap();
+
+    let get = |if_none_match: Option<String>| {
+        let mut request = Request::builder().uri("/api/assets/Assets/cover.png");
+        if let Some(value) = if_none_match {
+            request = request.header(header::IF_NONE_MATCH, value);
+        }
+        app.clone()
+            .oneshot(request.body(body::Body::empty()).unwrap())
+    };
+
+    let first = get(None).await.unwrap();
+    assert_eq!(first.status(), StatusCode::OK);
+    let etag = first.headers()[header::ETAG].to_str().unwrap().to_string();
+
+    // A proxy that recompresses may weaken the tag or send several.
+    for sent in [etag.clone(), format!("\"other\", W/{etag}")] {
+        let unchanged = get(Some(sent.clone())).await.unwrap();
+        assert_eq!(unchanged.status(), StatusCode::NOT_MODIFIED, "{sent}");
+        assert_eq!(unchanged.headers()[header::ETAG], etag.as_str());
+        let bytes = body::to_bytes(unchanged.into_body(), 1024).await.unwrap();
+        assert!(bytes.is_empty());
+    }
+
+    // Replaced on disk (Obsidian, a sync client): the old tag no longer matches.
+    fs::write(&file, b"different bytes").unwrap();
+    let changed = get(Some(etag)).await.unwrap();
+    assert_eq!(changed.status(), StatusCode::OK);
+}
+
 #[tokio::test]
 async fn asset_download_does_not_overwrite_an_edit_during_network_fetch() {
     let addr = start_mock_image_server().await;

@@ -189,13 +189,16 @@ export function ImportWizardPage() {
   return (
     <AppFrame error={queryError ? errorMessage(queryError) : undefined}>
       <PageContainer>
-        <header className="flex flex-wrap items-center justify-end gap-2">
-          {canDetach ? (
+        <h1 className="sr-only">
+          <Trans>Import</Trans>
+        </h1>
+        {canDetach ? (
+          <header className="flex flex-wrap items-center justify-end gap-2">
             <Button variant="outline" onClick={resetToConfigure}>
               <Trans>Start over</Trans>
             </Button>
-          ) : null}
-        </header>
+          </header>
+        ) : null}
 
         {!contentWritable ? (
           <Alert>

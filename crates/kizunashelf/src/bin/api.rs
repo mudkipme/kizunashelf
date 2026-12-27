@@ -1,6 +1,8 @@
 use anyhow::Result;
 use argon2::{Argon2, PasswordHasher};
-use kizunashelf::api::{protect_web_router, router_native, ApiOptions, WebAuth};
+use kizunashelf::api::{
+    compress_web_router, protect_web_router, router_native, ApiOptions, WebAuth,
+};
 use kizunashelf::secrets::NativeSecretStore;
 use kizunashelf::types::AppConfig;
 use std::future::IntoFuture;
@@ -97,6 +99,8 @@ async fn main() -> Result<()> {
             anyhow::bail!("KIZUNASHELF_AUTH_PASSWORD_HASH must be valid UTF-8");
         }
     }
+    // Outermost, so the login page is covered as well.
+    app = compress_web_router(app);
 
     let address: SocketAddr = format!("{host}:{port}").parse()?;
     let listener = tokio::net::TcpListener::bind(address).await?;

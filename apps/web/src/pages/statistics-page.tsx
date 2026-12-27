@@ -41,6 +41,9 @@ export function StatisticsPage() {
   return (
     <AppFrame error={error ? errorMessage(error) : undefined}>
       <PageContainer width="wide">
+        <h1 className="sr-only">
+          <Trans>Statistics</Trans>
+        </h1>
         {loading ? (
           <Placeholder>
             <Trans>Loading…</Trans>

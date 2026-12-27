@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { page } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 
 import { AppFrame } from "@/components/layout/app-frame";
 import { useThemeStore } from "@/lib/theme";
@@ -82,5 +82,56 @@ describe("AppFrame chrome", () => {
     // Otherwise dragging a cover starts an HTML5 drag with a ghost image that
     // nothing in the app accepts.
     expect(styleOf("img").getPropertyValue("-webkit-user-drag")).toBe("none");
+  });
+});
+
+describe("AppFrame navigation sheet", () => {
+  it("takes focus, holds it, and gives it back", async () => {
+    await page.viewport(390, 800);
+    const screen = await render(
+      <AppFrame>
+        <button type="button">Behind the sheet</button>
+      </AppFrame>,
+    );
+    const opener = screen.getByRole("button", { name: "Open navigation" });
+    await opener.click();
+
+    const sheet = screen.getByRole("dialog", { name: "Navigation" });
+    await expect.poll(() => sheet.element().contains(document.activeElement)).toBe(true);
+    const behind = [...document.querySelectorAll("button")].find(
+      (button) => button.textContent === "Behind the sheet",
+    );
+    expect(behind?.closest("[inert]")).not.toBeNull();
+
+    await userEvent.keyboard("{Escape}");
+    await expect.poll(() => document.activeElement).toBe(opener.element());
+    expect(behind?.closest("[inert]")).toBeNull();
+  });
+
+  it("closes when the window grows a persistent sidebar", async () => {
+    await page.viewport(390, 800);
+    const screen = await render(
+      <AppFrame>
+        <button type="button">Content</button>
+      </AppFrame>,
+    );
+    await screen.getByRole("button", { name: "Open navigation" }).click();
+    await page.viewport(1280, 800);
+    // Otherwise the page is left inert with no sheet on screen to close.
+    await expect.poll(() => document.querySelector("[inert]")).toBeNull();
+    await expect.element(screen.getByRole("button", { name: "Content" })).toBeVisible();
+  });
+});
+
+describe("AppFrame title", () => {
+  it("names the page, or else the section it belongs to", async () => {
+    const entry = await render(<AppFrame title="Frieren">{null}</AppFrame>, {
+      route: "/entities/anime%3AFrieren",
+    });
+    await expect.poll(() => document.title).toBe("Frieren — KizunaShelf");
+    await entry.unmount();
+
+    await render(<AppFrame>{null}</AppFrame>, { route: "/library" });
+    await expect.poll(() => document.title).toBe("Library — KizunaShelf");
   });
 });

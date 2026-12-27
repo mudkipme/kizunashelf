@@ -36,6 +36,7 @@ use super::smart_lists::{
 use super::state::{ApiOptions, AppState};
 use super::tags::tags;
 use super::tasks::toggle_task;
+use super::web_static::serve_web_dist;
 use crate::calendar::{ActivityResponse, EntityDatesResponse, UpcomingResponse};
 use crate::contract::ImportPlanSnapshot;
 use crate::contract::{
@@ -65,7 +66,6 @@ use axum::routing::{any, get};
 use axum::{Json, Router};
 use std::sync::Arc;
 use std::time::Instant;
-use tower_http::services::{ServeDir, ServeFile};
 use tracing::Instrument;
 
 /// Base64 of the engine's 25 MB asset cap, with headroom for the JSON envelope.
@@ -126,10 +126,7 @@ fn build_router(state: AppState) -> Router {
         .layer(middleware::from_fn(trace_requests));
 
     if let Some(web_dist_path) = web_dist_path {
-        app.fallback_service(
-            ServeDir::new(&web_dist_path)
-                .fallback(ServeFile::new(web_dist_path.join("index.html"))),
-        )
+        serve_web_dist(app, &web_dist_path)
     } else {
         app
     }

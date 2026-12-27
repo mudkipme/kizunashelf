@@ -12,7 +12,7 @@ import {
   XIcon,
 } from "lucide-react";
 import type { ReactNode } from "react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 
 import { statsQuery } from "@/api/queries";
@@ -29,9 +29,11 @@ import { useAppShortcuts } from "@/hooks/use-app-shortcuts";
 import { useHistoryPosition } from "@/hooks/use-history-position";
 import { useMacTitlebarInset } from "@/hooks/use-mac-titlebar-inset";
 import { useRescanLibrary } from "@/hooks/use-rescan-library";
+import { useScrollMemory } from "@/hooks/use-scroll-memory";
 import { useTransitionPresence } from "@/hooks/use-transition-presence";
 import { allTypes } from "@/lib/constants";
 import { isDesktopRuntime, isMacDesktopRuntime, setWindowTitle } from "@/lib/desktop";
+import { useNumberFormat } from "@/lib/locale";
 import { backChord, formatChord, forwardChord, sidebarChord } from "@/lib/shortcuts";
 import { useSidebarStore } from "@/lib/sidebar";
 import { cn } from "@/lib/utils";
@@ -46,7 +48,20 @@ import type { StatsResponse } from "@/types/api";
 /// way of a control you hit repeatedly.
 const SIDEBAR_TRANSITION_MS = 200;
 
-export function AppFrame({ error, children }: { error?: string; children: ReactNode }) {
+/// Where the sidebar shows as a column, matching Tailwind's `md` breakpoint.
+const PERSISTENT_SIDEBAR = "(min-width: 48rem)";
+
+export function AppFrame({
+  title: pageTitle,
+  error,
+  children,
+}: {
+  /** What this page is about, for a page that is more than its section: an
+   * entry's title, a list's name. The section's own name is used otherwise. */
+  title?: string;
+  error?: string;
+  children: ReactNode;
+}) {
   const { t, i18n } = useLingui();
   const navigate = useNavigate();
   const location = useLocation();
@@ -69,6 +84,8 @@ export function AppFrame({ error, children }: { error?: string; children: ReactN
   // pointer. The handle says when it is being dragged so the easing can go.
   const [resizing, setResizing] = useState(false);
   const { canGoBack, canGoForward } = useHistoryPosition();
+  const contentRef = useScrollMemory<HTMLDivElement>("page");
+  const openNavigationRef = useRef<HTMLButtonElement>(null);
   const sidebarWidth = useSidebarStore((state) => state.width);
   const sidebarCollapsed = useSidebarStore((state) => state.collapsed);
   const setSidebarWidth = useSidebarStore((state) => state.setWidth);
@@ -110,11 +127,11 @@ export function AppFrame({ error, children }: { error?: string; children: ReactN
   // where the sidebar is collapsed.
   useEffect(() => {
     const destination = destinationForPath(location.pathname);
-    const label = destination ? i18n._(destination.label) : null;
+    const label = pageTitle || (destination ? i18n._(destination.label) : null);
     const title = label ? `${label} — KizunaShelf` : "KizunaShelf";
     document.title = title;
     if (desktop) void setWindowTitle(title);
-  }, [desktop, location.pathname, i18n]);
+  }, [desktop, location.pathname, i18n, pageTitle]);
 
   useAppShortcuts({
     paletteOpen,
@@ -124,11 +141,25 @@ export function AppFrame({ error, children }: { error?: string; children: ReactN
 
   useEffect(() => {
     if (!mobileSidebarOpen) return;
+    const opener = openNavigationRef.current;
     function closeOnEscape(event: KeyboardEvent) {
       if (event.key === "Escape") setMobileSidebarOpen(false);
     }
+    // The sheet only exists below this width, but the content behind it is inert
+    // for as long as it counts as open — so a rotated tablet has to close it.
+    const persistent = window.matchMedia(PERSISTENT_SIDEBAR);
+    function closeWhenPersistent() {
+      if (persistent.matches) setMobileSidebarOpen(false);
+    }
     window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
+    persistent.addEventListener("change", closeWhenPersistent);
+    return () => {
+      window.removeEventListener("keydown", closeOnEscape);
+      persistent.removeEventListener("change", closeWhenPersistent);
+      // By now the content is no longer inert, so focus can go back to the
+      // control that opened the sheet rather than dropping to the page.
+      opener?.focus({ preventScroll: true });
+    };
   }, [mobileSidebarOpen]);
 
   const submitSearch = useCallback(() => {
@@ -185,6 +216,7 @@ export function AppFrame({ error, children }: { error?: string; children: ReactN
         {sidebarCollapsed ? <PanelLeftOpenIcon /> : <PanelLeftCloseIcon />}
       </Button>
       <Button
+        ref={openNavigationRef}
         type="button"
         variant="ghost"
         size="icon"
@@ -307,11 +339,18 @@ export function AppFrame({ error, children }: { error?: string; children: ReactN
         onResizingChange={setResizing}
         onResetWidth={resetSidebarWidth}
       />
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+      {/* Inert behind the navigation sheet, which claims to be modal: without
+          this, Tab walks straight out of it into a page the scrim is hiding. */}
+      <div
+        inert={mobileSidebarOpen}
+        className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden"
+      >
         {headerBar}
         {mobileSearchBar}
         {errorBar}
-        <div className="min-h-0 min-w-0 flex-1 overflow-auto overscroll-contain">{children}</div>
+        <div ref={contentRef} className="min-h-0 min-w-0 flex-1 overflow-auto overscroll-contain">
+          {children}
+        </div>
       </div>
       {mobileSidebar}
       {palette}
@@ -367,6 +406,15 @@ function AppLogo({ className }: { className?: string }) {
       <img src="/icon-dark.png" alt="" className="hidden size-full dark:block" />
     </span>
   );
+}
+
+/// The sidebar stays put as you move between pages, so its scroll position has to
+/// outlive the frame, which every page mounts its own copy of. Otherwise picking
+/// a type far down the list scrolls that very row out of sight.
+let sidebarScrollTop = 0;
+
+function restoreSidebarScroll(node: HTMLDivElement | null) {
+  if (node) node.scrollTop = sidebarScrollTop;
 }
 
 function AppSidebar({
@@ -429,7 +477,13 @@ function AppSidebar({
         </Link>
         {isDesktopRuntime() ? <VaultPicker /> : null}
       </div>
-      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-auto overscroll-contain p-3 pt-0">
+      <div
+        ref={restoreSidebarScroll}
+        onScroll={(event) => {
+          sidebarScrollTop = event.currentTarget.scrollTop;
+        }}
+        className="flex min-h-0 flex-1 flex-col gap-4 overflow-auto overscroll-contain p-3 pt-0"
+      >
         <SidebarContent stats={stats} activeType={activeType} pathname={pathname} />
       </div>
       <SidebarResizer
@@ -459,6 +513,10 @@ function MobileSidebar({
 }) {
   const { t } = useLingui();
   const { mounted, shown } = useTransitionPresence(open, SIDEBAR_TRANSITION_MS);
+  const sheetRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (open && mounted) sheetRef.current?.focus({ preventScroll: true });
+  }, [open, mounted]);
   if (!mounted) return null;
 
   return (
@@ -475,11 +533,13 @@ function MobileSidebar({
         aria-label={t`Close navigation`}
       />
       <aside
+        ref={sheetRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-label={t`Navigation`}
         className={cn(
-          "app-chrome relative flex h-full w-[min(20rem,calc(100vw-3rem))] flex-col border-r bg-chrome shadow-lg",
+          "app-chrome relative flex h-full w-[min(20rem,calc(100vw-3rem))] flex-col border-r bg-chrome shadow-lg outline-none",
           "transition-transform duration-200 ease-out motion-reduce:transition-none",
           // In from the edge it belongs to, which is also the edge the control
           // that opened it sits on.
@@ -530,6 +590,7 @@ function SidebarContent({
   onNavigate?: () => void;
 }) {
   const { i18n } = useLingui();
+  const formatNumber = useNumberFormat();
   const destinations = (group: "primary" | "secondary") =>
     navDestinations
       .filter((destination) => destination.group === group)
@@ -567,7 +628,9 @@ function SidebarContent({
             onNavigate={onNavigate}
           >
             <span className="truncate">{type.label}</span>
-            <span className="ml-auto text-muted-foreground tabular-nums">{type.count}</span>
+            <span className="ml-auto text-muted-foreground tabular-nums">
+              {formatNumber(type.count)}
+            </span>
           </SidebarNavLink>
         ))}
         {!stats ? <SidebarTypesSkeleton /> : null}

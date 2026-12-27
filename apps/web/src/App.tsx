@@ -1,7 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import { Fragment, lazy, Suspense, useEffect, useRef } from "react";
+import { Fragment, Suspense, useEffect, useRef } from "react";
 import {
   createBrowserRouter,
+  matchRoutes,
   Navigate,
   Route,
   RouterProvider,
@@ -18,65 +19,96 @@ import { HistoryPositionProvider } from "@/hooks/use-history-position";
 import { isDesktopRuntime } from "@/lib/desktop";
 import { activateUiLocale } from "@/lib/i18n";
 import { useUiLocale } from "@/lib/language";
+import { lazyPage } from "@/lib/lazy-page";
 import { useSystemThemeSync } from "@/lib/theme";
 import { useVaultSession } from "@/lib/vault-session";
 
 // Pages are lazy-loaded so each route ships as its own chunk; heavy
 // page-specific deps (markdown, lightbox, day-picker, dnd-kit) then only load
 // on the routes that use them instead of bloating the initial bundle.
-const ActivityPage = lazy(() =>
+const ActivityPage = lazyPage(() =>
   import("@/pages/activity-page").then((m) => ({ default: m.ActivityPage })),
 );
-const CalendarPage = lazy(() =>
+const CalendarPage = lazyPage(() =>
   import("@/pages/calendar-page").then((m) => ({ default: m.CalendarPage })),
 );
-const EntityCreatePage = lazy(() =>
+const EntityCreatePage = lazyPage(() =>
   import("@/pages/entity-create-page").then((m) => ({ default: m.EntityCreatePage })),
 );
-const ImportWizardPage = lazy(() =>
+const ImportWizardPage = lazyPage(() =>
   import("@/pages/import-wizard-page").then((m) => ({ default: m.ImportWizardPage })),
 );
-const QuickCapturePage = lazy(() =>
+const QuickCapturePage = lazyPage(() =>
   import("@/pages/quick-capture-page").then((m) => ({ default: m.QuickCapturePage })),
 );
-const EntityEditPage = lazy(() =>
+const EntityEditPage = lazyPage(() =>
   import("@/pages/entity-edit-page").then((m) => ({ default: m.EntityEditPage })),
 );
-const EntityPage = lazy(() =>
+const EntityPage = lazyPage(() =>
   import("@/pages/entity-page").then((m) => ({ default: m.EntityPage })),
 );
-const HomePage = lazy(() => import("@/pages/home-page").then((m) => ({ default: m.HomePage })));
-const LibraryPage = lazy(() =>
+const HomePage = lazyPage(() => import("@/pages/home-page").then((m) => ({ default: m.HomePage })));
+const LibraryPage = lazyPage(() =>
   import("@/pages/library-page").then((m) => ({ default: m.LibraryPage })),
 );
-const ListDetailPage = lazy(() =>
+const ListDetailPage = lazyPage(() =>
   import("@/pages/list-detail-page").then((m) => ({ default: m.ListDetailPage })),
 );
-const ListsPage = lazy(() => import("@/pages/lists-page").then((m) => ({ default: m.ListsPage })));
-const NotFoundPage = lazy(() =>
+const ListsPage = lazyPage(() =>
+  import("@/pages/lists-page").then((m) => ({ default: m.ListsPage })),
+);
+const NotFoundPage = lazyPage(() =>
   import("@/pages/not-found-page").then((m) => ({ default: m.NotFoundPage })),
 );
-const OnboardingPage = lazy(() =>
+const OnboardingPage = lazyPage(() =>
   import("@/pages/onboarding-page").then((m) => ({ default: m.OnboardingPage })),
 );
-const ReviewPage = lazy(() =>
+const ReviewPage = lazyPage(() =>
   import("@/pages/review-page").then((m) => ({ default: m.ReviewPage })),
 );
-const SettingsPage = lazy(() =>
+const SettingsPage = lazyPage(() =>
   import("@/pages/settings-page").then((m) => ({ default: m.SettingsPage })),
 );
-const SmartListPage = lazy(() =>
+const SmartListPage = lazyPage(() =>
   import("@/pages/smart-list-page").then((m) => ({ default: m.SmartListPage })),
 );
-const StatisticsPage = lazy(() =>
+const StatisticsPage = lazyPage(() =>
   import("@/pages/statistics-page").then((m) => ({ default: m.StatisticsPage })),
 );
-const YearInReviewPage = lazy(() =>
+const YearInReviewPage = lazyPage(() =>
   import("@/pages/year-in-review-page").then((m) => ({ default: m.YearInReviewPage })),
 );
-const VaultManagerPage = lazy(() =>
+const VaultManagerPage = lazyPage(() =>
   import("@/pages/vault-manager-page").then((m) => ({ default: m.VaultManagerPage })),
 );
+
+const pageRoutes = [
+  { path: "/", page: HomePage },
+  { path: "/onboarding", page: OnboardingPage },
+  { path: "/settings", page: SettingsPage },
+  { path: "/library", page: LibraryPage },
+  { path: "/calendar", page: CalendarPage },
+  { path: "/activity", page: ActivityPage },
+  { path: "/review", page: ReviewPage },
+  { path: "/review/:queueId", page: ReviewPage },
+  { path: "/statistics", page: StatisticsPage },
+  { path: "/statistics/year-in-review", page: YearInReviewPage },
+  { path: "/statistics/year-in-review/:year", page: YearInReviewPage },
+  { path: "/lists", page: ListsPage },
+  { path: "/lists/smart/:id", page: SmartListPage },
+  { path: "/lists/:id", page: ListDetailPage },
+  { path: "/entities/new", page: QuickCapturePage },
+  { path: "/entities/new/manual", page: EntityCreatePage },
+  { path: "/entities/import", page: ImportWizardPage },
+  { path: "/entities/:id/edit", page: EntityEditPage },
+  { path: "/entities/:id", page: EntityPage },
+  { path: "*", page: NotFoundPage },
+];
+
+// Start on the page being opened right away. It would otherwise wait its turn
+// behind the settings request, and the loading frame it then shows is held for a
+// moment by React even once the page is ready.
+matchRoutes(pageRoutes, window.location.pathname)?.at(-1)?.route.page.preload();
 
 // A data router lets editors block every in-app exit, including history POPs.
 // Keep the instance outside React so rerenders never reset its history/blockers.
@@ -184,26 +216,9 @@ function AppRoutes() {
   return (
     <Suspense fallback={<RouteFallback />}>
       <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/onboarding" element={<OnboardingPage />} />
-        <Route path="/settings" element={<SettingsPage />} />
-        <Route path="/library" element={<LibraryPage />} />
-        <Route path="/calendar" element={<CalendarPage />} />
-        <Route path="/activity" element={<ActivityPage />} />
-        <Route path="/review" element={<ReviewPage />} />
-        <Route path="/review/:queueId" element={<ReviewPage />} />
-        <Route path="/statistics" element={<StatisticsPage />} />
-        <Route path="/statistics/year-in-review" element={<YearInReviewPage />} />
-        <Route path="/statistics/year-in-review/:year" element={<YearInReviewPage />} />
-        <Route path="/lists" element={<ListsPage />} />
-        <Route path="/lists/smart/:id" element={<SmartListPage />} />
-        <Route path="/lists/:id" element={<ListDetailPage />} />
-        <Route path="/entities/new" element={<QuickCapturePage />} />
-        <Route path="/entities/new/manual" element={<EntityCreatePage />} />
-        <Route path="/entities/import" element={<ImportWizardPage />} />
-        <Route path="/entities/:id/edit" element={<EntityEditPage />} />
-        <Route path="/entities/:id" element={<EntityPage />} />
-        <Route path="*" element={<NotFoundPage />} />
+        {pageRoutes.map(({ path, page: Page }) => (
+          <Route key={path} path={path} element={<Page />} />
+        ))}
       </Routes>
     </Suspense>
   );

@@ -108,6 +108,7 @@ export function SettingsPage() {
             size="sm"
             variant={mode === "form" ? "secondary" : "ghost"}
             disabled={busy}
+            aria-pressed={mode === "form"}
             onClick={() => requestMode("form")}
           >
             <Trans>Form</Trans>
@@ -117,6 +118,7 @@ export function SettingsPage() {
             size="sm"
             variant={mode === "yaml" ? "secondary" : "ghost"}
             disabled={busy}
+            aria-pressed={mode === "yaml"}
             onClick={() => requestMode("yaml")}
           >
             <Trans>YAML</Trans>

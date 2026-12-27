@@ -241,7 +241,7 @@ export function QuickCapturePage() {
   }`;
 
   return (
-    <AppFrame error={queryError ? errorMessage(queryError) : undefined}>
+    <AppFrame title={t`Add`} error={queryError ? errorMessage(queryError) : undefined}>
       <PageContainer>
         <header className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">

@@ -18,6 +18,7 @@ import { Input } from "@/components/ui/input";
 import { Placeholder } from "@/components/ui/placeholder";
 import { Select } from "@/components/ui/select";
 import { useDebouncedCallback } from "@/hooks/use-debounce";
+import { useCapabilities } from "@/lib/capabilities";
 import {
   allEntityFilter,
   compareEntitiesByTypeThenTitle,
@@ -66,6 +67,7 @@ export function ReviewPage() {
   const cleanup = useQuery(cleanupQueuesQuery());
   const config = useQuery(configQuery());
   const health = useQuery(healthQuery());
+  const capabilities = useCapabilities();
   const query = searchParams.get("q") ?? "";
   const selectedType = searchParams.get("type") ?? allEntityFilter;
   const selectedDate = searchParams.get("date") ?? allEntityFilter;
@@ -108,6 +110,9 @@ export function ReviewPage() {
 
   const activeQueue = queueDefinitions.find((queue) => queue.id === queueId);
   const summaries = cleanup.data?.queues ?? [];
+  // The panels above the queues depend on these. Revealing everything together
+  // keeps them from pushing the queues down one after the other.
+  const loading = cleanup.isPending || capabilities.isPending || (!activeQueue && health.isPending);
   const activeSummary = summaries.find((queue) => queue.id === activeQueue?.id);
   const labelsByType = useMemo(() => fieldLabelsByType(config.data?.types), [config.data]);
   // The full preference: the comparator derives the title language itself and
@@ -132,6 +137,7 @@ export function ReviewPage() {
 
   return (
     <AppFrame
+      title={activeQueue ? i18n._(activeQueue.label) : undefined}
       error={
         cleanup.error
           ? errorMessage(cleanup.error)
@@ -141,32 +147,40 @@ export function ReviewPage() {
       }
     >
       <PageContainer width="wide">
-        <header className="flex flex-wrap items-center justify-between gap-2">
-          <h1 className="min-w-0 truncate text-base font-semibold">
-            {activeQueue ? i18n._(activeQueue.label) : null}
+        {activeQueue ? (
+          <header className="flex flex-wrap items-center justify-between gap-2">
+            <h1 className="min-w-0 truncate text-base font-semibold">
+              {i18n._(activeQueue.label)}
+            </h1>
+            {activeSummary ? (
+              <span className="text-xs text-muted-foreground">
+                <Plural value={activeSummary.remaining} one="# remaining" other="# remaining" />
+              </span>
+            ) : null}
+          </header>
+        ) : (
+          <h1 className="sr-only">
+            <Trans>Review</Trans>
           </h1>
-          {activeSummary ? (
-            <span className="text-xs text-muted-foreground">
-              <Plural value={activeSummary.remaining} one="# remaining" other="# remaining" />
-            </span>
-          ) : null}
-        </header>
+        )}
 
-        {cleanup.isPending ? (
+        {loading ? (
           <Placeholder>
             <Trans>Loading…</Trans>
           </Placeholder>
         ) : null}
 
-        {cleanup.data && (!activeQueue || assetQueueIds.has(activeQueue.id)) ? (
+        {!loading && cleanup.data && (!activeQueue || assetQueueIds.has(activeQueue.id)) ? (
           <AssetDownloadPanel />
         ) : null}
 
-        {health.data && !activeQueue ? <LibraryIssuesPanel health={health.data} /> : null}
+        {!loading && health.data && !activeQueue ? (
+          <LibraryIssuesPanel health={health.data} />
+        ) : null}
 
-        {cleanup.data && !activeQueue ? <ReviewOverview summaries={summaries} /> : null}
+        {!loading && cleanup.data && !activeQueue ? <ReviewOverview summaries={summaries} /> : null}
 
-        {cleanup.data && activeQueue ? (
+        {!loading && cleanup.data && activeQueue ? (
           <>
             <section className="flex flex-col gap-3 rounded-md border px-3 py-3">
               <div className="grid grid-cols-1 gap-2 lg:grid-cols-[minmax(220px,1fr)_repeat(2,auto)]">

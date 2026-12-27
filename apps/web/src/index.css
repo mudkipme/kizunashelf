@@ -1,4 +1,7 @@
 @import "tailwindcss";
+/* The `animate-in`/`fade-*`/`zoom-*`/`slide-in-*` utilities the shadcn components
+   in `components/ui` are written with. */
+@import "tw-animate-css";
 
 /* Drive `dark:` utilities off the `.dark` class (set in lib/theme.ts) instead of
    the default prefers-color-scheme media query, so manual theme switching works. */
@@ -215,6 +218,16 @@ textarea,
    accepts the drop, so it ends in a ghost image snapping back. */
 img {
   -webkit-user-drag: none;
+}
+
+/* Menus and dialogs still open and close, just without moving. Unlayered, so it
+   wins over the animation utilities without `!important`; Radix and Base UI see
+   that nothing is animating and unmount at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-slot$="-content"],
+  [data-slot$="-overlay"] {
+    animation: none;
+  }
 }
 
 /* Year in Review.

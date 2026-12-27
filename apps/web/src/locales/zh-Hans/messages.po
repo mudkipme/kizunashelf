@@ -50,7 +50,7 @@ msgid "{0, plural, one {# day} other {# days}}"
 msgstr "{0, plural, other {# 天}}"
 
 #. placeholder {0}: selectedDay.items.length
-#: src/pages/calendar-page.tsx:159
+#: src/pages/calendar-page.tsx:163
 msgid "{0, plural, one {# entry} other {# entries}}"
 msgstr "{0, plural, other {# 条}}"
 
@@ -102,13 +102,13 @@ msgid "{0, plural, one {# found} other {# found}}"
 msgstr "{0, plural, other {找到 # 项}}"
 
 #. placeholder {0}: health.diagnosticCount
-#: src/pages/review-page.tsx:266
+#: src/pages/review-page.tsx:280
 msgid "{0, plural, one {# issue} other {# issues}}"
 msgstr "{0, plural, other {# 个问题}}"
 
 #. placeholder {0}: list.itemCount
-#: src/pages/entity-page.tsx:686
-#: src/pages/lists-page.tsx:87
+#: src/pages/entity-page.tsx:689
+#: src/pages/lists-page.tsx:90
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, other {# 项}}"
 
@@ -146,13 +146,13 @@ msgstr "{0, plural, other {# 个数据源}}"
 
 #. placeholder {0}: activeSummary.remaining
 #. placeholder {0}: summary.remaining
-#: src/pages/review-page.tsx:150
-#: src/pages/review-page.tsx:330
+#: src/pages/review-page.tsx:157
+#: src/pages/review-page.tsx:344
 msgid "{0, plural, one {# remaining} other {# remaining}}"
 msgstr "{0, plural, other {剩余 # 项}}"
 
 #. placeholder {0}: list.sectionCount
-#: src/pages/lists-page.tsx:91
+#: src/pages/lists-page.tsx:94
 msgid "{0, plural, one {# section} other {# sections}}"
 msgstr "{0, plural, other {# 个板块}}"
 
@@ -259,7 +259,7 @@ msgstr "已选择 {0} / {1}"
 
 #. placeholder {0}: filteredItems.length
 #. placeholder {1}: items.length
-#: src/pages/review-page.tsx:211
+#: src/pages/review-page.tsx:225
 msgid "{0} of {1} shown"
 msgstr "显示 {0} 项，共 {1} 项"
 
@@ -373,7 +373,7 @@ msgstr "{start} – {end}"
 msgid "{start} → {end}"
 msgstr "{start} → {end}"
 
-#: src/components/assets/pagination-bar.tsx:30
+#: src/components/assets/pagination-bar.tsx:33
 msgid "{start}–{end} of {total}"
 msgstr "共 {total} 项，第 {start}–{end} 项"
 
@@ -389,7 +389,7 @@ msgstr "开始 {started} 个"
 msgid "{title} — {date}"
 msgstr "{title} — {date}"
 
-#: src/pages/import-wizard-page.tsx:277
+#: src/pages/import-wizard-page.tsx:280
 msgid "{toCreate, plural, one {Import # item} other {Import # items}}"
 msgstr "{toCreate, plural, other {导入 # 项}}"
 
@@ -397,11 +397,11 @@ msgstr "{toCreate, plural, other {导入 # 项}}"
 msgid "{total, plural, one {# entry finished, in order} other {# entries finished, in order}}"
 msgstr "{total, plural, other {按完成顺序排列的 # 个条目}}"
 
-#: src/pages/library-page.tsx:333
+#: src/pages/library-page.tsx:394
 msgid "{total, plural, one {# entry} other {# entries}}"
 msgstr "{total, plural, other {# 条}}"
 
-#: src/pages/smart-list-page.tsx:244
+#: src/pages/smart-list-page.tsx:365
 msgid "{total, plural, one {# match} other {# matches}}"
 msgstr "{total, plural, other {# 项匹配}}"
 
@@ -455,7 +455,7 @@ msgstr "≤"
 msgid "≥"
 msgstr "≥"
 
-#: src/pages/activity-page.tsx:283
+#: src/pages/activity-page.tsx:288
 msgid "✅ Completed"
 msgstr "✅ 已完成"
 
@@ -463,7 +463,7 @@ msgstr "✅ 已完成"
 msgid "✨ Pairs well with your picks"
 msgstr "✨ 与你的选择很搭"
 
-#: src/pages/activity-page.tsx:283
+#: src/pages/activity-page.tsx:288
 msgid "📅 Scheduled"
 msgstr "📅 已排期"
 
@@ -476,7 +476,7 @@ msgstr "用心的一年，每一部都精挑细选。"
 msgid "A file named for this title already existed, so it was saved as “{0}”."
 msgstr "已存在以此标题命名的文件，因此保存为「{0}」。"
 
-#: src/pages/smart-list-page.tsx:565
+#: src/pages/smart-list-page.tsx:627
 msgid "A list with this name already exists, or the file changed on disk."
 msgstr "同名列表已存在，或文件已在磁盘上被修改。"
 
@@ -489,8 +489,10 @@ msgid "Across your shelf"
 msgstr "书架全览"
 
 #: src/components/layout/command-palette.tsx:198
-#: src/pages/entity-page.tsx:495
 #: src/pages/entity-page.tsx:498
+#: src/pages/entity-page.tsx:501
+#: src/pages/list-detail-page.tsx:415
+#: src/pages/smart-list-page.tsx:330
 msgid "Actions"
 msgstr "操作"
 
@@ -505,7 +507,8 @@ msgstr "活跃天数"
 #: src/components/assets/quick-log-dialog.tsx:29
 #: src/components/assets/quick-log-dialog.tsx:178
 #: src/components/layout/nav-destinations.ts:41
-#: src/pages/statistics-page.tsx:84
+#: src/pages/activity-page.tsx:109
+#: src/pages/statistics-page.tsx:87
 msgid "Activity"
 msgstr "活动"
 
@@ -518,12 +521,12 @@ msgstr "活动操作"
 #: src/components/settings/settings-controls.tsx:65
 #: src/components/settings/settings-dialogs.tsx:409
 #: src/components/settings/settings-external-mappings.tsx:51
-#: src/pages/home-page.tsx:51
-#: src/pages/home-page.tsx:57
-#: src/pages/home-page.tsx:62
-#: src/pages/library-page.tsx:352
-#: src/pages/library-page.tsx:358
-#: src/pages/library-page.tsx:363
+#: src/pages/home-page.tsx:59
+#: src/pages/home-page.tsx:65
+#: src/pages/home-page.tsx:70
+#: src/pages/library-page.tsx:459
+#: src/pages/library-page.tsx:470
+#: src/pages/quick-capture-page.tsx:244
 #: src/pages/quick-capture-page.tsx:249
 #: src/pages/quick-capture-page.tsx:436
 msgid "Add"
@@ -577,12 +580,13 @@ msgid "Add group"
 msgstr "添加分组"
 
 #: src/components/lists/add-items-dialog.tsx:67
-#: src/pages/list-detail-page.tsx:466
+#: src/pages/list-detail-page.tsx:507
 msgid "Add items"
 msgstr "添加项目"
 
+#: src/pages/entity-create-page.tsx:148
 #: src/pages/entity-create-page.tsx:198
-#: src/pages/home-page.tsx:155
+#: src/pages/home-page.tsx:163
 #: src/pages/quick-capture-page.tsx:255
 msgid "Add manually"
 msgstr "手动添加"
@@ -604,7 +608,7 @@ msgstr "添加季度"
 msgid "Add Season"
 msgstr ""
 
-#: src/pages/list-detail-page.tsx:457
+#: src/pages/list-detail-page.tsx:498
 msgid "Add section"
 msgstr "添加板块"
 
@@ -613,7 +617,7 @@ msgstr "添加板块"
 msgid "Add suggested lists"
 msgstr "添加推荐列表"
 
-#: src/pages/home-page.tsx:89
+#: src/pages/home-page.tsx:97
 msgid "Add suggested lists, or open a smart list and choose Add to Home."
 msgstr "添加推荐列表，或打开智能列表并选择「添加到首页」。"
 
@@ -621,7 +625,7 @@ msgstr "添加推荐列表，或打开智能列表并选择「添加到首页」
 msgid "Add to daily note"
 msgstr "添加到日记"
 
-#: src/components/smart-lists/home-toggle.tsx:30
+#: src/components/smart-lists/home-toggle.tsx:27
 #: src/components/smart-lists/suggested-lists-dialog.tsx:126
 msgid "Add to Home"
 msgstr "添加到首页"
@@ -680,7 +684,7 @@ msgstr "别名已禁用。"
 msgid "All"
 msgstr "全部"
 
-#: src/pages/review-page.tsx:199
+#: src/pages/review-page.tsx:213
 msgid "All dates"
 msgstr "所有日期"
 
@@ -696,16 +700,16 @@ msgstr "所有数据源"
 
 #: src/components/analytics/activity-heatmap.tsx:98
 #: src/components/assets/asset-download-panel.tsx:117
-#: src/pages/activity-page.tsx:128
-#: src/pages/calendar-page.tsx:112
-#: src/pages/lists-page.tsx:214
-#: src/pages/review-page.tsx:187
-#: src/pages/smart-list-page.tsx:476
+#: src/pages/activity-page.tsx:132
+#: src/pages/calendar-page.tsx:114
+#: src/pages/lists-page.tsx:219
+#: src/pages/review-page.tsx:201
+#: src/pages/smart-list-page.tsx:538
 msgid "All types"
 msgstr "所有类型"
 
 #. placeholder {0}: formatNumber(globalStats.data?.total ?? 0)
-#: src/pages/library-page.tsx:252
+#: src/pages/library-page.tsx:310
 msgid "All types ({0})"
 msgstr "所有类型（{0}）"
 
@@ -718,7 +722,7 @@ msgid "Already on Home"
 msgstr "已在首页"
 
 #. Label before an entity's alternate names (aliases) in the detail header
-#: src/components/assets/entity-detail.tsx:203
+#: src/components/assets/entity-detail.tsx:214
 msgid "Also known as"
 msgstr "又名"
 
@@ -774,7 +778,7 @@ msgstr "资源根目录"
 msgid "assets: {0}"
 msgstr "资源：{0}"
 
-#: src/components/layout/app-frame.tsx:212
+#: src/components/layout/app-frame.tsx:244
 #: src/components/settings/preset-picker.tsx:198
 #: src/components/settings/settings-dialogs.tsx:75
 #: src/components/settings/settings-editor.tsx:225
@@ -785,7 +789,7 @@ msgstr "返回"
 msgid "Back on the list"
 msgstr "重回清单"
 
-#: src/pages/not-found-page.tsx:24
+#: src/pages/not-found-page.tsx:25
 msgid "Back to home"
 msgstr "返回首页"
 
@@ -806,15 +810,15 @@ msgstr "正文板块"
 msgid "Book"
 msgstr "书籍"
 
-#: src/pages/review-page.tsx:52
+#: src/pages/review-page.tsx:53
 msgid "Broken Assets"
 msgstr "损坏的资源"
 
-#: src/pages/home-page.tsx:95
+#: src/pages/home-page.tsx:103
 msgid "Browse library"
 msgstr "浏览库"
 
-#: src/pages/home-page.tsx:100
+#: src/pages/home-page.tsx:108
 msgid "Browse lists"
 msgstr "浏览列表"
 
@@ -839,14 +843,14 @@ msgstr "日历"
 #: src/components/settings/settings-dialogs.tsx:575
 #: src/components/smart-lists/save-smart-list-dialog.tsx:123
 #: src/components/smart-lists/suggested-lists-dialog.tsx:119
-#: src/pages/entity-edit-page.tsx:213
-#: src/pages/entity-page.tsx:583
-#: src/pages/import-wizard-page.tsx:252
-#: src/pages/import-wizard-page.tsx:293
-#: src/pages/list-detail-page.tsx:545
-#: src/pages/lists-page.tsx:232
-#: src/pages/smart-list-page.tsx:259
-#: src/pages/smart-list-page.tsx:418
+#: src/pages/entity-edit-page.tsx:215
+#: src/pages/entity-page.tsx:586
+#: src/pages/import-wizard-page.tsx:255
+#: src/pages/import-wizard-page.tsx:296
+#: src/pages/list-detail-page.tsx:586
+#: src/pages/lists-page.tsx:237
+#: src/pages/smart-list-page.tsx:271
+#: src/pages/smart-list-page.tsx:480
 msgid "Cancel"
 msgstr "取消"
 
@@ -895,8 +899,8 @@ msgstr "选择一个候选项以比较字段。"
 msgid "Choose a type"
 msgstr "选择一个类型"
 
-#: src/pages/library-page.tsx:320
-#: src/pages/smart-list-page.tsx:515
+#: src/pages/library-page.tsx:380
+#: src/pages/smart-list-page.tsx:577
 msgid "Choose a type to filter by its fields."
 msgstr "选择类型以按其字段筛选。"
 
@@ -940,13 +944,13 @@ msgstr "全部清除"
 msgid "Clear rating"
 msgstr "清除评分"
 
-#: src/components/ui/dialog.tsx:64
+#: src/components/ui/dialog.tsx:66
 #: src/components/year-in-review/review-story.tsx:828
 msgid "Close"
 msgstr "关闭"
 
-#: src/components/layout/app-frame.tsx:475
-#: src/components/layout/app-frame.tsx:503
+#: src/components/layout/app-frame.tsx:533
+#: src/components/layout/app-frame.tsx:563
 msgid "Close navigation"
 msgstr "关闭导航"
 
@@ -965,7 +969,7 @@ msgstr "正在与此条目比较…"
 #: src/components/settings/settings-field-form.tsx:215
 #: src/components/settings/settings-field-form.tsx:306
 #: src/pages/activity-page.tsx:42
-#: src/pages/entity-page.tsx:420
+#: src/pages/entity-page.tsx:423
 msgid "Completed"
 msgstr "已完成"
 
@@ -986,16 +990,16 @@ msgstr "配置新字段，然后选择「完成」以添加。返回将丢弃它
 msgid "Configure Vault"
 msgstr "配置保管库"
 
-#: src/pages/statistics-page.tsx:58
+#: src/pages/statistics-page.tsx:61
 msgid "Connected"
 msgstr "已连接"
 
-#: src/pages/statistics-page.tsx:74
+#: src/pages/statistics-page.tsx:77
 msgid "Connection Fields"
 msgstr "连接字段"
 
-#: src/components/assets/entity-detail.tsx:273
-#: src/pages/statistics-page.tsx:56
+#: src/components/assets/entity-detail.tsx:284
+#: src/pages/statistics-page.tsx:59
 msgid "Connections"
 msgstr "连接"
 
@@ -1025,7 +1029,7 @@ msgstr "包含以下任一"
 msgid "Content writes are disabled."
 msgstr ""
 
-#: src/pages/entity-page.tsx:563
+#: src/pages/entity-page.tsx:566
 msgid "Content writes are disabled. Editing actions are unavailable."
 msgstr ""
 
@@ -1038,7 +1042,7 @@ msgstr "继续"
 msgid "Continue ({0})"
 msgstr "继续（{0}）"
 
-#: src/pages/entity-page.tsx:522
+#: src/pages/entity-page.tsx:525
 msgid "Copy file path"
 msgstr "复制文件路径"
 
@@ -1078,7 +1082,7 @@ msgstr "无法刷新。正在显示上次加载的内容。"
 
 #: src/components/smart-lists/save-smart-list-dialog.tsx:130
 #: src/pages/entity-create-page.tsx:168
-#: src/pages/lists-page.tsx:239
+#: src/pages/lists-page.tsx:244
 msgid "Create"
 msgstr "创建"
 
@@ -1086,7 +1090,7 @@ msgstr "创建"
 msgid "Create “{query}” manually →"
 msgstr "手动创建「{query}」 →"
 
-#: src/pages/entity-page.tsx:723
+#: src/pages/entity-page.tsx:726
 msgid "Create & add"
 msgstr "创建并添加"
 
@@ -1106,8 +1110,8 @@ msgid "Create vault ({0})"
 msgstr "创建保管库（{0}）"
 
 #: src/components/smart-lists/save-smart-list-dialog.tsx:130
-#: src/pages/entity-page.tsx:723
-#: src/pages/lists-page.tsx:239
+#: src/pages/entity-page.tsx:726
+#: src/pages/lists-page.tsx:244
 #: src/pages/onboarding-page.tsx:254
 msgid "Creating…"
 msgstr "正在创建…"
@@ -1151,7 +1155,7 @@ msgstr "深色主题"
 msgid "Dark theme. Switch to system theme."
 msgstr "深色主题。切换到跟随系统。"
 
-#: src/pages/activity-page.tsx:261
+#: src/pages/activity-page.tsx:266
 msgid "date"
 msgstr "日期"
 
@@ -1159,8 +1163,8 @@ msgstr "日期"
 #: src/components/smart-lists/rule-value-input.tsx:71
 #: src/lib/type-config.ts:195
 #: src/lib/type-config.ts:226
-#: src/pages/activity-page.tsx:260
-#: src/pages/review-page.tsx:197
+#: src/pages/activity-page.tsx:265
+#: src/pages/review-page.tsx:211
 msgid "Date"
 msgstr "日期"
 
@@ -1168,11 +1172,11 @@ msgstr "日期"
 msgid "Date format"
 msgstr "日期格式"
 
-#: src/pages/statistics-page.tsx:57
+#: src/pages/statistics-page.tsx:60
 msgid "Dated"
 msgstr "有日期"
 
-#: src/components/assets/entity-detail.tsx:347
+#: src/components/assets/entity-detail.tsx:358
 msgid "Dates"
 msgstr "日期"
 
@@ -1202,14 +1206,16 @@ msgid "Default line format"
 msgstr "默认行格式"
 
 #: src/components/lists/section-block.tsx:121
-#: src/pages/entity-page.tsx:556
-#: src/pages/list-detail-page.tsx:396
-#: src/pages/smart-list-page.tsx:302
-#: src/pages/smart-list-page.tsx:421
+#: src/pages/entity-page.tsx:559
+#: src/pages/list-detail-page.tsx:406
+#: src/pages/list-detail-page.tsx:435
+#: src/pages/smart-list-page.tsx:321
+#: src/pages/smart-list-page.tsx:355
+#: src/pages/smart-list-page.tsx:483
 msgid "Delete"
 msgstr "删除"
 
-#: src/pages/smart-list-page.tsx:407
+#: src/pages/smart-list-page.tsx:469
 msgid "Delete this smart list?"
 msgstr "删除此智能列表？"
 
@@ -1217,11 +1223,11 @@ msgstr "删除此智能列表？"
 msgid "Descending"
 msgstr "降序"
 
-#: src/pages/list-detail-page.tsx:437
+#: src/pages/list-detail-page.tsx:478
 msgid "Describe this list (appears above the items)…"
 msgstr "描述此列表（显示在条目上方）…"
 
-#: src/pages/list-detail-page.tsx:435
+#: src/pages/list-detail-page.tsx:476
 msgid "Description"
 msgstr "描述"
 
@@ -1229,7 +1235,7 @@ msgstr "描述"
 msgid "Deselect group"
 msgstr "取消选择分组"
 
-#: src/components/assets/entity-detail.tsx:228
+#: src/components/assets/entity-detail.tsx:239
 msgid "Details"
 msgstr "详情"
 
@@ -1242,9 +1248,9 @@ msgid "Disable"
 msgstr "禁用"
 
 #: src/pages/entity-create-page.tsx:322
-#: src/pages/entity-edit-page.tsx:324
-#: src/pages/settings-page.tsx:183
-#: src/pages/settings-page.tsx:228
+#: src/pages/entity-edit-page.tsx:326
+#: src/pages/settings-page.tsx:185
+#: src/pages/settings-page.tsx:230
 msgid "Discard"
 msgstr "丢弃"
 
@@ -1253,7 +1259,7 @@ msgid "Discard and switch"
 msgstr "放弃并切换"
 
 #: src/hooks/use-vault-actions.tsx:52
-#: src/pages/settings-page.tsx:204
+#: src/pages/settings-page.tsx:206
 msgid "Discard unsaved changes?"
 msgstr "丢弃未保存的更改？"
 
@@ -1274,11 +1280,11 @@ msgstr "未链接到"
 #: src/components/lists/add-items-dialog.tsx:126
 #: src/components/settings/settings-dialogs.tsx:514
 #: src/components/settings/settings-dialogs.tsx:550
-#: src/pages/entity-page.tsx:731
+#: src/pages/entity-page.tsx:734
 msgid "Done"
 msgstr "完成"
 
-#: src/pages/entity-page.tsx:544
+#: src/pages/entity-page.tsx:547
 msgid "Download cover"
 msgstr "下载封面"
 
@@ -1298,7 +1304,7 @@ msgstr "下载范围"
 msgid "Drag items here"
 msgstr "将项目拖到此处"
 
-#: src/components/lists/section-block.tsx:229
+#: src/components/lists/section-block.tsx:230
 msgid "Drag to reorder"
 msgstr "拖动以重新排序"
 
@@ -1317,7 +1323,7 @@ msgstr "弃坑"
 msgid "Duplicate {0}"
 msgstr "复制 {0}"
 
-#: src/pages/review-page.tsx:57
+#: src/pages/review-page.tsx:58
 msgid "Duplicate Filenames"
 msgstr "重复的文件名"
 
@@ -1334,13 +1340,13 @@ msgstr "每个方块代表一天，当天越充实颜色越深。"
 msgid "Each square is a day, darker when more happened. Through {through}."
 msgstr "每个方块代表一天，当天越充实颜色越深。截至 {through}。"
 
-#: src/pages/entity-page.tsx:394
-#: src/pages/list-detail-page.tsx:595
+#: src/pages/entity-page.tsx:397
+#: src/pages/list-detail-page.tsx:636
 msgid "Edit"
 msgstr "编辑"
 
 #. placeholder {0}: entityTitle(entity, language)
-#: src/pages/entity-edit-page.tsx:230
+#: src/pages/entity-edit-page.tsx:201
 msgid "Edit {0}"
 msgstr "编辑 {0}"
 
@@ -1353,11 +1359,12 @@ msgstr "以 JSON 格式编辑，保留嵌套值及其类型。"
 msgid "Edit config.yaml"
 msgstr "编辑 config.yaml"
 
-#: src/pages/smart-list-page.tsx:281
+#: src/pages/smart-list-page.tsx:294
+#: src/pages/smart-list-page.tsx:338
 msgid "Edit criteria"
 msgstr "编辑条件"
 
-#: src/pages/entity-edit-page.tsx:230
+#: src/pages/entity-edit-page.tsx:201
 msgid "Edit entity"
 msgstr "编辑条目"
 
@@ -1405,7 +1412,7 @@ msgid "Enter a valid JSON object or array."
 msgstr "请输入有效的 JSON 对象或数组。"
 
 #: src/components/layout/command-palette.tsx:195
-#: src/pages/statistics-page.tsx:55
+#: src/pages/statistics-page.tsx:58
 msgid "Entities"
 msgstr "条目"
 
@@ -1413,8 +1420,8 @@ msgstr "条目"
 msgid "Entity name"
 msgstr "条目名称"
 
-#: src/pages/entity-edit-page.tsx:276
-#: src/pages/entity-page.tsx:447
+#: src/pages/entity-edit-page.tsx:278
+#: src/pages/entity-page.tsx:450
 msgid "Entity not found"
 msgstr "未找到条目"
 
@@ -1435,7 +1442,7 @@ msgstr "多选"
 msgid "Enum options"
 msgstr "枚举选项"
 
-#: src/components/home/coming-up-section.tsx:176
+#: src/components/home/coming-up-section.tsx:187
 msgid "Episode"
 msgstr "剧集"
 
@@ -1445,7 +1452,7 @@ msgstr "集"
 
 #: src/components/import/import-status.tsx:36
 #: src/components/year-in-review/parts.tsx:24
-#: src/pages/activity-page.tsx:289
+#: src/pages/activity-page.tsx:294
 msgid "Episodes"
 msgstr "剧集"
 
@@ -1525,7 +1532,7 @@ msgid "Fetching episodes…"
 msgstr "正在获取剧集…"
 
 #. placeholder {0}: source?.label ?? sourceId
-#: src/pages/import-wizard-page.tsx:244
+#: src/pages/import-wizard-page.tsx:247
 msgid "Fetching your library from {0}…"
 msgstr "正在从 {0} 获取你的库…"
 
@@ -1542,7 +1549,7 @@ msgid "Fields"
 msgstr "字段"
 
 #: src/pages/entity-create-page.tsx:203
-#: src/pages/review-page.tsx:288
+#: src/pages/review-page.tsx:302
 msgid "File"
 msgstr "文件"
 
@@ -1551,11 +1558,11 @@ msgstr "文件"
 #: src/pages/entity-create-page.tsx:236
 #: src/pages/entity-create-page.tsx:244
 #: src/pages/entity-create-page.tsx:247
-#: src/pages/entity-page.tsx:317
+#: src/pages/entity-page.tsx:320
 msgid "File name"
 msgstr "文件名"
 
-#: src/pages/entity-page.tsx:485
+#: src/pages/entity-page.tsx:488
 msgid "File path copied"
 msgstr "已复制文件路径"
 
@@ -1572,17 +1579,17 @@ msgstr "文件名标题 — 用作"
 msgid "Filename title language"
 msgstr "文件名标题语言"
 
-#: src/pages/review-page.tsx:262
+#: src/pages/review-page.tsx:276
 msgid "Files the library could not parse cleanly."
 msgstr "库无法正常解析的文件。"
 
-#: src/pages/library-page.tsx:268
+#: src/pages/library-page.tsx:329
 msgid "Filter"
 msgstr "筛选"
 
 #: src/components/analytics/activity-heatmap.tsx:96
-#: src/pages/activity-page.tsx:126
-#: src/pages/calendar-page.tsx:109
+#: src/pages/activity-page.tsx:130
+#: src/pages/calendar-page.tsx:111
 msgid "Filter by type"
 msgstr "按类型筛选"
 
@@ -1607,11 +1614,11 @@ msgstr "完成"
 msgid "Finished"
 msgstr "完成"
 
-#: src/pages/settings-page.tsx:113
+#: src/pages/settings-page.tsx:114
 msgid "Form"
 msgstr "表单"
 
-#: src/components/layout/app-frame.tsx:223
+#: src/components/layout/app-frame.tsx:255
 msgid "Forward"
 msgstr ""
 
@@ -1631,7 +1638,7 @@ msgstr "{year} 年的作品"
 msgid "from start ({start}) to finish"
 msgstr "从开始（{start}）到完成"
 
-#: src/pages/review-page.tsx:286
+#: src/pages/review-page.tsx:300
 msgid "Frontmatter"
 msgstr "前置元数据"
 
@@ -1644,11 +1651,11 @@ msgstr "前置元数据键"
 msgid "Game"
 msgstr "游戏"
 
-#: src/components/layout/app-frame.tsx:211
+#: src/components/layout/app-frame.tsx:243
 msgid "Go back"
 msgstr "返回"
 
-#: src/components/layout/app-frame.tsx:222
+#: src/components/layout/app-frame.tsx:254
 msgid "Go forward"
 msgstr ""
 
@@ -1656,11 +1663,11 @@ msgstr ""
 msgid "Go to"
 msgstr ""
 
-#: src/pages/import-wizard-page.tsx:298
+#: src/pages/import-wizard-page.tsx:301
 msgid "Go to library"
 msgstr "前往库"
 
-#: src/pages/library-page.tsx:310
+#: src/pages/library-page.tsx:290
 msgid "Grid"
 msgstr "网格"
 
@@ -1676,7 +1683,7 @@ msgstr "有值"
 msgid "has any of"
 msgstr "含有以下任一"
 
-#: src/pages/review-page.tsx:200
+#: src/pages/review-page.tsx:214
 msgid "Has date"
 msgstr "有日期"
 
@@ -1689,7 +1696,7 @@ msgstr "不含以下任何"
 msgid "Heading"
 msgstr "标题"
 
-#: src/components/layout/app-frame.tsx:181
+#: src/components/layout/app-frame.tsx:212
 msgid "Hide sidebar"
 msgstr ""
 
@@ -1702,7 +1709,7 @@ msgid "Highlights"
 msgstr "高光时刻"
 
 #: src/components/layout/nav-destinations.ts:38
-#: src/pages/home-page.tsx:43
+#: src/pages/home-page.tsx:51
 msgid "Home"
 msgstr "主页"
 
@@ -1738,6 +1745,7 @@ msgid "Image preview"
 msgstr ""
 
 #: src/components/layout/nav-destinations.ts:43
+#: src/pages/import-wizard-page.tsx:193
 msgid "Import"
 msgstr "导入"
 
@@ -1750,7 +1758,7 @@ msgstr "导入（{0} 新增 · {already} 更新）"
 msgid "Import ({incoming})"
 msgstr "导入（{incoming}）"
 
-#: src/pages/import-wizard-page.tsx:301
+#: src/pages/import-wizard-page.tsx:304
 msgid "Import another"
 msgstr "再导入一个"
 
@@ -1762,11 +1770,11 @@ msgstr ""
 msgid "Import complete"
 msgstr "导入完成"
 
-#: src/pages/home-page.tsx:149
+#: src/pages/home-page.tsx:157
 msgid "Import from another service"
 msgstr "从其他服务导入"
 
-#: src/pages/import-wizard-page.tsx:203
+#: src/pages/import-wizard-page.tsx:206
 msgid "Importing creates files, so it is unavailable here."
 msgstr "导入会创建文件，因此在此不可用。"
 
@@ -1780,15 +1788,15 @@ msgstr "正在导入…"
 msgid "in"
 msgstr "位于:"
 
-#: src/components/home/coming-up-section.tsx:156
+#: src/components/home/coming-up-section.tsx:167
 msgid "in {days, plural, one {# day} other {# days}}"
 msgstr "{days, plural, other {# 天后}}"
 
-#: src/components/home/coming-up-section.tsx:162
+#: src/components/home/coming-up-section.tsx:173
 msgid "in {months} mo"
 msgstr "{months} 个月后"
 
-#: src/components/home/coming-up-section.tsx:159
+#: src/components/home/coming-up-section.tsx:170
 msgid "in {weeks} wk"
 msgstr "{weeks} 周后"
 
@@ -1894,7 +1902,7 @@ msgstr "项目列表"
 msgid "Items"
 msgstr "项目"
 
-#: src/pages/list-detail-page.tsx:445
+#: src/pages/list-detail-page.tsx:486
 msgid "Items <0>({totalItems})</0>"
 msgstr "项目 <0>（{totalItems}）</0>"
 
@@ -1925,9 +1933,9 @@ msgstr "JSON 值"
 #: src/components/entities/edit-conflict-review.tsx:112
 #: src/hooks/use-vault-actions.tsx:60
 #: src/pages/entity-create-page.tsx:312
-#: src/pages/entity-edit-page.tsx:314
-#: src/pages/settings-page.tsx:174
-#: src/pages/settings-page.tsx:220
+#: src/pages/entity-edit-page.tsx:316
+#: src/pages/settings-page.tsx:176
+#: src/pages/settings-page.tsx:222
 msgid "Keep editing"
 msgstr "继续编辑"
 
@@ -1955,7 +1963,7 @@ msgstr "语言 {0}"
 msgid "Language"
 msgstr "语言"
 
-#: src/components/home/coming-up-section.tsx:203
+#: src/components/home/coming-up-section.tsx:214
 msgid "Later"
 msgstr "稍后"
 
@@ -1977,10 +1985,11 @@ msgid "Let's look back at everything you finished, started, watched and wrote ab
 msgstr "一起回顾这一年你完成、开始、看过和写下的一切。"
 
 #: src/components/layout/nav-destinations.ts:39
+#: src/pages/library-page.tsx:297
 msgid "Library"
 msgstr "库"
 
-#: src/pages/review-page.tsx:259
+#: src/pages/review-page.tsx:273
 msgid "Library Issues"
 msgstr "库问题"
 
@@ -1992,7 +2001,7 @@ msgstr "浅色主题"
 msgid "Light theme. Switch to dark theme."
 msgstr "浅色主题。切换到深色主题。"
 
-#: src/pages/smart-list-page.tsx:502
+#: src/pages/smart-list-page.tsx:564
 msgid "Limit"
 msgstr "上限"
 
@@ -2013,11 +2022,11 @@ msgstr "链接目标"
 msgid "Link your new types"
 msgstr "关联你的新类型"
 
-#: src/components/assets/entity-detail.tsx:283
+#: src/components/assets/entity-detail.tsx:294
 msgid "Linked from"
 msgstr "被以下引用"
 
-#: src/components/assets/entity-detail.tsx:318
+#: src/components/assets/entity-detail.tsx:329
 msgid "Links"
 msgstr "关联"
 
@@ -2028,25 +2037,25 @@ msgstr "关联"
 msgid "links to"
 msgstr "链接到:"
 
-#: src/components/assets/entity-detail.tsx:276
+#: src/components/assets/entity-detail.tsx:287
 msgid "Links to"
 msgstr "关联到"
 
-#: src/pages/library-page.tsx:310
-#: src/pages/lists-page.tsx:185
+#: src/pages/library-page.tsx:290
+#: src/pages/lists-page.tsx:189
 msgid "List"
 msgstr "列表"
 
-#: src/pages/entity-page.tsx:647
-#: src/pages/lists-page.tsx:148
+#: src/pages/entity-page.tsx:650
+#: src/pages/lists-page.tsx:151
 msgid "List created"
 msgstr "列表已创建"
 
-#: src/pages/list-detail-page.tsx:347
+#: src/pages/list-detail-page.tsx:355
 msgid "List deleted"
 msgstr "列表已删除"
 
-#: src/pages/list-detail-page.tsx:371
+#: src/pages/list-detail-page.tsx:379
 msgid "List not found"
 msgstr "未找到列表"
 
@@ -2055,10 +2064,11 @@ msgid "List style"
 msgstr "列表样式"
 
 #: src/components/layout/nav-destinations.ts:42
+#: src/pages/lists-page.tsx:41
 msgid "Lists"
 msgstr "列表"
 
-#: src/pages/activity-page.tsx:180
+#: src/pages/activity-page.tsx:184
 msgid "Load more"
 msgstr "加载更多"
 
@@ -2066,7 +2076,7 @@ msgstr "加载更多"
 msgid "Loading"
 msgstr "加载中"
 
-#: src/pages/activity-page.tsx:140
+#: src/pages/activity-page.tsx:144
 msgid "Loading activity…"
 msgstr "正在加载活动…"
 
@@ -2074,7 +2084,7 @@ msgstr "正在加载活动…"
 msgid "Loading built-in types…"
 msgstr "正在加载内置类型…"
 
-#: src/components/layout/app-frame.tsx:591
+#: src/components/layout/app-frame.tsx:654
 msgid "Loading taxonomy"
 msgstr "正在加载分类"
 
@@ -2087,19 +2097,19 @@ msgstr "正在加载类型…"
 #: src/components/lists/add-items-dialog.tsx:79
 #: src/components/settings/raw-config-editor.tsx:176
 #: src/components/smart-lists/suggested-lists-dialog.tsx:73
-#: src/pages/activity-page.tsx:180
-#: src/pages/entity-edit-page.tsx:261
-#: src/pages/entity-page.tsx:308
-#: src/pages/entity-page.tsx:666
-#: src/pages/home-page.tsx:70
-#: src/pages/import-wizard-page.tsx:231
-#: src/pages/list-detail-page.tsx:367
-#: src/pages/lists-page.tsx:54
+#: src/pages/activity-page.tsx:184
+#: src/pages/entity-edit-page.tsx:263
+#: src/pages/entity-page.tsx:311
+#: src/pages/entity-page.tsx:669
+#: src/pages/home-page.tsx:78
+#: src/pages/import-wizard-page.tsx:234
+#: src/pages/list-detail-page.tsx:375
+#: src/pages/lists-page.tsx:57
 #: src/pages/onboarding-page.tsx:87
-#: src/pages/review-page.tsx:157
-#: src/pages/settings-page.tsx:135
-#: src/pages/smart-list-page.tsx:231
-#: src/pages/statistics-page.tsx:46
+#: src/pages/review-page.tsx:169
+#: src/pages/settings-page.tsx:137
+#: src/pages/smart-list-page.tsx:240
+#: src/pages/statistics-page.tsx:49
 msgid "Loading…"
 msgstr "正在加载…"
 
@@ -2129,8 +2139,8 @@ msgstr "记录默认值 — 记录行写入的标题下方，以及后备的行�
 msgid "Longest streak"
 msgstr "最长连续"
 
-#: src/pages/entity-page.tsx:535
-#: src/pages/entity-page.tsx:660
+#: src/pages/entity-page.tsx:538
+#: src/pages/entity-page.tsx:663
 msgid "Manage lists"
 msgstr "管理列表"
 
@@ -2148,11 +2158,11 @@ msgstr "将每个选项映射到状态"
 msgid "Mark as {0}"
 msgstr "标记为{0}"
 
-#: src/components/lists/section-block.tsx:244
+#: src/components/lists/section-block.tsx:245
 msgid "Mark as done"
 msgstr "标记为完成"
 
-#: src/components/lists/section-block.tsx:244
+#: src/components/lists/section-block.tsx:245
 msgid "Mark as not done"
 msgstr "标记为未完成"
 
@@ -2164,7 +2174,7 @@ msgstr "标记观看进度"
 msgid "Markdown body sections"
 msgstr "Markdown 正文板块"
 
-#: src/pages/entity-page.tsx:539
+#: src/pages/entity-page.tsx:542
 msgid "Match"
 msgstr "匹配"
 
@@ -2177,11 +2187,11 @@ msgstr "匹配方式"
 msgid "Metadata"
 msgstr "元数据"
 
-#: src/pages/activity-page.tsx:275
+#: src/pages/activity-page.tsx:280
 msgid "Missed?"
 msgstr "错过了？"
 
-#: src/pages/review-page.tsx:51
+#: src/pages/review-page.tsx:52
 msgid "Missing Cover"
 msgstr "缺少封面"
 
@@ -2219,16 +2229,16 @@ msgstr "将 {label} 下移"
 msgid "Move {label} up"
 msgstr "将 {label} 上移"
 
-#: src/pages/list-detail-page.tsx:534
+#: src/pages/list-detail-page.tsx:575
 msgid "Move list to trash?"
 msgstr "将列表移到回收站？"
 
-#: src/pages/entity-page.tsx:586
-#: src/pages/list-detail-page.tsx:554
+#: src/pages/entity-page.tsx:589
+#: src/pages/list-detail-page.tsx:595
 msgid "Move to Trash"
 msgstr "移到回收站"
 
-#: src/pages/entity-page.tsx:572
+#: src/pages/entity-page.tsx:575
 msgid "Move to trash?"
 msgstr "移到回收站？"
 
@@ -2254,11 +2264,11 @@ msgstr "我的保管库"
 
 #: src/components/rename-dialog.tsx:67
 #: src/components/smart-lists/save-smart-list-dialog.tsx:105
-#: src/pages/lists-page.tsx:197
+#: src/pages/lists-page.tsx:202
 msgid "Name"
 msgstr "名称"
 
-#: src/components/layout/app-frame.tsx:480
+#: src/components/layout/app-frame.tsx:540
 msgid "Navigation"
 msgstr "导航"
 
@@ -2270,13 +2280,13 @@ msgstr "待检查"
 msgid "New field"
 msgstr "新字段"
 
-#: src/pages/entity-page.tsx:707
-#: src/pages/lists-page.tsx:48
-#: src/pages/lists-page.tsx:167
+#: src/pages/entity-page.tsx:710
+#: src/pages/lists-page.tsx:51
+#: src/pages/lists-page.tsx:170
 msgid "New list"
 msgstr "新建列表"
 
-#: src/pages/list-detail-page.tsx:278
+#: src/pages/list-detail-page.tsx:286
 msgid "New section"
 msgstr "新板块"
 
@@ -2289,8 +2299,8 @@ msgid "New: {newValue}"
 msgstr "新：{newValue}"
 
 #. Calendar navigation button for the next month
-#: src/components/assets/pagination-bar.tsx:68
-#: src/pages/calendar-page.tsx:102
+#: src/components/assets/pagination-bar.tsx:71
+#: src/pages/calendar-page.tsx:104
 msgid "Next"
 msgstr "下个月"
 
@@ -2313,7 +2323,7 @@ msgstr "否"
 msgid "No activity actions are available."
 msgstr "没有可用的活动操作。"
 
-#: src/pages/activity-page.tsx:144
+#: src/pages/activity-page.tsx:148
 msgid "No activity yet. Dated entities, episode air/completion dates, and daily-note mentions show up here."
 msgstr "暂无活动。有日期的条目、剧集播出/完成日期以及每日笔记提及都会显示在这里。"
 
@@ -2321,15 +2331,15 @@ msgstr "暂无活动。有日期的条目、剧集播出/完成日期以及每�
 msgid "No candidate fields or body sections match this type schema."
 msgstr "没有候选字段或正文板块与此类型 schema 匹配。"
 
-#: src/pages/smart-list-page.tsx:368
+#: src/pages/smart-list-page.tsx:430
 msgid "No criteria — everything in the library matches."
 msgstr "没有条件 — 匹配库中的所有内容。"
 
-#: src/pages/review-page.tsx:201
+#: src/pages/review-page.tsx:215
 msgid "No date"
 msgstr "无日期"
 
-#: src/pages/calendar-page.tsx:155
+#: src/pages/calendar-page.tsx:159
 msgid "No date selected"
 msgstr "未选择日期"
 
@@ -2345,13 +2355,13 @@ msgstr "没有条目类型映射 {unmatchedLabels}。请在设置中为其添加
 msgid "No entity types configured."
 msgstr "未配置条目类型。"
 
-#: src/pages/calendar-page.tsx:160
-#: src/pages/calendar-page.tsx:175
-#: src/pages/library-page.tsx:379
+#: src/pages/calendar-page.tsx:164
+#: src/pages/calendar-page.tsx:179
+#: src/pages/library-page.tsx:421
 msgid "No entries"
 msgstr "无条目"
 
-#: src/pages/smart-list-page.tsx:389
+#: src/pages/smart-list-page.tsx:451
 msgid "No entries match the criteria"
 msgstr "没有符合条件的条目"
 
@@ -2371,7 +2381,7 @@ msgstr "未配置字段。"
 msgid "No folder selected"
 msgstr "未选择文件夹"
 
-#: src/pages/smart-list-page.tsx:366
+#: src/pages/smart-list-page.tsx:428
 msgid "No further criteria — every entity of this type matches."
 msgstr "没有其他条件 — 匹配此类型的所有条目。"
 
@@ -2380,19 +2390,19 @@ msgstr "没有其他条件 — 匹配此类型的所有条目。"
 msgid "No items yet — sync from a provider or add a list under the <0>{0}</0> heading."
 msgstr "暂无项目 — 从数据源同步，或在 <0>{0}</0> 标题下添加列表。"
 
-#: src/pages/list-detail-page.tsx:472
+#: src/pages/list-detail-page.tsx:513
 msgid "No items yet. Use “Add items” to put entities on this list, or “Add section” to group them."
 msgstr "暂无项目。使用「添加项目」将条目加入此列表，或使用「添加板块」将其分组。"
 
-#: src/pages/smart-list-page.tsx:500
+#: src/pages/smart-list-page.tsx:562
 msgid "No limit"
 msgstr "无限制"
 
-#: src/pages/entity-page.tsx:670
+#: src/pages/entity-page.tsx:673
 msgid "No lists yet. Create one below."
 msgstr "暂无列表。在下方创建一个。"
 
-#: src/pages/lists-page.tsx:58
+#: src/pages/lists-page.tsx:61
 msgid "No lists yet. Create one to start collecting entities."
 msgstr "暂无列表。创建一个以开始收集条目。"
 
@@ -2421,7 +2431,7 @@ msgstr "无匹配的条目。"
 msgid "No matching type"
 msgstr "无匹配的类型"
 
-#: src/pages/review-page.tsx:272
+#: src/pages/review-page.tsx:286
 msgid "No parsing issues found."
 msgstr "未发现解析问题。"
 
@@ -2433,7 +2443,7 @@ msgstr "无数据源"
 msgid "No provider with a list is linked on this entity."
 msgstr "此条目上未关联任何带列表的数据源。"
 
-#: src/pages/review-page.tsx:220
+#: src/pages/review-page.tsx:234
 msgid "No queue items match the current filters"
 msgstr "没有队列项目与当前筛选条件匹配"
 
@@ -2441,7 +2451,7 @@ msgstr "没有队列项目与当前筛选条件匹配"
 msgid "No search provider is enabled for this type — check its provider credentials in Settings, or add the entity manually."
 msgstr "此类型没有可用的搜索数据源 — 请在设置中检查数据源凭据，或手动添加条目。"
 
-#: src/pages/home-page.tsx:86
+#: src/pages/home-page.tsx:94
 msgid "No smart lists on Home yet"
 msgstr "首页还没有智能列表"
 
@@ -2513,17 +2523,17 @@ msgstr "笔记 <0>（可选）</0>"
 msgid "notes"
 msgstr "笔记"
 
-#: src/components/assets/entity-detail.tsx:294
+#: src/components/assets/entity-detail.tsx:305
 #: src/components/entities/edit-conflict-review.tsx:88
 #: src/components/entities/metadata-editor.tsx:177
 #: src/components/entities/metadata-editor.tsx:184
 #: src/lib/type-config.ts:10
-#: src/pages/list-detail-page.tsx:504
+#: src/pages/list-detail-page.tsx:545
 #: src/pages/statistics-page.tsx:36
 msgid "Notes"
 msgstr "笔记"
 
-#: src/pages/list-detail-page.tsx:506
+#: src/pages/list-detail-page.tsx:547
 msgid "Notes shown below the items…"
 msgstr "显示在条目下方的笔记…"
 
@@ -2627,11 +2637,11 @@ msgstr "打开现有保管库"
 msgid "Open folder"
 msgstr "打开文件夹"
 
-#: src/pages/entity-page.tsx:518
+#: src/pages/entity-page.tsx:521
 msgid "Open in default editor"
 msgstr "在默认编辑器中打开"
 
-#: src/components/layout/app-frame.tsx:193
+#: src/components/layout/app-frame.tsx:225
 msgid "Open navigation"
 msgstr "打开导航"
 
@@ -2664,15 +2674,16 @@ msgstr "原始标题：{0}"
 msgid "Overview"
 msgstr "概览"
 
-#: src/components/assets/pagination-bar.tsx:52
+#: src/components/assets/pagination-bar.tsx:55
 msgid "Page {item}"
 msgstr "第 {item} 页"
 
-#: src/pages/not-found-page.tsx:17
+#: src/pages/not-found-page.tsx:14
+#: src/pages/not-found-page.tsx:18
 msgid "Page not found"
 msgstr "页面未找到"
 
-#: src/components/assets/pagination-bar.tsx:34
+#: src/components/assets/pagination-bar.tsx:37
 msgid "Pagination"
 msgstr "分页"
 
@@ -2727,11 +2738,11 @@ msgid "Preparing image…"
 msgstr "正在准备图片…"
 
 #. Calendar navigation button for the previous month
-#: src/pages/calendar-page.tsx:96
+#: src/pages/calendar-page.tsx:98
 msgid "Prev"
 msgstr "上个月"
 
-#: src/pages/list-detail-page.tsx:595
+#: src/pages/list-detail-page.tsx:636
 msgid "Preview"
 msgstr "预览"
 
@@ -2739,7 +2750,7 @@ msgstr "预览"
 msgid "Previewing…"
 msgstr "正在预览…"
 
-#: src/components/assets/pagination-bar.tsx:42
+#: src/components/assets/pagination-bar.tsx:45
 msgid "Previous"
 msgstr "上一页"
 
@@ -2784,7 +2795,7 @@ msgid "Quickest finish"
 msgstr "最快完成"
 
 #: src/components/entities/entity-ratings.tsx:73
-#: src/pages/entity-page.tsx:421
+#: src/pages/entity-page.tsx:424
 msgid "Rate"
 msgstr "评分"
 
@@ -2842,7 +2853,7 @@ msgstr "关联类型"
 msgid "released in {year} itself"
 msgstr "于 {year} 年发行"
 
-#: src/pages/library-page.tsx:275
+#: src/pages/library-page.tsx:253
 msgid "Relevance"
 msgstr "相关度"
 
@@ -2853,8 +2864,8 @@ msgstr "重新加载"
 
 #: src/components/settings/raw-config-editor.tsx:169
 #: src/components/settings/settings-editor.tsx:270
-#: src/pages/list-detail-page.tsx:429
-#: src/pages/smart-list-page.tsx:346
+#: src/pages/list-detail-page.tsx:470
+#: src/pages/smart-list-page.tsx:408
 msgid "Reload latest version"
 msgstr "重新加载最新版本"
 
@@ -2890,7 +2901,7 @@ msgstr "移除外部字段映射"
 msgid "Remove field"
 msgstr "移除字段"
 
-#: src/components/smart-lists/home-toggle.tsx:30
+#: src/components/smart-lists/home-toggle.tsx:27
 msgid "Remove from Home"
 msgstr "从首页移除"
 
@@ -2907,7 +2918,7 @@ msgstr "移除图标"
 msgid "Remove image"
 msgstr "移除图片"
 
-#: src/components/lists/section-block.tsx:301
+#: src/components/lists/section-block.tsx:302
 msgid "Remove item"
 msgstr "移除项目"
 
@@ -2930,18 +2941,20 @@ msgstr "已移除"
 
 #: src/components/lists/section-block.tsx:117
 #: src/components/rename-dialog.tsx:94
-#: src/pages/entity-page.tsx:316
-#: src/pages/entity-page.tsx:531
-#: src/pages/list-detail-page.tsx:386
-#: src/pages/smart-list-page.tsx:292
+#: src/pages/entity-page.tsx:319
+#: src/pages/entity-page.tsx:534
+#: src/pages/list-detail-page.tsx:395
+#: src/pages/list-detail-page.tsx:426
+#: src/pages/smart-list-page.tsx:310
+#: src/pages/smart-list-page.tsx:346
 msgid "Rename"
 msgstr "重命名"
 
-#: src/pages/list-detail-page.tsx:519
+#: src/pages/list-detail-page.tsx:560
 msgid "Rename list"
 msgstr "重命名列表"
 
-#: src/pages/smart-list-page.tsx:575
+#: src/pages/smart-list-page.tsx:637
 msgid "Rename smart list"
 msgstr "重命名智能列表"
 
@@ -2980,8 +2993,8 @@ msgstr "必填 — 在此输入文件名，或填写下方的标题。"
 msgid "Required — enter a file name."
 msgstr "必填 — 请输入文件名。"
 
-#: src/components/layout/app-frame.tsx:352
-#: src/components/layout/app-frame.tsx:353
+#: src/components/layout/app-frame.tsx:391
+#: src/components/layout/app-frame.tsx:392
 #: src/components/layout/command-palette.tsx:158
 msgid "Rescan vault"
 msgstr "重新扫描保管库"
@@ -3005,24 +3018,25 @@ msgstr "继续"
 msgid "Retry"
 msgstr "重试"
 
-#: src/pages/entity-page.tsx:511
+#: src/pages/entity-page.tsx:514
 msgid "Reveal in Explorer"
 msgstr "在文件资源管理器中显示"
 
-#: src/pages/entity-page.tsx:513
+#: src/pages/entity-page.tsx:516
 msgid "Reveal in file manager"
 msgstr "在文件管理器中显示"
 
-#: src/pages/entity-page.tsx:509
+#: src/pages/entity-page.tsx:512
 msgid "Reveal in Finder"
 msgstr "在访达中显示"
 
 #: src/components/layout/nav-destinations.ts:45
+#: src/pages/review-page.tsx:163
 msgid "Review"
 msgstr "检查"
 
 #: src/components/entities/edit-conflict-review.tsx:64
-#: src/pages/entity-edit-page.tsx:249
+#: src/pages/entity-edit-page.tsx:251
 msgid "Review changes"
 msgstr "查看更改"
 
@@ -3049,21 +3063,22 @@ msgstr "当天"
 #: src/components/entities/entity-ratings.tsx:244
 #: src/components/settings/raw-config-editor.tsx:134
 #: src/components/settings/settings-editor.tsx:234
-#: src/pages/entity-edit-page.tsx:222
-#: src/pages/list-detail-page.tsx:408
-#: src/pages/smart-list-page.tsx:268
+#: src/pages/entity-edit-page.tsx:224
+#: src/pages/list-detail-page.tsx:449
+#: src/pages/smart-list-page.tsx:280
 msgid "Save"
 msgstr "保存"
 
 #. Saves the entity draft and then continues the navigation the user requested
-#: src/pages/entity-edit-page.tsx:334
-#: src/pages/settings-page.tsx:189
+#: src/pages/entity-edit-page.tsx:336
+#: src/pages/settings-page.tsx:191
 msgid "Save and leave"
 msgstr "保存并离开"
 
 #: src/components/smart-lists/save-smart-list-dialog.tsx:83
-#: src/pages/library-page.tsx:341
-#: src/pages/library-page.tsx:345
+#: src/pages/library-page.tsx:364
+#: src/pages/library-page.tsx:402
+#: src/pages/library-page.tsx:406
 msgid "Save as smart list"
 msgstr "保存为智能列表"
 
@@ -3073,8 +3088,8 @@ msgstr "保存凭据"
 
 #. Explains the options for leaving an entity editor with an unsaved draft
 #: src/pages/entity-create-page.tsx:307
-#: src/pages/entity-edit-page.tsx:306
-#: src/pages/settings-page.tsx:168
+#: src/pages/entity-edit-page.tsx:308
+#: src/pages/settings-page.tsx:170
 msgid "Save your edits before leaving, or discard them."
 msgstr "离开前保存编辑内容，或放弃这些更改。"
 
@@ -3095,11 +3110,11 @@ msgstr "将当前类型、条件和排序保存为智能列表。搜索内容不
 #: src/components/settings/raw-config-editor.tsx:134
 #: src/components/settings/settings-editor.tsx:234
 #: src/pages/entity-create-page.tsx:164
-#: src/pages/entity-edit-page.tsx:222
-#: src/pages/entity-edit-page.tsx:332
-#: src/pages/list-detail-page.tsx:408
-#: src/pages/settings-page.tsx:189
-#: src/pages/smart-list-page.tsx:268
+#: src/pages/entity-edit-page.tsx:224
+#: src/pages/entity-edit-page.tsx:334
+#: src/pages/list-detail-page.tsx:449
+#: src/pages/settings-page.tsx:191
+#: src/pages/smart-list-page.tsx:280
 msgid "Saving…"
 msgstr "正在保存…"
 
@@ -3108,9 +3123,9 @@ msgstr "正在保存…"
 msgid "Schema editing is disabled on this instance (read-only). Set<0>KIZUNASHELF_SETTINGS_WRITABLE=true</0>to enable it."
 msgstr "此实例已禁用 schema 编辑（只读）。设置 <0>KIZUNASHELF_SETTINGS_WRITABLE=true</0> 以启用。"
 
-#: src/pages/lists-page.tsx:208
-#: src/pages/smart-list-page.tsx:467
-#: src/pages/smart-list-page.tsx:472
+#: src/pages/lists-page.tsx:213
+#: src/pages/smart-list-page.tsx:529
+#: src/pages/smart-list-page.tsx:534
 msgid "Scope"
 msgstr "范围"
 
@@ -3120,15 +3135,15 @@ msgstr "范围"
 msgid "Search"
 msgstr "搜索"
 
-#: src/components/layout/app-frame.tsx:92
+#: src/components/layout/app-frame.tsx:109
 msgid "Search {activeTypeLabel}"
 msgstr "搜索 {activeTypeLabel}"
 
-#: src/pages/home-page.tsx:129
+#: src/pages/home-page.tsx:137
 msgid "Search a catalog to add your first entry with its cover and details, or bring in what you already track elsewhere."
 msgstr "搜索目录，添加带有封面和详细信息的第一个条目；也可以导入你在其他地方记录的内容。"
 
-#: src/pages/home-page.tsx:143
+#: src/pages/home-page.tsx:151
 msgid "Search and add"
 msgstr "搜索并添加"
 
@@ -3149,8 +3164,8 @@ msgstr "搜索条目…"
 msgid "Search for a match"
 msgstr "搜索匹配项"
 
-#: src/components/layout/app-frame.tsx:93
-#: src/components/layout/app-frame.tsx:242
+#: src/components/layout/app-frame.tsx:110
+#: src/components/layout/app-frame.tsx:274
 #: src/components/layout/header-search.tsx:151
 msgid "Search library"
 msgstr "搜索库"
@@ -3163,8 +3178,8 @@ msgstr "搜索或添加 {relationType}"
 msgid "Search or add relation"
 msgstr "搜索或添加关联"
 
-#: src/pages/review-page.tsx:178
-#: src/pages/review-page.tsx:179
+#: src/pages/review-page.tsx:192
+#: src/pages/review-page.tsx:193
 msgid "Search queue"
 msgstr "搜索队列"
 
@@ -3273,12 +3288,12 @@ msgstr "设置已保存"
 msgid "Show all"
 msgstr "显示全部"
 
-#: src/components/layout/app-frame.tsx:181
+#: src/components/layout/app-frame.tsx:212
 msgid "Show sidebar"
 msgstr ""
 
 #. placeholder {0}: health.diagnosticCount
-#: src/pages/review-page.tsx:302
+#: src/pages/review-page.tsx:316
 msgid "Showing {shownCount} of {0} issues."
 msgstr "正在显示 {0} 个问题中的 {shownCount} 个。"
 
@@ -3287,32 +3302,32 @@ msgid "Showing {visibleCount} of {total}"
 msgstr "显示 {visibleCount} / {total} 项"
 
 #. Badge on a list card marking a smart list (criteria-driven, updates automatically)
-#: src/pages/lists-page.tsx:96
+#: src/pages/lists-page.tsx:99
 msgid "Smart"
 msgstr "智能"
 
-#: src/pages/lists-page.tsx:193
+#: src/pages/lists-page.tsx:198
 msgid "Smart list"
 msgstr "智能列表"
 
 #: src/components/smart-lists/save-smart-list-dialog.tsx:64
-#: src/pages/lists-page.tsx:148
+#: src/pages/lists-page.tsx:151
 msgid "Smart list created"
 msgstr "已创建智能列表"
 
-#: src/pages/smart-list-page.tsx:192
+#: src/pages/smart-list-page.tsx:200
 msgid "Smart list deleted"
 msgstr "已删除智能列表"
 
-#: src/pages/smart-list-page.tsx:235
+#: src/pages/smart-list-page.tsx:244
 msgid "Smart list not found"
 msgstr "未找到智能列表"
 
-#: src/pages/smart-list-page.tsx:556
+#: src/pages/smart-list-page.tsx:618
 msgid "Smart list renamed"
 msgstr "已重命名智能列表"
 
-#: src/pages/smart-list-page.tsx:175
+#: src/pages/smart-list-page.tsx:183
 msgid "Smart list saved"
 msgstr "已保存智能列表"
 
@@ -3324,7 +3339,7 @@ msgstr "部分图片无法下载"
 msgid "Some images could not be downloaded: {reasons}"
 msgstr "部分图片无法下载：{reasons}"
 
-#: src/pages/smart-list-page.tsx:593
+#: src/pages/smart-list-page.tsx:655
 msgid "Some of this file's syntax isn't supported here and is ignored:"
 msgstr "此文件的部分语法不受支持，将被忽略:"
 
@@ -3342,7 +3357,7 @@ msgstr "排序"
 
 #. Label before the sort-key picker of the active smart-list view
 #. placeholder {0}: activeView.name
-#: src/pages/smart-list-page.tsx:486
+#: src/pages/smart-list-page.tsx:548
 msgid "Sort {0} by"
 msgstr "{0} 排序方式"
 
@@ -3358,13 +3373,13 @@ msgstr "来源"
 msgid "Start"
 msgstr "开始"
 
-#: src/pages/import-wizard-page.tsx:195
-#: src/pages/import-wizard-page.tsx:226
-#: src/pages/import-wizard-page.tsx:239
+#: src/pages/import-wizard-page.tsx:198
+#: src/pages/import-wizard-page.tsx:229
+#: src/pages/import-wizard-page.tsx:242
 msgid "Start over"
 msgstr "重新开始"
 
-#: src/pages/home-page.tsx:125
+#: src/pages/home-page.tsx:133
 msgid "Start your library"
 msgstr "开始建立你的库"
 
@@ -3395,6 +3410,7 @@ msgid "starts with"
 msgstr "开头为:"
 
 #: src/components/layout/nav-destinations.ts:44
+#: src/pages/statistics-page.tsx:45
 #: src/pages/year-in-review-page.tsx:97
 msgid "Statistics"
 msgstr "统计"
@@ -3407,7 +3423,7 @@ msgstr "状态"
 msgid "Status field"
 msgstr "状态字段"
 
-#: src/pages/review-page.tsx:56
+#: src/pages/review-page.tsx:57
 msgid "Status Mismatch"
 msgstr "状态不匹配"
 
@@ -3497,7 +3513,7 @@ msgstr "文本"
 msgid "Text list"
 msgstr "文本列表"
 
-#: src/pages/smart-list-page.tsx:410
+#: src/pages/smart-list-page.tsx:472
 msgid "The .base file moves to the vault's trash folder. Entities it matches are not touched."
 msgstr ".base 文件将移至保管库的回收站文件夹。匹配的条目不受影响。"
 
@@ -3533,7 +3549,7 @@ msgstr "探索者"
 msgid "The file is read in your browser. Nothing is written until you review the plan."
 msgstr "文件将在浏览器中读取。在您检查导入计划之前，不会写入任何内容。"
 
-#: src/pages/import-wizard-page.tsx:236
+#: src/pages/import-wizard-page.tsx:239
 msgid "The import failed."
 msgstr "导入失败。"
 
@@ -3575,7 +3591,7 @@ msgstr "这些现有类型可以关联到你正在添加的内容。"
 msgid "This changed elsewhere since you opened it — reload and try again."
 msgstr ""
 
-#: src/pages/entity-edit-page.tsx:238
+#: src/pages/entity-edit-page.tsx:240
 msgid "This changed elsewhere. Review the latest version to keep your edits."
 msgstr "此内容已在其他地方更改。请查看最新版本以保留你的编辑。"
 
@@ -3588,25 +3604,25 @@ msgid "This entity changed elsewhere. Reload the latest version before trying ag
 msgstr "此条目已在其他地方更改。请重新加载最新版本后重试。"
 
 #. Warning banner in the static-list editor after another app changes its Markdown file; the local draft has been preserved
-#: src/pages/list-detail-page.tsx:415
+#: src/pages/list-detail-page.tsx:456
 msgid "This list changed on disk. Your unsaved edits are still here."
 msgstr "此列表已在磁盘上更改。你未保存的编辑仍保留在这里。"
 
-#: src/components/home/coming-up-section.tsx:202
+#: src/components/home/coming-up-section.tsx:213
 msgid "This month"
 msgstr "本月"
 
 #. placeholder {0}: entityTitle(entity, language)
-#: src/pages/entity-page.tsx:575
+#: src/pages/entity-page.tsx:578
 msgid "This moves {0} to the Trash. You can restore it later if you need it."
 msgstr "这会将 {0} 移到回收站。如需要，之后可以恢复。"
 
 #. placeholder {0}: data.name
-#: src/pages/list-detail-page.tsx:537
+#: src/pages/list-detail-page.tsx:578
 msgid "This moves <0>{0}</0> to the Trash. The items it contains are untouched."
 msgstr "这会将 <0>{0}</0> 移到回收站。其中包含的项目不受影响。"
 
-#: src/pages/not-found-page.tsx:20
+#: src/pages/not-found-page.tsx:21
 msgid "This page doesn’t exist or may have moved."
 msgstr "此页面不存在或可能已被移动。"
 
@@ -3614,16 +3630,16 @@ msgstr "此页面不存在或可能已被移动。"
 msgid "This rating field is no longer available."
 msgstr "此评分字段已不可用。"
 
-#: src/pages/smart-list-page.tsx:183
+#: src/pages/smart-list-page.tsx:191
 msgid "This smart list changed on disk. Reload the page and redo your edits."
 msgstr "此智能列表已在磁盘上被修改。请重新加载页面并重新编辑。"
 
 #. Warning banner in the smart-list editor after another app changes its .base file; the local draft has been preserved
-#: src/pages/smart-list-page.tsx:341
+#: src/pages/smart-list-page.tsx:403
 msgid "This smart list changed on disk. Your unsaved edits are still here."
 msgstr "此智能列表已在磁盘上更改。你未保存的编辑仍保留在这里。"
 
-#: src/components/home/coming-up-section.tsx:201
+#: src/components/home/coming-up-section.tsx:212
 msgid "This week"
 msgstr "本周"
 
@@ -3650,8 +3666,8 @@ msgstr "标题语言"
 msgid "Title, or paste a provider URL"
 msgstr "标题，或粘贴数据源 URL"
 
-#: src/components/home/coming-up-section.tsx:154
-#: src/pages/calendar-page.tsx:99
+#: src/components/home/coming-up-section.tsx:165
+#: src/pages/calendar-page.tsx:101
 msgid "Today"
 msgstr "今天"
 
@@ -3659,7 +3675,7 @@ msgstr "今天"
 msgid "Todo"
 msgstr "待办"
 
-#: src/components/home/coming-up-section.tsx:155
+#: src/components/home/coming-up-section.tsx:166
 msgid "Tomorrow"
 msgstr "明天"
 
@@ -3674,9 +3690,9 @@ msgstr "重试"
 #: src/components/settings/settings-field-form.tsx:54
 #: src/pages/entity-create-page.tsx:207
 #: src/pages/entity-create-page.tsx:210
-#: src/pages/library-page.tsx:249
+#: src/pages/library-page.tsx:307
 #: src/pages/quick-capture-page.tsx:268
-#: src/pages/review-page.tsx:185
+#: src/pages/review-page.tsx:199
 msgid "Type"
 msgstr "类型"
 
@@ -3684,7 +3700,7 @@ msgstr "类型"
 msgid "Type at least {MIN_QUERY_LENGTH} characters to search."
 msgstr "至少输入 {MIN_QUERY_LENGTH} 个字符以搜索。"
 
-#: src/pages/statistics-page.tsx:63
+#: src/pages/statistics-page.tsx:66
 msgid "Type Distribution"
 msgstr "类型分布"
 
@@ -3710,7 +3726,7 @@ msgstr "未分组"
 msgid "Unit"
 msgstr "单位"
 
-#: src/pages/review-page.tsx:54
+#: src/pages/review-page.tsx:55
 msgid "Unlinked entities"
 msgstr "未关联的条目"
 
@@ -3718,7 +3734,7 @@ msgstr "未关联的条目"
 msgid "Unmapped"
 msgstr "未映射"
 
-#: src/pages/review-page.tsx:53
+#: src/pages/review-page.tsx:54
 msgid "Unmatched"
 msgstr "未匹配"
 
@@ -3730,22 +3746,22 @@ msgstr "无序"
 msgid "Unrated"
 msgstr "未评分"
 
-#: src/pages/statistics-page.tsx:59
+#: src/pages/statistics-page.tsx:62
 msgid "Unresolved"
 msgstr "未解析"
 
-#: src/components/lists/section-block.tsx:286
+#: src/components/lists/section-block.tsx:287
 msgid "Unresolved link"
 msgstr "未解析的关联"
 
-#: src/pages/review-page.tsx:55
+#: src/pages/review-page.tsx:56
 msgid "Unresolved Relations"
 msgstr "未解析的关联"
 
 #. Title of the confirmation dialog when navigating away from an entity editor with an unsaved draft
 #: src/pages/entity-create-page.tsx:304
-#: src/pages/entity-edit-page.tsx:301
-#: src/pages/settings-page.tsx:165
+#: src/pages/entity-edit-page.tsx:303
+#: src/pages/settings-page.tsx:167
 msgid "Unsaved changes"
 msgstr "未保存的更改"
 
@@ -3757,7 +3773,7 @@ msgstr "无上限"
 msgid "Untitled section"
 msgstr "未命名板块"
 
-#: src/components/home/coming-up-section.tsx:63
+#: src/components/home/coming-up-section.tsx:67
 #: src/pages/activity-page.tsx:33
 msgid "Up next"
 msgstr "接下来"
@@ -3847,12 +3863,16 @@ msgstr "保管库"
 msgid "View as table"
 msgstr "以表格查看"
 
+#: src/pages/library-page.tsx:345
+msgid "View options"
+msgstr "显示选项"
+
 #: src/components/smart-lists/save-smart-list-dialog.tsx:109
 msgid "Watching now"
 msgstr "在看"
 
-#: src/pages/entity-page.tsx:714
-#: src/pages/lists-page.tsx:201
+#: src/pages/entity-page.tsx:717
+#: src/pages/lists-page.tsx:206
 msgid "Watchlist"
 msgstr "想看清单"
 
@@ -3888,7 +3908,7 @@ msgstr "将根据标题创建为“{0}.md”。"
 msgid "within the next"
 msgstr "未来"
 
-#: src/pages/settings-page.tsx:122
+#: src/pages/settings-page.tsx:124
 msgid "YAML"
 msgstr "YAML"
 
@@ -3901,6 +3921,7 @@ msgstr "年份"
 #: src/components/year-in-review/review-story.tsx:128
 #: src/components/year-in-review/review-story.tsx:593
 #: src/components/year-in-review/year-in-review-banner.tsx:34
+#: src/pages/year-in-review-page.tsx:90
 msgid "Year in Review"
 msgstr "年度回顾"
 
@@ -3949,11 +3970,11 @@ msgstr "有始有终——而且开始了很多。"
 msgid "You finished"
 msgstr "你完成了"
 
-#: src/pages/settings-page.tsx:208
+#: src/pages/settings-page.tsx:210
 msgid "You have unsaved changes in the form editor. Switching editors will discard them."
 msgstr "表单编辑器中有未保存的更改。切换编辑器将丢弃它们。"
 
-#: src/pages/settings-page.tsx:212
+#: src/pages/settings-page.tsx:214
 msgid "You have unsaved changes in the YAML editor. Switching editors will discard them."
 msgstr "YAML 编辑器中有未保存的更改。切换编辑器将丢弃它们。"
 

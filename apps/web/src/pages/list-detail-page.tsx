@@ -12,6 +12,7 @@ import { arrayMove, sortableKeyboardCoordinates } from "@dnd-kit/sortable";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
+  EllipsisIcon,
   EyeIcon,
   FilePenLineIcon,
   FolderPlusIcon,
@@ -52,6 +53,13 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Placeholder } from "@/components/ui/placeholder";
 import { Textarea } from "@/components/ui/textarea";
 import { useDebouncedCallback } from "@/hooks/use-debounce";
@@ -360,7 +368,7 @@ export function ListDetailPage() {
   );
 
   return (
-    <AppFrame error={list.error ? errorMessage(list.error) : undefined}>
+    <AppFrame title={data?.name} error={list.error ? errorMessage(list.error) : undefined}>
       <PageContainer>
         {list.isPending ? (
           <Placeholder>
@@ -374,11 +382,12 @@ export function ListDetailPage() {
           <>
             <header className="flex flex-wrap items-center gap-2">
               <ListIcon className="size-5 shrink-0 text-muted-foreground" />
-              <h1 className="mr-auto truncate text-lg font-semibold">{data.name}</h1>
+              <h1 className="mr-auto min-w-0 flex-1 truncate text-lg font-semibold">{data.name}</h1>
               <Button
                 type="button"
                 variant="outline"
                 size="sm"
+                className="hidden md:inline-flex"
                 disabled={!contentWritable || externalChange || busy}
                 onClick={() => setRenameOpen(true)}
               >
@@ -389,12 +398,44 @@ export function ListDetailPage() {
                 type="button"
                 variant="outline"
                 size="sm"
+                className="hidden md:inline-flex"
                 disabled={!contentWritable || externalChange || busy}
                 onClick={() => setDeleteOpen(true)}
               >
                 <Trash2Icon data-icon="inline-start" />
                 <Trans>Delete</Trans>
               </Button>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="icon-sm"
+                    className="md:hidden"
+                    aria-label={t`Actions`}
+                  >
+                    <EllipsisIcon />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuItem
+                    disabled={!contentWritable || externalChange || busy}
+                    onSelect={() => setRenameOpen(true)}
+                  >
+                    <FilePenLineIcon />
+                    <Trans>Rename</Trans>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem
+                    variant="destructive"
+                    disabled={!contentWritable || externalChange || busy}
+                    onSelect={() => setDeleteOpen(true)}
+                  >
+                    <Trash2Icon />
+                    <Trans>Delete</Trans>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
               <Button
                 type="button"
                 size="sm"

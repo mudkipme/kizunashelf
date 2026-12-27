@@ -30,7 +30,8 @@ export function entityTitle(
  * codepoints render differently per language). When the viewer's language has a
  * tagged title, that's the language; otherwise the fallback `entity.title` is
  * matched back to a tagged title to recover its language (a Japanese original
- * shown in a Chinese UI → `lang: "ja"`). `undefined` when it can't be recovered.
+ * shown in a Chinese UI → `lang: "ja"`). `undefined` when it can't be recovered,
+ * including when the key is only a field's name (`title`), which is no language.
  */
 export function entityTitleParts(
   entity: { title: string; titles: Record<string, string> },
@@ -41,7 +42,7 @@ export function entityTitleParts(
     return { text: tagged, lang: language };
   }
   const match = Object.entries(entity.titles).find(([, value]) => value === entity.title);
-  return { text: entity.title, lang: match?.[0] };
+  return { text: entity.title, lang: iso639TitleLanguage(match?.[0]) };
 }
 
 /** A language code's display name in `displayLocale` (the viewer's UI locale). */

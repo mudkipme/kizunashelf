@@ -14,6 +14,7 @@ vi.mock("@/api/queries", () => ({
     }),
   }),
   configQuery: () => ({ queryKey: ["config"], queryFn: async () => ({ types: [] }) }),
+  upcomingQuery: () => ({ queryKey: ["upcoming"], queryFn: async () => ({ items: [] }) }),
   statsQuery: () => ({ queryKey: ["stats"], queryFn: async () => ({ total: state.total }) }),
 }));
 vi.mock("@/lib/capabilities", () => ({
@@ -23,7 +24,10 @@ vi.mock("@/lib/capabilities", () => ({
 vi.mock("@/components/layout/app-frame", () => ({
   AppFrame: ({ children }: { children: ReactNode }) => children,
 }));
-vi.mock("@/components/home/coming-up-section", () => ({ ComingUpSection: () => null }));
+vi.mock("@/components/home/coming-up-section", () => ({
+  ComingUpSection: () => null,
+  comingUpParams: () => ({}),
+}));
 vi.mock("@/components/smart-lists/suggested-lists-dialog", () => ({
   SuggestedListsButton: () => null,
 }));

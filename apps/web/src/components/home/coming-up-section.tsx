@@ -28,6 +28,12 @@ type Translate = ReturnType<typeof useLingui>["i18n"];
 /// endpoint returns them ascending. Deeper browsing is the Activity "Up next" mode.
 const MAX_ITEMS = 18;
 
+/// What the widget asks for. Home waits on the same query before showing its
+/// shelves, so both have to name it identically.
+export function comingUpParams() {
+  return { today: todayLocal(), months: 6 };
+}
+
 /// The Home "Coming up" widget: future release/planning dates + scheduled episodes
 /// (from `/api/upcoming`), grouped by urgency with a countdown. It's set apart from
 /// the configured sections as a bordered panel — a glanceable dashboard widget
@@ -35,20 +41,18 @@ const MAX_ITEMS = 18;
 /// nothing ahead, so an empty vault stays clean.
 export function ComingUpSection() {
   const { t, i18n } = useLingui();
-  const today = todayLocal();
-  const upcoming = useQuery(upcomingQuery({ today, months: 6 }));
+  const params = comingUpParams();
+  const today = params.today;
+  const upcoming = useQuery(upcomingQuery(params));
   const config = useQuery(configQuery());
   const labels = useMemo(() => fieldLabelsByType(config.data?.types), [config.data]);
   // Type ids that declare an image/imageList field — only those get a cover slot.
   const coverTypes = useMemo(() => coverTypeIds(config.data?.types), [config.data]);
-  const groups = useMemo(
-    () => groupByUrgency(keepNearestPerEntity(upcoming.data?.items ?? []), today),
-    [upcoming.data, today],
-  );
+  const items = useMemo(() => keepNearestPerEntity(upcoming.data?.items ?? []), [upcoming.data]);
+  const groups = useMemo(() => groupByUrgency(items, today), [items, today]);
 
-  if (upcoming.isPending || groups.every((group) => group.items.length === 0)) return null;
+  if (upcoming.isPending || items.length === 0) return null;
 
-  const total = groups.reduce((sum, group) => sum + group.items.length, 0);
   // The widget mixes types, some with cover fields and some without. Decide the
   // cover slot once for the whole widget so every row's title starts at the same
   // x — a per-item slot leaves cover-less rows flush-left and misaligned. When
@@ -60,7 +64,7 @@ export function ComingUpSection() {
 
   return (
     <section className="rounded-xl border bg-muted/30 p-4">
-      <SectionHeader title={t`Up next`} count={total} viewHref="/activity?mode=up-next" />
+      <SectionHeader title={t`Up next`} count={items.length} viewHref="/activity?mode=up-next" />
       <div className="flex flex-col gap-4">
         {groups.map((group) =>
           group.items.length ? (
@@ -131,12 +135,19 @@ function ComingUpCard({
         </span>
       </div>
       <div className="shrink-0 text-right">
-        <div className="text-xs font-medium">{countdown(days, i18n)}</div>
         {/* A season is anchored to a day so it can be ordered, but it names a
-            period — show the period, never the anchor. */}
-        <div className="text-xs text-muted-foreground tabular-nums">
-          {item.dateText ?? formatDate(item.date)}
-        </div>
+            period. Counting down to the anchor would claim a precision nobody
+            entered ("Today", for a season that began weeks ago). */}
+        {item.dateText ? (
+          <div className="text-xs font-medium">{item.dateText}</div>
+        ) : (
+          <>
+            <div className="text-xs font-medium">{countdown(days, i18n)}</div>
+            <div className="text-xs text-muted-foreground tabular-nums">
+              {formatDate(item.date)}
+            </div>
+          </>
+        )}
       </div>
     </Link>
   );
@@ -204,7 +215,8 @@ function groupByUrgency(items: ActivityItem[], today: string) {
   ];
   for (const item of items.slice(0, MAX_ITEMS)) {
     const days = daysUntil(item.date, today);
-    if (days <= 7) groups[0].items.push(item);
+    // A season is never "this week": its day is only an anchor (see the card).
+    if (days <= 7 && !item.dateText) groups[0].items.push(item);
     else if (days <= 31) groups[1].items.push(item);
     else groups[2].items.push(item);
   }

@@ -12,6 +12,7 @@ import { AppFrame } from "@/components/layout/app-frame";
 import { PageContainer } from "@/components/layout/page-container";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
+import { todayLocal } from "@/lib/date";
 import { useDateFormat, useIsoDateFormat } from "@/lib/locale";
 import { coverTypeIds, fieldLabelsByType } from "@/lib/type-config";
 import { ActivityCard } from "@/pages/activity-page";
@@ -43,6 +44,7 @@ export function CalendarPage() {
   // and URL params stay ISO `YYYY-MM` / `YYYY-MM-DD`).
   const formatMonthTitle = useDateFormat({ month: "long", year: "numeric" });
   const formatSelectedDate = useIsoDateFormat({ year: "numeric", month: "long", day: "numeric" });
+  const today = todayLocal();
   const gridDays = useMemo(
     () => monthGridDays(calendar.data?.days ?? [], year, month),
     [calendar.data, year, month],
@@ -119,7 +121,9 @@ export function CalendarPage() {
         </header>
 
         <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
-          <section className="overflow-hidden rounded-md border">
+          {/* Its own height, not the day list's, which would leave a bordered
+              void under the last week. */}
+          <section className="self-start overflow-hidden rounded-md border">
             <div className="grid grid-cols-7 border-b bg-muted text-xs font-medium text-muted-foreground">
               {weekdays.map((weekday) => (
                 <div key={weekday} className="px-2 py-2">
@@ -134,15 +138,15 @@ export function CalendarPage() {
                     key={day.date}
                     day={day}
                     selected={day.date === selectedDay?.date}
+                    today={day.date === today}
                     onSelect={(date) => setParam("date", date, undefined, { replace: true })}
                   />
                 ) : (
                   // Match the day cell's responsive height, or the leading blanks
-                  // (min-h-28) would inflate the first week's row on mobile, where
-                  // day cells are only aspect-square tall.
+                  // would inflate the first week's row on mobile.
                   <div
                     key={`blank-${index}`}
-                    className="aspect-square border-r border-b bg-muted/30 sm:aspect-auto sm:min-h-28"
+                    className="min-h-14 border-r border-b bg-muted/30 sm:min-h-28"
                   />
                 ),
               )}

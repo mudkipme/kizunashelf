@@ -21,11 +21,13 @@ export function HomeEntityCard({
       to={`/entities/${encodeURIComponent(entity.id)}`}
       className="group flex min-h-56 min-w-0 flex-col overflow-hidden rounded-md border bg-background transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none"
     >
-      <div className="flex aspect-[4/5] items-center justify-center bg-muted">
+      {/* The library grid's frame, with the cover taken out of flow: in flow, a
+          tall poster stretches the frame as it loads and moves the page. */}
+      <div className="relative aspect-[2/3] shrink-0 overflow-hidden bg-muted">
         <AssetImage
           src={entity.image}
-          className="size-full object-cover transition-transform group-hover:scale-[1.02]"
-          fallback={<CoverFallback type={entity.type} />}
+          className="absolute inset-0 size-full object-cover transition-transform group-hover:scale-[1.02]"
+          fallback={<CoverFallback type={entity.type} className="absolute inset-0 size-full" />}
         />
       </div>
       <div className="flex min-h-0 flex-1 flex-col gap-2 p-2.5">

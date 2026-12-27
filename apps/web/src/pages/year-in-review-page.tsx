@@ -87,7 +87,7 @@ export function YearInReviewPage() {
   }, [review, language, persona, i18n, t]);
 
   return (
-    <AppFrame error={query.error ? errorMessage(query.error) : undefined}>
+    <AppFrame title={t`Year in Review`} error={query.error ? errorMessage(query.error) : undefined}>
       <PageContainer width="wide" className="gap-5 pb-10">
         <Link
           to="/statistics"

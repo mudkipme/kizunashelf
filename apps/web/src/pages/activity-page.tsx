@@ -105,6 +105,9 @@ export function ActivityPage() {
   return (
     <AppFrame error={feed.error ? errorMessage(feed.error) : undefined}>
       <PageContainer>
+        <h1 className="sr-only">
+          <Trans>Activity</Trans>
+        </h1>
         <header className="flex flex-wrap items-center gap-2">
           <div className="flex flex-wrap gap-1">
             {modes.map((item) => (
@@ -113,6 +116,7 @@ export function ActivityPage() {
                 type="button"
                 variant={mode === item.value ? "secondary" : "outline"}
                 size="sm"
+                aria-pressed={mode === item.value}
                 onClick={() => setParam("mode", item.value, DEFAULT_MODE)}
               >
                 {i18n._(item.label)}
@@ -201,7 +205,8 @@ export function ActivityCard({
       {/* Cover only for types with an image field; a placeholder fills the slot
           when this entity has no cover value. */}
       {hasCover ? (
-        <Link to={href} className="shrink-0">
+        // The title beside it is the same link, so this one is for the pointer only.
+        <Link to={href} className="shrink-0" tabIndex={-1} aria-hidden="true">
           <div className="flex h-16 w-12 items-center justify-center overflow-hidden rounded bg-muted">
             <AssetImage
               src={item.entity.image}

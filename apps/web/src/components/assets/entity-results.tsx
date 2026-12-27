@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
-import { useRef } from "react";
 
 import { EntityGridItem } from "@/components/assets/entity-grid-item";
 import { EntityListItem } from "@/components/assets/entity-list-item";
 import { PaginationBar } from "@/components/assets/pagination-bar";
+import { useScrollMemory } from "@/hooks/use-scroll-memory";
 import { pageSize } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import type { EntitySummary, SmartViewLayout } from "@/types/api";
@@ -38,10 +38,10 @@ export function EntityResults({
   className?: string;
   onPageChange: (page: number) => void;
 }) {
-  const scrollRef = useRef<HTMLDivElement>(null);
+  // Paging is a navigation, so this also starts each new page at its top.
+  const scrollRef = useScrollMemory<HTMLDivElement>("results", { resetOnQuery: true });
 
   function handlePageChange(nextPage: number) {
-    scrollRef.current?.scrollTo({ top: 0 });
     scrollRef.current?.scrollIntoView({ block: "nearest" });
     onPageChange(nextPage);
   }

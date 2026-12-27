@@ -296,7 +296,10 @@ export function EntityPage() {
   }
 
   return (
-    <AppFrame error={queryError ? errorMessage(queryError) : undefined}>
+    <AppFrame
+      title={entity ? entityTitle(entity, language) : undefined}
+      error={queryError ? errorMessage(queryError) : undefined}
+    >
       {/* Full-bleed, like Library and Home: the window is the frame, so the page
           doesn't draw a second one inside it. `EntityDetail` owns the toolbar
           and the two scrolling panes, so the shell only has to hand it the

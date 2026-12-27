@@ -2,12 +2,13 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { useNumberFormat } from "@/lib/locale";
 import { visiblePages } from "@/lib/pagination";
 
 export function PaginationBar({
   page,
   totalPages,
-  total,
+  total: totalCount,
   pageSize,
   onPageChange,
 }: {
@@ -18,10 +19,12 @@ export function PaginationBar({
   onPageChange: (page: number) => void;
 }) {
   const { t } = useLingui();
+  const formatNumber = useNumberFormat();
   if (totalPages <= 1) return null;
 
-  const start = total === 0 ? 0 : (page - 1) * pageSize + 1;
-  const end = Math.min(total, page * pageSize);
+  const start = formatNumber(totalCount === 0 ? 0 : (page - 1) * pageSize + 1);
+  const end = formatNumber(Math.min(totalCount, page * pageSize));
+  const total = formatNumber(totalCount);
   const pages = visiblePages(page, totalPages);
 
   return (

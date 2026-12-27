@@ -12,8 +12,8 @@ import { useMemo } from "react";
 import { Link } from "react-router-dom";
 
 import { errorMessage } from "@/api/client";
-import { configQuery, homeQuery, statsQuery } from "@/api/queries";
-import { ComingUpSection } from "@/components/home/coming-up-section";
+import { configQuery, homeQuery, statsQuery, upcomingQuery } from "@/api/queries";
+import { ComingUpSection, comingUpParams } from "@/components/home/coming-up-section";
 import { HomeSmartList } from "@/components/home/home-smart-list";
 import { AppFrame } from "@/components/layout/app-frame";
 import { SuggestedListsButton } from "@/components/smart-lists/suggested-lists-dialog";
@@ -30,7 +30,15 @@ export function HomePage() {
   const capabilities = useCapabilities();
   // Shared with the sidebar's per-type counts, so this is normally cached.
   const stats = useQuery(statsQuery());
-  const loading = home.isPending || config.isPending || capabilities.isPending || stats.isPending;
+  // `ComingUpSection` owns this query and renders nothing until it lands. It sits
+  // on top, though, so appearing late would push every shelf down mid-read.
+  const upcoming = useQuery(upcomingQuery(comingUpParams()));
+  const loading =
+    home.isPending ||
+    config.isPending ||
+    capabilities.isPending ||
+    stats.isPending ||
+    upcoming.isPending;
   // A brand-new vault: every shelf would be empty, so lead with how to add
   // something instead of a stack of "Nothing here yet" boxes.
   const libraryEmpty = stats.data?.total === 0;

@@ -102,7 +102,12 @@ pub(super) fn parse_entity(
             type_config,
             &[FieldType::Image, FieldType::ImageList],
         ),
-        summary: extract_summary(&parsed.body),
+        // Without the episodes section: a body that is only a checklist would
+        // otherwise be summarized as its own first few rows.
+        summary: extract_summary(&crate::episodes::notes_body(
+            &parsed.body,
+            crate::episodes::episode_section(type_config),
+        )),
         path: relative_path,
         basename: note_basename,
         external_refs: external_refs(
@@ -207,7 +212,9 @@ mod tests {
     //! `FieldType`/role, never its name. These exercise the glue through
     //! `parse_entity` end-to-end rather than the private helpers in isolation.
     use super::*;
-    use crate::types::{EntityDateValue, EntitySummary, FieldConfig, TitleRole};
+    use crate::types::{
+        BodySection, BodySectionKind, EntityDateValue, EntitySummary, FieldConfig, TitleRole,
+    };
 
     fn field(name: &str, field_type: FieldType) -> FieldConfig {
         FieldConfig {
@@ -319,6 +326,30 @@ mod tests {
             "---\ntitle: T\ncover: looks-like-an-image.png\n---\n",
         );
         assert_eq!(summary.image, None);
+    }
+
+    #[test]
+    fn summary_never_quotes_the_episodes_section() {
+        // The section is found through the schema, so its heading can be anything.
+        let mut tc = type_config(vec![field("title", FieldType::Title)]);
+        tc.body_sections = vec![BodySection {
+            heading: "話数".to_string(),
+            kind: BodySectionKind::Episodes,
+            ..Default::default()
+        }];
+        let episodes = "## 話数\n\n- [x] 01. Pilot ✅ 2026-04-20\n- [ ] 02. Second\n";
+        let summary = |body: &str| summary_of(&tc, "Taxonomy/Anime/T.md", body).summary;
+
+        assert_eq!(summary(episodes), None);
+        assert_eq!(
+            summary(&format!("A quiet journey.\n\n{episodes}")).as_deref(),
+            Some("A quiet journey.")
+        );
+        // Without such a section in the schema it is ordinary prose.
+        tc.body_sections.clear();
+        assert!(summary_of(&tc, "Taxonomy/Anime/T.md", episodes)
+            .summary
+            .is_some());
     }
 
     #[test]

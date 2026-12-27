@@ -50,7 +50,7 @@ msgid "{0, plural, one {# day} other {# days}}"
 msgstr "{0, plural, one {# day} other {# days}}"
 
 #. placeholder {0}: selectedDay.items.length
-#: src/pages/calendar-page.tsx:159
+#: src/pages/calendar-page.tsx:163
 msgid "{0, plural, one {# entry} other {# entries}}"
 msgstr "{0, plural, one {# entry} other {# entries}}"
 
@@ -102,13 +102,13 @@ msgid "{0, plural, one {# found} other {# found}}"
 msgstr "{0, plural, one {# found} other {# found}}"
 
 #. placeholder {0}: health.diagnosticCount
-#: src/pages/review-page.tsx:266
+#: src/pages/review-page.tsx:280
 msgid "{0, plural, one {# issue} other {# issues}}"
 msgstr "{0, plural, one {# issue} other {# issues}}"
 
 #. placeholder {0}: list.itemCount
-#: src/pages/entity-page.tsx:686
-#: src/pages/lists-page.tsx:87
+#: src/pages/entity-page.tsx:689
+#: src/pages/lists-page.tsx:90
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, one {# item} other {# items}}"
 
@@ -146,13 +146,13 @@ msgstr "{0, plural, one {# provider} other {# providers}}"
 
 #. placeholder {0}: activeSummary.remaining
 #. placeholder {0}: summary.remaining
-#: src/pages/review-page.tsx:150
-#: src/pages/review-page.tsx:330
+#: src/pages/review-page.tsx:157
+#: src/pages/review-page.tsx:344
 msgid "{0, plural, one {# remaining} other {# remaining}}"
 msgstr "{0, plural, one {# remaining} other {# remaining}}"
 
 #. placeholder {0}: list.sectionCount
-#: src/pages/lists-page.tsx:91
+#: src/pages/lists-page.tsx:94
 msgid "{0, plural, one {# section} other {# sections}}"
 msgstr "{0, plural, one {# section} other {# sections}}"
 
@@ -259,7 +259,7 @@ msgstr "{0} of {1} selected"
 
 #. placeholder {0}: filteredItems.length
 #. placeholder {1}: items.length
-#: src/pages/review-page.tsx:211
+#: src/pages/review-page.tsx:225
 msgid "{0} of {1} shown"
 msgstr "{0} of {1} shown"
 
@@ -373,7 +373,7 @@ msgstr "{start} – {end}"
 msgid "{start} → {end}"
 msgstr "{start} → {end}"
 
-#: src/components/assets/pagination-bar.tsx:30
+#: src/components/assets/pagination-bar.tsx:33
 msgid "{start}–{end} of {total}"
 msgstr "{start}–{end} of {total}"
 
@@ -389,7 +389,7 @@ msgstr "{started} started"
 msgid "{title} — {date}"
 msgstr "{title} — {date}"
 
-#: src/pages/import-wizard-page.tsx:277
+#: src/pages/import-wizard-page.tsx:280
 msgid "{toCreate, plural, one {Import # item} other {Import # items}}"
 msgstr "{toCreate, plural, one {Import # item} other {Import # items}}"
 
@@ -397,11 +397,11 @@ msgstr "{toCreate, plural, one {Import # item} other {Import # items}}"
 msgid "{total, plural, one {# entry finished, in order} other {# entries finished, in order}}"
 msgstr "{total, plural, one {# entry finished, in order} other {# entries finished, in order}}"
 
-#: src/pages/library-page.tsx:333
+#: src/pages/library-page.tsx:394
 msgid "{total, plural, one {# entry} other {# entries}}"
 msgstr "{total, plural, one {# entry} other {# entries}}"
 
-#: src/pages/smart-list-page.tsx:244
+#: src/pages/smart-list-page.tsx:365
 msgid "{total, plural, one {# match} other {# matches}}"
 msgstr "{total, plural, one {# match} other {# matches}}"
 
@@ -455,7 +455,7 @@ msgstr "≤"
 msgid "≥"
 msgstr "≥"
 
-#: src/pages/activity-page.tsx:283
+#: src/pages/activity-page.tsx:288
 msgid "✅ Completed"
 msgstr "✅ Completed"
 
@@ -463,7 +463,7 @@ msgstr "✅ Completed"
 msgid "✨ Pairs well with your picks"
 msgstr "✨ Pairs well with your picks"
 
-#: src/pages/activity-page.tsx:283
+#: src/pages/activity-page.tsx:288
 msgid "📅 Scheduled"
 msgstr "📅 Scheduled"
 
@@ -476,7 +476,7 @@ msgstr "A considered year, every entry chosen with care."
 msgid "A file named for this title already existed, so it was saved as “{0}”."
 msgstr "A file named for this title already existed, so it was saved as “{0}”."
 
-#: src/pages/smart-list-page.tsx:565
+#: src/pages/smart-list-page.tsx:627
 msgid "A list with this name already exists, or the file changed on disk."
 msgstr "A list with this name already exists, or the file changed on disk."
 
@@ -489,8 +489,10 @@ msgid "Across your shelf"
 msgstr "Across your shelf"
 
 #: src/components/layout/command-palette.tsx:198
-#: src/pages/entity-page.tsx:495
 #: src/pages/entity-page.tsx:498
+#: src/pages/entity-page.tsx:501
+#: src/pages/list-detail-page.tsx:415
+#: src/pages/smart-list-page.tsx:330
 msgid "Actions"
 msgstr "Actions"
 
@@ -505,7 +507,8 @@ msgstr "Active days"
 #: src/components/assets/quick-log-dialog.tsx:29
 #: src/components/assets/quick-log-dialog.tsx:178
 #: src/components/layout/nav-destinations.ts:41
-#: src/pages/statistics-page.tsx:84
+#: src/pages/activity-page.tsx:109
+#: src/pages/statistics-page.tsx:87
 msgid "Activity"
 msgstr "Activity"
 
@@ -518,12 +521,12 @@ msgstr "Activity actions"
 #: src/components/settings/settings-controls.tsx:65
 #: src/components/settings/settings-dialogs.tsx:409
 #: src/components/settings/settings-external-mappings.tsx:51
-#: src/pages/home-page.tsx:51
-#: src/pages/home-page.tsx:57
-#: src/pages/home-page.tsx:62
-#: src/pages/library-page.tsx:352
-#: src/pages/library-page.tsx:358
-#: src/pages/library-page.tsx:363
+#: src/pages/home-page.tsx:59
+#: src/pages/home-page.tsx:65
+#: src/pages/home-page.tsx:70
+#: src/pages/library-page.tsx:459
+#: src/pages/library-page.tsx:470
+#: src/pages/quick-capture-page.tsx:244
 #: src/pages/quick-capture-page.tsx:249
 #: src/pages/quick-capture-page.tsx:436
 msgid "Add"
@@ -577,12 +580,13 @@ msgid "Add group"
 msgstr "Add group"
 
 #: src/components/lists/add-items-dialog.tsx:67
-#: src/pages/list-detail-page.tsx:466
+#: src/pages/list-detail-page.tsx:507
 msgid "Add items"
 msgstr "Add items"
 
+#: src/pages/entity-create-page.tsx:148
 #: src/pages/entity-create-page.tsx:198
-#: src/pages/home-page.tsx:155
+#: src/pages/home-page.tsx:163
 #: src/pages/quick-capture-page.tsx:255
 msgid "Add manually"
 msgstr "Add manually"
@@ -604,7 +608,7 @@ msgstr "Add season"
 msgid "Add Season"
 msgstr "Add Season"
 
-#: src/pages/list-detail-page.tsx:457
+#: src/pages/list-detail-page.tsx:498
 msgid "Add section"
 msgstr "Add section"
 
@@ -613,7 +617,7 @@ msgstr "Add section"
 msgid "Add suggested lists"
 msgstr "Add suggested lists"
 
-#: src/pages/home-page.tsx:89
+#: src/pages/home-page.tsx:97
 msgid "Add suggested lists, or open a smart list and choose Add to Home."
 msgstr "Add suggested lists, or open a smart list and choose Add to Home."
 
@@ -621,7 +625,7 @@ msgstr "Add suggested lists, or open a smart list and choose Add to Home."
 msgid "Add to daily note"
 msgstr "Add to daily note"
 
-#: src/components/smart-lists/home-toggle.tsx:30
+#: src/components/smart-lists/home-toggle.tsx:27
 #: src/components/smart-lists/suggested-lists-dialog.tsx:126
 msgid "Add to Home"
 msgstr "Add to Home"
@@ -680,7 +684,7 @@ msgstr "Aliases are disabled."
 msgid "All"
 msgstr "All"
 
-#: src/pages/review-page.tsx:199
+#: src/pages/review-page.tsx:213
 msgid "All dates"
 msgstr "All dates"
 
@@ -696,16 +700,16 @@ msgstr "All providers"
 
 #: src/components/analytics/activity-heatmap.tsx:98
 #: src/components/assets/asset-download-panel.tsx:117
-#: src/pages/activity-page.tsx:128
-#: src/pages/calendar-page.tsx:112
-#: src/pages/lists-page.tsx:214
-#: src/pages/review-page.tsx:187
-#: src/pages/smart-list-page.tsx:476
+#: src/pages/activity-page.tsx:132
+#: src/pages/calendar-page.tsx:114
+#: src/pages/lists-page.tsx:219
+#: src/pages/review-page.tsx:201
+#: src/pages/smart-list-page.tsx:538
 msgid "All types"
 msgstr "All types"
 
 #. placeholder {0}: formatNumber(globalStats.data?.total ?? 0)
-#: src/pages/library-page.tsx:252
+#: src/pages/library-page.tsx:310
 msgid "All types ({0})"
 msgstr "All types ({0})"
 
@@ -718,7 +722,7 @@ msgid "Already on Home"
 msgstr "Already on Home"
 
 #. Label before an entity's alternate names (aliases) in the detail header
-#: src/components/assets/entity-detail.tsx:203
+#: src/components/assets/entity-detail.tsx:214
 msgid "Also known as"
 msgstr "Also known as"
 
@@ -774,7 +778,7 @@ msgstr "Asset root"
 msgid "assets: {0}"
 msgstr "assets: {0}"
 
-#: src/components/layout/app-frame.tsx:212
+#: src/components/layout/app-frame.tsx:244
 #: src/components/settings/preset-picker.tsx:198
 #: src/components/settings/settings-dialogs.tsx:75
 #: src/components/settings/settings-editor.tsx:225
@@ -785,7 +789,7 @@ msgstr "Back"
 msgid "Back on the list"
 msgstr "Back on the list"
 
-#: src/pages/not-found-page.tsx:24
+#: src/pages/not-found-page.tsx:25
 msgid "Back to home"
 msgstr "Back to home"
 
@@ -806,15 +810,15 @@ msgstr "Body Sections"
 msgid "Book"
 msgstr "Book"
 
-#: src/pages/review-page.tsx:52
+#: src/pages/review-page.tsx:53
 msgid "Broken Assets"
 msgstr "Broken Assets"
 
-#: src/pages/home-page.tsx:95
+#: src/pages/home-page.tsx:103
 msgid "Browse library"
 msgstr "Browse library"
 
-#: src/pages/home-page.tsx:100
+#: src/pages/home-page.tsx:108
 msgid "Browse lists"
 msgstr "Browse lists"
 
@@ -839,14 +843,14 @@ msgstr "Calendar"
 #: src/components/settings/settings-dialogs.tsx:575
 #: src/components/smart-lists/save-smart-list-dialog.tsx:123
 #: src/components/smart-lists/suggested-lists-dialog.tsx:119
-#: src/pages/entity-edit-page.tsx:213
-#: src/pages/entity-page.tsx:583
-#: src/pages/import-wizard-page.tsx:252
-#: src/pages/import-wizard-page.tsx:293
-#: src/pages/list-detail-page.tsx:545
-#: src/pages/lists-page.tsx:232
-#: src/pages/smart-list-page.tsx:259
-#: src/pages/smart-list-page.tsx:418
+#: src/pages/entity-edit-page.tsx:215
+#: src/pages/entity-page.tsx:586
+#: src/pages/import-wizard-page.tsx:255
+#: src/pages/import-wizard-page.tsx:296
+#: src/pages/list-detail-page.tsx:586
+#: src/pages/lists-page.tsx:237
+#: src/pages/smart-list-page.tsx:271
+#: src/pages/smart-list-page.tsx:480
 msgid "Cancel"
 msgstr "Cancel"
 
@@ -895,8 +899,8 @@ msgstr "Choose a candidate to compare fields."
 msgid "Choose a type"
 msgstr "Choose a type"
 
-#: src/pages/library-page.tsx:320
-#: src/pages/smart-list-page.tsx:515
+#: src/pages/library-page.tsx:380
+#: src/pages/smart-list-page.tsx:577
 msgid "Choose a type to filter by its fields."
 msgstr "Choose a type to filter by its fields."
 
@@ -940,13 +944,13 @@ msgstr "Clear all"
 msgid "Clear rating"
 msgstr "Clear rating"
 
-#: src/components/ui/dialog.tsx:64
+#: src/components/ui/dialog.tsx:66
 #: src/components/year-in-review/review-story.tsx:828
 msgid "Close"
 msgstr "Close"
 
-#: src/components/layout/app-frame.tsx:475
-#: src/components/layout/app-frame.tsx:503
+#: src/components/layout/app-frame.tsx:533
+#: src/components/layout/app-frame.tsx:563
 msgid "Close navigation"
 msgstr "Close navigation"
 
@@ -965,7 +969,7 @@ msgstr "Comparing with this entry…"
 #: src/components/settings/settings-field-form.tsx:215
 #: src/components/settings/settings-field-form.tsx:306
 #: src/pages/activity-page.tsx:42
-#: src/pages/entity-page.tsx:420
+#: src/pages/entity-page.tsx:423
 msgid "Completed"
 msgstr "Completed"
 
@@ -986,16 +990,16 @@ msgstr "Configure the new field, then choose Done to add it. Going back discards
 msgid "Configure Vault"
 msgstr "Configure Vault"
 
-#: src/pages/statistics-page.tsx:58
+#: src/pages/statistics-page.tsx:61
 msgid "Connected"
 msgstr "Connected"
 
-#: src/pages/statistics-page.tsx:74
+#: src/pages/statistics-page.tsx:77
 msgid "Connection Fields"
 msgstr "Connection Fields"
 
-#: src/components/assets/entity-detail.tsx:273
-#: src/pages/statistics-page.tsx:56
+#: src/components/assets/entity-detail.tsx:284
+#: src/pages/statistics-page.tsx:59
 msgid "Connections"
 msgstr "Connections"
 
@@ -1025,7 +1029,7 @@ msgstr "contains any of"
 msgid "Content writes are disabled."
 msgstr "Content writes are disabled."
 
-#: src/pages/entity-page.tsx:563
+#: src/pages/entity-page.tsx:566
 msgid "Content writes are disabled. Editing actions are unavailable."
 msgstr "Content writes are disabled. Editing actions are unavailable."
 
@@ -1038,7 +1042,7 @@ msgstr "Continue"
 msgid "Continue ({0})"
 msgstr "Continue ({0})"
 
-#: src/pages/entity-page.tsx:522
+#: src/pages/entity-page.tsx:525
 msgid "Copy file path"
 msgstr "Copy file path"
 
@@ -1078,7 +1082,7 @@ msgstr "Couldn't refresh. Showing the last loaded version."
 
 #: src/components/smart-lists/save-smart-list-dialog.tsx:130
 #: src/pages/entity-create-page.tsx:168
-#: src/pages/lists-page.tsx:239
+#: src/pages/lists-page.tsx:244
 msgid "Create"
 msgstr "Create"
 
@@ -1086,7 +1090,7 @@ msgstr "Create"
 msgid "Create “{query}” manually →"
 msgstr "Create “{query}” manually →"
 
-#: src/pages/entity-page.tsx:723
+#: src/pages/entity-page.tsx:726
 msgid "Create & add"
 msgstr "Create & add"
 
@@ -1106,8 +1110,8 @@ msgid "Create vault ({0})"
 msgstr "Create vault ({0})"
 
 #: src/components/smart-lists/save-smart-list-dialog.tsx:130
-#: src/pages/entity-page.tsx:723
-#: src/pages/lists-page.tsx:239
+#: src/pages/entity-page.tsx:726
+#: src/pages/lists-page.tsx:244
 #: src/pages/onboarding-page.tsx:254
 msgid "Creating…"
 msgstr "Creating…"
@@ -1151,7 +1155,7 @@ msgstr "Dark theme"
 msgid "Dark theme. Switch to system theme."
 msgstr "Dark theme. Switch to system theme."
 
-#: src/pages/activity-page.tsx:261
+#: src/pages/activity-page.tsx:266
 msgid "date"
 msgstr "date"
 
@@ -1159,8 +1163,8 @@ msgstr "date"
 #: src/components/smart-lists/rule-value-input.tsx:71
 #: src/lib/type-config.ts:195
 #: src/lib/type-config.ts:226
-#: src/pages/activity-page.tsx:260
-#: src/pages/review-page.tsx:197
+#: src/pages/activity-page.tsx:265
+#: src/pages/review-page.tsx:211
 msgid "Date"
 msgstr "Date"
 
@@ -1168,11 +1172,11 @@ msgstr "Date"
 msgid "Date format"
 msgstr "Date format"
 
-#: src/pages/statistics-page.tsx:57
+#: src/pages/statistics-page.tsx:60
 msgid "Dated"
 msgstr "Dated"
 
-#: src/components/assets/entity-detail.tsx:347
+#: src/components/assets/entity-detail.tsx:358
 msgid "Dates"
 msgstr "Dates"
 
@@ -1202,14 +1206,16 @@ msgid "Default line format"
 msgstr "Default line format"
 
 #: src/components/lists/section-block.tsx:121
-#: src/pages/entity-page.tsx:556
-#: src/pages/list-detail-page.tsx:396
-#: src/pages/smart-list-page.tsx:302
-#: src/pages/smart-list-page.tsx:421
+#: src/pages/entity-page.tsx:559
+#: src/pages/list-detail-page.tsx:406
+#: src/pages/list-detail-page.tsx:435
+#: src/pages/smart-list-page.tsx:321
+#: src/pages/smart-list-page.tsx:355
+#: src/pages/smart-list-page.tsx:483
 msgid "Delete"
 msgstr "Delete"
 
-#: src/pages/smart-list-page.tsx:407
+#: src/pages/smart-list-page.tsx:469
 msgid "Delete this smart list?"
 msgstr "Delete this smart list?"
 
@@ -1217,11 +1223,11 @@ msgstr "Delete this smart list?"
 msgid "Descending"
 msgstr "Descending"
 
-#: src/pages/list-detail-page.tsx:437
+#: src/pages/list-detail-page.tsx:478
 msgid "Describe this list (appears above the items)…"
 msgstr "Describe this list (appears above the items)…"
 
-#: src/pages/list-detail-page.tsx:435
+#: src/pages/list-detail-page.tsx:476
 msgid "Description"
 msgstr "Description"
 
@@ -1229,7 +1235,7 @@ msgstr "Description"
 msgid "Deselect group"
 msgstr "Deselect group"
 
-#: src/components/assets/entity-detail.tsx:228
+#: src/components/assets/entity-detail.tsx:239
 msgid "Details"
 msgstr "Details"
 
@@ -1242,9 +1248,9 @@ msgid "Disable"
 msgstr "Disable"
 
 #: src/pages/entity-create-page.tsx:322
-#: src/pages/entity-edit-page.tsx:324
-#: src/pages/settings-page.tsx:183
-#: src/pages/settings-page.tsx:228
+#: src/pages/entity-edit-page.tsx:326
+#: src/pages/settings-page.tsx:185
+#: src/pages/settings-page.tsx:230
 msgid "Discard"
 msgstr "Discard"
 
@@ -1253,7 +1259,7 @@ msgid "Discard and switch"
 msgstr "Discard and switch"
 
 #: src/hooks/use-vault-actions.tsx:52
-#: src/pages/settings-page.tsx:204
+#: src/pages/settings-page.tsx:206
 msgid "Discard unsaved changes?"
 msgstr "Discard unsaved changes?"
 
@@ -1274,11 +1280,11 @@ msgstr "does not link to"
 #: src/components/lists/add-items-dialog.tsx:126
 #: src/components/settings/settings-dialogs.tsx:514
 #: src/components/settings/settings-dialogs.tsx:550
-#: src/pages/entity-page.tsx:731
+#: src/pages/entity-page.tsx:734
 msgid "Done"
 msgstr "Done"
 
-#: src/pages/entity-page.tsx:544
+#: src/pages/entity-page.tsx:547
 msgid "Download cover"
 msgstr "Download cover"
 
@@ -1298,7 +1304,7 @@ msgstr "Download scope"
 msgid "Drag items here"
 msgstr "Drag items here"
 
-#: src/components/lists/section-block.tsx:229
+#: src/components/lists/section-block.tsx:230
 msgid "Drag to reorder"
 msgstr "Drag to reorder"
 
@@ -1317,7 +1323,7 @@ msgstr "Dropped"
 msgid "Duplicate {0}"
 msgstr "Duplicate {0}"
 
-#: src/pages/review-page.tsx:57
+#: src/pages/review-page.tsx:58
 msgid "Duplicate Filenames"
 msgstr "Duplicate Filenames"
 
@@ -1334,13 +1340,13 @@ msgstr "Each square is a day, darker when more happened."
 msgid "Each square is a day, darker when more happened. Through {through}."
 msgstr "Each square is a day, darker when more happened. Through {through}."
 
-#: src/pages/entity-page.tsx:394
-#: src/pages/list-detail-page.tsx:595
+#: src/pages/entity-page.tsx:397
+#: src/pages/list-detail-page.tsx:636
 msgid "Edit"
 msgstr "Edit"
 
 #. placeholder {0}: entityTitle(entity, language)
-#: src/pages/entity-edit-page.tsx:230
+#: src/pages/entity-edit-page.tsx:201
 msgid "Edit {0}"
 msgstr "Edit {0}"
 
@@ -1353,11 +1359,12 @@ msgstr "Edit as JSON to preserve nested values and their types."
 msgid "Edit config.yaml"
 msgstr "Edit config.yaml"
 
-#: src/pages/smart-list-page.tsx:281
+#: src/pages/smart-list-page.tsx:294
+#: src/pages/smart-list-page.tsx:338
 msgid "Edit criteria"
 msgstr "Edit criteria"
 
-#: src/pages/entity-edit-page.tsx:230
+#: src/pages/entity-edit-page.tsx:201
 msgid "Edit entity"
 msgstr "Edit entity"
 
@@ -1405,7 +1412,7 @@ msgid "Enter a valid JSON object or array."
 msgstr "Enter a valid JSON object or array."
 
 #: src/components/layout/command-palette.tsx:195
-#: src/pages/statistics-page.tsx:55
+#: src/pages/statistics-page.tsx:58
 msgid "Entities"
 msgstr "Entities"
 
@@ -1413,8 +1420,8 @@ msgstr "Entities"
 msgid "Entity name"
 msgstr "Entity name"
 
-#: src/pages/entity-edit-page.tsx:276
-#: src/pages/entity-page.tsx:447
+#: src/pages/entity-edit-page.tsx:278
+#: src/pages/entity-page.tsx:450
 msgid "Entity not found"
 msgstr "Entity not found"
 
@@ -1435,7 +1442,7 @@ msgstr "Enum list"
 msgid "Enum options"
 msgstr "Enum options"
 
-#: src/components/home/coming-up-section.tsx:176
+#: src/components/home/coming-up-section.tsx:187
 msgid "Episode"
 msgstr "Episode"
 
@@ -1445,7 +1452,7 @@ msgstr "episodes"
 
 #: src/components/import/import-status.tsx:36
 #: src/components/year-in-review/parts.tsx:24
-#: src/pages/activity-page.tsx:289
+#: src/pages/activity-page.tsx:294
 msgid "Episodes"
 msgstr "Episodes"
 
@@ -1525,7 +1532,7 @@ msgid "Fetching episodes…"
 msgstr "Fetching episodes…"
 
 #. placeholder {0}: source?.label ?? sourceId
-#: src/pages/import-wizard-page.tsx:244
+#: src/pages/import-wizard-page.tsx:247
 msgid "Fetching your library from {0}…"
 msgstr "Fetching your library from {0}…"
 
@@ -1542,7 +1549,7 @@ msgid "Fields"
 msgstr "Fields"
 
 #: src/pages/entity-create-page.tsx:203
-#: src/pages/review-page.tsx:288
+#: src/pages/review-page.tsx:302
 msgid "File"
 msgstr "File"
 
@@ -1551,11 +1558,11 @@ msgstr "File"
 #: src/pages/entity-create-page.tsx:236
 #: src/pages/entity-create-page.tsx:244
 #: src/pages/entity-create-page.tsx:247
-#: src/pages/entity-page.tsx:317
+#: src/pages/entity-page.tsx:320
 msgid "File name"
 msgstr "File name"
 
-#: src/pages/entity-page.tsx:485
+#: src/pages/entity-page.tsx:488
 msgid "File path copied"
 msgstr "File path copied"
 
@@ -1572,17 +1579,17 @@ msgstr "Filename title — used as"
 msgid "Filename title language"
 msgstr "Filename title language"
 
-#: src/pages/review-page.tsx:262
+#: src/pages/review-page.tsx:276
 msgid "Files the library could not parse cleanly."
 msgstr "Files the library could not parse cleanly."
 
-#: src/pages/library-page.tsx:268
+#: src/pages/library-page.tsx:329
 msgid "Filter"
 msgstr "Filter"
 
 #: src/components/analytics/activity-heatmap.tsx:96
-#: src/pages/activity-page.tsx:126
-#: src/pages/calendar-page.tsx:109
+#: src/pages/activity-page.tsx:130
+#: src/pages/calendar-page.tsx:111
 msgid "Filter by type"
 msgstr "Filter by type"
 
@@ -1607,11 +1614,11 @@ msgstr "finished"
 msgid "Finished"
 msgstr "Finished"
 
-#: src/pages/settings-page.tsx:113
+#: src/pages/settings-page.tsx:114
 msgid "Form"
 msgstr "Form"
 
-#: src/components/layout/app-frame.tsx:223
+#: src/components/layout/app-frame.tsx:255
 msgid "Forward"
 msgstr "Forward"
 
@@ -1631,7 +1638,7 @@ msgstr "From {year}"
 msgid "from start ({start}) to finish"
 msgstr "from start ({start}) to finish"
 
-#: src/pages/review-page.tsx:286
+#: src/pages/review-page.tsx:300
 msgid "Frontmatter"
 msgstr "Frontmatter"
 
@@ -1644,11 +1651,11 @@ msgstr "Frontmatter key"
 msgid "Game"
 msgstr "Game"
 
-#: src/components/layout/app-frame.tsx:211
+#: src/components/layout/app-frame.tsx:243
 msgid "Go back"
 msgstr "Go back"
 
-#: src/components/layout/app-frame.tsx:222
+#: src/components/layout/app-frame.tsx:254
 msgid "Go forward"
 msgstr "Go forward"
 
@@ -1656,11 +1663,11 @@ msgstr "Go forward"
 msgid "Go to"
 msgstr "Go to"
 
-#: src/pages/import-wizard-page.tsx:298
+#: src/pages/import-wizard-page.tsx:301
 msgid "Go to library"
 msgstr "Go to library"
 
-#: src/pages/library-page.tsx:310
+#: src/pages/library-page.tsx:290
 msgid "Grid"
 msgstr "Grid"
 
@@ -1676,7 +1683,7 @@ msgstr "has a value"
 msgid "has any of"
 msgstr "has any of"
 
-#: src/pages/review-page.tsx:200
+#: src/pages/review-page.tsx:214
 msgid "Has date"
 msgstr "Has date"
 
@@ -1689,7 +1696,7 @@ msgstr "has none of"
 msgid "Heading"
 msgstr "Heading"
 
-#: src/components/layout/app-frame.tsx:181
+#: src/components/layout/app-frame.tsx:212
 msgid "Hide sidebar"
 msgstr "Hide sidebar"
 
@@ -1702,7 +1709,7 @@ msgid "Highlights"
 msgstr "Highlights"
 
 #: src/components/layout/nav-destinations.ts:38
-#: src/pages/home-page.tsx:43
+#: src/pages/home-page.tsx:51
 msgid "Home"
 msgstr "Home"
 
@@ -1738,6 +1745,7 @@ msgid "Image preview"
 msgstr "Image preview"
 
 #: src/components/layout/nav-destinations.ts:43
+#: src/pages/import-wizard-page.tsx:193
 msgid "Import"
 msgstr "Import"
 
@@ -1750,7 +1758,7 @@ msgstr "Import ({0} new · {already} updated)"
 msgid "Import ({incoming})"
 msgstr "Import ({incoming})"
 
-#: src/pages/import-wizard-page.tsx:301
+#: src/pages/import-wizard-page.tsx:304
 msgid "Import another"
 msgstr "Import another"
 
@@ -1762,11 +1770,11 @@ msgstr "Import cancelled"
 msgid "Import complete"
 msgstr "Import complete"
 
-#: src/pages/home-page.tsx:149
+#: src/pages/home-page.tsx:157
 msgid "Import from another service"
 msgstr "Import from another service"
 
-#: src/pages/import-wizard-page.tsx:203
+#: src/pages/import-wizard-page.tsx:206
 msgid "Importing creates files, so it is unavailable here."
 msgstr "Importing creates files, so it is unavailable here."
 
@@ -1780,15 +1788,15 @@ msgstr "Importing…"
 msgid "in"
 msgstr "in"
 
-#: src/components/home/coming-up-section.tsx:156
+#: src/components/home/coming-up-section.tsx:167
 msgid "in {days, plural, one {# day} other {# days}}"
 msgstr "in {days, plural, one {# day} other {# days}}"
 
-#: src/components/home/coming-up-section.tsx:162
+#: src/components/home/coming-up-section.tsx:173
 msgid "in {months} mo"
 msgstr "in {months} mo"
 
-#: src/components/home/coming-up-section.tsx:159
+#: src/components/home/coming-up-section.tsx:170
 msgid "in {weeks} wk"
 msgstr "in {weeks} wk"
 
@@ -1894,7 +1902,7 @@ msgstr "Item list"
 msgid "Items"
 msgstr "Items"
 
-#: src/pages/list-detail-page.tsx:445
+#: src/pages/list-detail-page.tsx:486
 msgid "Items <0>({totalItems})</0>"
 msgstr "Items <0>({totalItems})</0>"
 
@@ -1925,9 +1933,9 @@ msgstr "JSON value"
 #: src/components/entities/edit-conflict-review.tsx:112
 #: src/hooks/use-vault-actions.tsx:60
 #: src/pages/entity-create-page.tsx:312
-#: src/pages/entity-edit-page.tsx:314
-#: src/pages/settings-page.tsx:174
-#: src/pages/settings-page.tsx:220
+#: src/pages/entity-edit-page.tsx:316
+#: src/pages/settings-page.tsx:176
+#: src/pages/settings-page.tsx:222
 msgid "Keep editing"
 msgstr "Keep editing"
 
@@ -1955,7 +1963,7 @@ msgstr "lang {0}"
 msgid "Language"
 msgstr "Language"
 
-#: src/components/home/coming-up-section.tsx:203
+#: src/components/home/coming-up-section.tsx:214
 msgid "Later"
 msgstr "Later"
 
@@ -1977,10 +1985,11 @@ msgid "Let's look back at everything you finished, started, watched and wrote ab
 msgstr "Let's look back at everything you finished, started, watched and wrote about."
 
 #: src/components/layout/nav-destinations.ts:39
+#: src/pages/library-page.tsx:297
 msgid "Library"
 msgstr "Library"
 
-#: src/pages/review-page.tsx:259
+#: src/pages/review-page.tsx:273
 msgid "Library Issues"
 msgstr "Library Issues"
 
@@ -1992,7 +2001,7 @@ msgstr "Light theme"
 msgid "Light theme. Switch to dark theme."
 msgstr "Light theme. Switch to dark theme."
 
-#: src/pages/smart-list-page.tsx:502
+#: src/pages/smart-list-page.tsx:564
 msgid "Limit"
 msgstr "Limit"
 
@@ -2013,11 +2022,11 @@ msgstr "Link target"
 msgid "Link your new types"
 msgstr "Link your new types"
 
-#: src/components/assets/entity-detail.tsx:283
+#: src/components/assets/entity-detail.tsx:294
 msgid "Linked from"
 msgstr "Linked from"
 
-#: src/components/assets/entity-detail.tsx:318
+#: src/components/assets/entity-detail.tsx:329
 msgid "Links"
 msgstr "Links"
 
@@ -2028,25 +2037,25 @@ msgstr "Links"
 msgid "links to"
 msgstr "links to"
 
-#: src/components/assets/entity-detail.tsx:276
+#: src/components/assets/entity-detail.tsx:287
 msgid "Links to"
 msgstr "Links to"
 
-#: src/pages/library-page.tsx:310
-#: src/pages/lists-page.tsx:185
+#: src/pages/library-page.tsx:290
+#: src/pages/lists-page.tsx:189
 msgid "List"
 msgstr "List"
 
-#: src/pages/entity-page.tsx:647
-#: src/pages/lists-page.tsx:148
+#: src/pages/entity-page.tsx:650
+#: src/pages/lists-page.tsx:151
 msgid "List created"
 msgstr "List created"
 
-#: src/pages/list-detail-page.tsx:347
+#: src/pages/list-detail-page.tsx:355
 msgid "List deleted"
 msgstr "List deleted"
 
-#: src/pages/list-detail-page.tsx:371
+#: src/pages/list-detail-page.tsx:379
 msgid "List not found"
 msgstr "List not found"
 
@@ -2055,10 +2064,11 @@ msgid "List style"
 msgstr "List style"
 
 #: src/components/layout/nav-destinations.ts:42
+#: src/pages/lists-page.tsx:41
 msgid "Lists"
 msgstr "Lists"
 
-#: src/pages/activity-page.tsx:180
+#: src/pages/activity-page.tsx:184
 msgid "Load more"
 msgstr "Load more"
 
@@ -2066,7 +2076,7 @@ msgstr "Load more"
 msgid "Loading"
 msgstr "Loading"
 
-#: src/pages/activity-page.tsx:140
+#: src/pages/activity-page.tsx:144
 msgid "Loading activity…"
 msgstr "Loading activity…"
 
@@ -2074,7 +2084,7 @@ msgstr "Loading activity…"
 msgid "Loading built-in types…"
 msgstr "Loading built-in types…"
 
-#: src/components/layout/app-frame.tsx:591
+#: src/components/layout/app-frame.tsx:654
 msgid "Loading taxonomy"
 msgstr "Loading taxonomy"
 
@@ -2087,19 +2097,19 @@ msgstr "Loading type…"
 #: src/components/lists/add-items-dialog.tsx:79
 #: src/components/settings/raw-config-editor.tsx:176
 #: src/components/smart-lists/suggested-lists-dialog.tsx:73
-#: src/pages/activity-page.tsx:180
-#: src/pages/entity-edit-page.tsx:261
-#: src/pages/entity-page.tsx:308
-#: src/pages/entity-page.tsx:666
-#: src/pages/home-page.tsx:70
-#: src/pages/import-wizard-page.tsx:231
-#: src/pages/list-detail-page.tsx:367
-#: src/pages/lists-page.tsx:54
+#: src/pages/activity-page.tsx:184
+#: src/pages/entity-edit-page.tsx:263
+#: src/pages/entity-page.tsx:311
+#: src/pages/entity-page.tsx:669
+#: src/pages/home-page.tsx:78
+#: src/pages/import-wizard-page.tsx:234
+#: src/pages/list-detail-page.tsx:375
+#: src/pages/lists-page.tsx:57
 #: src/pages/onboarding-page.tsx:87
-#: src/pages/review-page.tsx:157
-#: src/pages/settings-page.tsx:135
-#: src/pages/smart-list-page.tsx:231
-#: src/pages/statistics-page.tsx:46
+#: src/pages/review-page.tsx:169
+#: src/pages/settings-page.tsx:137
+#: src/pages/smart-list-page.tsx:240
+#: src/pages/statistics-page.tsx:49
 msgid "Loading…"
 msgstr "Loading…"
 
@@ -2129,8 +2139,8 @@ msgstr "Logging defaults — the heading log lines are written under, and the fa
 msgid "Longest streak"
 msgstr "Longest streak"
 
-#: src/pages/entity-page.tsx:535
-#: src/pages/entity-page.tsx:660
+#: src/pages/entity-page.tsx:538
+#: src/pages/entity-page.tsx:663
 msgid "Manage lists"
 msgstr "Manage lists"
 
@@ -2148,11 +2158,11 @@ msgstr "Map each option to a status"
 msgid "Mark as {0}"
 msgstr "Mark as {0}"
 
-#: src/components/lists/section-block.tsx:244
+#: src/components/lists/section-block.tsx:245
 msgid "Mark as done"
 msgstr "Mark as done"
 
-#: src/components/lists/section-block.tsx:244
+#: src/components/lists/section-block.tsx:245
 msgid "Mark as not done"
 msgstr "Mark as not done"
 
@@ -2164,7 +2174,7 @@ msgstr "Mark watched progress"
 msgid "Markdown body sections"
 msgstr "Markdown body sections"
 
-#: src/pages/entity-page.tsx:539
+#: src/pages/entity-page.tsx:542
 msgid "Match"
 msgstr "Match"
 
@@ -2177,11 +2187,11 @@ msgstr "Match mode"
 msgid "Metadata"
 msgstr "Metadata"
 
-#: src/pages/activity-page.tsx:275
+#: src/pages/activity-page.tsx:280
 msgid "Missed?"
 msgstr "Missed?"
 
-#: src/pages/review-page.tsx:51
+#: src/pages/review-page.tsx:52
 msgid "Missing Cover"
 msgstr "Missing Cover"
 
@@ -2219,16 +2229,16 @@ msgstr "Move {label} down"
 msgid "Move {label} up"
 msgstr "Move {label} up"
 
-#: src/pages/list-detail-page.tsx:534
+#: src/pages/list-detail-page.tsx:575
 msgid "Move list to trash?"
 msgstr "Move list to trash?"
 
-#: src/pages/entity-page.tsx:586
-#: src/pages/list-detail-page.tsx:554
+#: src/pages/entity-page.tsx:589
+#: src/pages/list-detail-page.tsx:595
 msgid "Move to Trash"
 msgstr "Move to Trash"
 
-#: src/pages/entity-page.tsx:572
+#: src/pages/entity-page.tsx:575
 msgid "Move to trash?"
 msgstr "Move to trash?"
 
@@ -2254,11 +2264,11 @@ msgstr "My Vault"
 
 #: src/components/rename-dialog.tsx:67
 #: src/components/smart-lists/save-smart-list-dialog.tsx:105
-#: src/pages/lists-page.tsx:197
+#: src/pages/lists-page.tsx:202
 msgid "Name"
 msgstr "Name"
 
-#: src/components/layout/app-frame.tsx:480
+#: src/components/layout/app-frame.tsx:540
 msgid "Navigation"
 msgstr "Navigation"
 
@@ -2270,13 +2280,13 @@ msgstr "Needs review"
 msgid "New field"
 msgstr "New field"
 
-#: src/pages/entity-page.tsx:707
-#: src/pages/lists-page.tsx:48
-#: src/pages/lists-page.tsx:167
+#: src/pages/entity-page.tsx:710
+#: src/pages/lists-page.tsx:51
+#: src/pages/lists-page.tsx:170
 msgid "New list"
 msgstr "New list"
 
-#: src/pages/list-detail-page.tsx:278
+#: src/pages/list-detail-page.tsx:286
 msgid "New section"
 msgstr "New section"
 
@@ -2289,8 +2299,8 @@ msgid "New: {newValue}"
 msgstr "New: {newValue}"
 
 #. Calendar navigation button for the next month
-#: src/components/assets/pagination-bar.tsx:68
-#: src/pages/calendar-page.tsx:102
+#: src/components/assets/pagination-bar.tsx:71
+#: src/pages/calendar-page.tsx:104
 msgid "Next"
 msgstr "Next"
 
@@ -2313,7 +2323,7 @@ msgstr "No"
 msgid "No activity actions are available."
 msgstr "No activity actions are available."
 
-#: src/pages/activity-page.tsx:144
+#: src/pages/activity-page.tsx:148
 msgid "No activity yet. Dated entities, episode air/completion dates, and daily-note mentions show up here."
 msgstr "No activity yet. Dated entities, episode air/completion dates, and daily-note mentions show up here."
 
@@ -2321,15 +2331,15 @@ msgstr "No activity yet. Dated entities, episode air/completion dates, and daily
 msgid "No candidate fields or body sections match this type schema."
 msgstr "No candidate fields or body sections match this type schema."
 
-#: src/pages/smart-list-page.tsx:368
+#: src/pages/smart-list-page.tsx:430
 msgid "No criteria — everything in the library matches."
 msgstr "No criteria — everything in the library matches."
 
-#: src/pages/review-page.tsx:201
+#: src/pages/review-page.tsx:215
 msgid "No date"
 msgstr "No date"
 
-#: src/pages/calendar-page.tsx:155
+#: src/pages/calendar-page.tsx:159
 msgid "No date selected"
 msgstr "No date selected"
 
@@ -2345,13 +2355,13 @@ msgstr "No entity type maps {unmatchedLabels}. Add an external-reference field f
 msgid "No entity types configured."
 msgstr "No entity types configured."
 
-#: src/pages/calendar-page.tsx:160
-#: src/pages/calendar-page.tsx:175
-#: src/pages/library-page.tsx:379
+#: src/pages/calendar-page.tsx:164
+#: src/pages/calendar-page.tsx:179
+#: src/pages/library-page.tsx:421
 msgid "No entries"
 msgstr "No entries"
 
-#: src/pages/smart-list-page.tsx:389
+#: src/pages/smart-list-page.tsx:451
 msgid "No entries match the criteria"
 msgstr "No entries match the criteria"
 
@@ -2371,7 +2381,7 @@ msgstr "No fields configured."
 msgid "No folder selected"
 msgstr "No folder selected"
 
-#: src/pages/smart-list-page.tsx:366
+#: src/pages/smart-list-page.tsx:428
 msgid "No further criteria — every entity of this type matches."
 msgstr "No further criteria — every entity of this type matches."
 
@@ -2380,19 +2390,19 @@ msgstr "No further criteria — every entity of this type matches."
 msgid "No items yet — sync from a provider or add a list under the <0>{0}</0> heading."
 msgstr "No items yet — sync from a provider or add a list under the <0>{0}</0> heading."
 
-#: src/pages/list-detail-page.tsx:472
+#: src/pages/list-detail-page.tsx:513
 msgid "No items yet. Use “Add items” to put entities on this list, or “Add section” to group them."
 msgstr "No items yet. Use “Add items” to put entities on this list, or “Add section” to group them."
 
-#: src/pages/smart-list-page.tsx:500
+#: src/pages/smart-list-page.tsx:562
 msgid "No limit"
 msgstr "No limit"
 
-#: src/pages/entity-page.tsx:670
+#: src/pages/entity-page.tsx:673
 msgid "No lists yet. Create one below."
 msgstr "No lists yet. Create one below."
 
-#: src/pages/lists-page.tsx:58
+#: src/pages/lists-page.tsx:61
 msgid "No lists yet. Create one to start collecting entities."
 msgstr "No lists yet. Create one to start collecting entities."
 
@@ -2421,7 +2431,7 @@ msgstr "No matching entities."
 msgid "No matching type"
 msgstr "No matching type"
 
-#: src/pages/review-page.tsx:272
+#: src/pages/review-page.tsx:286
 msgid "No parsing issues found."
 msgstr "No parsing issues found."
 
@@ -2433,7 +2443,7 @@ msgstr "no provider"
 msgid "No provider with a list is linked on this entity."
 msgstr "No provider with a list is linked on this entity."
 
-#: src/pages/review-page.tsx:220
+#: src/pages/review-page.tsx:234
 msgid "No queue items match the current filters"
 msgstr "No queue items match the current filters"
 
@@ -2441,7 +2451,7 @@ msgstr "No queue items match the current filters"
 msgid "No search provider is enabled for this type — check its provider credentials in Settings, or add the entity manually."
 msgstr "No search provider is enabled for this type — check its provider credentials in Settings, or add the entity manually."
 
-#: src/pages/home-page.tsx:86
+#: src/pages/home-page.tsx:94
 msgid "No smart lists on Home yet"
 msgstr "No smart lists on Home yet"
 
@@ -2513,17 +2523,17 @@ msgstr "Note <0>(optional)</0>"
 msgid "notes"
 msgstr "notes"
 
-#: src/components/assets/entity-detail.tsx:294
+#: src/components/assets/entity-detail.tsx:305
 #: src/components/entities/edit-conflict-review.tsx:88
 #: src/components/entities/metadata-editor.tsx:177
 #: src/components/entities/metadata-editor.tsx:184
 #: src/lib/type-config.ts:10
-#: src/pages/list-detail-page.tsx:504
+#: src/pages/list-detail-page.tsx:545
 #: src/pages/statistics-page.tsx:36
 msgid "Notes"
 msgstr "Notes"
 
-#: src/pages/list-detail-page.tsx:506
+#: src/pages/list-detail-page.tsx:547
 msgid "Notes shown below the items…"
 msgstr "Notes shown below the items…"
 
@@ -2627,11 +2637,11 @@ msgstr "Open existing vault"
 msgid "Open folder"
 msgstr "Open folder"
 
-#: src/pages/entity-page.tsx:518
+#: src/pages/entity-page.tsx:521
 msgid "Open in default editor"
 msgstr "Open in default editor"
 
-#: src/components/layout/app-frame.tsx:193
+#: src/components/layout/app-frame.tsx:225
 msgid "Open navigation"
 msgstr "Open navigation"
 
@@ -2664,15 +2674,16 @@ msgstr "Original title: {0}"
 msgid "Overview"
 msgstr "Overview"
 
-#: src/components/assets/pagination-bar.tsx:52
+#: src/components/assets/pagination-bar.tsx:55
 msgid "Page {item}"
 msgstr "Page {item}"
 
-#: src/pages/not-found-page.tsx:17
+#: src/pages/not-found-page.tsx:14
+#: src/pages/not-found-page.tsx:18
 msgid "Page not found"
 msgstr "Page not found"
 
-#: src/components/assets/pagination-bar.tsx:34
+#: src/components/assets/pagination-bar.tsx:37
 msgid "Pagination"
 msgstr "Pagination"
 
@@ -2727,11 +2738,11 @@ msgid "Preparing image…"
 msgstr "Preparing image…"
 
 #. Calendar navigation button for the previous month
-#: src/pages/calendar-page.tsx:96
+#: src/pages/calendar-page.tsx:98
 msgid "Prev"
 msgstr "Prev"
 
-#: src/pages/list-detail-page.tsx:595
+#: src/pages/list-detail-page.tsx:636
 msgid "Preview"
 msgstr "Preview"
 
@@ -2739,7 +2750,7 @@ msgstr "Preview"
 msgid "Previewing…"
 msgstr "Previewing…"
 
-#: src/components/assets/pagination-bar.tsx:42
+#: src/components/assets/pagination-bar.tsx:45
 msgid "Previous"
 msgstr "Previous"
 
@@ -2784,7 +2795,7 @@ msgid "Quickest finish"
 msgstr "Quickest finish"
 
 #: src/components/entities/entity-ratings.tsx:73
-#: src/pages/entity-page.tsx:421
+#: src/pages/entity-page.tsx:424
 msgid "Rate"
 msgstr "Rate"
 
@@ -2842,7 +2853,7 @@ msgstr "Relation type"
 msgid "released in {year} itself"
 msgstr "released in {year} itself"
 
-#: src/pages/library-page.tsx:275
+#: src/pages/library-page.tsx:253
 msgid "Relevance"
 msgstr "Relevance"
 
@@ -2853,8 +2864,8 @@ msgstr "Reload"
 
 #: src/components/settings/raw-config-editor.tsx:169
 #: src/components/settings/settings-editor.tsx:270
-#: src/pages/list-detail-page.tsx:429
-#: src/pages/smart-list-page.tsx:346
+#: src/pages/list-detail-page.tsx:470
+#: src/pages/smart-list-page.tsx:408
 msgid "Reload latest version"
 msgstr "Reload latest version"
 
@@ -2890,7 +2901,7 @@ msgstr "Remove external field mapping"
 msgid "Remove field"
 msgstr "Remove field"
 
-#: src/components/smart-lists/home-toggle.tsx:30
+#: src/components/smart-lists/home-toggle.tsx:27
 msgid "Remove from Home"
 msgstr "Remove from Home"
 
@@ -2907,7 +2918,7 @@ msgstr "Remove icon"
 msgid "Remove image"
 msgstr "Remove image"
 
-#: src/components/lists/section-block.tsx:301
+#: src/components/lists/section-block.tsx:302
 msgid "Remove item"
 msgstr "Remove item"
 
@@ -2930,18 +2941,20 @@ msgstr "Removed"
 
 #: src/components/lists/section-block.tsx:117
 #: src/components/rename-dialog.tsx:94
-#: src/pages/entity-page.tsx:316
-#: src/pages/entity-page.tsx:531
-#: src/pages/list-detail-page.tsx:386
-#: src/pages/smart-list-page.tsx:292
+#: src/pages/entity-page.tsx:319
+#: src/pages/entity-page.tsx:534
+#: src/pages/list-detail-page.tsx:395
+#: src/pages/list-detail-page.tsx:426
+#: src/pages/smart-list-page.tsx:310
+#: src/pages/smart-list-page.tsx:346
 msgid "Rename"
 msgstr "Rename"
 
-#: src/pages/list-detail-page.tsx:519
+#: src/pages/list-detail-page.tsx:560
 msgid "Rename list"
 msgstr "Rename list"
 
-#: src/pages/smart-list-page.tsx:575
+#: src/pages/smart-list-page.tsx:637
 msgid "Rename smart list"
 msgstr "Rename smart list"
 
@@ -2980,8 +2993,8 @@ msgstr "Required — enter a file name here or fill in the title below."
 msgid "Required — enter a file name."
 msgstr "Required — enter a file name."
 
-#: src/components/layout/app-frame.tsx:352
-#: src/components/layout/app-frame.tsx:353
+#: src/components/layout/app-frame.tsx:391
+#: src/components/layout/app-frame.tsx:392
 #: src/components/layout/command-palette.tsx:158
 msgid "Rescan vault"
 msgstr "Rescan vault"
@@ -3005,24 +3018,25 @@ msgstr "Resume"
 msgid "Retry"
 msgstr "Retry"
 
-#: src/pages/entity-page.tsx:511
+#: src/pages/entity-page.tsx:514
 msgid "Reveal in Explorer"
 msgstr "Reveal in Explorer"
 
-#: src/pages/entity-page.tsx:513
+#: src/pages/entity-page.tsx:516
 msgid "Reveal in file manager"
 msgstr "Reveal in file manager"
 
-#: src/pages/entity-page.tsx:509
+#: src/pages/entity-page.tsx:512
 msgid "Reveal in Finder"
 msgstr "Reveal in Finder"
 
 #: src/components/layout/nav-destinations.ts:45
+#: src/pages/review-page.tsx:163
 msgid "Review"
 msgstr "Review"
 
 #: src/components/entities/edit-conflict-review.tsx:64
-#: src/pages/entity-edit-page.tsx:249
+#: src/pages/entity-edit-page.tsx:251
 msgid "Review changes"
 msgstr "Review changes"
 
@@ -3049,21 +3063,22 @@ msgstr "Same day"
 #: src/components/entities/entity-ratings.tsx:244
 #: src/components/settings/raw-config-editor.tsx:134
 #: src/components/settings/settings-editor.tsx:234
-#: src/pages/entity-edit-page.tsx:222
-#: src/pages/list-detail-page.tsx:408
-#: src/pages/smart-list-page.tsx:268
+#: src/pages/entity-edit-page.tsx:224
+#: src/pages/list-detail-page.tsx:449
+#: src/pages/smart-list-page.tsx:280
 msgid "Save"
 msgstr "Save"
 
 #. Saves the entity draft and then continues the navigation the user requested
-#: src/pages/entity-edit-page.tsx:334
-#: src/pages/settings-page.tsx:189
+#: src/pages/entity-edit-page.tsx:336
+#: src/pages/settings-page.tsx:191
 msgid "Save and leave"
 msgstr "Save and leave"
 
 #: src/components/smart-lists/save-smart-list-dialog.tsx:83
-#: src/pages/library-page.tsx:341
-#: src/pages/library-page.tsx:345
+#: src/pages/library-page.tsx:364
+#: src/pages/library-page.tsx:402
+#: src/pages/library-page.tsx:406
 msgid "Save as smart list"
 msgstr "Save as smart list"
 
@@ -3073,8 +3088,8 @@ msgstr "Save credentials"
 
 #. Explains the options for leaving an entity editor with an unsaved draft
 #: src/pages/entity-create-page.tsx:307
-#: src/pages/entity-edit-page.tsx:306
-#: src/pages/settings-page.tsx:168
+#: src/pages/entity-edit-page.tsx:308
+#: src/pages/settings-page.tsx:170
 msgid "Save your edits before leaving, or discard them."
 msgstr "Save your edits before leaving, or discard them."
 
@@ -3095,11 +3110,11 @@ msgstr "Saves the current type, criteria, and sort as a smart list. Your search 
 #: src/components/settings/raw-config-editor.tsx:134
 #: src/components/settings/settings-editor.tsx:234
 #: src/pages/entity-create-page.tsx:164
-#: src/pages/entity-edit-page.tsx:222
-#: src/pages/entity-edit-page.tsx:332
-#: src/pages/list-detail-page.tsx:408
-#: src/pages/settings-page.tsx:189
-#: src/pages/smart-list-page.tsx:268
+#: src/pages/entity-edit-page.tsx:224
+#: src/pages/entity-edit-page.tsx:334
+#: src/pages/list-detail-page.tsx:449
+#: src/pages/settings-page.tsx:191
+#: src/pages/smart-list-page.tsx:280
 msgid "Saving…"
 msgstr "Saving…"
 
@@ -3108,9 +3123,9 @@ msgstr "Saving…"
 msgid "Schema editing is disabled on this instance (read-only). Set<0>KIZUNASHELF_SETTINGS_WRITABLE=true</0>to enable it."
 msgstr "Schema editing is disabled on this instance (read-only). Set<0>KIZUNASHELF_SETTINGS_WRITABLE=true</0>to enable it."
 
-#: src/pages/lists-page.tsx:208
-#: src/pages/smart-list-page.tsx:467
-#: src/pages/smart-list-page.tsx:472
+#: src/pages/lists-page.tsx:213
+#: src/pages/smart-list-page.tsx:529
+#: src/pages/smart-list-page.tsx:534
 msgid "Scope"
 msgstr "Scope"
 
@@ -3120,15 +3135,15 @@ msgstr "Scope"
 msgid "Search"
 msgstr "Search"
 
-#: src/components/layout/app-frame.tsx:92
+#: src/components/layout/app-frame.tsx:109
 msgid "Search {activeTypeLabel}"
 msgstr "Search {activeTypeLabel}"
 
-#: src/pages/home-page.tsx:129
+#: src/pages/home-page.tsx:137
 msgid "Search a catalog to add your first entry with its cover and details, or bring in what you already track elsewhere."
 msgstr "Search a catalog to add your first entry with its cover and details, or bring in what you already track elsewhere."
 
-#: src/pages/home-page.tsx:143
+#: src/pages/home-page.tsx:151
 msgid "Search and add"
 msgstr "Search and add"
 
@@ -3149,8 +3164,8 @@ msgstr "Search entities…"
 msgid "Search for a match"
 msgstr "Search for a match"
 
-#: src/components/layout/app-frame.tsx:93
-#: src/components/layout/app-frame.tsx:242
+#: src/components/layout/app-frame.tsx:110
+#: src/components/layout/app-frame.tsx:274
 #: src/components/layout/header-search.tsx:151
 msgid "Search library"
 msgstr "Search library"
@@ -3163,8 +3178,8 @@ msgstr "Search or add {relationType}"
 msgid "Search or add relation"
 msgstr "Search or add relation"
 
-#: src/pages/review-page.tsx:178
-#: src/pages/review-page.tsx:179
+#: src/pages/review-page.tsx:192
+#: src/pages/review-page.tsx:193
 msgid "Search queue"
 msgstr "Search queue"
 
@@ -3273,12 +3288,12 @@ msgstr "Settings saved"
 msgid "Show all"
 msgstr "Show all"
 
-#: src/components/layout/app-frame.tsx:181
+#: src/components/layout/app-frame.tsx:212
 msgid "Show sidebar"
 msgstr "Show sidebar"
 
 #. placeholder {0}: health.diagnosticCount
-#: src/pages/review-page.tsx:302
+#: src/pages/review-page.tsx:316
 msgid "Showing {shownCount} of {0} issues."
 msgstr "Showing {shownCount} of {0} issues."
 
@@ -3287,32 +3302,32 @@ msgid "Showing {visibleCount} of {total}"
 msgstr "Showing {visibleCount} of {total}"
 
 #. Badge on a list card marking a smart list (criteria-driven, updates automatically)
-#: src/pages/lists-page.tsx:96
+#: src/pages/lists-page.tsx:99
 msgid "Smart"
 msgstr "Smart"
 
-#: src/pages/lists-page.tsx:193
+#: src/pages/lists-page.tsx:198
 msgid "Smart list"
 msgstr "Smart list"
 
 #: src/components/smart-lists/save-smart-list-dialog.tsx:64
-#: src/pages/lists-page.tsx:148
+#: src/pages/lists-page.tsx:151
 msgid "Smart list created"
 msgstr "Smart list created"
 
-#: src/pages/smart-list-page.tsx:192
+#: src/pages/smart-list-page.tsx:200
 msgid "Smart list deleted"
 msgstr "Smart list deleted"
 
-#: src/pages/smart-list-page.tsx:235
+#: src/pages/smart-list-page.tsx:244
 msgid "Smart list not found"
 msgstr "Smart list not found"
 
-#: src/pages/smart-list-page.tsx:556
+#: src/pages/smart-list-page.tsx:618
 msgid "Smart list renamed"
 msgstr "Smart list renamed"
 
-#: src/pages/smart-list-page.tsx:175
+#: src/pages/smart-list-page.tsx:183
 msgid "Smart list saved"
 msgstr "Smart list saved"
 
@@ -3324,7 +3339,7 @@ msgstr "Some images could not be downloaded"
 msgid "Some images could not be downloaded: {reasons}"
 msgstr "Some images could not be downloaded: {reasons}"
 
-#: src/pages/smart-list-page.tsx:593
+#: src/pages/smart-list-page.tsx:655
 msgid "Some of this file's syntax isn't supported here and is ignored:"
 msgstr "Some of this file's syntax isn't supported here and is ignored:"
 
@@ -3342,7 +3357,7 @@ msgstr "Sort"
 
 #. Label before the sort-key picker of the active smart-list view
 #. placeholder {0}: activeView.name
-#: src/pages/smart-list-page.tsx:486
+#: src/pages/smart-list-page.tsx:548
 msgid "Sort {0} by"
 msgstr "Sort {0} by"
 
@@ -3358,13 +3373,13 @@ msgstr "Source"
 msgid "Start"
 msgstr "Start"
 
-#: src/pages/import-wizard-page.tsx:195
-#: src/pages/import-wizard-page.tsx:226
-#: src/pages/import-wizard-page.tsx:239
+#: src/pages/import-wizard-page.tsx:198
+#: src/pages/import-wizard-page.tsx:229
+#: src/pages/import-wizard-page.tsx:242
 msgid "Start over"
 msgstr "Start over"
 
-#: src/pages/home-page.tsx:125
+#: src/pages/home-page.tsx:133
 msgid "Start your library"
 msgstr "Start your library"
 
@@ -3395,6 +3410,7 @@ msgid "starts with"
 msgstr "starts with"
 
 #: src/components/layout/nav-destinations.ts:44
+#: src/pages/statistics-page.tsx:45
 #: src/pages/year-in-review-page.tsx:97
 msgid "Statistics"
 msgstr "Statistics"
@@ -3407,7 +3423,7 @@ msgstr "status"
 msgid "Status field"
 msgstr "Status field"
 
-#: src/pages/review-page.tsx:56
+#: src/pages/review-page.tsx:57
 msgid "Status Mismatch"
 msgstr "Status Mismatch"
 
@@ -3497,7 +3513,7 @@ msgstr "Text"
 msgid "Text list"
 msgstr "Text list"
 
-#: src/pages/smart-list-page.tsx:410
+#: src/pages/smart-list-page.tsx:472
 msgid "The .base file moves to the vault's trash folder. Entities it matches are not touched."
 msgstr "The .base file moves to the vault's trash folder. Entities it matches are not touched."
 
@@ -3533,7 +3549,7 @@ msgstr "The Explorer"
 msgid "The file is read in your browser. Nothing is written until you review the plan."
 msgstr "The file is read in your browser. Nothing is written until you review the plan."
 
-#: src/pages/import-wizard-page.tsx:236
+#: src/pages/import-wizard-page.tsx:239
 msgid "The import failed."
 msgstr "The import failed."
 
@@ -3575,7 +3591,7 @@ msgstr "These existing types can link to what you're adding."
 msgid "This changed elsewhere since you opened it — reload and try again."
 msgstr "This changed elsewhere since you opened it — reload and try again."
 
-#: src/pages/entity-edit-page.tsx:238
+#: src/pages/entity-edit-page.tsx:240
 msgid "This changed elsewhere. Review the latest version to keep your edits."
 msgstr "This changed elsewhere. Review the latest version to keep your edits."
 
@@ -3588,25 +3604,25 @@ msgid "This entity changed elsewhere. Reload the latest version before trying ag
 msgstr "This entity changed elsewhere. Reload the latest version before trying again."
 
 #. Warning banner in the static-list editor after another app changes its Markdown file; the local draft has been preserved
-#: src/pages/list-detail-page.tsx:415
+#: src/pages/list-detail-page.tsx:456
 msgid "This list changed on disk. Your unsaved edits are still here."
 msgstr "This list changed on disk. Your unsaved edits are still here."
 
-#: src/components/home/coming-up-section.tsx:202
+#: src/components/home/coming-up-section.tsx:213
 msgid "This month"
 msgstr "This month"
 
 #. placeholder {0}: entityTitle(entity, language)
-#: src/pages/entity-page.tsx:575
+#: src/pages/entity-page.tsx:578
 msgid "This moves {0} to the Trash. You can restore it later if you need it."
 msgstr "This moves {0} to the Trash. You can restore it later if you need it."
 
 #. placeholder {0}: data.name
-#: src/pages/list-detail-page.tsx:537
+#: src/pages/list-detail-page.tsx:578
 msgid "This moves <0>{0}</0> to the Trash. The items it contains are untouched."
 msgstr "This moves <0>{0}</0> to the Trash. The items it contains are untouched."
 
-#: src/pages/not-found-page.tsx:20
+#: src/pages/not-found-page.tsx:21
 msgid "This page doesn’t exist or may have moved."
 msgstr "This page doesn’t exist or may have moved."
 
@@ -3614,16 +3630,16 @@ msgstr "This page doesn’t exist or may have moved."
 msgid "This rating field is no longer available."
 msgstr "This rating field is no longer available."
 
-#: src/pages/smart-list-page.tsx:183
+#: src/pages/smart-list-page.tsx:191
 msgid "This smart list changed on disk. Reload the page and redo your edits."
 msgstr "This smart list changed on disk. Reload the page and redo your edits."
 
 #. Warning banner in the smart-list editor after another app changes its .base file; the local draft has been preserved
-#: src/pages/smart-list-page.tsx:341
+#: src/pages/smart-list-page.tsx:403
 msgid "This smart list changed on disk. Your unsaved edits are still here."
 msgstr "This smart list changed on disk. Your unsaved edits are still here."
 
-#: src/components/home/coming-up-section.tsx:201
+#: src/components/home/coming-up-section.tsx:212
 msgid "This week"
 msgstr "This week"
 
@@ -3650,8 +3666,8 @@ msgstr "Title language"
 msgid "Title, or paste a provider URL"
 msgstr "Title, or paste a provider URL"
 
-#: src/components/home/coming-up-section.tsx:154
-#: src/pages/calendar-page.tsx:99
+#: src/components/home/coming-up-section.tsx:165
+#: src/pages/calendar-page.tsx:101
 msgid "Today"
 msgstr "Today"
 
@@ -3659,7 +3675,7 @@ msgstr "Today"
 msgid "Todo"
 msgstr "Todo"
 
-#: src/components/home/coming-up-section.tsx:155
+#: src/components/home/coming-up-section.tsx:166
 msgid "Tomorrow"
 msgstr "Tomorrow"
 
@@ -3674,9 +3690,9 @@ msgstr "Try again"
 #: src/components/settings/settings-field-form.tsx:54
 #: src/pages/entity-create-page.tsx:207
 #: src/pages/entity-create-page.tsx:210
-#: src/pages/library-page.tsx:249
+#: src/pages/library-page.tsx:307
 #: src/pages/quick-capture-page.tsx:268
-#: src/pages/review-page.tsx:185
+#: src/pages/review-page.tsx:199
 msgid "Type"
 msgstr "Type"
 
@@ -3684,7 +3700,7 @@ msgstr "Type"
 msgid "Type at least {MIN_QUERY_LENGTH} characters to search."
 msgstr "Type at least {MIN_QUERY_LENGTH} characters to search."
 
-#: src/pages/statistics-page.tsx:63
+#: src/pages/statistics-page.tsx:66
 msgid "Type Distribution"
 msgstr "Type Distribution"
 
@@ -3710,7 +3726,7 @@ msgstr "Ungrouped"
 msgid "Unit"
 msgstr "Unit"
 
-#: src/pages/review-page.tsx:54
+#: src/pages/review-page.tsx:55
 msgid "Unlinked entities"
 msgstr "Unlinked entities"
 
@@ -3718,7 +3734,7 @@ msgstr "Unlinked entities"
 msgid "Unmapped"
 msgstr "Unmapped"
 
-#: src/pages/review-page.tsx:53
+#: src/pages/review-page.tsx:54
 msgid "Unmatched"
 msgstr "Unmatched"
 
@@ -3730,22 +3746,22 @@ msgstr "Unordered"
 msgid "Unrated"
 msgstr "Unrated"
 
-#: src/pages/statistics-page.tsx:59
+#: src/pages/statistics-page.tsx:62
 msgid "Unresolved"
 msgstr "Unresolved"
 
-#: src/components/lists/section-block.tsx:286
+#: src/components/lists/section-block.tsx:287
 msgid "Unresolved link"
 msgstr "Unresolved link"
 
-#: src/pages/review-page.tsx:55
+#: src/pages/review-page.tsx:56
 msgid "Unresolved Relations"
 msgstr "Unresolved Relations"
 
 #. Title of the confirmation dialog when navigating away from an entity editor with an unsaved draft
 #: src/pages/entity-create-page.tsx:304
-#: src/pages/entity-edit-page.tsx:301
-#: src/pages/settings-page.tsx:165
+#: src/pages/entity-edit-page.tsx:303
+#: src/pages/settings-page.tsx:167
 msgid "Unsaved changes"
 msgstr "Unsaved changes"
 
@@ -3757,7 +3773,7 @@ msgstr "Unscaled"
 msgid "Untitled section"
 msgstr "Untitled section"
 
-#: src/components/home/coming-up-section.tsx:63
+#: src/components/home/coming-up-section.tsx:67
 #: src/pages/activity-page.tsx:33
 msgid "Up next"
 msgstr "Up next"
@@ -3847,12 +3863,16 @@ msgstr "Vaults"
 msgid "View as table"
 msgstr "View as table"
 
+#: src/pages/library-page.tsx:345
+msgid "View options"
+msgstr "View options"
+
 #: src/components/smart-lists/save-smart-list-dialog.tsx:109
 msgid "Watching now"
 msgstr "Watching now"
 
-#: src/pages/entity-page.tsx:714
-#: src/pages/lists-page.tsx:201
+#: src/pages/entity-page.tsx:717
+#: src/pages/lists-page.tsx:206
 msgid "Watchlist"
 msgstr "Watchlist"
 
@@ -3888,7 +3908,7 @@ msgstr "Will be created as “{0}.md”, from the title."
 msgid "within the next"
 msgstr "within the next"
 
-#: src/pages/settings-page.tsx:122
+#: src/pages/settings-page.tsx:124
 msgid "YAML"
 msgstr "YAML"
 
@@ -3901,6 +3921,7 @@ msgstr "Year"
 #: src/components/year-in-review/review-story.tsx:128
 #: src/components/year-in-review/review-story.tsx:593
 #: src/components/year-in-review/year-in-review-banner.tsx:34
+#: src/pages/year-in-review-page.tsx:90
 msgid "Year in Review"
 msgstr "Year in Review"
 
@@ -3949,11 +3970,11 @@ msgstr "You finish what you start — and you started a lot."
 msgid "You finished"
 msgstr "You finished"
 
-#: src/pages/settings-page.tsx:208
+#: src/pages/settings-page.tsx:210
 msgid "You have unsaved changes in the form editor. Switching editors will discard them."
 msgstr "You have unsaved changes in the form editor. Switching editors will discard them."
 
-#: src/pages/settings-page.tsx:212
+#: src/pages/settings-page.tsx:214
 msgid "You have unsaved changes in the YAML editor. Switching editors will discard them."
 msgstr "You have unsaved changes in the YAML editor. Switching editors will discard them."
 

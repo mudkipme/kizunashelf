@@ -1,6 +1,13 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
-import { Grid2X2Icon, ListIcon, PlusIcon, SlidersHorizontalIcon, SparklesIcon } from "lucide-react";
+import {
+  EllipsisIcon,
+  Grid2X2Icon,
+  ListIcon,
+  PlusIcon,
+  SlidersHorizontalIcon,
+  SparklesIcon,
+} from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 
@@ -28,6 +35,7 @@ import { pruneIncompleteRules } from "@/components/smart-lists/rule-model";
 import { SaveSmartListDialog } from "@/components/smart-lists/save-smart-list-dialog";
 import { SortPicker } from "@/components/smart-lists/sort-picker";
 import { Button } from "@/components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Select } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 import { useDebouncedValue } from "@/hooks/use-debounce";
@@ -90,6 +98,7 @@ export function LibraryPage() {
   const page = Math.max(1, Number(searchParams.get("page") ?? 1) || 1);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [saveSmartOpen, setSaveSmartOpen] = useState(false);
+  const [viewOptionsOpen, setViewOptionsOpen] = useState(false);
 
   const selectedTypeConfig = config.data?.types.find((type) => type.id === selectedType);
   const configTypes = config.data?.types;
@@ -236,8 +245,57 @@ export function LibraryPage() {
 
   const ruleCount = criteriaRuleCount(criteria);
 
+  // Both appear twice: in the toolbar, and in the menu a phone gets instead.
+  const sortPicker = (className?: string) => (
+    <SortPicker
+      typeConfig={scopeTypeConfig}
+      sort={sort}
+      unsortedLabel={hasQuery ? t`Relevance` : undefined}
+      className={className}
+      onChange={(next) =>
+        setParams((params) => {
+          if (!next) {
+            params.delete("sort");
+            params.delete("direction");
+            return;
+          }
+          params.set("sort", next.property);
+          if (next.direction === defaultDirection) params.delete("direction");
+          else params.set("direction", next.direction);
+        })
+      }
+    />
+  );
+  const layoutButtons = (["list", "grid"] as const).map((layout) => (
+    <Button
+      key={layout}
+      variant={view === layout ? "secondary" : "ghost"}
+      size="sm"
+      aria-pressed={view === layout}
+      onClick={() =>
+        setParams(
+          (params) => {
+            if (layout === defaultView) params.delete("view");
+            else params.set("view", layout);
+          },
+          { resetPage: false },
+        )
+      }
+    >
+      {layout === "list" ? (
+        <ListIcon data-icon="inline-start" />
+      ) : (
+        <Grid2X2Icon data-icon="inline-start" />
+      )}
+      {layout === "list" ? <Trans>List</Trans> : <Trans>Grid</Trans>}
+    </Button>
+  ));
+
   return (
     <AppFrame error={error ? errorMessage(error) : undefined}>
+      <h1 className="sr-only">
+        <Trans>Library</Trans>
+      </h1>
       <div className="h-full min-h-full overflow-hidden">
         <section className="h-full min-w-0">
           <div className="flex h-full flex-col">
@@ -245,7 +303,7 @@ export function LibraryPage() {
               <Select
                 value={selectedType}
                 onChange={(event) => selectType(event.target.value)}
-                className="max-w-56 min-w-0 flex-1 md:hidden"
+                className="min-w-0 flex-1 md:hidden"
                 aria-label={t`Type`}
               >
                 <option value={allTypes}>
@@ -253,64 +311,66 @@ export function LibraryPage() {
                 </option>
                 {globalStats.data?.byType.map((type) => (
                   <option key={type.id} value={type.id}>
-                    {type.label} ({type.count})
+                    {type.label} ({formatNumber(type.count)})
                   </option>
                 ))}
               </Select>
               <Button
                 type="button"
                 variant={filtersOpen || ruleCount > 0 ? "secondary" : "outline"}
+                className="max-md:h-(--control-height)"
                 size="sm"
                 onClick={() => setFiltersOpen((open) => !open)}
                 aria-expanded={filtersOpen}
               >
                 <SlidersHorizontalIcon data-icon="inline-start" />
-                <Trans>Filter</Trans>
+                {/* The icon alone on a phone; the name stays for screen readers. */}
+                <span className="max-md:sr-only">
+                  <Trans>Filter</Trans>
+                </span>
                 {ruleCount > 0 ? <span className="tabular-nums">({ruleCount})</span> : null}
               </Button>
-              <Separator orientation="vertical" className="mx-1 hidden h-6 sm:block" />
-              <SortPicker
-                typeConfig={scopeTypeConfig}
-                sort={sort}
-                unsortedLabel={hasQuery ? t`Relevance` : undefined}
-                onChange={(next) =>
-                  setParams((params) => {
-                    if (!next) {
-                      params.delete("sort");
-                      params.delete("direction");
-                      return;
-                    }
-                    params.set("sort", next.property);
-                    if (next.direction === defaultDirection) params.delete("direction");
-                    else params.set("direction", next.direction);
-                  })
-                }
-              />
-              <div className="ml-auto flex items-center gap-1">
-                {(["list", "grid"] as const).map((layout) => (
+              <Separator orientation="vertical" className="mx-1 hidden h-6 md:block" />
+              <div className="hidden items-center gap-2 md:flex">{sortPicker()}</div>
+              <div className="ml-auto hidden items-center gap-1 md:flex">{layoutButtons}</div>
+              {/* Below `md` the choices made once in a while share one button, so
+                  the results start one row down instead of three. */}
+              <Popover open={viewOptionsOpen} onOpenChange={setViewOptionsOpen}>
+                <PopoverTrigger asChild>
                   <Button
-                    key={layout}
-                    variant={view === layout ? "secondary" : "ghost"}
-                    size="sm"
-                    onClick={() =>
-                      setParams(
-                        (params) => {
-                          if (layout === defaultView) params.delete("view");
-                          else params.set("view", layout);
-                        },
-                        { resetPage: false },
-                      )
-                    }
+                    type="button"
+                    variant="outline"
+                    size="icon"
+                    className="md:hidden"
+                    aria-label={t`View options`}
                   >
-                    {layout === "list" ? (
-                      <ListIcon data-icon="inline-start" />
-                    ) : (
-                      <Grid2X2Icon data-icon="inline-start" />
-                    )}
-                    {layout === "list" ? <Trans>List</Trans> : <Trans>Grid</Trans>}
+                    <EllipsisIcon />
                   </Button>
-                ))}
-              </div>
+                </PopoverTrigger>
+                <PopoverContent align="end" className="flex w-64 flex-col gap-2 p-3 md:hidden">
+                  {sortPicker("w-full")}
+                  <div className="grid grid-cols-2 gap-1">{layoutButtons}</div>
+                  <Separator />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    disabled={!contentWritable}
+                    onClick={() => {
+                      setViewOptionsOpen(false);
+                      setSaveSmartOpen(true);
+                    }}
+                  >
+                    <SparklesIcon data-icon="inline-start" />
+                    <Trans>Save as smart list</Trans>
+                  </Button>
+                </PopoverContent>
+              </Popover>
+              <AddEntryButton
+                href={createHref}
+                disabled={!contentWritable}
+                compact
+                className="md:hidden"
+              />
             </div>
 
             {filtersOpen ? (
@@ -329,10 +389,11 @@ export function LibraryPage() {
             ) : null}
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-b px-3 py-2 text-xs text-muted-foreground">
+              {/* Empty until the first answer: "0 entries" would be a claim. */}
               <span>
-                <Plural value={total} one="# entry" other="# entries" />
+                {list.data ? <Plural value={total} one="# entry" other="# entries" /> : null}
               </span>
-              <div className="flex items-center gap-2">
+              <div className="hidden items-center gap-2 md:flex">
                 <Button
                   type="button"
                   variant="outline"
@@ -344,26 +405,7 @@ export function LibraryPage() {
                   <SparklesIcon data-icon="inline-start" />
                   <Trans>Save as smart list</Trans>
                 </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  disabled={!contentWritable}
-                  title={!contentWritable ? contentWritesDisabled() : t`Add`}
-                  asChild={contentWritable}
-                >
-                  {!contentWritable ? (
-                    <span>
-                      <PlusIcon data-icon="inline-start" />
-                      <Trans>Add</Trans>
-                    </span>
-                  ) : (
-                    <Link to={createHref}>
-                      <PlusIcon data-icon="inline-start" />
-                      <Trans>Add</Trans>
-                    </Link>
-                  )}
-                </Button>
+                <AddEntryButton href={createHref} disabled={!contentWritable} />
               </div>
             </div>
             <EntityResults
@@ -394,6 +436,42 @@ export function LibraryPage() {
         searchActive={query.trim().length > 0}
       />
     </AppFrame>
+  );
+}
+
+function AddEntryButton({
+  href,
+  disabled,
+  compact = false,
+  className,
+}: {
+  href: string;
+  disabled: boolean;
+  /** Just the icon, for the phone toolbar. */
+  compact?: boolean;
+  className?: string;
+}) {
+  const { t } = useLingui();
+  const content = (
+    <>
+      <PlusIcon data-icon="inline-start" />
+      <span className={compact ? "sr-only" : undefined}>
+        <Trans>Add</Trans>
+      </span>
+    </>
+  );
+  return (
+    <Button
+      type="button"
+      variant="outline"
+      size={compact ? "icon" : "sm"}
+      className={className}
+      disabled={disabled}
+      title={disabled ? contentWritesDisabled() : t`Add`}
+      asChild={!disabled}
+    >
+      {disabled ? content : <Link to={href}>{content}</Link>}
+    </Button>
   );
 }
 

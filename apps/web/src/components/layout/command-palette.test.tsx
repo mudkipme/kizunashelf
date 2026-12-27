@@ -44,7 +44,7 @@ describe("command palette", () => {
     await page.viewport(1280, 800);
     const screen = await shell();
 
-    expect(screen.getByRole("listbox").elements()).toHaveLength(0);
+    await expect.poll(() => screen.getByRole("listbox").elements()).toHaveLength(0);
 
     await userEvent.keyboard(chord("k"));
 
@@ -88,7 +88,7 @@ describe("command palette", () => {
 
     await expect.element(screen.getByTestId("path")).toHaveTextContent("/calendar");
     // Opening something is the end of the palette's job.
-    expect(screen.getByRole("listbox").elements()).toHaveLength(0);
+    await expect.poll(() => screen.getByRole("listbox").elements()).toHaveLength(0);
   });
 
   it("reaches an entity by its title", async () => {

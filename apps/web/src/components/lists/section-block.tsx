@@ -222,8 +222,9 @@ function SortableRow({
         type="button"
         className={cn(
           "flex size-7 shrink-0 cursor-grab touch-none items-center justify-center rounded text-muted-foreground transition-opacity hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50",
-          // Keep rows reading as content; the grip surfaces on hover/focus.
-          "opacity-0 group-focus-within:opacity-100 group-hover:opacity-100",
+          // Keep rows reading as content; the grip surfaces on hover/focus. Touch
+          // has no hover, so there it is always shown.
+          "opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100",
           disabled && "hidden",
         )}
         aria-label={t`Drag to reorder`}
@@ -293,7 +294,7 @@ function SortableRow({
         size="icon"
         className={cn(
           "shrink-0 text-muted-foreground transition-opacity",
-          "opacity-0 group-focus-within:opacity-100 group-hover:opacity-100",
+          "opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100",
           disabled && "hidden",
         )}
         onClick={onRemove}

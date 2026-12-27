@@ -37,6 +37,9 @@ export function ListsPage() {
   return (
     <AppFrame error={lists.error ? errorMessage(lists.error) : undefined}>
       <PageContainer>
+        <h1 className="sr-only">
+          <Trans>Lists</Trans>
+        </h1>
         <header className="flex items-center justify-end gap-2">
           <Button
             type="button"
@@ -179,6 +182,7 @@ function CreateListDialog({
             <Button
               type="button"
               variant={kind === "static" ? "secondary" : "outline"}
+              aria-pressed={kind === "static"}
               onClick={() => setKind("static")}
             >
               <ListIcon data-icon="inline-start" />
@@ -187,6 +191,7 @@ function CreateListDialog({
             <Button
               type="button"
               variant={kind === "smart" ? "secondary" : "outline"}
+              aria-pressed={kind === "smart"}
               onClick={() => setKind("smart")}
             >
               <SparklesIcon data-icon="inline-start" />

@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { entityTitle, isIso639TitleLanguage, titleLanguageLabel } from "./title-language";
+import {
+  entityTitle,
+  entityTitleParts,
+  isIso639TitleLanguage,
+  titleLanguageLabel,
+} from "./title-language";
 
 describe("entityTitle", () => {
   const entity = { title: "Fallback", titles: { ja: "日本語", zh: "中文" } };
@@ -13,6 +18,18 @@ describe("entityTitle", () => {
   it("falls back to the language-agnostic title otherwise", () => {
     expect(entityTitle(entity, "en")).toBe("Fallback");
     expect(entityTitle({ title: "Only", titles: {} }, "ja")).toBe("Only");
+  });
+});
+
+describe("entityTitleParts", () => {
+  it("recovers the language of a title shown as the fallback", () => {
+    const entity = { title: "日本語", titles: { ja: "日本語", en: "Japanese" } };
+    expect(entityTitleParts(entity, "zh")).toEqual({ text: "日本語", lang: "ja" });
+  });
+
+  it("does not report an untagged field's name as a language", () => {
+    const entity = { title: "Frieren", titles: { title: "Frieren" } };
+    expect(entityTitleParts(entity, "en")).toEqual({ text: "Frieren", lang: undefined });
   });
 });
 

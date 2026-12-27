@@ -65,6 +65,12 @@ Nothing is written into the vault, and no log file is created or rotated by Kizu
 
 `GET /api/health` returns success after the server can load the configured vault. It can be used by a container health check or reverse proxy, but keep it behind the same access boundary as the app: its response includes library counts and a bounded list of diagnostics.
 
+### Compression and caching
+
+Responses are compressed with Brotli or gzip when the client accepts it, so a reverse proxy does not need to add compression of its own.
+
+The app's hashed files under `/assets/` are cached by the browser for good, and everything else in the web build is revalidated on each visit, so an upgrade shows up on the next load without clearing any cache. Vault images are cached for an hour and then revalidated, unless [authentication](#authentication) is enabled, in which case the browser keeps no copy of them or of any other library data. If your proxy overrides `Cache-Control`, leave these paths alone.
+
 ### Multiple vaults
 
 A web instance serves exactly one vault. To host more than one, run multiple instances — each with its own `KIZUNASHELF_VAULT_ROOT` and `PORT` (or its own container with its own vault mount and published port). The image is small.

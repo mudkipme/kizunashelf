@@ -73,6 +73,9 @@ argon2 = "0.6.0"
 # password salts too).
 getrandom = "0.4"
 rpassword = "7.5.4"
+# Response compression, for the same reason: only the web runtime has a network
+# between it and its UI. Adds to the `fs` feature declared above.
+tower-http = { version = "0.7.0", features = ["compression-br", "compression-gzip"] }
 # The subscriber the `kizunashelf-api` binary installs. iOS builds only need the
 # `tracing` facade above, so keep the whole subscriber stack out of them.
 tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }

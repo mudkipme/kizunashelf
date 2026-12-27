@@ -2,6 +2,7 @@ import { Plural, Trans, useLingui } from "@lingui/react/macro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   CheckIcon,
+  EllipsisIcon,
   FilePenLineIcon,
   LayoutGridIcon,
   ListIcon,
@@ -30,7 +31,7 @@ import { AppFrame } from "@/components/layout/app-frame";
 import { PageContainer } from "@/components/layout/page-container";
 import { RenameDialog } from "@/components/rename-dialog";
 import { CriteriaSummary } from "@/components/smart-lists/criteria-summary";
-import { HomeToggle } from "@/components/smart-lists/home-toggle";
+import { HomeToggle, HomeToggleMenuItem } from "@/components/smart-lists/home-toggle";
 import { RuleBuilder } from "@/components/smart-lists/rule-builder";
 import { ruleFieldMetas } from "@/components/smart-lists/rule-field-meta";
 import { pruneIncompleteRules } from "@/components/smart-lists/rule-model";
@@ -48,6 +49,13 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Placeholder } from "@/components/ui/placeholder";
 import { Select } from "@/components/ui/select";
@@ -217,6 +225,7 @@ export function SmartListPage() {
 
   return (
     <AppFrame
+      title={data?.name}
       error={
         detail.error
           ? errorMessage(detail.error)
@@ -237,80 +246,133 @@ export function SmartListPage() {
         ) : (
           <>
             <header className="flex flex-wrap items-center gap-2">
-              <SparklesIcon className="size-5 shrink-0 text-muted-foreground" />
-              <h1 className="truncate text-lg font-semibold">{data.name}</h1>
+              {/* A phone gives the title and the actions a row of their own;
+                  from `md` the wrapper dissolves and everything shares one, with
+                  `order` putting the actions back after the match count. */}
+              <div className="flex w-full min-w-0 items-center gap-2 md:contents">
+                <SparklesIcon className="size-5 shrink-0 text-muted-foreground" />
+                <h1 className="min-w-0 flex-1 truncate text-lg font-semibold md:flex-none">
+                  {data.name}
+                </h1>
+                <div className="flex shrink-0 items-center gap-2 md:order-1">
+                  {editing ? (
+                    <>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        disabled={save.isPending}
+                        onClick={() => {
+                          setDraft(null);
+                          setDraftRevision(null);
+                        }}
+                      >
+                        <XIcon data-icon="inline-start" />
+                        <Trans>Cancel</Trans>
+                      </Button>
+                      <Button
+                        type="button"
+                        size="sm"
+                        disabled={save.isPending || externalChange}
+                        onClick={() => draft && save.mutate(draft)}
+                      >
+                        <CheckIcon data-icon="inline-start" />
+                        {save.isPending ? <Trans>Saving…</Trans> : <Trans>Save</Trans>}
+                      </Button>
+                    </>
+                  ) : (
+                    <>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        className="hidden md:inline-flex"
+                        disabled={!contentWritable}
+                        onClick={startEditing}
+                      >
+                        <PencilIcon data-icon="inline-start" />
+                        <Trans>Edit criteria</Trans>
+                      </Button>
+                      <HomeToggle
+                        list={data}
+                        disabled={!contentWritable}
+                        className="hidden md:inline-flex"
+                      />
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        className="hidden md:inline-flex"
+                        disabled={!contentWritable}
+                        onClick={() => setRenameOpen(true)}
+                      >
+                        <FilePenLineIcon data-icon="inline-start" />
+                        <Trans>Rename</Trans>
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        className="hidden md:inline-flex"
+                        disabled={!contentWritable || destroy.isPending}
+                        onClick={() => setDeleteOpen(true)}
+                      >
+                        <Trash2Icon data-icon="inline-start" />
+                        <Trans>Delete</Trans>
+                      </Button>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="icon-sm"
+                            className="md:hidden"
+                            aria-label={t`Actions`}
+                          >
+                            <EllipsisIcon />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          <DropdownMenuItem disabled={!contentWritable} onSelect={startEditing}>
+                            <PencilIcon />
+                            <Trans>Edit criteria</Trans>
+                          </DropdownMenuItem>
+                          <HomeToggleMenuItem list={data} disabled={!contentWritable} />
+                          <DropdownMenuItem
+                            disabled={!contentWritable}
+                            onSelect={() => setRenameOpen(true)}
+                          >
+                            <FilePenLineIcon />
+                            <Trans>Rename</Trans>
+                          </DropdownMenuItem>
+                          <DropdownMenuSeparator />
+                          <DropdownMenuItem
+                            variant="destructive"
+                            disabled={!contentWritable || destroy.isPending}
+                            onSelect={() => setDeleteOpen(true)}
+                          >
+                            <Trash2Icon />
+                            <Trans>Delete</Trans>
+                          </DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </>
+                  )}
+                </div>
+              </div>
               {scopeConfig ? <Badge variant="outline">{scopeConfig.label}</Badge> : null}
               <span className="mr-auto text-xs text-muted-foreground">
                 <Plural value={total} one="# match" other="# matches" />
               </span>
-              {editing ? (
-                <>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    disabled={save.isPending}
-                    onClick={() => {
-                      setDraft(null);
-                      setDraftRevision(null);
-                    }}
-                  >
-                    <XIcon data-icon="inline-start" />
-                    <Trans>Cancel</Trans>
-                  </Button>
-                  <Button
-                    type="button"
-                    size="sm"
-                    disabled={save.isPending || externalChange}
-                    onClick={() => draft && save.mutate(draft)}
-                  >
-                    <CheckIcon data-icon="inline-start" />
-                    {save.isPending ? <Trans>Saving…</Trans> : <Trans>Save</Trans>}
-                  </Button>
-                </>
-              ) : (
-                <>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    disabled={!contentWritable}
-                    onClick={startEditing}
-                  >
-                    <PencilIcon data-icon="inline-start" />
-                    <Trans>Edit criteria</Trans>
-                  </Button>
-                  <HomeToggle list={data} disabled={!contentWritable} />
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    disabled={!contentWritable}
-                    onClick={() => setRenameOpen(true)}
-                  >
-                    <FilePenLineIcon data-icon="inline-start" />
-                    <Trans>Rename</Trans>
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    disabled={!contentWritable || destroy.isPending}
-                    onClick={() => setDeleteOpen(true)}
-                  >
-                    <Trash2Icon data-icon="inline-start" />
-                    <Trans>Delete</Trans>
-                  </Button>
-                </>
-              )}
               {views.length > 0 ? (
-                <div className="flex items-center gap-1 rounded-md border p-0.5">
+                <div className="flex items-center gap-1 rounded-md border p-0.5 md:order-1">
                   {views.map((view) => (
                     <Button
                       key={view.name}
                       type="button"
                       size="sm"
                       variant={view.name === activeView?.name ? "secondary" : "ghost"}
+                      aria-pressed={view.name === activeView?.name}
                       onClick={() => {
                         setSearchParams(
                           (params) => {

@@ -145,7 +145,7 @@ export function EntityCreatePage() {
   }
 
   return (
-    <AppFrame error={queryError ? errorMessage(queryError) : undefined}>
+    <AppFrame title={t`Add manually`} error={queryError ? errorMessage(queryError) : undefined}>
       {/* Same shell as the edit page — the toolbar carries the one verb, the
           column below it carries the form. */}
       <div className="flex h-full min-h-0 flex-col overflow-hidden">
